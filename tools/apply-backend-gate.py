@@ -261,7 +261,17 @@ def patch_head_gate(path, call_line):
     if any("BackendGate;->gate" in l for l in lines[start:end]):
         return False
     loc = next(i for i in range(start, end) if lines[i].strip().startswith(".locals "))
-    lines[loc + 1:loc + 1] = ["\n", "    " + call_line + "\n"]
+    # p1 aliases a register above v15 here, which invoke-static cannot encode;
+    # reuse the low register the method copies p1 into right after .locals.
+    mov = None
+    for j in range(loc + 1, min(loc + 18, end)):
+        m = re.match(r"\s*move-object/from16 (v\d+), p1\s*$", lines[j])
+        if m:
+            mov = (j, m.group(1))
+            break
+    if mov is None:
+        raise SystemExit(f"ERROR: low-register p1 copy not found in {path}")
+    lines[mov[0] + 1:mov[0] + 1] = ["\n", "    " + call_line.replace("{p1}", "{" + mov[1] + "}") + "\n"]
     write_lines(path, lines)
     return True
 

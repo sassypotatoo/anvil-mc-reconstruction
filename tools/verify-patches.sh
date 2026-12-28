@@ -157,11 +157,11 @@ check("const/4 v5, 0x0" in m1_sheet and GRAY_CALL in m1_sheet,
       "X1/m1 web dashboard sheet grays out backend UI")
 
 sf = read("app/smali/com/armmc/app/ui/servers/ServersFragment.smali")
-check("invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateServers(Landroid/view/View;)V"
+check("invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->gateServers(Landroid/view/View;)V"
       in method_body(sf, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V"),
       "ServersFragment R() gates backend banners")
 qs = read("app/smali/com/armmc/app/ui/servers/QuickSetupFragment.smali")
-check("invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V"
+check("invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V"
       in method_body(qs, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V"),
       "QuickSetupFragment R() gates tunnel region options")
 

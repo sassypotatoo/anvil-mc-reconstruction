@@ -8979,11 +8979,11 @@
 .method public final R(Landroid/view/View;Landroid/os/Bundle;)V
     .locals 23
 
-    invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V
-
     move-object/from16 v1, p0
 
     move-object/from16 v0, p1
+
+    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V
 
     const/4 v6, 0x3
 
