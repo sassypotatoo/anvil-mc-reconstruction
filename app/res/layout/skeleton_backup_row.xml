@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="6.0dp" android:paddingBottom="6.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="4.0dp" android:paddingEnd="4.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:tag="bone:8" android:layout_width="40.0dp" android:layout_height="40.0dp" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp">
+        <View android:tag="bone:4" android:layout_width="150.0dp" android:layout_height="12.0dp" />
+        <View android:tag="bone:4" android:layout_width="210.0dp" android:layout_height="10.0dp" android:layout_marginTop="8.0dp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.SplashScreen.DayNight" parent="@style/Base.Theme.SplashScreen">
+        <item name="isLightTheme">false</item>
+    </style>
+    <style name="BottomSheetDialogTheme" parent="@style/Theme.Design.Light.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
+        <item name="bottomSheetStyle">@style/BottomSheetStyle</item>
+        <item name="colorAccent">@color/primary_dark</item>
+        <item name="colorBackground">@color/bg_dark</item>
+        <item name="colorBorder">@color/border_dark</item>
+        <item name="colorButton">@color/button_dark</item>
+        <item name="colorCard">@color/card_dark</item>
+        <item name="colorContrast">@color/contrast_dark</item>
+        <item name="colorDanger">#ff5f56</item>
+        <item name="colorHighlight">@color/color_highlight_dark</item>
+        <item name="colorSecondaryText">@color/secondary_text_dark</item>
+        <item name="colorStop">#ff5f56</item>
+    </style>
+    <style name="Theme.AppCompat.DayNight" parent="@style/Theme.AppCompat" />
+    <style name="Theme.AppCompat.DayNight.DarkActionBar" parent="@style/Theme.AppCompat" />
+    <style name="Theme.AppCompat.DayNight.Dialog" parent="@style/Theme.AppCompat.Dialog" />
+    <style name="Theme.AppCompat.DayNight.Dialog.Alert" parent="@style/Theme.AppCompat.Dialog.Alert" />
+    <style name="Theme.AppCompat.DayNight.Dialog.MinWidth" parent="@style/Theme.AppCompat.Dialog.MinWidth" />
+    <style name="Theme.AppCompat.DayNight.DialogWhenLarge" parent="@style/Theme.AppCompat.DialogWhenLarge" />
+    <style name="Theme.AppCompat.DayNight.NoActionBar" parent="@style/Theme.AppCompat.NoActionBar" />
+    <style name="Theme.ArmMC" parent="@style/Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="android:popupMenuStyle">@style/Widget.ArmMC.PopupMenu</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/TextAppearance.ArmMC.PopupMenu</item>
+        <item name="android:textAppearanceSmallPopupMenu">@style/TextAppearance.ArmMC.PopupMenu</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorEdgeEffect">#505050</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorAccent">@color/primary_dark</item>
+        <item name="colorAccentText">@color/primary_dark</item>
+        <item name="colorAiCard">#17171f</item>
+        <item name="colorAiCardBorder">#32336b</item>
+        <item name="colorAiPillBg">#363636</item>
+        <item name="colorAiPillText">#aaaaaa</item>
+        <item name="colorBackground">@color/bg_dark</item>
+        <item name="colorBorder">@color/border_dark</item>
+        <item name="colorButton">@color/button_dark</item>
+        <item name="colorCard">@color/card_dark</item>
+        <item name="colorCardElevated">@color/card_elevated_dark</item>
+        <item name="colorCardTinted">@color/card_tinted_dark</item>
+        <item name="colorContrast">@color/contrast_dark</item>
+        <item name="colorDanger">#ff5f56</item>
+        <item name="colorEditionBedrock">#4da6ff</item>
+        <item name="colorEditionJava">#ff9f43</item>
+        <item name="colorFileConfig">@color/file_config_dark</item>
+        <item name="colorHighlight">@color/color_highlight_dark</item>
+        <item name="colorHighlightText">@color/color_highlight_dark</item>
+        <item name="colorOnAccent">@color/bg_dark</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorPrimary">@color/primary_dark</item>
+        <item name="colorPrimaryText">@color/primary_text_dark</item>
+        <item name="colorPrimaryVariant">@color/primary_tint</item>
+        <item name="colorSecondary">@color/primary_tint</item>
+        <item name="colorSecondaryText">@color/secondary_text_dark</item>
+        <item name="colorSecondaryVariant">@color/primary_tint</item>
+        <item name="colorSkeletonBase">#2e2e2e</item>
+        <item name="colorSkeletonShimmer">#3a3a3a</item>
+        <item name="colorStop">#ff5f56</item>
+        <item name="colorSyntaxComment">@color/syntax_comment_dark</item>
+        <item name="colorSyntaxKey">@color/syntax_key_dark</item>
+        <item name="colorSyntaxKeyword">@color/syntax_keyword_dark</item>
+        <item name="colorSyntaxNumber">@color/syntax_number_dark</item>
+        <item name="colorSyntaxSection">@color/syntax_section_dark</item>
+        <item name="colorSyntaxString">@color/syntax_string_dark</item>
+        <item name="colorWarning">@color/warn_dark</item>
+        <item name="popupMenuStyle">@style/Widget.ArmMC.PopupMenu</item>
+        <item name="textAppearanceButton">@style/TextAppearance.ArmMC.Button</item>
+        <item name="textAppearanceLargePopupMenu">@style/TextAppearance.ArmMC.PopupMenu</item>
+        <item name="textAppearanceSmallPopupMenu">@style/TextAppearance.ArmMC.PopupMenu</item>
+    </style>
+    <style name="Theme.ArmMC.AppBarOverlay" parent="@style/ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="Theme.MaterialComponents.DayNight" parent="@style/Theme.MaterialComponents" />
+    <style name="Theme.MaterialComponents.DayNight.BottomSheetDialog" parent="@style/Theme.MaterialComponents.BottomSheetDialog" />
+    <style name="Theme.MaterialComponents.DayNight.Bridge" parent="@style/Theme.MaterialComponents.Bridge" />
+    <style name="Theme.MaterialComponents.DayNight.DarkActionBar" parent="@style/Theme.MaterialComponents" />
+    <style name="Theme.MaterialComponents.DayNight.DarkActionBar.Bridge" parent="@style/Theme.MaterialComponents.Bridge" />
+    <style name="Theme.MaterialComponents.DayNight.Dialog" parent="@style/Theme.MaterialComponents.Dialog" />
+    <style name="Theme.MaterialComponents.DayNight.Dialog.Alert" parent="@style/Theme.MaterialComponents.Dialog.Alert" />
+    <style name="Theme.MaterialComponents.DayNight.Dialog.Alert.Bridge" parent="@style/Theme.MaterialComponents.Dialog.Alert.Bridge" />
+    <style name="Theme.MaterialComponents.DayNight.Dialog.Bridge" parent="@style/Theme.MaterialComponents.Dialog.Bridge" />
+    <style name="Theme.MaterialComponents.DayNight.Dialog.FixedSize" parent="@style/Theme.MaterialComponents.Dialog.FixedSize" />
+    <style name="Theme.MaterialComponents.DayNight.Dialog.FixedSize.Bridge" parent="@style/Theme.MaterialComponents.Dialog.FixedSize.Bridge" />
+    <style name="Theme.MaterialComponents.DayNight.Dialog.MinWidth" parent="@style/Theme.MaterialComponents.Dialog.MinWidth" />
+    <style name="Theme.MaterialComponents.DayNight.Dialog.MinWidth.Bridge" parent="@style/Theme.MaterialComponents.Dialog.MinWidth.Bridge" />
+    <style name="Theme.MaterialComponents.DayNight.DialogWhenLarge" parent="@style/Theme.MaterialComponents.DialogWhenLarge" />
+    <style name="Theme.MaterialComponents.DayNight.NoActionBar" parent="@style/Theme.MaterialComponents.NoActionBar" />
+    <style name="Theme.MaterialComponents.DayNight.NoActionBar.Bridge" parent="@style/Theme.MaterialComponents.NoActionBar.Bridge" />
+</resources>

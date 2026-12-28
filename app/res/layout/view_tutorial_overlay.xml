@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.armmc.app.ui.tutorial.SpotlightScrimView android:id="@id/tutorialScrim" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ImageView android:layout_gravity="start|top" android:id="@id/tutorialCaret" android:visibility="gone" android:layout_width="18.0dp" android:layout_height="9.0dp" android:src="@drawable/bg_tutorial_caret" android:contentDescription="@null" android:importantForAccessibility="no" />
+    <com.google.android.material.card.MaterialCardView android:layout_gravity="start|top" android:id="@id/tutorialCard" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="20.0dp" android:layout_marginEnd="20.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="18.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+        <LinearLayout android:orientation="vertical" android:paddingTop="18.0dp" android:paddingBottom="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:id="@id/tutorialTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/space_grotesk_regular" />
+            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/tutorialBody" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:lineSpacingExtra="3.0dp" android:fontFamily="@font/space_grotesk_regular" />
+            <FrameLayout android:id="@id/tutorialExtra" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp">
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:gravity="center_vertical" android:id="@id/tutorialSkipButton" android:background="?selectableItemBackgroundBorderless" android:layout_width="wrap_content" android:layout_height="36.0dp" android:text="@string/tutorial_skip" android:fontFamily="@font/space_grotesk_regular" android:paddingEnd="12.0dp" />
+                <View android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+                <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="?colorHighlightText" android:gravity="center_vertical" android:id="@id/tutorialTapHint" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tutorial_tap_hint" android:drawablePadding="6.0dp" android:fontFamily="@font/space_grotesk_regular" app:drawableStartCompat="@drawable/ic_touch" app:drawableTint="?colorHighlight" />
+                <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textColor="?colorOnAccent" android:id="@id/tutorialNextButton" android:layout_width="wrap_content" android:layout_height="42.0dp" android:minWidth="96.0dp" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:textAllCaps="false" android:fontFamily="@font/space_grotesk_bold" android:paddingStart="22.0dp" android:paddingEnd="22.0dp" android:letterSpacing="0.0" app:backgroundTint="?colorHighlight" app:cornerRadius="21.0dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</merge>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="24.0dp" android:paddingEnd="24.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="18.0dp" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/players_title" android:fontFamily="@font/space_grotesk_regular" />
+            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/playersSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" />
+        </LinearLayout>
+        <ImageButton android:id="@id/closeButton" android:background="@drawable/setup_icon_background_green" android:padding="9.0dp" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_close" android:contentDescription="@string/cd_close" android:backgroundTint="?colorButton" app:tint="?colorSecondaryText" />
+    </LinearLayout>
+    <HorizontalScrollView android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" android:overScrollMode="never">
+        <LinearLayout android:orientation="horizontal" android:id="@id/filterPills" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </HorizontalScrollView>
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_search" android:layout_marginEnd="12.0dp" app:tint="?colorSecondaryText" />
+            <EditText android:textSize="15.0sp" android:textColor="?colorContrast" android:textColorHint="?colorSecondaryText" android:id="@id/searchInput" android:background="@null" android:layout_width="0.0dp" android:layout_height="wrap_content" android:hint="@string/players_search_hint" android:maxLines="1" android:layout_weight="1.0" android:inputType="text" android:fontFamily="@font/space_grotesk_regular" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/playersRecyclerView" android:layout_width="match_parent" android:layout_height="match_parent" android:overScrollMode="never" android:nestedScrollingEnabled="true" />
+        <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_gravity="top" android:id="@id/emptyText" android:paddingTop="48.0dp" android:paddingBottom="32.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/players_empty" />
+    </FrameLayout>
+</LinearLayout>

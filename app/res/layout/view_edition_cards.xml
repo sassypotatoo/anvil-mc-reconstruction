@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.card.MaterialCardView android:id="@id/editionEveryoneCard" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <FrameLayout android:clipChildren="false" android:layout_width="90.0dp" android:layout_height="64.0dp" android:importantForAccessibility="no" android:layout_marginEnd="12.0dp">
+                <FrameLayout android:id="@id/editionEveryoneJavaTile" android:background="@drawable/bg_edition_tile" android:layout_width="44.0dp" android:layout_height="44.0dp" android:layout_marginTop="2.0dp" android:rotation="-8.0" android:layout_marginStart="2.0dp">
+                    <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_edition_java" android:contentDescription="@null" />
+                </FrameLayout>
+                <FrameLayout android:id="@id/editionEveryoneBedrockRing" android:background="@drawable/bg_edition_ring" android:padding="3.0dp" android:layout_width="50.0dp" android:layout_height="50.0dp" android:layout_marginTop="12.0dp" android:rotation="6.0" android:layout_marginStart="38.0dp">
+                    <FrameLayout android:id="@id/editionEveryoneBedrockTile" android:background="@drawable/bg_edition_tile" android:layout_width="match_parent" android:layout_height="match_parent">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_edition_bedrock" android:contentDescription="@null" />
+                    </FrameLayout>
+                </FrameLayout>
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="11.0sp" android:textColor="?colorAccentText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/quick_setup_tag_recommended" android:textAllCaps="true" android:fontFamily="@font/space_grotesk_bold" android:letterSpacing="0.08" />
+                <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/quick_setup_edition_everyone" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/quick_setup_edition_everyone_desc" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+            <ImageView android:id="@id/editionEveryoneCheck" android:layout_width="22.0dp" android:layout_height="22.0dp" android:importantForAccessibility="no" android:layout_marginStart="8.0dp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:layout_marginBottom="10.0dp" android:text="@string/quick_setup_edition_list_label" android:fontFamily="@font/space_grotesk_regular" android:letterSpacing="0.06" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+        <com.google.android.material.card.MaterialCardView android:id="@id/editionJavaCard" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginEnd="5.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:orientation="vertical" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:id="@id/editionJavaTile" android:background="@drawable/bg_edition_tile" android:layout_width="44.0dp" android:layout_height="44.0dp" android:importantForAccessibility="no">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_edition_java" android:contentDescription="@null" />
+                    </FrameLayout>
+                    <View android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/editionJavaCheck" android:layout_width="22.0dp" android:layout_height="22.0dp" android:importantForAccessibility="no" />
+                </LinearLayout>
+                <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:text="@string/quick_setup_edition_java" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@string/quick_setup_edition_java_desc" android:minLines="2" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/editionBedrockCard" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginStart="5.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:orientation="vertical" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <FrameLayout android:id="@id/editionBedrockTile" android:background="@drawable/bg_edition_tile" android:layout_width="44.0dp" android:layout_height="44.0dp" android:importantForAccessibility="no">
+                        <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_edition_bedrock" android:contentDescription="@null" />
+                    </FrameLayout>
+                    <View android:layout_width="0.0dp" android:layout_height="1.0dp" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/editionBedrockCheck" android:layout_width="22.0dp" android:layout_height="22.0dp" android:importantForAccessibility="no" />
+                </LinearLayout>
+                <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:text="@string/quick_setup_edition_bedrock" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:text="@string/quick_setup_edition_bedrock_desc" android:minLines="2" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</merge>

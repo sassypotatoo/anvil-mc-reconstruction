@@ -1,0 +1,22 @@
+.class public interface abstract Lokhttp3/WebSocket;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lokhttp3/WebSocket$Factory;
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract a(ILjava/lang/String;)Z
+.end method
+
+.method public abstract b(Ljava/lang/String;)Z
+.end method
+
+.method public abstract c(LO7/k;)Z
+.end method

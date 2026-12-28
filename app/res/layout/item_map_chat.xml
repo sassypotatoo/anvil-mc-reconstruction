@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="bottom" android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/mapChatHead" android:layout_width="32.0dp" android:layout_height="32.0dp" android:importantForAccessibility="no" android:elevation="3.0dp" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/mapChatBubble" android:paddingTop="7.0dp" android:paddingBottom="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="32.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp" android:layout_marginStart="7.0dp" android:layout_marginEnd="7.0dp" android:elevation="3.0dp">
+        <TextView android:textSize="12.0sp" android:textColor="#6b7280" android:ellipsize="end" android:id="@id/mapChatName" android:paddingBottom="2.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:importantForAccessibility="no" android:fontFamily="@font/space_grotesk_bold" />
+        <TextView android:textSize="15.0sp" android:id="@id/mapChatText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:lineSpacingMultiplier="1.08" android:importantForAccessibility="no" android:fontFamily="@font/space_grotesk_regular" />
+    </LinearLayout>
+    <ImageView android:id="@id/mapChatOwn" android:visibility="gone" android:layout_width="32.0dp" android:layout_height="32.0dp" android:importantForAccessibility="no" android:elevation="3.0dp" />
+</LinearLayout>

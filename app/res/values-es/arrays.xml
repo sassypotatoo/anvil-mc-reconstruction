@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>Peaceful</item>
+        <item>Easy</item>
+        <item>Normal</item>
+        <item>Hard</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>Supervivencia</item>
+        <item>Creativo</item>
+        <item>Aventura</item>
+        <item>Espectador</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>No</item>
+        <item>10 min</item>
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>1 hora</item>
+        <item>2 horas</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>Normal</item>
+        <item>Superplano</item>
+        <item>Biomas grandes</item>
+        <item>Amplificado</item>
+        <item>Bioma único</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>1 hora</item>
+        <item>2 horas</item>
+        <item>4 horas</item>
+        <item>6 horas</item>
+        <item>12 horas</item>
+    </string-array>
+</resources>

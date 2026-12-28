@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_faq_item" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/headerRow" android:background="?selectableItemBackground" android:paddingTop="14.0dp" android:paddingBottom="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingEnd="12.0dp">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:id="@id/libraryName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/space_grotesk_regular" />
+            <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/licenseType" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:fontFamily="@font/space_grotesk_regular" />
+        </LinearLayout>
+        <ImageView android:id="@id/chevronIcon" android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_arrow_down" android:contentDescription="Expand" app:tint="?colorPrimaryText" />
+    </LinearLayout>
+    <View android:id="@id/divider" android:background="?colorBorder" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <TextView android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:id="@id/licenseText" android:padding="16.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingMultiplier="1.4" android:fontFamily="monospace" />
+</LinearLayout>

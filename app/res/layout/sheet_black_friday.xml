@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:id="@id/promoGlow" android:background="@drawable/bg_promo_glow" android:layout_width="match_parent" android:layout_height="280.0dp" android:importantForAccessibility="no" android:backgroundTint="?colorAccent" />
+        <LinearLayout android:orientation="vertical" android:paddingTop="12.0dp" android:paddingBottom="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24.0dp" android:paddingEnd="24.0dp">
+            <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="20.0dp" android:alpha="0.35" android:backgroundTint="?colorSecondaryText" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="13.0sp" android:textColor="?colorPrimaryText" android:id="@id/promoLockup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/promo_bf_chip" android:singleLine="true" android:fontFamily="@font/space_grotesk_bold" android:letterSpacing="0.24" />
+                <View android:background="?colorAccent" android:layout_width="0.0dp" android:layout_height="1.5dp" android:layout_weight="1.0" android:layout_marginStart="12.0dp" />
+            </LinearLayout>
+            <TextView android:textSize="@dimen/promo_percent_text_size" android:textColor="?colorAccentText" android:id="@id/promoPercent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:singleLine="true" android:includeFontPadding="false" android:fontFamily="@font/space_grotesk_bold" android:letterSpacing="-0.04" />
+            <TextView android:textAppearance="@style/TextAppearance.ArmMC.Hero" android:textSize="24.0sp" android:id="@id/promoTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" />
+            <TextView android:textAppearance="@style/TextAppearance.ArmMC.HeroSubtitle" android:textSize="14.0sp" android:id="@id/promoSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" />
+            <include android:id="@id/promoCoupon" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dp" layout="@layout/view_promo_coupon" />
+            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:id="@id/promoSocialProof" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" />
+            <TextView android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:id="@id/promoCountdownLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:textAllCaps="true" android:fontFamily="@font/space_grotesk_bold" android:letterSpacing="0.12" />
+            <LinearLayout android:orientation="horizontal" android:id="@id/promoCountdown" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:layout_marginStart="-4.0dp" android:layout_marginEnd="-4.0dp">
+                <include android:id="@id/promoCountDays" layout="@layout/item_promo_count_box" />
+                <include android:id="@id/promoCountHours" layout="@layout/item_promo_count_box" />
+                <include android:id="@id/promoCountMinutes" layout="@layout/item_promo_count_box" />
+                <include android:id="@id/promoCountSeconds" layout="@layout/item_promo_count_box" />
+            </LinearLayout>
+            <com.armmc.app.ui.components.HaloFrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:layout_marginStart="-12.0dp" android:layout_marginEnd="-12.0dp">
+                <com.google.android.material.button.MaterialButton android:id="@id/promoCta" android:layout_width="match_parent" android:layout_margin="12.0dp" style="@style/Widget.ArmMC.Button.Primary" />
+            </com.armmc.app.ui.components.HaloFrameLayout>
+            <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/promoNotNow" android:background="?selectableItemBackgroundBorderless" android:layout_width="wrap_content" android:layout_height="44.0dp" android:text="@string/promo_bf_not_now" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" />
+        </LinearLayout>
+    </FrameLayout>
+</androidx.core.widget.NestedScrollView>

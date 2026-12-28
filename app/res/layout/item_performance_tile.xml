@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_card_stat_panel" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="14.0dp" android:paddingEnd="12.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/tileIcon" android:layout_width="14.0dp" android:layout_height="14.0dp" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:ellipsize="end" android:id="@id/tileLabel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:layout_marginStart="6.0dp" />
+    </LinearLayout>
+    <TextView android:textSize="22.0sp" android:textColor="?colorContrast" android:id="@id/tileValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:maxLines="1" android:fontFamily="@font/space_grotesk_bold" />
+</LinearLayout>

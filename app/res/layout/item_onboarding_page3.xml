@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/pageRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.core.widget.NestedScrollView android:id="@id/pageScroll" android:fadingEdgeLength="48.0dp" android:layout_width="match_parent" android:layout_height="0.0dp" android:fillViewport="true" android:layout_weight="1.0" android:overScrollMode="never" android:requiresFadingEdge="vertical">
+        <LinearLayout android:orientation="vertical" android:id="@id/pageContent" android:paddingBottom="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+            <com.armmc.app.ui.components.LineRevealTextView android:textAppearance="@style/TextAppearance.ArmMC.Hero" android:id="@id/titleText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/onboarding_p3_title" android:accessibilityHeading="true" />
+            <TextView android:textAppearance="@style/TextAppearance.ArmMC.HeroSubtitle" android:id="@id/descriptionText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/onboarding_p3_description" />
+            <include android:id="@id/dashboardPreview" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" layout="@layout/view_dashboard_preview" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/benefitRow2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+                <FrameLayout android:background="@drawable/bg_icon_container_neutral" android:layout_width="36.0dp" android:layout_height="36.0dp">
+                    <ImageView android:layout_gravity="center" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_crown" android:importantForAccessibility="no" app:tint="?colorAccent" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/onboarding_p3_benefit2_title" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:text="@string/onboarding_p3_benefit2_desc" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/benefitRow3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp">
+                <FrameLayout android:background="@drawable/bg_icon_container_neutral" android:layout_width="36.0dp" android:layout_height="36.0dp">
+                    <ImageView android:layout_gravity="center" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_gift" android:importantForAccessibility="no" app:tint="?colorAccent" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/referral_card_title" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:text="@string/referral_card_subtitle" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:orientation="vertical" android:id="@id/pageDock" android:paddingTop="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+        <com.google.android.material.button.MaterialButton android:textColor="?colorBackground" android:id="@id/continueGoogleButton" android:layout_width="match_parent" android:text="@string/onboarding_p3_continue_google" app:backgroundTint="?colorContrast" app:rippleColor="?colorSecondaryText" app:strokeWidth="0.0dp" style="@style/Widget.ArmMC.Button.Google" />
+        <com.google.android.material.button.MaterialButton android:id="@id/signUpEmailButton" android:layout_width="match_parent" android:layout_marginTop="10.0dp" android:text="@string/onboarding_p3_sign_up_email" app:backgroundTint="@android:color/transparent" app:icon="@drawable/ic_email" app:iconTint="?colorPrimaryText" style="@style/Widget.ArmMC.Button.Google" />
+        <TextView android:textSize="14.5sp" android:textColor="?colorPrimaryText" android:gravity="center" android:id="@id/skipForNowText" android:background="?selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp" android:text="@string/onboarding_p3_skip" android:fontFamily="sans-serif-medium" />
+        <TextView android:textSize="11.5sp" android:textColor="?colorSecondaryText" android:gravity="center" android:id="@id/legalText" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="2.0dp" />
+    </LinearLayout>
+</LinearLayout>

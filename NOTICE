@@ -1,0 +1,31 @@
+# NOTICE — Third-Party Components and Licensing
+
+This repository is an independent reconstruction of the Anvil MC Android
+application (`com.armmc.mobile` 2.4.2) for interoperability and preservation.
+It is not affiliated with or endorsed by the Anvil MC authors.
+
+Bundled or referenced components and their licenses:
+
+- **apktool 3.0.3** (`tools/apktool_3.0.3.jar`) — Apache License 2.0.
+  Copyright Ryszard Wiśniewski, Connor Tumbleson. Bundled smali/baksmali
+  3.0.9-dev (BSD-style, Google/smali).
+- **libpumpkin** (Rust native Pumpkin server, `app/lib/*/libpumpkin.so`) and
+  the bundled JRE archives under `app/assets/java/` — see the upstream
+  licenses shipped in the application assets (`app/assets/licenses/`) and
+  `app/assets/java/jre*/legal/`. libpumpkin is distributed under the GNU GPL
+  v3 (as noted during reverse engineering; confirm with
+  `app/assets/licenses/`). The bundled JREs are OpenJDK builds under
+  GPLv2 with the Classpath Exception.
+- **Other bundled libraries** in the stock application (Firebase / Google Play
+  Services, AndroidX, Kotlin, OkHttp, Glide, LiveKit/WebRTC data channel,
+  Rust FRP, PowerNukkitX, Minecraft server engine jars downloaded at runtime,
+  etc.) remain under their respective upstream licenses as shipped in the
+  original APK; see `app/unknown/META-INF/`, `app/assets/licenses/` and
+  `app/assets/NOTICE.txt`.
+- **Reconstruction patches** in this repository (Smali changes, CI workflow,
+  tooling, docs) are provided under the MIT License.
+
+Trademarks and game assets (Minecraft, Paper, Purpur, Fabric, Forge, NeoForge,
+etc.) belong to their respective owners. No original signing key is included;
+the APK is signed with a non-production reconstruction key. Use only where
+permitted by applicable law and the upstream licenses.

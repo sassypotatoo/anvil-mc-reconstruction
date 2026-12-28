@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d kiegészítő még nincs telepítve. A következő indításkor újrapróbáljuk.</item>
+        <item quantity="other">%d kiegészítő még nincs telepítve. A következő indításkor újrapróbáljuk.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d mentés</item>
+        <item quantity="other">%d mentés</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d mentés</item>
+        <item quantity="other">%d mentés</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">%d mentés feltöltésre vár</item>
+        <item quantity="other">%d mentés feltöltésre vár</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s letöltés</item>
+        <item quantity="other">%s letöltés</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s találat</item>
+        <item quantity="other">%s találat</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="one">A modpack %d modja csak a játékban működik, szerveren nem, ezért kikapcsoltuk. A játékosoknál továbbra is megvan. A Modok és pluginok részben visszakapcsolhatod.</item>
+        <item quantity="other">A modpack %d modja csak a játékban működik, szerveren nem, ezért kikapcsoltuk őket. A játékosoknál továbbra is megvannak. A Modok és pluginok részben visszakapcsolhatod őket.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="one">Még %d mutatása</item>
+        <item quantity="other">Még %d mutatása</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d telepítve</item>
+        <item quantity="other">%d telepítve</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d sorban áll</item>
+        <item quantity="other">%d sorban áll</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d szabály módosítva</item>
+        <item quantity="other">%d szabály módosítva</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d feladat</item>
+        <item quantity="other">%d feladat</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">még %d sor</item>
+        <item quantity="other">még %d sor</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d sor</item>
+        <item quantity="other">%d sor</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d új sor</item>
+        <item quantity="other">%d új sor</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">Átmásolsz még %1$d fájlt?</item>
+        <item quantity="other">Átmásolsz még %1$d fájlt?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%1$d / %2$d fájl</item>
+        <item quantity="other">%1$d / %2$d fájl</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%1$d kódfájl (mod, plugin vagy jar) került ide: %2$s, innen: %3$s.</item>
+        <item quantity="other">%1$d kódfájl (modok, pluginok vagy jarok) került ide: %2$s, innen: %3$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">%d barátod használta a kódodat, de még nem fizetett.</item>
+        <item quantity="other">%d barátod használta a kódodat, de még nem fizettek.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">Még %d előfizető barát az örökös Prémiumig.</item>
+        <item quantity="other">Még %d előfizető barát az örökös Prémiumig.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d kiegészítőnek van buildje az új verzióhoz, és vele együtt frissül</item>
+        <item quantity="other">%d kiegészítőnek van buildje az új verzióhoz, és vele együtt frissülnek</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s játékos</item>
+        <item quantity="other">%1$s játékos</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">halál összesen</item>
+        <item quantity="other">halál összesen</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">halál</item>
+        <item quantity="other">halál</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">órát</item>
+        <item quantity="other">órát</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s órát</item>
+        <item quantity="other">%1$s órát</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">%1$s alkalommal kapta el a játékosaidat</item>
+        <item quantity="other">%1$s alkalommal kapta el a játékosaidat</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">Ez %1$s kör egy futópályán.</item>
+        <item quantity="other">Ez %1$s kör egy futópályán.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">Ez %1$s maraton.</item>
+        <item quantity="other">Ez %1$s maraton.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">%1$s mérföldkő, mind egy napon.</item>
+        <item quantity="other">%1$s mérföldkő %2$s nap alatt.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s óra játék</item>
+        <item quantity="other">%1$s óra játék</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s játékos</item>
+        <item quantity="other">%1$s játékos</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"játékos járt
+a világaidban"</item>
+        <item quantity="other">"játékos járt
+a világaidban"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">szervert</item>
+        <item quantity="other">szervert</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">Ez %1$s nap megállás nélkül.</item>
+        <item quantity="other">Ez %1$s nap megállás nélkül.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s Minecraft-nap</item>
+        <item quantity="other">%1$s Minecraft-nap</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">Ez %1$s perc játék.</item>
+        <item quantity="other">Ez %1$s perc játék.</item>
+    </plurals>
+</resources>

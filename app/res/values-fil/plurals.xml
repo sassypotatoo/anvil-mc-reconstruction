@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d add-on ang hindi pa naka-install. Susubukan ulit sa susunod na start.</item>
+        <item quantity="other">%d add-on ang hindi pa naka-install. Susubukan ulit sa susunod na start.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d backup</item>
+        <item quantity="other">%d backup</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d backup</item>
+        <item quantity="other">%d backup</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">%d backup ang naghihintay ma-upload</item>
+        <item quantity="other">%d backup ang naghihintay ma-upload</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s download</item>
+        <item quantity="other">%s download</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s resulta</item>
+        <item quantity="other">%s resulta</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="one">%d mod sa modpack na ito ang sa laro lang gumagana, hindi sa server, kaya pinatay ito. Nasa laro pa rin ito ng mga player. Puwede mo itong buksan ulit sa Mods at Plugins.</item>
+        <item quantity="other">%d mods sa modpack na ito ang sa laro lang gumagana, hindi sa server, kaya pinatay ang mga ito. Nasa laro pa rin ito ng mga player. Puwede mo silang buksan ulit sa Mods at Plugins.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="other">Ipakita ang %d pa</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d naka-install</item>
+        <item quantity="other">%d naka-install</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d naka-queue</item>
+        <item quantity="other">%d naka-queue</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d rule ang binago</item>
+        <item quantity="other">%d rules ang binago</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d task</item>
+        <item quantity="other">%d tasks</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">%d pang linya</item>
+        <item quantity="other">%d pang linya</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d linya</item>
+        <item quantity="other">%d linya</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d bagong linya</item>
+        <item quantity="other">%d bagong linya</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">Kopyahin ang %1$d pang file?</item>
+        <item quantity="other">Kopyahin ang %1$d pang file?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%1$d sa %2$d file</item>
+        <item quantity="other">%1$d sa %2$d file</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%1$d code file (mod, plugin o jar) mula sa %3$s ang idinagdag sa %2$s.</item>
+        <item quantity="other">%1$d code file (mod, plugin o jar) mula sa %3$s ang idinagdag sa %2$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">%d kaibigan ang gumamit ng code mo pero hindi pa nagbabayad.</item>
+        <item quantity="other">%d kaibigan ang gumamit ng code mo pero hindi pa nagbabayad.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">%d pang naka-subscribe na kaibigan hanggang lifetime Premium.</item>
+        <item quantity="other">%d pang naka-subscribe na kaibigan hanggang lifetime Premium.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d add-on ang may build para sa bagong version at ia-update kasama nito</item>
+        <item quantity="other">%d add-on ang may build para sa bagong version at ia-update kasama nito</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s player</item>
+        <item quantity="other">%1$s na player</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">pagkamatay sa kabuuan</item>
+        <item quantity="other">pagkamatay sa kabuuan</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">pagkamatay</item>
+        <item quantity="other">pagkamatay</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">oras</item>
+        <item quantity="other">oras</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s oras</item>
+        <item quantity="other">%1$s oras</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">tinalo ang mga player mo nang %1$s beses</item>
+        <item quantity="other">tinalo ang mga player mo nang %1$s beses</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">Katumbas iyan ng %1$s ikot sa running track.</item>
+        <item quantity="other">Katumbas iyan ng %1$s ikot sa running track.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">Katumbas iyan ng %1$s marathon.</item>
+        <item quantity="other">Katumbas iyan ng %1$s marathon.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">%1$s milestone, lahat sa iisang araw.</item>
+        <item quantity="other">%1$s milestone sa loob ng %2$s araw.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s oras na nilaro</item>
+        <item quantity="other">%1$s oras na nilaro</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s player</item>
+        <item quantity="other">%1$s player</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"player ang sumali
+sa mga world mo"</item>
+        <item quantity="other">"player ang sumali
+sa mga world mo"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">server</item>
+        <item quantity="other">server</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">Katumbas iyan ng %1$s araw nang walang tigil.</item>
+        <item quantity="other">Katumbas iyan ng %1$s araw nang walang tigil.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s araw sa Minecraft</item>
+        <item quantity="other">%1$s araw sa Minecraft</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">Katumbas iyan ng %1$s minuto ng laro.</item>
+        <item quantity="other">Katumbas iyan ng %1$s minuto ng laro.</item>
+    </plurals>
+</resources>

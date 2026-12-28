@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="?colorBackground" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/header" android:background="?colorCardTinted" android:padding="16.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/crop_image_title" />
+        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/crop_image_hint" />
+    </LinearLayout>
+    <com.armmc.app.ui.servers.CropImageView android:id="@id/cropView" android:layout_width="0.0dp" android:layout_height="0.0dp" android:scaleType="matrix" app:layout_constraintBottom_toTopOf="@id/buttonContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/header" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/buttonContainer" android:background="?colorCardTinted" android:padding="16.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:id="@id/cancelButton" android:layout_width="0.0dp" android:layout_height="48.0dp" android:text="@string/action_cancel" android:layout_weight="1.0" android:layout_marginEnd="8.0dp" app:cornerRadius="50.0dp" style="@style/Widget.Material3.Button.TextButton" />
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorOnAccent" android:id="@id/confirmButton" android:layout_width="0.0dp" android:layout_height="48.0dp" android:text="@string/action_apply" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" android:layout_marginStart="8.0dp" app:backgroundTint="?colorHighlight" app:cornerRadius="50.0dp" app:elevation="0.0dp" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

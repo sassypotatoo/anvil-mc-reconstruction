@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_monitor" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:id="@id/trustedName" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/trustedLastUsed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" />
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton android:textColor="?colorDanger" android:id="@id/trustedRemove" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pc_transfer_remove" android:textAllCaps="false" style="@style/Widget.MaterialComponents.Button.TextButton" />
+</LinearLayout>

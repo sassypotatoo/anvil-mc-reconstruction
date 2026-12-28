@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d add-on pas encore installé. Nouvel essai au prochain démarrage.</item>
+        <item quantity="many">%d add-ons pas encore installés. Nouvel essai au prochain démarrage.</item>
+        <item quantity="other">%d add-ons pas encore installés. Nouvel essai au prochain démarrage.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d sauvegarde</item>
+        <item quantity="other">%d sauvegardes</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d sauvegarde</item>
+        <item quantity="other">%d sauvegardes</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">"%d sauvegarde en attente d'envoi"</item>
+        <item quantity="other">"%d sauvegardes en attente d'envoi"</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s téléchargement</item>
+        <item quantity="many">%s téléchargements</item>
+        <item quantity="other">%s téléchargements</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s résultat</item>
+        <item quantity="many">%s résultats</item>
+        <item quantity="other">%s résultats</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="one">"%d mod de ce modpack ne tourne que dans le jeu, pas sur un serveur, il a donc été désactivé. Les joueurs l'ont toujours dans leur jeu. Tu peux le réactiver dans Mods &amp; Plugins."</item>
+        <item quantity="other">%d mods de ce modpack ne tournent que dans le jeu, pas sur un serveur, ils ont donc été désactivés. Les joueurs les ont toujours dans leur jeu. Tu peux les réactiver dans Mods &amp; Plugins.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="other">Afficher %d de plus</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d installé</item>
+        <item quantity="other">%d installés</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d en attente</item>
+        <item quantity="other">%d en attente</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d règle modifiée</item>
+        <item quantity="other">%d règles modifiées</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d tâche</item>
+        <item quantity="other">%d tâches</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">%d ligne de plus</item>
+        <item quantity="many">%d lignes de plus</item>
+        <item quantity="other">%d lignes de plus</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d ligne</item>
+        <item quantity="many">%d lignes</item>
+        <item quantity="other">%d lignes</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d nouvelle ligne</item>
+        <item quantity="many">%d nouvelles lignes</item>
+        <item quantity="other">%d nouvelles lignes</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">Copier %1$d fichier de plus ?</item>
+        <item quantity="other">Copier %1$d fichiers de plus ?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%1$d fichier sur %2$d</item>
+        <item quantity="other">%1$d fichiers sur %2$d</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%1$d fichier de code (mod, plugin ou jar) de %3$s a été ajouté à %2$s.</item>
+        <item quantity="other">%1$d fichiers de code (mods, plugins ou jars) de %3$s ont été ajoutés à %2$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">"%d ami a utilisé votre code mais n'a pas encore payé."</item>
+        <item quantity="other">"%d amis ont utilisé votre code mais n'ont pas encore payé."</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">Encore %d ami abonné avant Premium à vie.</item>
+        <item quantity="other">Encore %d amis abonnés avant Premium à vie.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d add-on a une version compatible et sera mis à jour en même temps</item>
+        <item quantity="other">%d add-ons ont une version compatible et seront mis à jour en même temps</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s joueur</item>
+        <item quantity="many">%1$s joueurs</item>
+        <item quantity="other">%1$s joueurs</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">mort au total</item>
+        <item quantity="many">morts au total</item>
+        <item quantity="other">morts au total</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">mort</item>
+        <item quantity="many">morts</item>
+        <item quantity="other">morts</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">heure</item>
+        <item quantity="many">heures</item>
+        <item quantity="other">heures</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s heure</item>
+        <item quantity="many">%1$s heures</item>
+        <item quantity="other">%1$s heures</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">a eu vos joueurs %1$s fois</item>
+        <item quantity="many">a eu vos joueurs %1$s fois</item>
+        <item quantity="other">a eu vos joueurs %1$s fois</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">Soit %1$s tour de piste.</item>
+        <item quantity="many">Soit %1$s tours de piste.</item>
+        <item quantity="other">Soit %1$s tours de piste.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">Soit %1$s marathon.</item>
+        <item quantity="many">Soit %1$s marathons.</item>
+        <item quantity="other">Soit %1$s marathons.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">%1$s premières fois, toutes le même jour.</item>
+        <item quantity="many">%1$s premières fois en %2$s de jours.</item>
+        <item quantity="other">%1$s premières fois en %2$s jours.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s heure de jeu</item>
+        <item quantity="many">%1$s heures de jeu</item>
+        <item quantity="other">%1$s heures de jeu</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s joueur</item>
+        <item quantity="many">%1$s joueurs</item>
+        <item quantity="other">%1$s joueurs</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"joueur a rejoint
+vos mondes"</item>
+        <item quantity="many">"joueurs ont rejoint
+vos mondes"</item>
+        <item quantity="other">"joueurs ont rejoint
+vos mondes"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">serveur</item>
+        <item quantity="many">serveurs</item>
+        <item quantity="other">serveurs</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">Soit %1$s jour non-stop.</item>
+        <item quantity="many">Soit %1$s jours non-stop.</item>
+        <item quantity="other">Soit %1$s jours non-stop.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s jour Minecraft</item>
+        <item quantity="many">%1$s de jours Minecraft</item>
+        <item quantity="other">%1$s jours Minecraft</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">Soit %1$s minute de jeu.</item>
+        <item quantity="many">Soit %1$s minutes de jeu.</item>
+        <item quantity="other">Soit %1$s minutes de jeu.</item>
+    </plurals>
+</resources>

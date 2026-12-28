@@ -1,0 +1,71 @@
+.class final Lcom/google/android/gms/internal/measurement/zzdh;
+.super Lcom/google/android/gms/internal/measurement/zzeq;
+.source "SourceFile"
+
+
+# instance fields
+.field final synthetic zza:Ljava/lang/String;
+
+.field final synthetic zzb:Ljava/lang/String;
+
+.field final synthetic zzc:Ljava/lang/Object;
+
+.field final synthetic zzd:Z
+
+.field final synthetic zze:Lcom/google/android/gms/internal/measurement/zzfb;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/internal/measurement/zzfb;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Z)V
+    .locals 0
+
+    iput-object p2, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zza:Ljava/lang/String;
+
+    iput-object p3, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zzb:Ljava/lang/String;
+
+    iput-object p4, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zzc:Ljava/lang/Object;
+
+    iput-boolean p5, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zzd:Z
+
+    invoke-static {p1}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    iput-object p1, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zze:Lcom/google/android/gms/internal/measurement/zzfb;
+
+    const/4 p2, 0x1
+
+    invoke-direct {p0, p1, p2}, Lcom/google/android/gms/internal/measurement/zzeq;-><init>(Lcom/google/android/gms/internal/measurement/zzfb;Z)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final zza()V
+    .locals 8
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zze:Lcom/google/android/gms/internal/measurement/zzfb;
+
+    invoke-virtual {v0}, Lcom/google/android/gms/internal/measurement/zzfb;->zzQ()Lcom/google/android/gms/internal/measurement/zzcr;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/google/android/gms/common/internal/G;->h(Ljava/lang/Object;)V
+
+    iget-object v0, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zzc:Ljava/lang/Object;
+
+    iget-object v2, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zza:Ljava/lang/String;
+
+    iget-object v3, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zzb:Ljava/lang/String;
+
+    new-instance v4, LV3/b;
+
+    invoke-direct {v4, v0}, LV3/b;-><init>(Ljava/lang/Object;)V
+
+    iget-boolean v5, p0, Lcom/google/android/gms/internal/measurement/zzdh;->zzd:Z
+
+    iget-wide v6, p0, Lcom/google/android/gms/internal/measurement/zzeq;->zzh:J
+
+    invoke-interface/range {v1 .. v7}, Lcom/google/android/gms/internal/measurement/zzcr;->setUserProperty(Ljava/lang/String;Ljava/lang/String;LV3/a;ZJ)V
+
+    return-void
+.end method

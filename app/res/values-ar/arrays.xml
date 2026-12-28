@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>سلمي</item>
+        <item>سهل</item>
+        <item>عادي</item>
+        <item>صعب</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>بقاء</item>
+        <item>إبداع</item>
+        <item>مغامرة</item>
+        <item>مشاهد</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>إيقاف</item>
+        <item>10 د</item>
+        <item>15 د</item>
+        <item>30 د</item>
+        <item>ساعة</item>
+        <item>ساعتان</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>عادي</item>
+        <item>مستوٍ</item>
+        <item>مناطق كبيرة</item>
+        <item>مُضخَّم</item>
+        <item>منطقة واحدة</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15 دقيقة</item>
+        <item>30 دقيقة</item>
+        <item>ساعة</item>
+        <item>ساعتان</item>
+        <item>4 ساعات</item>
+        <item>6 ساعات</item>
+        <item>12 ساعة</item>
+    </string-array>
+</resources>

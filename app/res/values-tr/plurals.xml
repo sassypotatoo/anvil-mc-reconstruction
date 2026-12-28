@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d eklenti henüz kurulmadı. Bir sonraki başlatmada tekrar deneyeceğiz.</item>
+        <item quantity="other">%d eklenti henüz kurulmadı. Bir sonraki başlatmada tekrar deneyeceğiz.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d yedek</item>
+        <item quantity="other">%d yedek</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d yedek</item>
+        <item quantity="other">%d yedek</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">%d yedek yüklenmeyi bekliyor</item>
+        <item quantity="other">%d yedek yüklenmeyi bekliyor</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s indirme</item>
+        <item quantity="other">%s indirme</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s sonuç</item>
+        <item quantity="other">%s sonuç</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="other">Bu modpaketteki %d mod yalnızca oyunda çalışır, sunucuda çalışmaz, bu yüzden kapatıldı. Oyuncuların oyununda kalmaya devam eder. Modlar &amp; Eklentiler bölümünden yeniden açabilirsin.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="other">%d tane daha göster</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d yüklü</item>
+        <item quantity="other">%d yüklü</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d sırada</item>
+        <item quantity="other">%d sırada</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d kural değişti</item>
+        <item quantity="other">%d kural değişti</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d görev</item>
+        <item quantity="other">%d görev</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">%d satır daha</item>
+        <item quantity="other">%d satır daha</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d satır</item>
+        <item quantity="other">%d satır</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d yeni satır</item>
+        <item quantity="other">%d yeni satır</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">%1$d dosya daha kopyalansın mı?</item>
+        <item quantity="other">%1$d dosya daha kopyalansın mı?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%1$d / %2$d dosya</item>
+        <item quantity="other">%1$d / %2$d dosya</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%3$s cihazından %1$d kod dosyası (mod, eklenti veya jar) %2$s sunucusuna eklendi.</item>
+        <item quantity="other">%3$s cihazından %1$d kod dosyası (mod, eklenti veya jar) %2$s sunucusuna eklendi.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">%d arkadaş kodunu kullandı ama henüz ödeme yapmadı.</item>
+        <item quantity="other">%d arkadaş kodunu kullandı ama henüz ödeme yapmadı.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">Ömür boyu Premium için %d abone arkadaş daha.</item>
+        <item quantity="other">Ömür boyu Premium için %d abone arkadaş daha.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d eklentinin yeni sürüm için yapısı var ve birlikte güncellenecek</item>
+        <item quantity="other">%d eklentinin yeni sürüm için yapısı var ve birlikte güncellenecek</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s oyuncu</item>
+        <item quantity="other">%1$s oyuncu</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">toplam ölüm</item>
+        <item quantity="other">toplam ölüm</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">ölüm</item>
+        <item quantity="other">ölüm</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">saat</item>
+        <item quantity="other">saat</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s saat</item>
+        <item quantity="other">%1$s saat</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">oyuncularını %1$s kez öldürdü</item>
+        <item quantity="other">oyuncularını %1$s kez öldürdü</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">Bu, koşu pistinde %1$s tur demek.</item>
+        <item quantity="other">Bu, koşu pistinde %1$s tur demek.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">Bu, %1$s maraton demek.</item>
+        <item quantity="other">Bu, %1$s maraton demek.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">%1$s ilk an, hepsi tek günde.</item>
+        <item quantity="other">%2$s günde %1$s ilk an.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s saat oynadı</item>
+        <item quantity="other">%1$s saat oynadı</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s oyuncu</item>
+        <item quantity="other">%1$s oyuncu</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"oyuncu
+dünyalarına katıldı"</item>
+        <item quantity="other">"oyuncu
+dünyalarına katıldı"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">sunucu</item>
+        <item quantity="other">sunucu</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">Bu, aralıksız %1$s gün demek.</item>
+        <item quantity="other">Bu, aralıksız %1$s gün demek.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s Minecraft günü</item>
+        <item quantity="other">%1$s Minecraft günü</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">Bu, %1$s dakika oyun demek.</item>
+        <item quantity="other">Bu, %1$s dakika oyun demek.</item>
+    </plurals>
+</resources>

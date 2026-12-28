@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <exclude domain="sharedpref" path="server_prefs.xml" />
+    <exclude domain="sharedpref" path="server_adapter_prefs.xml" />
+    <exclude domain="sharedpref" path="pc_transfer.xml" />
+    <exclude domain="sharedpref" path="pc_transfer_sync.xml" />
+</full-backup-content>

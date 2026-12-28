@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="?selectableItemBackground" android:minHeight="52.0dp" android:paddingStart="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/iconContainer" android:background="@drawable/bg_file_tile" android:layout_width="32.0dp" android:layout_height="32.0dp" android:backgroundTint="@android:color/transparent">
+        <ImageView android:id="@id/fileIcon" android:padding="5.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp" android:paddingVertical="6.0dp">
+        <TextView android:textSize="14.0sp" android:textColor="?colorPrimaryText" android:ellipsize="middle" android:id="@id/fileName" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="sans-serif-medium" />
+        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:ellipsize="middle" android:id="@id/fileMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:maxLines="1" />
+    </LinearLayout>
+    <ImageButton android:id="@id/overflowButton" android:background="?selectableItemBackgroundBorderless" android:padding="14.0dp" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_more_vert" android:scaleType="fitCenter" android:contentDescription="@string/files_cd_more" app:tint="?colorSecondaryText" />
+</LinearLayout>

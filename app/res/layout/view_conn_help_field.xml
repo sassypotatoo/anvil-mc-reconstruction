@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_input_field" android:padding="12.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="?android:selectableItemBackground"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="?colorSecondaryText" android:id="@id/fieldLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/space_grotesk_regular" android:letterSpacing="0.06" />
+    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:id="@id/fieldValue" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:textIsSelectable="false" android:fontFamily="@font/space_grotesk_regular" android:breakStrategy="simple" />
+</LinearLayout>

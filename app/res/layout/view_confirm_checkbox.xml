@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/confirmCheckRow" android:background="@drawable/bg_settings_card" android:paddingTop="14.0dp" android:paddingBottom="14.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="?selectableItemBackground" android:minHeight="56.0dp" android:paddingStart="16.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.google.android.material.checkbox.MaterialCheckBox android:id="@id/confirmCheck" android:focusable="false" android:clickable="false" android:layout_width="24.0dp" android:layout_height="24.0dp" android:minWidth="0.0dp" android:minHeight="0.0dp" android:importantForAccessibility="no" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+        <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:gravity="center_vertical" android:id="@id/confirmCheckLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="24.0dp" />
+        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/confirmCheckHint" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>Barışçıl</item>
+        <item>Kolay</item>
+        <item>Normal</item>
+        <item>Zor</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>Hayatta Kalma</item>
+        <item>Yaratıcı</item>
+        <item>Macera</item>
+        <item>Seyirci</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>Kapalı</item>
+        <item>10 dk</item>
+        <item>15 dk</item>
+        <item>30 dk</item>
+        <item>1 saat</item>
+        <item>2 saat</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>Normal</item>
+        <item>Süper Düz</item>
+        <item>Büyük Biyomlar</item>
+        <item>Amplified</item>
+        <item>Tek Biyom</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15 dk</item>
+        <item>30 dk</item>
+        <item>1 saat</item>
+        <item>2 saat</item>
+        <item>4 saat</item>
+        <item>6 saat</item>
+        <item>12 saat</item>
+    </string-array>
+</resources>

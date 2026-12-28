@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="fab_margin">48.0dp</dimen>
+    <dimen name="onboarding_button_max_width">512.0dp</dimen>
+    <dimen name="onboarding_max_width">560.0dp</dimen>
+    <dimen name="onboarding_track_max_width">456.0dp</dimen>
+</resources>

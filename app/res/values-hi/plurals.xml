@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d ऐड-ऑन अभी इंस्टॉल नहीं हुआ। अगली बार शुरू करने पर फिर कोशिश करेंगे।</item>
+        <item quantity="other">%d ऐड-ऑन अभी इंस्टॉल नहीं हुए। अगली बार शुरू करने पर फिर कोशिश करेंगे।</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d बैकअप</item>
+        <item quantity="other">%d बैकअप</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d बैकअप</item>
+        <item quantity="other">%d बैकअप</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">%d बैकअप अपलोड का इंतज़ार कर रहा है</item>
+        <item quantity="other">%d बैकअप अपलोड का इंतज़ार कर रहे हैं</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s डाउनलोड</item>
+        <item quantity="other">%s डाउनलोड</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s परिणाम</item>
+        <item quantity="other">%s परिणाम</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="one">इस मॉडपैक का %d मॉड सिर्फ़ गेम में चलता है, सर्वर पर नहीं, इसलिए उसे बंद किया गया। खिलाड़ियों के गेम में वह बना रहेगा। आप उसे Mods और Plugins में फिर चालू कर सकते हैं।</item>
+        <item quantity="other">इस मॉडपैक के %d मॉड सिर्फ़ गेम में चलते हैं, सर्वर पर नहीं, इसलिए उन्हें बंद किया गया। खिलाड़ियों के गेम में वे बने रहेंगे। आप उन्हें Mods और Plugins में फिर चालू कर सकते हैं।</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="other">%d और दिखाएँ</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d इंस्टॉल</item>
+        <item quantity="other">%d इंस्टॉल</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d कतार में</item>
+        <item quantity="other">%d कतार में</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d नियम बदला</item>
+        <item quantity="other">%d नियम बदले</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d टास्क</item>
+        <item quantity="other">%d टास्क</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">%d और लाइन</item>
+        <item quantity="other">%d और लाइनें</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d लाइन</item>
+        <item quantity="other">%d लाइनें</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d नई लाइन</item>
+        <item quantity="other">%d नई लाइनें</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">%1$d और फ़ाइल कॉपी करें?</item>
+        <item quantity="other">%1$d और फ़ाइलें कॉपी करें?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%2$d में से %1$d फ़ाइल</item>
+        <item quantity="other">%2$d में से %1$d फ़ाइलें</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%3$s से %1$d कोड फ़ाइल (मॉड, प्लगइन या jar) %2$s में जोड़ी गई।</item>
+        <item quantity="other">%3$s से %1$d कोड फ़ाइलें (मॉड, प्लगइन या jar) %2$s में जोड़ी गईं।</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">%d दोस्त ने आपका कोड इस्तेमाल किया पर अभी भुगतान नहीं किया।</item>
+        <item quantity="other">%d दोस्तों ने आपका कोड इस्तेमाल किया पर अभी भुगतान नहीं किया।</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">लाइफ़टाइम Premium के लिए %d और दोस्त चाहिए।</item>
+        <item quantity="other">लाइफ़टाइम Premium के लिए %d और दोस्त चाहिए।</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d ऐड-ऑन के लिए नए वर्शन का बिल्ड है, वह साथ में अपडेट होगा</item>
+        <item quantity="other">%d ऐड-ऑन के लिए नए वर्शन का बिल्ड है, वे साथ में अपडेट होंगे</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s खिलाड़ी</item>
+        <item quantity="other">%1$s खिलाड़ी</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">कुल मौत</item>
+        <item quantity="other">कुल मौतें</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">मौतें</item>
+        <item quantity="other">मौतें</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">घंटे</item>
+        <item quantity="other">घंटे</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s घंटे</item>
+        <item quantity="other">%1$s घंटे</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">ने आपके खिलाड़ियों को %1$s बार हराया</item>
+        <item quantity="other">ने आपके खिलाड़ियों को %1$s बार हराया</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">यानी रनिंग ट्रैक के %1$s चक्कर।</item>
+        <item quantity="other">यानी रनिंग ट्रैक के %1$s चक्कर।</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">यानी %1$s मैराथन।</item>
+        <item quantity="other">यानी %1$s मैराथन।</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">%1$s उपलब्धियाँ, सब एक ही दिन में।</item>
+        <item quantity="other">%2$s दिनों में %1$s उपलब्धियाँ।</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s घंटे खेला</item>
+        <item quantity="other">%1$s घंटे खेला</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s खिलाड़ी</item>
+        <item quantity="other">%1$s खिलाड़ी</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"खिलाड़ी आपकी
+दुनिया में आए"</item>
+        <item quantity="other">"खिलाड़ी आपकी
+दुनिया में आए"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">सर्वर</item>
+        <item quantity="other">सर्वर</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">यानी लगातार %1$s दिन।</item>
+        <item quantity="other">यानी लगातार %1$s दिन।</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s Minecraft दिन</item>
+        <item quantity="other">%1$s Minecraft दिन</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">यानी %1$s मिनट का खेल।</item>
+        <item quantity="other">यानी %1$s मिनट का खेल।</item>
+    </plurals>
+</resources>

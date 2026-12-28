@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>Mírumilovná</item>
+        <item>Snadná</item>
+        <item>Normální</item>
+        <item>Těžká</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>Přežití</item>
+        <item>Tvořivý</item>
+        <item>Dobrodružný</item>
+        <item>Divák</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>Vypnuto</item>
+        <item>10 min</item>
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>1 hodina</item>
+        <item>2 hodiny</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>Normální</item>
+        <item>Superplochý</item>
+        <item>Velké biomy</item>
+        <item>Zesílený</item>
+        <item>Jeden biom</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>1 hodina</item>
+        <item>2 hodiny</item>
+        <item>4 hodiny</item>
+        <item>6 hodin</item>
+        <item>12 hodin</item>
+    </string-array>
+</resources>

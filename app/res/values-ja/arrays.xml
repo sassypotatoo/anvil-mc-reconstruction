@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>穏やか</item>
+        <item>イージー</item>
+        <item>ノーマル</item>
+        <item>ハード</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>サバイバル</item>
+        <item>クリエイティブ</item>
+        <item>アドベンチャー</item>
+        <item>スペクテイター</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>オフ</item>
+        <item>10分</item>
+        <item>15分</item>
+        <item>30分</item>
+        <item>1時間</item>
+        <item>2時間</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>通常</item>
+        <item>超フラット</item>
+        <item>巨大バイオーム</item>
+        <item>アンプリファイド</item>
+        <item>単一バイオーム</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15分</item>
+        <item>30分</item>
+        <item>1時間</item>
+        <item>2時間</item>
+        <item>4時間</item>
+        <item>6時間</item>
+        <item>12時間</item>
+    </string-array>
+</resources>

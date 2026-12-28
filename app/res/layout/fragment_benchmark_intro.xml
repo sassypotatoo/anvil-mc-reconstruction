@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:background="?colorBackground" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="20.0dp" android:paddingBottom="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="22.0dp">
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" android:text="@string/benchmark_intro_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/benchmark_intro_subtitle" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" android:text="@string/benchmark_intro_desc" android:lineSpacingMultiplier="1.4" android:fontFamily="@font/space_grotesk_regular" />
+        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:textColorLink="?colorAccent" android:id="@id/benchmarkHostbenchmarkCredit" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="24.0dp" android:text="@string/benchmark_intro_hostbenchmark_credit" android:lineSpacingMultiplier="1.3" android:fontFamily="@font/space_grotesk_regular" />
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" android:text="@string/benchmark_intro_measure_label" android:fontFamily="@font/space_grotesk_regular" android:letterSpacing="0.08" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="18.0dp">
+            <FrameLayout android:background="@drawable/bg_icon_container_green_tint" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginEnd="16.0dp">
+                <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_bench_cpu" android:contentDescription="@null" app:tint="?colorHighlight" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" android:text="@string/benchmark_measure_cpu_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/benchmark_measure_cpu_desc" android:lineSpacingMultiplier="1.3" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="18.0dp">
+            <FrameLayout android:background="@drawable/bg_icon_container_blue_tint" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginEnd="16.0dp">
+                <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_bench_storage" android:contentDescription="@null" app:tint="@color/setup_blue" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" android:text="@string/benchmark_measure_io_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/benchmark_measure_io_desc" android:lineSpacingMultiplier="1.3" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="18.0dp">
+            <FrameLayout android:background="@drawable/bg_icon_container_yellow" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginEnd="16.0dp">
+                <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_bench_world" android:contentDescription="@null" app:tint="@color/black" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" android:text="@string/benchmark_measure_mc_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/benchmark_measure_mc_desc" android:lineSpacingMultiplier="1.3" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <FrameLayout android:background="@drawable/bg_icon_container_purple" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginEnd="16.0dp">
+                <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_bench_tps" android:contentDescription="@null" app:tint="@color/black" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" android:text="@string/benchmark_measure_tps_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/benchmark_measure_tps_desc" android:lineSpacingMultiplier="1.3" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_info" android:contentDescription="@null" android:layout_marginEnd="14.0dp" app:tint="?colorSecondaryText" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/benchmark_intro_note" android:layout_weight="1.0" android:lineSpacingMultiplier="1.35" android:fontFamily="@font/space_grotesk_regular" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/quick_setup_eula_agree" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorAccentText" android:id="@id/benchmarkEulaLink" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/quick_setup_eula_link" android:fontFamily="@font/space_grotesk_regular" />
+                </LinearLayout>
+                <com.google.android.material.switchmaterial.SwitchMaterial android:id="@id/benchmarkEulaSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="false" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <Space android:layout_width="match_parent" android:layout_height="24.0dp" />
+        <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:id="@id/viewLastBenchmarkButton" android:visibility="gone" android:layout_width="match_parent" android:layout_height="60.0dp" android:layout_marginBottom="12.0dp" android:text="@string/benchmark_intro_view_last" android:fontFamily="@font/space_grotesk_regular" app:backgroundTint="?colorButton" app:cornerRadius="50.0dp" app:icon="@drawable/ic_arrow_forward" app:iconGravity="end" app:iconPadding="8.0dp" app:iconTint="?colorPrimaryText" app:rippleColor="?colorBorder" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp" style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="60.0dp" android:layout_marginBottom="25.0dp">
+            <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorOnAccent" android:id="@id/startBenchmarkButton" android:layout_width="match_parent" android:layout_height="match_parent" android:text="@string/benchmark_intro_start" android:fontFamily="@font/space_grotesk_regular" app:backgroundTint="?colorAccent" app:cornerRadius="50.0dp" app:icon="@drawable/ic_play_solid" app:iconGravity="textStart" app:iconPadding="8.0dp" app:iconTint="?colorOnAccent" style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+            <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:id="@id/benchmarkPrepProgress" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminate="true" app:indicatorColor="?android:colorBackground" app:indicatorSize="28.0dp" app:trackThickness="3.0dp" />
+        </FrameLayout>
+    </LinearLayout>
+</ScrollView>

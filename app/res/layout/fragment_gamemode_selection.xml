@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?colorBackground" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <ScrollView android:background="?colorBackground" android:layout_width="match_parent" android:layout_height="0.0dp" android:fillViewport="true" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:paddingTop="20.0dp" android:paddingBottom="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+            <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="@string/gamemode_selection_title" android:fontFamily="@font/space_grotesk_regular" />
+            <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="28.0dp" android:text="@string/gamemode_selection_subtitle" android:fontFamily="@font/space_grotesk_regular" />
+            <com.google.android.material.card.MaterialCardView android:id="@id/gamemodeBskyblockCard" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_gamemode_bskyblock" android:scaleType="fitCenter" android:contentDescription="@string/gamemode_bskyblock_name" android:layout_marginEnd="16.0dp" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dp" android:text="@string/gamemode_bskyblock_name" android:fontFamily="@font/space_grotesk_regular" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gamemode_bskyblock_desc" android:lineSpacingMultiplier="1.4" android:fontFamily="@font/space_grotesk_regular" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_arrow_forward" android:contentDescription="@string/action_select" android:layout_marginStart="12.0dp" app:tint="?colorSecondaryText" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/gamemodeAoneblockCard" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_gamemode_aoneblock" android:scaleType="fitCenter" android:contentDescription="@string/gamemode_aoneblock_name" android:layout_marginEnd="16.0dp" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dp" android:text="@string/gamemode_aoneblock_name" android:fontFamily="@font/space_grotesk_regular" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gamemode_aoneblock_desc" android:lineSpacingMultiplier="1.4" android:fontFamily="@font/space_grotesk_regular" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_arrow_forward" android:contentDescription="@string/action_select" android:layout_marginStart="12.0dp" app:tint="?colorSecondaryText" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/gamemodeAcidislandCard" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_gamemode_acidisland" android:scaleType="fitCenter" android:contentDescription="@string/gamemode_acidisland_name" android:layout_marginEnd="16.0dp" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dp" android:text="@string/gamemode_acidisland_name" android:fontFamily="@font/space_grotesk_regular" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gamemode_acidisland_desc" android:lineSpacingMultiplier="1.4" android:fontFamily="@font/space_grotesk_regular" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_arrow_forward" android:contentDescription="@string/action_select" android:layout_marginStart="12.0dp" app:tint="?colorSecondaryText" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/gamemodeCaveblockCard" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="50.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <ImageView android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_gamemode_caveblock" android:scaleType="fitCenter" android:contentDescription="@string/gamemode_caveblock_name" android:layout_marginEnd="16.0dp" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dp" android:text="@string/gamemode_caveblock_name" android:fontFamily="@font/space_grotesk_regular" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/gamemode_caveblock_desc" android:lineSpacingMultiplier="1.4" android:fontFamily="@font/space_grotesk_regular" />
+                    </LinearLayout>
+                    <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_arrow_forward" android:contentDescription="@string/action_select" android:layout_marginStart="12.0dp" app:tint="?colorSecondaryText" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

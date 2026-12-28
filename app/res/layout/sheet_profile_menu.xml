@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="18.0dp" />
+        <TextView android:textSize="18.0sp" android:textColor="?colorContrast" android:ellipsize="end" android:id="@id/profileMenuTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:fontFamily="@font/space_grotesk_bold" android:paddingStart="20.0dp" android:paddingEnd="20.0dp" />
+        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/profileMenuSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:paddingStart="20.0dp" android:paddingEnd="20.0dp" />
+        <LinearLayout android:orientation="vertical" android:id="@id/profileMenuRows" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" />
+        <View android:id="@id/profileMenuDivider" android:background="?colorBorder" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="6.0dp" android:layout_marginBottom="6.0dp" />
+        <LinearLayout android:orientation="vertical" android:id="@id/profileMenuDanger" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

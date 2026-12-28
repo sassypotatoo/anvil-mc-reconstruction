@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/themed_button" />
+            <stroke android:width="1.0dp" android:color="@color/themed_stroke" />
+            <corners android:radius="8.0dp" />
+        </shape>
+    </item>
+    <item android:gravity="end|center" android:height="18.0dp" android:width="18.0dp" android:drawable="@drawable/ic_arrow_down" android:right="8.0dp" />
+</layer-list>

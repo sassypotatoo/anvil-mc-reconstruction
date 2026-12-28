@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/filesRoot" android:background="?colorBackground" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="80.0dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/titleRow" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="25.0dp" android:paddingEnd="20.0dp">
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/menu_files" android:maxLines="1" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:ellipsize="end" android:id="@id/stateLine" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" />
+            </LinearLayout>
+            <ImageButton android:id="@id/searchButton" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dp" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_lucide_search" android:scaleType="fitCenter" android:contentDescription="@string/files_search_hint" app:tint="?colorPrimaryText" />
+            <ImageButton android:id="@id/selectButton" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dp" android:visibility="gone" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_list_checks" android:scaleType="fitCenter" android:contentDescription="@string/files_cd_select" app:tint="?colorPrimaryText" />
+            <ImageButton android:id="@id/pcTransferButton" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dp" android:visibility="gone" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_monitor" android:scaleType="fitCenter" android:contentDescription="@string/pc_transfer_cd_button" app:tint="?colorPrimaryText" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/searchRow" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="8.0dp" android:paddingEnd="16.0dp">
+            <ImageButton android:id="@id/searchClose" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dp" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_arrow_back" android:scaleType="fitCenter" android:contentDescription="@string/cd_back" app:tint="?colorPrimaryText" />
+            <EditText android:textSize="14.0sp" android:textColor="?colorPrimaryText" android:textColorHint="?colorSecondaryText" android:id="@id/searchField" android:background="@drawable/input_background" android:layout_width="0.0dp" android:layout_height="48.0dp" android:hint="@string/files_search_hint" android:maxLines="1" android:layout_weight="1.0" android:inputType="textNoSuggestions" android:imeOptions="actionSearch" android:layout_marginStart="4.0dp" android:paddingHorizontal="16.0dp" android:importantForAutofill="no" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/selectionBar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="8.0dp" android:paddingEnd="12.0dp">
+            <ImageButton android:id="@id/selectionClose" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dp" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_close" android:scaleType="fitCenter" android:contentDescription="@string/files_cd_close_selection" app:tint="?colorPrimaryText" />
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:ellipsize="end" android:id="@id/selectionCount" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" android:layout_marginStart="6.0dp" />
+            <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textColor="?colorAccentText" android:id="@id/selectAllButton" android:layout_width="wrap_content" android:layout_height="44.0dp" android:minWidth="0.0dp" android:text="@string/files_select_all" android:textAllCaps="false" style="@style/Widget.Material3.Button.TextButton" />
+        </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/pathBar" android:layout_width="match_parent" android:layout_height="44.0dp">
+        <HorizontalScrollView android:id="@id/breadcrumbScroll" android:scrollbars="none" android:fadingEdgeLength="16.0dp" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:requiresFadingEdge="horizontal">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/breadcrumbContainer" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingStart="21.0dp" android:paddingEnd="12.0dp" />
+        </HorizontalScrollView>
+        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:gravity="center_vertical" android:id="@id/sortButton" android:background="?selectableItemBackground" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:maxLines="1" android:drawablePadding="4.0dp" android:drawableEnd="@drawable/ic_lucide_chevron_down" android:fontFamily="sans-serif-medium" android:paddingStart="12.0dp" android:paddingEnd="16.0dp" android:drawableTint="?colorSecondaryText" />
+    </LinearLayout>
+    <View android:id="@id/pathLine" android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <com.google.android.material.card.MaterialCardView android:id="@id/runningBanner" android:visibility="gone" android:layout_marginTop="10.0dp" android:layout_marginBottom="6.0dp" style="@style/FilesStatusCard">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="9.0dp" android:paddingBottom="9.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="58.0dp" android:paddingStart="14.0dp" android:paddingEnd="11.0dp">
+            <FrameLayout android:background="@drawable/bg_icon_tile_tintable" android:layout_width="34.0dp" android:layout_height="34.0dp" android:backgroundTint="@color/header_wash_warning">
+                <ImageView android:layout_gravity="center" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_warning" android:importantForAccessibility="no" app:tint="?colorWarning" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp" android:layout_marginEnd="10.0dp">
+                <TextView android:textSize="14.0sp" android:textColor="?colorPrimaryText" android:id="@id/runningBannerTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" />
+                <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/runningBannerText" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:textSize="13.0sp" android:id="@id/runningBannerStop" android:layout_width="wrap_content" android:layout_height="38.0dp" android:minWidth="0.0dp" android:text="@string/server_btn_stop" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:textAllCaps="false" android:fontFamily="sans-serif-medium" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:elevation="0.0dp" android:stateListAnimator="@null" android:letterSpacing="0.0" app:cornerRadius="12.0dp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <LinearLayout android:orientation="vertical" android:id="@id/statusCards" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.google.android.material.card.MaterialCardView android:id="@id/pcSessionBanner" android:focusable="true" android:visibility="gone" android:clickable="true" style="@style/FilesStatusCard">
+            <LinearLayout style="@style/FilesStatusCardRow">
+                <LinearLayout android:gravity="center" android:background="@drawable/bg_icon_container_green_tint" android:layout_width="30.0dp" android:layout_height="30.0dp">
+                    <ImageView android:layout_width="14.0dp" android:layout_height="14.0dp" android:src="@drawable/ic_monitor" android:importantForAccessibility="no" app:tint="?colorAccent" />
+                </LinearLayout>
+                <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/pcSessionBannerText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="10.0dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/jobCard" android:visibility="gone" style="@style/FilesStatusCard">
+            <LinearLayout android:orientation="vertical" android:paddingTop="10.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="8.0dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:id="@id/jobLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:id="@id/jobDetail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/jobCancelButton" android:layout_width="wrap_content" android:layout_height="36.0dp" android:minWidth="0.0dp" android:text="@string/action_cancel" android:textAllCaps="false" style="@style/Widget.Material3.Button.TextButton" />
+                </LinearLayout>
+                <ProgressBar android:id="@id/jobProgress" android:layout_width="match_parent" android:layout_height="6.0dp" android:layout_marginTop="8.0dp" android:max="1000" android:progress="0" android:progressDrawable="@drawable/progress_bar_highlight" android:layout_marginEnd="8.0dp" style="?android:progressBarStyleHorizontal" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/pasteCard" android:visibility="gone" style="@style/FilesStatusCard">
+            <LinearLayout style="@style/FilesStatusCardRow">
+                <LinearLayout android:gravity="center" android:background="@drawable/bg_icon_container_gold" android:layout_width="30.0dp" android:layout_height="30.0dp">
+                    <ImageView android:id="@id/pasteIcon" android:layout_width="14.0dp" android:layout_height="14.0dp" android:src="@drawable/ic_copy" android:importantForAccessibility="no" app:tint="?colorContrast" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="10.0dp">
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:ellipsize="middle" android:id="@id/pasteTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+                    <TextView android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:ellipsize="end" android:id="@id/pasteSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:maxLines="1" />
+                </LinearLayout>
+                <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:textStyle="bold" android:textColor="?colorOnAccent" android:id="@id/pasteButton" android:layout_width="wrap_content" android:layout_height="32.0dp" android:minWidth="0.0dp" android:minHeight="0.0dp" android:text="@string/files_paste_here" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:textAllCaps="false" android:paddingStart="12.0dp" android:paddingEnd="12.0dp" android:layout_marginStart="8.0dp" app:backgroundTint="?colorAccent" app:cornerRadius="16.0dp" style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+                <ImageButton android:id="@id/pasteClose" android:background="?selectableItemBackgroundBorderless" android:padding="8.0dp" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_close" android:scaleType="fitCenter" android:contentDescription="@string/files_cd_clear_clipboard" android:layout_marginStart="4.0dp" app:tint="?colorSecondaryText" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/undoCard" android:visibility="gone" style="@style/FilesStatusCard">
+            <LinearLayout style="@style/FilesStatusCardRow">
+                <LinearLayout android:gravity="center" android:background="@drawable/bg_icon_container_gold" android:layout_width="30.0dp" android:layout_height="30.0dp">
+                    <ImageView android:layout_width="14.0dp" android:layout_height="14.0dp" android:src="@drawable/ic_trash" android:importantForAccessibility="no" app:tint="?colorDanger" />
+                </LinearLayout>
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:ellipsize="middle" android:id="@id/undoText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:layout_marginStart="10.0dp" />
+                <com.google.android.material.button.MaterialButton android:textSize="12.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:id="@id/undoButton" android:layout_width="wrap_content" android:layout_height="32.0dp" android:minWidth="0.0dp" android:minHeight="0.0dp" android:text="@string/files_undo" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:textAllCaps="false" android:paddingStart="12.0dp" android:paddingEnd="12.0dp" app:backgroundTint="?colorButton" app:cornerRadius="16.0dp" app:elevation="0.0dp" app:rippleColor="?colorBorder" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+    <ScrollView android:id="@id/emptyState" android:paddingBottom="80.0dp" android:visibility="gone" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:fillViewport="true" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="44.0dp" android:paddingVertical="16.0dp">
+            <ImageView android:id="@id/filesEmptyIcon" android:background="@drawable/bg_console_tile" android:padding="16.0dp" android:layout_width="56.0dp" android:layout_height="56.0dp" android:src="@drawable/ic_lucide_folder" android:importantForAccessibility="no" android:backgroundTint="@color/header_wash_neutral" app:tint="?colorSecondaryText" />
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:gravity="center" android:id="@id/filesEmptyTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:fontFamily="@font/space_grotesk_regular" />
+            <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:id="@id/filesEmptyText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" />
+            <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textStyle="bold" android:id="@id/filesEmptyCreate" android:layout_width="wrap_content" android:layout_height="48.0dp" android:layout_marginTop="20.0dp" android:text="@string/servers_create_first_server" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:textAllCaps="false" android:fontFamily="@font/space_grotesk_regular" android:paddingHorizontal="20.0dp" app:cornerRadius="15.0dp" app:icon="@drawable/ic_add" app:iconSize="18.0dp" style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+        </LinearLayout>
+    </ScrollView>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/fileRecyclerView" android:paddingBottom="80.0dp" android:visibility="gone" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/selectionActions" android:background="@drawable/bg_floating_nav_pill" android:visibility="gone" android:layout_width="match_parent" android:layout_height="60.0dp" android:layout_marginBottom="12.0dp" android:layout_marginHorizontal="12.0dp" android:paddingHorizontal="4.0dp" />
+</LinearLayout>

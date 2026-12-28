@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?colorBackground" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:paddingTop="16.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+        <EditText android:textSize="14.0sp" android:textColor="?colorPrimaryText" android:textColorHint="?colorSecondaryText" android:id="@id/searchInput" android:background="@drawable/input_background" android:layout_width="match_parent" android:layout_height="48.0dp" android:hint="@string/faq_search_hint" android:maxLines="1" android:drawablePadding="10.0dp" android:inputType="text" android:imeOptions="actionSearch" android:drawableStart="@drawable/ic_search" android:fontFamily="@font/space_grotesk_regular" android:drawableTint="?colorSecondaryText" android:paddingHorizontal="14.0dp" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/faqRecyclerView" android:paddingTop="8.0dp" android:paddingBottom="120.0dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" />
+</LinearLayout>

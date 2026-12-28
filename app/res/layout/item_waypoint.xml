@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?selectableItemBackground" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60.0dp" android:paddingStart="24.0dp" android:paddingEnd="14.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/waypointIcon" android:padding="9.0dp" android:layout_width="38.0dp" android:layout_height="38.0dp" android:importantForAccessibility="no" />
+    <LinearLayout android:orientation="vertical" android:paddingTop="9.0dp" android:paddingBottom="9.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+        <TextView android:textSize="15.0sp" android:textColor="?colorPrimaryText" android:ellipsize="end" android:id="@id/waypointName" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="@font/space_grotesk_bold" />
+        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/waypointWhere" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" />
+    </LinearLayout>
+    <ImageButton android:id="@id/waypointEdit" android:background="?selectableItemBackgroundBorderless" android:padding="12.0dp" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_edit" android:scaleType="fitCenter" android:contentDescription="@string/file_preview_edit" app:tint="?colorSecondaryText" />
+</LinearLayout>

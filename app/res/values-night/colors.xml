@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_fade_start">#00141414</color>
+    <color name="themed_button">@color/button_dark</color>
+    <color name="themed_card">@color/card_dark</color>
+    <color name="themed_highlight_tint">#266be590</color>
+    <color name="themed_stroke">@color/border_dark</color>
+</resources>

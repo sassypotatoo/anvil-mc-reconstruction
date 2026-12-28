@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="24.0dp" />
+        <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp">
+            <View android:background="@drawable/bg_delete_icon_background" android:layout_width="match_parent" android:layout_height="match_parent" android:backgroundTint="@color/header_wash_neutral" />
+            <ImageView android:layout_gravity="center" android:id="@id/confirmIcon" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_skull" app:tint="?colorDanger" />
+        </FrameLayout>
+        <TextView android:textSize="24.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:gravity="center" android:id="@id/confirmTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="" android:fontFamily="@font/space_grotesk_regular" />
+        <TextView android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:id="@id/confirmMessage" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:lineSpacingExtra="4.0dp" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp" />
+        <com.google.android.material.button.MaterialButton android:textSize="16.0sp" android:textStyle="bold" android:textColor="@android:color/white" android:id="@id/confirmButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="24.0dp" android:text="@string/player_action_confirm" android:textAllCaps="false" android:fontFamily="@font/space_grotesk_regular" android:letterSpacing="0.0" app:backgroundTint="?colorDanger" app:cornerRadius="50.0dp" />
+        <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:layout_gravity="center_horizontal" android:id="@id/confirmCancel" android:layout_width="wrap_content" android:layout_height="48.0dp" android:layout_marginTop="4.0dp" android:layout_marginBottom="8.0dp" android:text="@string/action_cancel" style="@style/Widget.Material3.Button.TextButton" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

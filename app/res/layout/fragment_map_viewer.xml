@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?colorBackground" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp">
+        <ImageButton android:id="@id/mapBackButton" android:background="?selectableItemBackgroundBorderless" android:padding="10.0dp" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_arrow_back" android:scaleType="fitCenter" android:tint="?colorPrimaryText" android:contentDescription="@string/cd_back" />
+        <TextView android:textSize="18.0sp" android:textColor="?colorPrimaryText" android:ellipsize="end" android:id="@id/mapTitle" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/map_viewer_title" android:maxLines="1" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" android:layout_marginStart="4.0dp" />
+        <ImageButton android:id="@id/mapReloadButton" android:background="?selectableItemBackgroundBorderless" android:padding="10.0dp" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_refresh" android:scaleType="fitCenter" android:tint="?colorPrimaryText" android:contentDescription="@string/map_reload" />
+    </LinearLayout>
+    <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <WebView android:id="@id/mapWebView" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <ProgressBar android:layout_gravity="center" android:id="@id/mapProgress" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/mapErrorContainer" android:background="?colorBackground" android:padding="32.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+            <ImageView android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_map" android:tint="?colorSecondaryText" android:contentDescription="@null" />
+            <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:id="@id/mapErrorText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/map_load_error" />
+            <com.google.android.material.button.MaterialButton android:id="@id/mapRetryButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/map_retry" app:backgroundTint="?colorHighlight" app:cornerRadius="22.0dp" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

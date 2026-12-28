@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="20.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="18.0dp" />
+        <TextView android:textSize="20.0sp" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/world_map_share" android:fontFamily="@font/space_grotesk_bold" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" />
+        <com.google.android.material.card.MaterialCardView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginBottom="10.0dp" app:cardBackgroundColor="?colorBackground" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+            <ImageView android:id="@id/mapSharePreview" android:layout_width="240.0dp" android:layout_height="298.0dp" android:scaleType="fitCenter" android:contentDescription="@string/world_map_share_desc" />
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.switchmaterial.SwitchMaterial android:textSize="15.0sp" android:textColor="?colorPrimaryText" android:id="@id/mapSharePlayers" android:layout_width="match_parent" android:layout_height="52.0dp" android:text="@string/world_map_share_players" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+        <com.google.android.material.switchmaterial.SwitchMaterial android:textSize="15.0sp" android:textColor="?colorPrimaryText" android:id="@id/mapSharePlaces" android:layout_width="match_parent" android:layout_height="52.0dp" android:text="@string/world_map_share_places" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+        <com.google.android.material.button.MaterialButton android:enabled="false" android:id="@id/mapShareSend" android:layout_width="match_parent" android:layout_height="52.0dp" android:layout_marginTop="12.0dp" android:text="@string/share_send" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" style="@style/Widget.ArmMC.Button.Primary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

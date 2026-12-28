@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="36.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp" android:layout_marginEnd="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/chipIcon" android:layout_width="15.0dp" android:layout_height="15.0dp" android:scaleType="fitCenter" android:importantForAccessibility="no" android:layout_marginEnd="7.0dp" />
+    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:ellipsize="end" android:id="@id/chipLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="260.0dp" android:maxLines="1" android:fontFamily="@font/space_grotesk_regular" />
+</LinearLayout>

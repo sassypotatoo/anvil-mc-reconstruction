@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>Damai</item>
+        <item>Mudah</item>
+        <item>Normal</item>
+        <item>Sulit</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>Survival</item>
+        <item>Creative</item>
+        <item>Adventure</item>
+        <item>Spectator</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>Mati</item>
+        <item>10 mnt</item>
+        <item>15 mnt</item>
+        <item>30 mnt</item>
+        <item>1 jam</item>
+        <item>2 jam</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>Normal</item>
+        <item>Superflat</item>
+        <item>Bioma Besar</item>
+        <item>Amplified</item>
+        <item>Satu Bioma</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15 mnt</item>
+        <item>30 mnt</item>
+        <item>1 jam</item>
+        <item>2 jam</item>
+        <item>4 jam</item>
+        <item>6 jam</item>
+        <item>12 jam</item>
+    </string-array>
+</resources>

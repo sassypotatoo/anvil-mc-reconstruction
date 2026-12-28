@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="zero">لا توجد إضافات بانتظار التثبيت.</item>
+        <item quantity="one">إضافة واحدة لم تُثبَّت بعد. سنحاول مجددًا عند التشغيل القادم.</item>
+        <item quantity="two">إضافتان لم تُثبَّتا بعد. سنحاول مجددًا عند التشغيل القادم.</item>
+        <item quantity="few">%d إضافات لم تُثبَّت بعد. سنحاول مجددًا عند التشغيل القادم.</item>
+        <item quantity="many">%d إضافة لم تُثبَّت بعد. سنحاول مجددًا عند التشغيل القادم.</item>
+        <item quantity="other">%d إضافة لم تُثبَّت بعد. سنحاول مجددًا عند التشغيل القادم.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="zero">%d نسخة</item>
+        <item quantity="one">نسخة واحدة</item>
+        <item quantity="two">نسختان</item>
+        <item quantity="few">%d نسخ</item>
+        <item quantity="many">%d نسخة</item>
+        <item quantity="other">%d نسخة</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="zero">%d نسخة</item>
+        <item quantity="one">نسخة واحدة</item>
+        <item quantity="two">نسختان</item>
+        <item quantity="few">%d نسخ</item>
+        <item quantity="many">%d نسخة</item>
+        <item quantity="other">%d نسخة</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="zero">%d نسخة بانتظار الرفع</item>
+        <item quantity="one">نسخة واحدة بانتظار الرفع</item>
+        <item quantity="two">نسختان بانتظار الرفع</item>
+        <item quantity="few">%d نسخ بانتظار الرفع</item>
+        <item quantity="many">%d نسخة بانتظار الرفع</item>
+        <item quantity="other">%d نسخة بانتظار الرفع</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="zero">%s تنزيل</item>
+        <item quantity="one">%s تنزيل</item>
+        <item quantity="two">%s تنزيل</item>
+        <item quantity="few">%s تنزيلات</item>
+        <item quantity="many">%s تنزيلًا</item>
+        <item quantity="other">%s تنزيل</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="zero">%s نتيجة</item>
+        <item quantity="one">%s نتيجة</item>
+        <item quantity="two">%s نتيجة</item>
+        <item quantity="few">%s نتائج</item>
+        <item quantity="many">%s نتيجة</item>
+        <item quantity="other">%s نتيجة</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="zero">لا توجد مودات تعمل في اللعبة فقط.</item>
+        <item quantity="one">مود واحد في هذه الحزمة يعمل في اللعبة فقط لا على الخادم، لذا أُوقف. يبقى لدى اللاعبين في لعبتهم. يمكنك تشغيله من جديد في Mods والإضافات.</item>
+        <item quantity="two">مودان في هذه الحزمة يعملان في اللعبة فقط لا على الخادم، لذا أُوقفا. يبقيان لدى اللاعبين في لعبتهم. يمكنك تشغيلهما من جديد في Mods والإضافات.</item>
+        <item quantity="few">%d مودات في هذه الحزمة تعمل في اللعبة فقط لا على الخادم، لذا أُوقفت. تبقى لدى اللاعبين في لعبتهم. يمكنك تشغيلها من جديد في Mods والإضافات.</item>
+        <item quantity="many">%d مودًا في هذه الحزمة يعمل في اللعبة فقط لا على الخادم، لذا أُوقفت. تبقى لدى اللاعبين في لعبتهم. يمكنك تشغيلها من جديد في Mods والإضافات.</item>
+        <item quantity="other">%d مود في هذه الحزمة يعمل في اللعبة فقط لا على الخادم، لذا أُوقفت. تبقى لدى اللاعبين في لعبتهم. يمكنك تشغيلها من جديد في Mods والإضافات.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="zero">عرض المزيد</item>
+        <item quantity="one">عرض مود آخر</item>
+        <item quantity="two">عرض مودين آخرين</item>
+        <item quantity="few">عرض %d مودات أخرى</item>
+        <item quantity="many">عرض %d مودًا آخر</item>
+        <item quantity="other">عرض %d مود آخر</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="zero">%d مثبتة</item>
+        <item quantity="one">%d مثبتة</item>
+        <item quantity="two">%d مثبتة</item>
+        <item quantity="few">%d مثبتة</item>
+        <item quantity="many">%d مثبتة</item>
+        <item quantity="other">%d مثبتة</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="zero">%d في الانتظار</item>
+        <item quantity="one">%d في الانتظار</item>
+        <item quantity="two">%d في الانتظار</item>
+        <item quantity="few">%d في الانتظار</item>
+        <item quantity="many">%d في الانتظار</item>
+        <item quantity="other">%d في الانتظار</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="zero">%d قواعد معدلة</item>
+        <item quantity="one">%d قواعد معدلة</item>
+        <item quantity="two">%d قواعد معدلة</item>
+        <item quantity="few">%d قواعد معدلة</item>
+        <item quantity="many">%d قواعد معدلة</item>
+        <item quantity="other">%d قواعد معدلة</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="zero">%d مهام</item>
+        <item quantity="one">%d مهام</item>
+        <item quantity="two">%d مهام</item>
+        <item quantity="few">%d مهام</item>
+        <item quantity="many">%d مهام</item>
+        <item quantity="other">%d مهام</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="zero">%d سطر آخر</item>
+        <item quantity="one">سطر واحد آخر</item>
+        <item quantity="two">سطران آخران</item>
+        <item quantity="few">%d أسطر أخرى</item>
+        <item quantity="many">%d سطرًا آخر</item>
+        <item quantity="other">%d سطر آخر</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="zero">%d سطر</item>
+        <item quantity="one">سطر واحد</item>
+        <item quantity="two">سطران</item>
+        <item quantity="few">%d أسطر</item>
+        <item quantity="many">%d سطرًا</item>
+        <item quantity="other">%d سطر</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="zero">%d سطر جديد</item>
+        <item quantity="one">سطر جديد واحد</item>
+        <item quantity="two">سطران جديدان</item>
+        <item quantity="few">%d أسطر جديدة</item>
+        <item quantity="many">%d سطرًا جديدًا</item>
+        <item quantity="other">%d سطر جديد</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="zero">نسخ %1$d ملف إضافي؟</item>
+        <item quantity="one">نسخ ملف إضافي واحد؟</item>
+        <item quantity="two">نسخ ملفين إضافيين؟</item>
+        <item quantity="few">نسخ %1$d ملفات إضافية؟</item>
+        <item quantity="many">نسخ %1$d ملفًا إضافيًا؟</item>
+        <item quantity="other">نسخ %1$d ملف إضافي؟</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="zero">%1$d من %2$d ملف</item>
+        <item quantity="one">%1$d من %2$d ملف</item>
+        <item quantity="two">%1$d من %2$d ملف</item>
+        <item quantity="few">%1$d من %2$d ملفات</item>
+        <item quantity="many">%1$d من %2$d ملفًا</item>
+        <item quantity="other">%1$d من %2$d ملف</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="zero">أُضيف %1$d ملف برمجي (مود أو إضافة أو jar) من %3$s إلى %2$s.</item>
+        <item quantity="one">أُضيف ملف برمجي واحد (مود أو إضافة أو jar) من %3$s إلى %2$s.</item>
+        <item quantity="two">أُضيف ملفان برمجيان (مودات أو إضافات أو jar) من %3$s إلى %2$s.</item>
+        <item quantity="few">أُضيفت %1$d ملفات برمجية (مودات أو إضافات أو jar) من %3$s إلى %2$s.</item>
+        <item quantity="many">أُضيف %1$d ملفًا برمجيًا (مودات أو إضافات أو jar) من %3$s إلى %2$s.</item>
+        <item quantity="other">أُضيف %1$d ملف برمجي (مودات أو إضافات أو jar) من %3$s إلى %2$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="zero">لم يستخدم أحد رمزك بعد.</item>
+        <item quantity="one">صديق واحد استخدم رمزك ولم يدفع بعد.</item>
+        <item quantity="two">صديقان استخدما رمزك ولم يدفعا بعد.</item>
+        <item quantity="few">%d أصدقاء استخدموا رمزك ولم يدفعوا بعد.</item>
+        <item quantity="many">%d صديقًا استخدموا رمزك ولم يدفعوا بعد.</item>
+        <item quantity="other">%d صديق استخدموا رمزك ولم يدفعوا بعد.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="zero">لا يلزم مزيد من الأصدقاء لبريميوم مدى الحياة.</item>
+        <item quantity="one">صديق مشترك واحد آخر حتى بريميوم مدى الحياة.</item>
+        <item quantity="two">صديقان مشتركان آخران حتى بريميوم مدى الحياة.</item>
+        <item quantity="few">%d أصدقاء مشتركين آخرين حتى بريميوم مدى الحياة.</item>
+        <item quantity="many">%d صديقًا مشتركًا آخر حتى بريميوم مدى الحياة.</item>
+        <item quantity="other">%d صديق مشترك آخر حتى بريميوم مدى الحياة.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="zero">لا توجد إضافات لها إصدار للنسخة الجديدة</item>
+        <item quantity="one">إضافة واحدة لها إصدار للنسخة الجديدة وستُحدّث معها</item>
+        <item quantity="two">إضافتان لهما إصدار للنسخة الجديدة وستُحدّثان معها</item>
+        <item quantity="few">%d إضافات لها إصدار للنسخة الجديدة وستُحدّث معها</item>
+        <item quantity="many">%d إضافة لها إصدار للنسخة الجديدة وستُحدّث معها</item>
+        <item quantity="other">%d إضافة لها إصدار للنسخة الجديدة وستُحدّث معها</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="zero">%1$s لاعب</item>
+        <item quantity="one">لاعب واحد</item>
+        <item quantity="two">لاعبان</item>
+        <item quantity="few">%1$s لاعبين</item>
+        <item quantity="many">%1$s لاعبًا</item>
+        <item quantity="other">%1$s لاعب</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="zero">وفاة إجمالًا</item>
+        <item quantity="one">وفاة إجمالًا</item>
+        <item quantity="two">وفاتان إجمالًا</item>
+        <item quantity="few">وفيات إجمالًا</item>
+        <item quantity="many">وفاة إجمالًا</item>
+        <item quantity="other">وفاة إجمالًا</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="zero">موت</item>
+        <item quantity="one">موت</item>
+        <item quantity="two">موتتان</item>
+        <item quantity="few">موتات</item>
+        <item quantity="many">موتة</item>
+        <item quantity="other">موتة</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="zero">ساعة</item>
+        <item quantity="one">ساعة</item>
+        <item quantity="two">ساعتين</item>
+        <item quantity="few">ساعات</item>
+        <item quantity="many">ساعة</item>
+        <item quantity="other">ساعة</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="zero">%1$s ساعة</item>
+        <item quantity="one">%1$s ساعة</item>
+        <item quantity="two">%1$s ساعتين</item>
+        <item quantity="few">%1$s ساعات</item>
+        <item quantity="many">%1$s ساعة</item>
+        <item quantity="other">%1$s ساعة</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="zero">أسقط لاعبيك %1$s مرة</item>
+        <item quantity="one">أسقط لاعبيك %1$s مرة</item>
+        <item quantity="two">أسقط لاعبيك %1$s مرة</item>
+        <item quantity="few">أسقط لاعبيك %1$s مرة</item>
+        <item quantity="many">أسقط لاعبيك %1$s مرة</item>
+        <item quantity="other">أسقط لاعبيك %1$s مرة</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="zero">أي %1$s لفة حول مضمار الجري.</item>
+        <item quantity="one">أي %1$s لفة حول مضمار الجري.</item>
+        <item quantity="two">أي %1$s لفة حول مضمار الجري.</item>
+        <item quantity="few">أي %1$s لفة حول مضمار الجري.</item>
+        <item quantity="many">أي %1$s لفة حول مضمار الجري.</item>
+        <item quantity="other">أي %1$s لفة حول مضمار الجري.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="zero">أي %1$s ماراثون.</item>
+        <item quantity="one">أي %1$s ماراثون.</item>
+        <item quantity="two">أي %1$s ماراثون.</item>
+        <item quantity="few">أي %1$s ماراثون.</item>
+        <item quantity="many">أي %1$s ماراثون.</item>
+        <item quantity="other">أي %1$s ماراثون.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="zero">%1$s إنجازات، كلها في يوم واحد.</item>
+        <item quantity="one">%1$s إنجازات، كلها في يوم واحد.</item>
+        <item quantity="two">%1$s إنجازات في يومين.</item>
+        <item quantity="few">%1$s إنجازات في %2$s أيام.</item>
+        <item quantity="many">%1$s إنجازات في %2$s يومًا.</item>
+        <item quantity="other">%1$s إنجازات في %2$s يوم.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="zero">%1$s ساعة لعب</item>
+        <item quantity="one">%1$s ساعة لعب</item>
+        <item quantity="two">%1$s ساعة لعب</item>
+        <item quantity="few">%1$s ساعة لعب</item>
+        <item quantity="many">%1$s ساعة لعب</item>
+        <item quantity="other">%1$s ساعة لعب</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="zero">%1$s لاعب</item>
+        <item quantity="one">%1$s لاعب</item>
+        <item quantity="two">%1$s لاعب</item>
+        <item quantity="few">%1$s لاعب</item>
+        <item quantity="many">%1$s لاعب</item>
+        <item quantity="other">%1$s لاعب</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="zero">"لاعبًا انضموا
+إلى عوالمك"</item>
+        <item quantity="one">"لاعبًا انضموا
+إلى عوالمك"</item>
+        <item quantity="two">"لاعبًا انضموا
+إلى عوالمك"</item>
+        <item quantity="few">"لاعبًا انضموا
+إلى عوالمك"</item>
+        <item quantity="many">"لاعبًا انضموا
+إلى عوالمك"</item>
+        <item quantity="other">"لاعبًا انضموا
+إلى عوالمك"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="zero">خادم</item>
+        <item quantity="one">خادمًا واحدًا</item>
+        <item quantity="two">خادمين</item>
+        <item quantity="few">خوادم</item>
+        <item quantity="many">خادمًا</item>
+        <item quantity="other">خادم</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="zero">أي %1$s يوم بلا توقف.</item>
+        <item quantity="one">أي %1$s يوم بلا توقف.</item>
+        <item quantity="two">أي %1$s يوم بلا توقف.</item>
+        <item quantity="few">أي %1$s يوم بلا توقف.</item>
+        <item quantity="many">أي %1$s يوم بلا توقف.</item>
+        <item quantity="other">أي %1$s يوم بلا توقف.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="zero">%1$s يوم في Minecraft</item>
+        <item quantity="one">%1$s يوم في Minecraft</item>
+        <item quantity="two">%1$s يومان في Minecraft</item>
+        <item quantity="few">%1$s أيام في Minecraft</item>
+        <item quantity="many">%1$s يومًا في Minecraft</item>
+        <item quantity="other">%1$s يوم في Minecraft</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="zero">أي %1$s دقيقة من اللعب.</item>
+        <item quantity="one">أي %1$s دقيقة من اللعب.</item>
+        <item quantity="two">أي %1$s دقيقة من اللعب.</item>
+        <item quantity="few">أي %1$s دقيقة من اللعب.</item>
+        <item quantity="many">أي %1$s دقيقة من اللعب.</item>
+        <item quantity="other">أي %1$s دقيقة من اللعب.</item>
+    </plurals>
+</resources>

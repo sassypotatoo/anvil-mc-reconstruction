@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/promoCoupon" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="18.0dp" android:paddingBottom="18.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="20.0dp" android:paddingEnd="16.0dp">
+        <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:id="@id/promoOldPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+        <TextView android:textSize="34.0sp" android:textColor="?colorPrimaryText" android:id="@id/promoNewPrice" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/space_grotesk_bold" app:autoSizeMaxTextSize="34.0sp" app:autoSizeMinTextSize="16.0sp" app:autoSizeTextType="uniform" />
+        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/promoPerMonth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" />
+        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/promoThen" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" />
+    </LinearLayout>
+    <View android:id="@id/promoTear" android:tag="vertical" android:layout_width="1.0dp" android:layout_height="match_parent" />
+    <TextView android:textSize="17.0sp" android:textColor="?colorAccentText" android:gravity="center" android:id="@id/promoSave" android:layout_width="108.0dp" android:layout_height="match_parent" android:lineSpacingMultiplier="1.05" android:fontFamily="@font/space_grotesk_bold" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" />
+</LinearLayout>

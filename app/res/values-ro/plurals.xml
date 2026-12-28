@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d add-on încă neinstalat. Reîncercăm la următoarea pornire.</item>
+        <item quantity="few">%d add-onuri încă neinstalate. Reîncercăm la următoarea pornire.</item>
+        <item quantity="other">%d de add-onuri încă neinstalate. Reîncercăm la următoarea pornire.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d backup</item>
+        <item quantity="few">%d backupuri</item>
+        <item quantity="other">%d de backupuri</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d backup</item>
+        <item quantity="few">%d backupuri</item>
+        <item quantity="other">%d de backupuri</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">%d backup așteaptă încărcarea</item>
+        <item quantity="few">%d backupuri așteaptă încărcarea</item>
+        <item quantity="other">%d de backupuri așteaptă încărcarea</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s descărcare</item>
+        <item quantity="few">%s descărcări</item>
+        <item quantity="other">%s de descărcări</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s rezultat</item>
+        <item quantity="few">%s rezultate</item>
+        <item quantity="other">%s de rezultate</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="one">%d mod din acest modpack merge doar în joc, nu pe server, așa că a fost oprit. Jucătorii îl au în continuare în joc. Îl poți reactiva în Moduri și pluginuri.</item>
+        <item quantity="few">%d moduri din acest modpack merg doar în joc, nu pe server, așa că au fost oprite. Jucătorii le au în continuare în joc. Le poți reactiva în Moduri și pluginuri.</item>
+        <item quantity="other">%d de moduri din acest modpack merg doar în joc, nu pe server, așa că au fost oprite. Jucătorii le au în continuare în joc. Le poți reactiva în Moduri și pluginuri.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="one">Arată încă %d</item>
+        <item quantity="few">Arată încă %d</item>
+        <item quantity="other">Arată încă %d</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d instalat</item>
+        <item quantity="few">%d instalate</item>
+        <item quantity="other">%d instalate</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d în coadă</item>
+        <item quantity="few">%d în coadă</item>
+        <item quantity="other">%d în coadă</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d regulă schimbată</item>
+        <item quantity="few">%d reguli schimbate</item>
+        <item quantity="other">%d de reguli schimbate</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d sarcină</item>
+        <item quantity="few">%d sarcini</item>
+        <item quantity="other">%d de sarcini</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">încă %d linie</item>
+        <item quantity="few">încă %d linii</item>
+        <item quantity="other">încă %d de linii</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d linie</item>
+        <item quantity="few">%d linii</item>
+        <item quantity="other">%d de linii</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d linie nouă</item>
+        <item quantity="few">%d linii noi</item>
+        <item quantity="other">%d de linii noi</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">Copiezi încă %1$d fișier?</item>
+        <item quantity="few">Copiezi încă %1$d fișiere?</item>
+        <item quantity="other">Copiezi încă %1$d de fișiere?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%1$d din %2$d fișier</item>
+        <item quantity="few">%1$d din %2$d fișiere</item>
+        <item quantity="other">%1$d din %2$d de fișiere</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%1$d fișier de cod (mod, plugin sau jar) de pe %3$s a fost adăugat la %2$s.</item>
+        <item quantity="few">%1$d fișiere de cod (moduri, pluginuri sau jar-uri) de pe %3$s au fost adăugate la %2$s.</item>
+        <item quantity="other">%1$d de fișiere de cod (moduri, pluginuri sau jar-uri) de pe %3$s au fost adăugate la %2$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">%d prieten ți-a folosit codul, dar încă n-a plătit.</item>
+        <item quantity="few">%d prieteni ți-au folosit codul, dar încă n-au plătit.</item>
+        <item quantity="other">%d de prieteni ți-au folosit codul, dar încă n-au plătit.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">Încă %d prieten abonat până la Premium pe viață.</item>
+        <item quantity="few">Încă %d prieteni abonați până la Premium pe viață.</item>
+        <item quantity="other">Încă %d de prieteni abonați până la Premium pe viață.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d add-on are build pentru noua versiune și va fi actualizat odată cu ea</item>
+        <item quantity="few">%d add-onuri au build pentru noua versiune și vor fi actualizate odată cu ea</item>
+        <item quantity="other">%d de add-onuri au build pentru noua versiune și vor fi actualizate odată cu ea</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s jucător</item>
+        <item quantity="few">%1$s jucători</item>
+        <item quantity="other">%1$s de jucători</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">moarte în total</item>
+        <item quantity="few">morți în total</item>
+        <item quantity="other">de morți în total</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">moarte</item>
+        <item quantity="few">morți</item>
+        <item quantity="other">de morți</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">oră</item>
+        <item quantity="few">ore</item>
+        <item quantity="other">de ore</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s oră</item>
+        <item quantity="few">%1$s ore</item>
+        <item quantity="other">%1$s de ore</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">ți-a doborât jucătorii o dată</item>
+        <item quantity="few">ți-a doborât jucătorii de %1$s ori</item>
+        <item quantity="other">ți-a doborât jucătorii de %1$s de ori</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">Adică %1$s tur de pistă.</item>
+        <item quantity="few">Adică %1$s ture de pistă.</item>
+        <item quantity="other">Adică %1$s de ture de pistă.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">Adică %1$s maraton.</item>
+        <item quantity="few">Adică %1$s maratoane.</item>
+        <item quantity="other">Adică %1$s de maratoane.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">%1$s premiere, toate într-o singură zi.</item>
+        <item quantity="few">%1$s premiere în %2$s zile.</item>
+        <item quantity="other">%1$s premiere în %2$s de zile.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s oră jucată</item>
+        <item quantity="few">%1$s ore jucate</item>
+        <item quantity="other">%1$s de ore jucate</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s jucător</item>
+        <item quantity="few">%1$s jucători</item>
+        <item quantity="other">%1$s de jucători</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"jucător a intrat
+în lumile tale"</item>
+        <item quantity="few">"jucători au intrat
+în lumile tale"</item>
+        <item quantity="other">"de jucători au intrat
+în lumile tale"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">server</item>
+        <item quantity="few">servere</item>
+        <item quantity="other">de servere</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">Adică %1$s zi non-stop.</item>
+        <item quantity="few">Adică %1$s zile non-stop.</item>
+        <item quantity="other">Adică %1$s de zile non-stop.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s zi în Minecraft</item>
+        <item quantity="few">%1$s zile în Minecraft</item>
+        <item quantity="other">%1$s de zile în Minecraft</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">Adică %1$s minut de joc.</item>
+        <item quantity="few">Adică %1$s minute de joc.</item>
+        <item quantity="other">Adică %1$s de minute de joc.</item>
+    </plurals>
+</resources>

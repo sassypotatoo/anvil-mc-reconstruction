@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>和平</item>
+        <item>简单</item>
+        <item>普通</item>
+        <item>困难</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>生存</item>
+        <item>创造</item>
+        <item>冒险</item>
+        <item>旁观者</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>关闭</item>
+        <item>10分钟</item>
+        <item>15分钟</item>
+        <item>30分钟</item>
+        <item>1小时</item>
+        <item>2小时</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>普通</item>
+        <item>超平坦</item>
+        <item>巨型生物群系</item>
+        <item>放大</item>
+        <item>单一生物群系</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15 分钟</item>
+        <item>30 分钟</item>
+        <item>1 小时</item>
+        <item>2 小时</item>
+        <item>4 小时</item>
+        <item>6 小时</item>
+        <item>12 小时</item>
+    </string-array>
+</resources>

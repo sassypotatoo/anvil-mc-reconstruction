@@ -1,0 +1,93 @@
+name: Android Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-apk:
+    name: Build, verify and sign APK (apktool + aapt2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build-tools 36.0.0
+        run: |
+          sdkmanager --install "build-tools;36.0.0" "platforms;android-36" > /dev/null
+          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Prepare native libraries
+        run: bash tools/prepare-build.sh
+
+      - name: Verify patches (static)
+        run: bash tools/verify-patches.sh
+
+      - name: Build APK with apktool
+        run: |
+          mkdir -p dist
+          java -Xmx6G -jar tools/apktool_3.0.3.jar b app \
+            --aapt "$(command -v aapt2)" \
+            -j 4 \
+            -o dist/anvil-mc-2.4.2-reconstruction-unsigned.apk
+
+      - name: Zipalign
+        run: |
+          zipalign -f -p 4 \
+            dist/anvil-mc-2.4.2-reconstruction-unsigned.apk \
+            dist/anvil-mc-2.4.2-reconstruction-aligned.apk
+
+      - name: Sign APK (reconstruction keystore)
+        run: |
+          apksigner sign \
+            --ks signing/anvil-reconstruction.p12 \
+            --ks-type PKCS12 \
+            --ks-pass pass:anvil-reconstruction \
+            --key-pass pass:anvil-reconstruction \
+            --ks-key-alias anvil \
+            --out dist/anvil-mc-2.4.2-reconstruction.apk \
+            dist/anvil-mc-2.4.2-reconstruction-aligned.apk
+
+      - name: Verify signature and alignment
+        run: |
+          apksigner verify --verbose --print-certs dist/anvil-mc-2.4.2-reconstruction.apk
+          zipalign -c -p 4 dist/anvil-mc-2.4.2-reconstruction.apk
+          rm -f dist/anvil-mc-2.4.2-reconstruction-unsigned.apk dist/anvil-mc-2.4.2-reconstruction-aligned.apk
+
+      - name: Collect artifact metadata
+        run: |
+          cd dist
+          ls -la
+          sha256sum *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: anvil-mc-2.4.2-reconstruction-apk
+          path: |
+            dist/anvil-mc-2.4.2-reconstruction.apk
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

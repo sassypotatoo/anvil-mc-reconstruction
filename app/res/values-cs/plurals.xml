@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d doplněk zatím není nainstalovaný. Zkusíme to znovu při příštím spuštění.</item>
+        <item quantity="few">%d doplňky zatím nejsou nainstalované. Zkusíme to znovu při příštím spuštění.</item>
+        <item quantity="many">%d doplňku zatím není nainstalováno. Zkusíme to znovu při příštím spuštění.</item>
+        <item quantity="other">%d doplňků zatím není nainstalováno. Zkusíme to znovu při příštím spuštění.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d záloha</item>
+        <item quantity="few">%d zálohy</item>
+        <item quantity="many">%d zálohy</item>
+        <item quantity="other">%d záloh</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d záloha</item>
+        <item quantity="few">%d zálohy</item>
+        <item quantity="many">%d zálohy</item>
+        <item quantity="other">%d záloh</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">%d záloha čeká na nahrání</item>
+        <item quantity="few">%d zálohy čekají na nahrání</item>
+        <item quantity="many">%d zálohy čeká na nahrání</item>
+        <item quantity="other">%d záloh čeká na nahrání</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s stažení</item>
+        <item quantity="few">%s stažení</item>
+        <item quantity="many">%s stažení</item>
+        <item quantity="other">%s stažení</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s výsledek</item>
+        <item quantity="few">%s výsledky</item>
+        <item quantity="many">%s výsledku</item>
+        <item quantity="other">%s výsledků</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="one">%d mód v tomto modpacku funguje jen ve hře, ne na serveru, proto byl vypnut. Hráči ho ve hře mají dál. Znovu ho zapneš v Módy a pluginy.</item>
+        <item quantity="few">%d módy v tomto modpacku fungují jen ve hře, ne na serveru, proto byly vypnuty. Hráči je ve hře mají dál. Znovu je zapneš v Módy a pluginy.</item>
+        <item quantity="many">%d módu v tomto modpacku funguje jen ve hře, ne na serveru, proto byly vypnuty. Hráči je ve hře mají dál. Znovu je zapneš v Módy a pluginy.</item>
+        <item quantity="other">%d módů v tomto modpacku funguje jen ve hře, ne na serveru, proto byly vypnuty. Hráči je ve hře mají dál. Znovu je zapneš v Módy a pluginy.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="one">Zobrazit %d další</item>
+        <item quantity="few">Zobrazit %d další</item>
+        <item quantity="many">Zobrazit dalších %d</item>
+        <item quantity="other">Zobrazit dalších %d</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d nainstalován</item>
+        <item quantity="few">%d nainstalovány</item>
+        <item quantity="many">%d nainstalováno</item>
+        <item quantity="other">%d nainstalováno</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d ve frontě</item>
+        <item quantity="few">%d ve frontě</item>
+        <item quantity="many">%d ve frontě</item>
+        <item quantity="other">%d ve frontě</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d změněné pravidlo</item>
+        <item quantity="few">%d změněná pravidla</item>
+        <item quantity="many">%d změněného pravidla</item>
+        <item quantity="other">%d změněných pravidel</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d úloha</item>
+        <item quantity="few">%d úlohy</item>
+        <item quantity="many">%d úlohy</item>
+        <item quantity="other">%d úloh</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">%d další řádek</item>
+        <item quantity="few">%d další řádky</item>
+        <item quantity="many">%d dalšího řádku</item>
+        <item quantity="other">%d dalších řádků</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d řádek</item>
+        <item quantity="few">%d řádky</item>
+        <item quantity="many">%d řádku</item>
+        <item quantity="other">%d řádků</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d nový řádek</item>
+        <item quantity="few">%d nové řádky</item>
+        <item quantity="many">%d nového řádku</item>
+        <item quantity="other">%d nových řádků</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">Zkopírovat ještě %1$d soubor?</item>
+        <item quantity="few">Zkopírovat ještě %1$d soubory?</item>
+        <item quantity="many">Zkopírovat ještě %1$d souboru?</item>
+        <item quantity="other">Zkopírovat ještě %1$d souborů?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%1$d z %2$d souboru</item>
+        <item quantity="few">%1$d z %2$d souborů</item>
+        <item quantity="many">%1$d z %2$d souboru</item>
+        <item quantity="other">%1$d z %2$d souborů</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%1$d soubor s kódem (mod, plugin nebo jar) z %3$s byl přidán do %2$s.</item>
+        <item quantity="few">%1$d soubory s kódem (mody, pluginy nebo jary) z %3$s byly přidány do %2$s.</item>
+        <item quantity="many">%1$d souboru s kódem (mody, pluginy nebo jary) z %3$s bylo přidáno do %2$s.</item>
+        <item quantity="other">%1$d souborů s kódem (mody, pluginy nebo jary) z %3$s bylo přidáno do %2$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">%d kamarád použil tvůj kód, ale ještě nezaplatil.</item>
+        <item quantity="few">%d kamarádi použili tvůj kód, ale ještě nezaplatili.</item>
+        <item quantity="many">%d kamaráda použilo tvůj kód, ale ještě nezaplatilo.</item>
+        <item quantity="other">%d kamarádů použilo tvůj kód, ale ještě nezaplatilo.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">Ještě %d kamarád s předplatným do doživotního Premium.</item>
+        <item quantity="few">Ještě %d kamarádi s předplatným do doživotního Premium.</item>
+        <item quantity="many">Ještě %d kamaráda s předplatným do doživotního Premium.</item>
+        <item quantity="other">Ještě %d kamarádů s předplatným do doživotního Premium.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d doplněk má build pro novou verzi a bude s ní aktualizován</item>
+        <item quantity="few">%d doplňky mají build pro novou verzi a budou s ní aktualizovány</item>
+        <item quantity="many">%d doplňku má build pro novou verzi a bude s ní aktualizováno</item>
+        <item quantity="other">%d doplňků má build pro novou verzi a bude s ní aktualizováno</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s hráč</item>
+        <item quantity="few">%1$s hráči</item>
+        <item quantity="many">%1$s hráče</item>
+        <item quantity="other">%1$s hráčů</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">smrt celkem</item>
+        <item quantity="few">smrti celkem</item>
+        <item quantity="many">smrti celkem</item>
+        <item quantity="other">smrtí celkem</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">smrt</item>
+        <item quantity="few">smrti</item>
+        <item quantity="many">smrti</item>
+        <item quantity="other">smrtí</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">hodinu</item>
+        <item quantity="few">hodiny</item>
+        <item quantity="many">hodiny</item>
+        <item quantity="other">hodin</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s hodinu</item>
+        <item quantity="few">%1$s hodiny</item>
+        <item quantity="many">%1$s hodiny</item>
+        <item quantity="other">%1$s hodin</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">dostal vaše hráče %1$s krát</item>
+        <item quantity="few">dostal vaše hráče %1$s krát</item>
+        <item quantity="many">dostal vaše hráče %1$s krát</item>
+        <item quantity="other">dostal vaše hráče %1$s krát</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">To je %1$s kolo na atletické dráze.</item>
+        <item quantity="few">To jsou %1$s kola na atletické dráze.</item>
+        <item quantity="many">To je %1$s kola na atletické dráze.</item>
+        <item quantity="other">To je %1$s kol na atletické dráze.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">To je %1$s maraton.</item>
+        <item quantity="few">To jsou %1$s maratony.</item>
+        <item quantity="many">To je %1$s maratonu.</item>
+        <item quantity="other">To je %1$s maratonů.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">Milníky: %1$s, vše za jeden den.</item>
+        <item quantity="few">Milníky: %1$s za %2$s dny.</item>
+        <item quantity="many">Milníky: %1$s za %2$s dne.</item>
+        <item quantity="other">Milníky: %1$s za %2$s dní.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s odehraná hodina</item>
+        <item quantity="few">%1$s odehrané hodiny</item>
+        <item quantity="many">%1$s odehrané hodiny</item>
+        <item quantity="other">%1$s odehraných hodin</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s hráč</item>
+        <item quantity="few">%1$s hráči</item>
+        <item quantity="many">%1$s hráče</item>
+        <item quantity="other">%1$s hráčů</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"hráč navštívil
+vaše světy"</item>
+        <item quantity="few">"hráči navštívili
+vaše světy"</item>
+        <item quantity="many">"hráče navštívilo
+vaše světy"</item>
+        <item quantity="other">"hráčů navštívilo
+vaše světy"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">server</item>
+        <item quantity="few">servery</item>
+        <item quantity="many">serveru</item>
+        <item quantity="other">serverů</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">To je %1$s den v kuse.</item>
+        <item quantity="few">To jsou %1$s dny v kuse.</item>
+        <item quantity="many">To je %1$s dne v kuse.</item>
+        <item quantity="other">To je %1$s dní v kuse.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s den v Minecraftu</item>
+        <item quantity="few">%1$s dny v Minecraftu</item>
+        <item quantity="many">%1$s dne v Minecraftu</item>
+        <item quantity="other">%1$s dní v Minecraftu</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">To je %1$s minuta hraní.</item>
+        <item quantity="few">To jsou %1$s minuty hraní.</item>
+        <item quantity="many">To je %1$s minuty hraní.</item>
+        <item quantity="other">To je %1$s minut hraní.</item>
+    </plurals>
+</resources>

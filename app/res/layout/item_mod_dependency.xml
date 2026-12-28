@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.material.card.MaterialCardView android:id="@id/depIconCard" android:layout_width="40.0dp" android:layout_height="40.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="8.0dp" app:cardElevation="0.0dp">
+        <ImageView android:id="@id/depIcon" android:padding="9.0dp" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_puzzle" android:scaleType="centerCrop" app:tint="?colorSecondaryText" />
+    </com.google.android.material.card.MaterialCardView>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp" android:layout_marginEnd="8.0dp">
+        <TextView android:textSize="13.0sp" android:textColor="?colorContrast" android:ellipsize="end" android:id="@id/depTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dependency" android:maxLines="1" android:fontFamily="@font/space_grotesk_regular" />
+        <TextView android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:ellipsize="end" android:id="@id/depDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Description" android:maxLines="2" />
+    </LinearLayout>
+    <CheckBox android:id="@id/depCheckbox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:contentDescription="@string/mod_deps_checkbox_cd" android:buttonTint="?colorAccent" />
+</LinearLayout>

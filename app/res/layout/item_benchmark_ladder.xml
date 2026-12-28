@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/black" android:gravity="center" android:id="@id/ladderLetter" android:background="@drawable/bg_benchmark_tier_badge" android:layout_width="44.0dp" android:layout_height="44.0dp" android:fontFamily="@font/space_grotesk_regular" android:layout_marginEnd="14.0dp" />
+    <com.google.android.material.card.MaterialCardView android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ladderChips" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44.0dp" android:paddingStart="12.0dp" android:paddingEnd="4.0dp" />
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

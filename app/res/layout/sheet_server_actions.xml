@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="18.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+            <com.google.android.material.card.MaterialCardView android:layout_width="52.0dp" android:layout_height="52.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeWidth="0.0dp">
+                <ImageView android:id="@id/serverSheetIcon" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                <TextView android:textSize="18.0sp" android:textColor="?colorContrast" android:ellipsize="end" android:id="@id/serverSheetTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:fontFamily="@font/space_grotesk_bold" />
+                <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:ellipsize="end" android:id="@id/serverSheetSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:maxLines="2" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:id="@id/serverSheetShare" android:layout_width="wrap_content" android:layout_height="44.0dp" android:minWidth="0.0dp" android:text="@string/share_send" android:maxLines="1" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:textAllCaps="false" android:fontFamily="@font/space_grotesk_bold" android:paddingStart="14.0dp" android:paddingEnd="16.0dp" android:layout_marginStart="12.0dp" android:letterSpacing="0.0" app:cornerRadius="15.0dp" app:icon="@drawable/ic_share_nodes" app:iconPadding="7.0dp" app:iconSize="17.0dp" style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/serverSheetTiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dp" android:baselineAligned="false" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+        <View android:id="@id/serverSheetRowsDivider" android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginBottom="6.0dp" />
+        <LinearLayout android:orientation="vertical" android:id="@id/serverSheetActions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="6.0dp" />
+        <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+        <LinearLayout android:orientation="vertical" android:id="@id/serverSheetDanger" android:paddingTop="6.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

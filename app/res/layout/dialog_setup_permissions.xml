@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_gravity="center_horizontal" android:id="@id/handleBar" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="24.0dp" />
+        <com.armmc.app.ui.WrapContentViewFlipper android:id="@id/setupFlipper" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <FrameLayout android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp">
+                    <View android:background="@drawable/bg_header_icon_accent" android:layout_width="match_parent" android:layout_height="match_parent" />
+                    <ImageView android:layout_gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_party_popper" app:tint="?colorAccentText" />
+                </FrameLayout>
+                <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/setup_perm_step1_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/setup_perm_step1_desc" android:lineSpacingExtra="4.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeWidth="0.0dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <ImageView android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_notifications" android:layout_marginEnd="12.0dp" app:tint="?colorAccent" />
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorAccentText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_perm_label_notifications" />
+                            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/setup_perm_notifications_hint" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeWidth="0.0dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <ImageView android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_battery_alert" android:layout_marginEnd="12.0dp" app:tint="?colorWarning" />
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorWarning" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/setup_perm_label_battery" />
+                            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/setup_perm_battery_hint" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.button.MaterialButton android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorOnAccent" android:id="@id/setupContinueButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="24.0dp" android:text="@string/setup_perm_btn_continue" app:backgroundTint="?colorAccent" app:cornerRadius="50.0dp" app:icon="@drawable/ic_arrow_forward" app:iconGravity="textEnd" app:iconTint="?colorOnAccent" />
+                <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginBottom="8.0dp">
+                    <View android:background="@drawable/setup_dot_active" android:layout_width="8.0dp" android:layout_height="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <FrameLayout android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp">
+                    <View android:background="@drawable/bg_header_icon_info" android:layout_width="match_parent" android:layout_height="match_parent" />
+                    <ImageView android:layout_gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_notifications" app:tint="?colorFileConfig" />
+                </FrameLayout>
+                <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/setup_perm_step2_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/setup_perm_step2_desc" android:lineSpacingExtra="4.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeWidth="0.0dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <ImageView android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_info" android:layout_marginEnd="12.0dp" app:tint="@color/setup_blue" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/setup_perm_step2_warning" android:layout_weight="1.0" android:lineSpacingExtra="2.0dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.button.MaterialButton android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorCard" android:id="@id/setupNotificationButton" android:layout_width="match_parent" android:layout_height="60.0dp" android:layout_marginTop="24.0dp" android:text="@string/setup_perm_step2_title" app:backgroundTint="@color/setup_blue" app:cornerRadius="50.0dp" app:icon="@drawable/ic_notifications" app:iconGravity="textStart" app:iconTint="?colorCard" />
+                <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginBottom="8.0dp">
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" />
+                    <View android:background="@drawable/setup_dot_active" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <FrameLayout android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp">
+                    <View android:background="@drawable/bg_header_icon_warning" android:layout_width="match_parent" android:layout_height="match_parent" />
+                    <ImageView android:layout_gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_battery_alert" app:tint="?colorWarning" />
+                </FrameLayout>
+                <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/setup_perm_step3_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/setup_perm_step3_desc" android:lineSpacingExtra="4.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeWidth="0.0dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <ImageView android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_info" android:layout_marginEnd="12.0dp" app:tint="?colorWarning" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/setup_perm_step3_warning" android:layout_weight="1.0" android:lineSpacingExtra="2.0dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.button.MaterialButton android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorCard" android:id="@id/setupBatteryButton" android:layout_width="match_parent" android:layout_height="60.0dp" android:layout_marginTop="24.0dp" android:text="@string/setup_perm_btn_battery" app:backgroundTint="?colorWarning" app:cornerRadius="50.0dp" app:icon="@drawable/ic_battery_alert" app:iconGravity="textStart" app:iconTint="?colorCard" />
+                <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginBottom="8.0dp">
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                    <View android:background="@drawable/setup_dot_active" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <FrameLayout android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp">
+                    <View android:background="@drawable/bg_header_icon_danger" android:layout_width="match_parent" android:layout_height="match_parent" />
+                    <ImageView android:layout_gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_vpn" app:tint="?colorDanger" />
+                </FrameLayout>
+                <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/setup_perm_step4_title" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:text="@string/setup_perm_step4_desc" android:lineSpacingExtra="4.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+                <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeWidth="0.0dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <ImageView android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_info" android:layout_marginEnd="12.0dp" app:tint="@color/setup_red" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/setup_perm_step4_warning" android:layout_weight="1.0" android:lineSpacingExtra="2.0dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.button.MaterialButton android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorCard" android:id="@id/setupVpnButton" android:layout_width="match_parent" android:layout_height="60.0dp" android:layout_marginTop="24.0dp" android:text="@string/setup_perm_btn_vpn" app:backgroundTint="?colorDanger" app:cornerRadius="50.0dp" app:icon="@drawable/ic_vpn" app:iconGravity="textStart" app:iconTint="?colorCard" />
+                <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginBottom="8.0dp">
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                    <View android:background="@drawable/setup_dot_inactive" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                    <View android:background="@drawable/setup_dot_active" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.armmc.app.ui.WrapContentViewFlipper>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

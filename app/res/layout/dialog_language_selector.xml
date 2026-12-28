@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24.0dp" android:paddingEnd="24.0dp">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="20.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp">
+            <FrameLayout android:layout_width="44.0dp" android:layout_height="44.0dp">
+                <View android:background="@drawable/bg_header_icon_info_small" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_globe" app:tint="?colorFileConfig" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/pref_language" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Choose your preferred language" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langSystemCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🌐" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="System Default" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Follow device language" />
+                </LinearLayout>
+                <ImageView android:id="@id/langSystemCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langEnglishCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇬🇧" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="English" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="English" />
+                </LinearLayout>
+                <ImageView android:id="@id/langEnglishCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langDutchCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇳🇱" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nederlands" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Dutch" />
+                </LinearLayout>
+                <ImageView android:id="@id/langDutchCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langGermanCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇩🇪" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Deutsch" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="German" />
+                </LinearLayout>
+                <ImageView android:id="@id/langGermanCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langHindiCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇮🇳" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="हिन्दी" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Hindi" />
+                </LinearLayout>
+                <ImageView android:id="@id/langHindiCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langChineseSimplifiedCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇨🇳" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="中文（简体）" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Chinese Simplified" />
+                </LinearLayout>
+                <ImageView android:id="@id/langChineseSimplifiedCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langFrenchCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇫🇷" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Français" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="French" />
+                </LinearLayout>
+                <ImageView android:id="@id/langFrenchCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langPolishCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇵🇱" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Polski" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Polish" />
+                </LinearLayout>
+                <ImageView android:id="@id/langPolishCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langSpanishCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇪🇸" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Español" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Spanish" />
+                </LinearLayout>
+                <ImageView android:id="@id/langSpanishCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langArabicCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇸🇦" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="العربية" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Arabic" />
+                </LinearLayout>
+                <ImageView android:id="@id/langArabicCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langJapaneseCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇯🇵" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="日本語" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Japanese" />
+                </LinearLayout>
+                <ImageView android:id="@id/langJapaneseCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langKoreanCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇰🇷" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="한국어" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Korean" />
+                </LinearLayout>
+                <ImageView android:id="@id/langKoreanCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langFilipinoCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇵🇭" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Filipino" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Filipino" />
+                </LinearLayout>
+                <ImageView android:id="@id/langFilipinoCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langTurkishCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇹🇷" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Türkçe" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Turkish" />
+                </LinearLayout>
+                <ImageView android:id="@id/langTurkishCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langPortugueseCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇧🇷" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Português" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Portuguese" />
+                </LinearLayout>
+                <ImageView android:id="@id/langPortugueseCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langIndonesianCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇮🇩" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bahasa Indonesia" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Indonesian" />
+                </LinearLayout>
+                <ImageView android:id="@id/langIndonesianCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langItalianCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇮🇹" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Italiano" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Italian" />
+                </LinearLayout>
+                <ImageView android:id="@id/langItalianCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langRussianCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇷🇺" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Русский" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Russian" />
+                </LinearLayout>
+                <ImageView android:id="@id/langRussianCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langRomanianCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇷🇴" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Română" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Romanian" />
+                </LinearLayout>
+                <ImageView android:id="@id/langRomanianCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langCzechCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇨🇿" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Čeština" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Czech" />
+                </LinearLayout>
+                <ImageView android:id="@id/langCzechCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@id/langHungarianCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="2.0dp">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="20.0sp" android:gravity="center" android:layout_width="36.0dp" android:layout_height="36.0dp" android:text="🇭🇺" android:layout_marginEnd="14.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Magyar" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Hungarian" />
+                </LinearLayout>
+                <ImageView android:id="@id/langHungarianCheck" android:visibility="gone" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_check_circle" app:tint="?colorAccent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

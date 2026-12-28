@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:id="@id/mapHeader" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="150.0dp" android:contentDescription="@string/player_show_on_map">
+            <ImageView android:id="@id/mapPicture" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+            <View android:layout_gravity="bottom" android:id="@id/mapFade" android:layout_width="match_parent" android:layout_height="96.0dp" />
+            <View android:layout_gravity="center|top" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginTop="12.0dp" android:alpha="0.75" android:backgroundTint="@color/white" />
+            <com.google.android.material.card.MaterialCardView android:layout_gravity="center|top" android:id="@id/mapAvatarTile" android:layout_width="36.0dp" android:layout_height="36.0dp" app:cardBackgroundColor="?colorBorder" app:cardCornerRadius="9.0dp" app:cardElevation="0.0dp" app:strokeColor="@color/white" app:strokeWidth="2.0dp">
+                <ImageView android:id="@id/mapAvatar" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="2.0dp" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+            </com.google.android.material.card.MaterialCardView>
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="21.0sp" android:textColor="?colorContrast" android:ellipsize="end" android:id="@id/mapName" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/space_grotesk_bold" />
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dp">
+                        <View android:id="@id/mapDot" android:background="@drawable/status_indicator_online" android:layout_width="9.0dp" android:layout_height="9.0dp" android:layout_marginEnd="7.0dp" />
+                        <TextView android:textSize="14.0sp" android:textColor="?colorPrimaryText" android:ellipsize="end" android:id="@id/mapStatus" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" />
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/mapOpen" android:background="@drawable/bg_map_pill" android:layout_width="wrap_content" android:layout_height="34.0dp" android:text="@string/world_map_title" android:maxLines="1" android:importantForAccessibility="no" android:fontFamily="@font/space_grotesk_bold" android:paddingStart="14.0dp" android:paddingEnd="14.0dp" android:layout_marginStart="12.0dp" />
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
+            <LinearLayout android:orientation="vertical" android:id="@id/plainHeader" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginTop="12.0dp" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dp">
+                    <com.google.android.material.card.MaterialCardView android:id="@id/playerAvatarTile" android:layout_width="52.0dp" android:layout_height="52.0dp" app:cardBackgroundColor="?colorBorder" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeColor="@color/white" app:strokeWidth="0.0dp">
+                        <ImageView android:id="@id/playerAvatar" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no" />
+                    </com.google.android.material.card.MaterialCardView>
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                        <TextView android:textSize="21.0sp" android:textColor="?colorContrast" android:ellipsize="end" android:id="@id/playerName" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="@font/space_grotesk_bold" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dp">
+                            <View android:id="@id/playerDot" android:background="@drawable/status_indicator_online" android:layout_width="9.0dp" android:layout_height="9.0dp" android:layout_marginEnd="7.0dp" />
+                            <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:ellipsize="end" android:id="@id/playerStatus" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/actionTiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dp" android:baselineAligned="false" android:layout_marginStart="-4.0dp" android:layout_marginEnd="-4.0dp">
+                <include android:id="@id/actionMessage" layout="@layout/item_map_action" />
+                <include android:id="@id/actionTeleport" layout="@layout/item_map_action" />
+                <include android:id="@id/actionMap" layout="@layout/item_map_action" />
+                <include android:id="@id/actionKick" layout="@layout/item_map_action" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:textSize="14.0sp" android:id="@id/unbanButton" android:paddingTop="0.0dp" android:paddingBottom="0.0dp" android:layout_width="match_parent" android:layout_height="46.0dp" android:layout_marginTop="18.0dp" android:minWidth="0.0dp" android:minHeight="0.0dp" android:text="@string/player_unban" android:includeFontPadding="false" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:textAllCaps="false" android:fontFamily="@font/space_grotesk_bold" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:letterSpacing="0.0" app:cornerRadius="15.0dp" app:elevation="0.0dp" style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+            <com.google.android.material.card.MaterialCardView android:id="@id/nowCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="horizontal" android:id="@id/vitalsRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+                        <LinearLayout android:orientation="vertical" android:id="@id/healthVital" android:background="?selectableItemBackground" android:paddingTop="13.0dp" android:paddingBottom="14.0dp" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_heart_outline" android:importantForAccessibility="no" app:tint="?colorDanger" />
+                                <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:id="@id/healthValue" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_bold" android:layout_marginStart="7.0dp" />
+                                <TextView android:textSize="13.0sp" android:textColor="?colorAccentText" android:id="@id/healthAction" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_action_heal" android:maxLines="1" android:fontFamily="@font/space_grotesk_bold" android:layout_marginStart="7.0dp" />
+                            </LinearLayout>
+                            <ProgressBar android:id="@id/healthBar" android:layout_width="match_parent" android:layout_height="6.0dp" android:layout_marginTop="9.0dp" android:max="200" android:progressDrawable="@drawable/progress_bar_health" android:importantForAccessibility="no" style="?android:progressBarStyleHorizontal" />
+                        </LinearLayout>
+                        <View android:background="?colorBorder" android:layout_width="1.0dp" android:layout_height="match_parent" />
+                        <LinearLayout android:orientation="vertical" android:id="@id/foodVital" android:background="?selectableItemBackground" android:paddingTop="13.0dp" android:paddingBottom="14.0dp" android:focusable="true" android:clickable="true" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                                <ImageView android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_utensils" android:importantForAccessibility="no" app:tint="?colorWarning" />
+                                <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:id="@id/foodValue" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_bold" android:layout_marginStart="7.0dp" />
+                                <TextView android:textSize="13.0sp" android:textColor="?colorAccentText" android:id="@id/foodAction" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_action_feed" android:maxLines="1" android:fontFamily="@font/space_grotesk_bold" android:layout_marginStart="7.0dp" />
+                            </LinearLayout>
+                            <ProgressBar android:id="@id/foodBar" android:layout_width="match_parent" android:layout_height="6.0dp" android:layout_marginTop="9.0dp" android:max="200" android:progressDrawable="@drawable/progress_bar_food" android:importantForAccessibility="no" style="?android:progressBarStyleHorizontal" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View android:id="@id/vitalsDivider" android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+                    <LinearLayout android:orientation="vertical" android:id="@id/gamemodes" android:padding="6.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView android:textSize="14.0sp" android:textColor="?colorContrast" android:id="@id/permissionsTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22.0dp" android:text="@string/player_permissions_title" android:fontFamily="@font/space_grotesk_bold" />
+            <com.google.android.material.card.MaterialCardView android:id="@id/permissionsCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                        <ImageView android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_shield" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp" android:layout_marginEnd="10.0dp">
+                            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/player_operator" />
+                            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/player_operator_desc" />
+                        </LinearLayout>
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@id/operatorSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@string/player_operator" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+                    </LinearLayout>
+                    <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                        <ImageView android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_list_checks" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp" android:layout_marginEnd="10.0dp">
+                            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/player_whitelist" />
+                            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/player_whitelist_desc" />
+                        </LinearLayout>
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@id/whitelistSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@string/player_whitelist" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <TextView android:textSize="14.0sp" android:textColor="?colorContrast" android:id="@id/ingameTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22.0dp" android:text="@string/player_ingame_title" android:fontFamily="@font/space_grotesk_bold" />
+            <com.google.android.material.card.MaterialCardView android:id="@id/ingameCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                        <ImageView android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_stats_bar" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp" android:layout_marginEnd="10.0dp">
+                            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/anvil_cmd_toggle_bar" />
+                            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/player_stats_bar_desc" />
+                        </LinearLayout>
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@id/statsBarSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="@string/anvil_cmd_toggle_bar" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+                    </LinearLayout>
+                    <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                        <ImageView android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_stats_window" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp" android:layout_marginEnd="10.0dp">
+                            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/player_stats_window" />
+                            <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/player_stats_window_desc" />
+                        </LinearLayout>
+                        <com.google.android.material.button.MaterialButton android:textSize="13.0sp" android:id="@id/statsWindowButton" android:paddingTop="0.0dp" android:paddingBottom="0.0dp" android:layout_width="wrap_content" android:layout_height="34.0dp" android:minWidth="0.0dp" android:minHeight="0.0dp" android:text="@string/player_stats_window_show" android:includeFontPadding="false" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:textAllCaps="false" android:fontFamily="@font/space_grotesk_bold" android:paddingStart="14.0dp" android:paddingEnd="14.0dp" android:letterSpacing="0.0" app:cornerRadius="12.0dp" app:elevation="0.0dp" style="@style/Widget.MaterialComponents.Button.UnelevatedButton" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <LinearLayout android:orientation="horizontal" android:id="@id/worldStatsHeader" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22.0dp">
+                <TextView android:textSize="14.0sp" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/player_stats_title" android:fontFamily="@font/space_grotesk_bold" />
+                <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:gravity="end" android:id="@id/statsHint" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/player_stats_hint" android:layout_weight="1.0" android:layout_marginStart="12.0dp" />
+            </LinearLayout>
+            <com.google.android.material.card.MaterialCardView android:id="@id/statsCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="vertical" android:id="@id/statsGrid" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13.0dp">
+                            <include android:id="@id/statPlaytime" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/item_player_stat" />
+                            <View android:background="?colorBorder" android:layout_width="1.0dp" android:layout_height="match_parent" />
+                            <include android:id="@id/statWalked" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/item_player_stat" />
+                            <View android:background="?colorBorder" android:layout_width="1.0dp" android:layout_height="match_parent" />
+                            <include android:id="@id/statFlown" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/item_player_stat" />
+                        </LinearLayout>
+                        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="13.0dp">
+                            <include android:id="@id/statMined" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/item_player_stat" />
+                            <View android:background="?colorBorder" android:layout_width="1.0dp" android:layout_height="match_parent" />
+                            <include android:id="@id/statMobs" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/item_player_stat" />
+                            <View android:background="?colorBorder" android:layout_width="1.0dp" android:layout_height="match_parent" />
+                            <include android:id="@id/statDeaths" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" layout="@layout/item_player_stat" />
+                        </LinearLayout>
+                        <View android:layout_width="match_parent" android:layout_height="13.0dp" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:id="@id/lastDeathCard" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+                        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="10.0dp" android:paddingBottom="10.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="60.0dp" android:paddingStart="14.0dp" android:paddingEnd="14.0dp">
+                            <ImageView android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_wp_skull" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+                            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp" android:layout_marginEnd="10.0dp">
+                                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/player_last_death" />
+                                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/lastDeathWhere" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" />
+                            </LinearLayout>
+                            <ImageView android:layout_width="20.0dp" android:layout_height="20.0dp" android:src="@drawable/ic_lucide_map" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <LinearLayout android:orientation="horizontal" android:id="@id/dangerTiles" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:baselineAligned="false" android:layout_marginStart="-4.0dp" android:layout_marginEnd="-4.0dp">
+                <include android:id="@id/actionKill" layout="@layout/item_map_action" />
+                <include android:id="@id/actionBan" layout="@layout/item_map_action" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

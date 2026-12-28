@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="24.0dp" />
+        <FrameLayout android:layout_gravity="center_horizontal" android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp">
+            <View android:background="@drawable/setup_icon_background_white" android:layout_width="match_parent" android:layout_height="match_parent" />
+            <ImageView android:layout_gravity="center" android:layout_width="44.0dp" android:layout_height="44.0dp" android:src="@drawable/ic_google_drive" />
+        </FrameLayout>
+        <TextView android:textSize="26.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/dialog_drive_backup_title" android:fontFamily="@font/space_grotesk_regular" />
+        <TextView android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/dialog_drive_backup_subtitle" android:lineSpacingExtra="4.0dp" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/backup_name_label" android:fontFamily="@font/space_grotesk_regular" />
+        <EditText android:textSize="14.0sp" android:textColor="?colorContrast" android:textColorHint="?colorSecondaryText" android:id="@id/driveBackupNameInput" android:background="@drawable/bg_input_field" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:maxLines="1" android:maxLength="80" android:inputType="textCapSentences" android:imeOptions="actionDone" android:fontFamily="@font/space_grotesk_regular" android:importantForAutofill="no" />
+        <com.google.android.material.card.MaterialCardView android:id="@id/driveBackupPermissionCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="12.0dp" app:cardElevation="0.0dp" app:strokeWidth="0.0dp">
+            <LinearLayout android:orientation="horizontal" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_google_drive" android:layout_marginEnd="12.0dp" />
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorAccentText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dialog_drive_backup_permission_label" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/dialog_drive_backup_permission_body" android:lineSpacingExtra="2.0dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorOnAccent" android:id="@id/driveBackupButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="24.0dp" android:text="@string/dialog_drive_backup_btn" app:backgroundTint="?colorAccent" app:cornerRadius="50.0dp" app:icon="@drawable/ic_google_drive" app:iconGravity="textStart" app:iconSize="20.0dp" />
+        <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:id="@id/cancelDriveBackupButton" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginTop="8.0dp" android:layout_marginBottom="8.0dp" android:text="@string/action_cancel" app:backgroundTint="@android:color/transparent" app:cornerRadius="50.0dp" style="@style/Widget.MaterialComponents.Button.TextButton" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

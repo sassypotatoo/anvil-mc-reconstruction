@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="12.0dp" android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="20.0dp" android:paddingEnd="20.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="20.0dp" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dp">
+        <TextView android:textSize="18.0sp" android:textColor="?colorContrast" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/map_viewer_title" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_bold" />
+        <ProgressBar android:id="@id/pregenMapProgress" android:layout_width="16.0dp" android:layout_height="16.0dp" android:indeterminateTint="?colorSecondaryText" />
+    </LinearLayout>
+    <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/pregenMapStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dp" />
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="?colorCardElevated" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+        <WebView android:id="@id/pregenMapWebView" android:layout_width="match_parent" android:layout_height="380.0dp" />
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

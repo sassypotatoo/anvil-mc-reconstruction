@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="18.0dp" />
+    <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:ellipsize="middle" android:id="@id/moveTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:fontFamily="@font/space_grotesk_regular" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" />
+    <HorizontalScrollView android:id="@id/moveBreadcrumbScroll" android:paddingBottom="8.0dp" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:paddingHorizontal="24.0dp">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/moveBreadcrumbContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </HorizontalScrollView>
+    <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginBottom="4.0dp" />
+    <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:id="@id/moveEmpty" android:visibility="gone" android:layout_width="match_parent" android:layout_height="0.0dp" android:text="@string/files_move_no_subfolders" android:layout_weight="1.0" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/moveList" android:paddingBottom="8.0dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    <com.google.android.material.button.MaterialButton android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorOnAccent" android:id="@id/moveHereButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="8.0dp" android:text="@string/files_move_here" android:textAllCaps="false" android:fontFamily="@font/space_grotesk_regular" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" app:backgroundTint="?colorAccent" app:cornerRadius="50.0dp" app:icon="@drawable/ic_folder_move" app:iconGravity="textStart" app:iconSize="20.0dp" app:iconTint="?colorOnAccent" />
+</LinearLayout>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>Peaceful</item>
+        <item>Easy</item>
+        <item>Normal</item>
+        <item>Hard</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>Survival</item>
+        <item>Creative</item>
+        <item>Adventure</item>
+        <item>Spectator</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>Uit</item>
+        <item>10 min</item>
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>1 uur</item>
+        <item>2 uur</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>Normaal</item>
+        <item>Superflat</item>
+        <item>Grote biomen</item>
+        <item>Versterkt</item>
+        <item>Enkel bioom</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15 min</item>
+        <item>30 min</item>
+        <item>1 uur</item>
+        <item>2 uur</item>
+        <item>4 uur</item>
+        <item>6 uur</item>
+        <item>12 uur</item>
+    </string-array>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_console_popup" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="6.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="18.0dp" android:paddingEnd="8.0dp">
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/logs_history_title" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="?colorAccentText" android:id="@id/historyClear" android:background="?selectableItemBackground" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/logs_history_clear" android:fontFamily="@font/space_grotesk_regular" android:paddingHorizontal="10.0dp" android:paddingVertical="8.0dp" />
+    </LinearLayout>
+    <ScrollView android:id="@id/historyScroll" android:scrollbars="none" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never">
+        <LinearLayout android:orientation="vertical" android:id="@id/historyList" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </ScrollView>
+</LinearLayout>

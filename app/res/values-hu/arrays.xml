@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="difficulty_options">
+        <item>Békés</item>
+        <item>Könnyű</item>
+        <item>Normál</item>
+        <item>Nehéz</item>
+    </string-array>
+    <string-array name="gamemode_options">
+        <item>Túlélő</item>
+        <item>Kreatív</item>
+        <item>Kaland</item>
+        <item>Néző</item>
+    </string-array>
+    <string-array name="idle_sleep_options">
+        <item>Ki</item>
+        <item>10 perc</item>
+        <item>15 perc</item>
+        <item>30 perc</item>
+        <item>1 óra</item>
+        <item>2 óra</item>
+    </string-array>
+    <string-array name="level_type_options">
+        <item>Normál</item>
+        <item>Szuperlapos</item>
+        <item>Nagy biomok</item>
+        <item>Felerősített</item>
+        <item>Egyetlen biom</item>
+    </string-array>
+    <string-array name="scheduled_every_options">
+        <item>15 perc</item>
+        <item>30 perc</item>
+        <item>1 óra</item>
+        <item>2 óra</item>
+        <item>4 óra</item>
+        <item>6 óra</item>
+        <item>12 óra</item>
+    </string-array>
+</resources>

@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d дополнение ещё не установлено. Попробуем снова при следующем запуске.</item>
+        <item quantity="few">%d дополнения ещё не установлены. Попробуем снова при следующем запуске.</item>
+        <item quantity="many">%d дополнений ещё не установлено. Попробуем снова при следующем запуске.</item>
+        <item quantity="other">%d дополнения ещё не установлены. Попробуем снова при следующем запуске.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d копия</item>
+        <item quantity="few">%d копии</item>
+        <item quantity="many">%d копий</item>
+        <item quantity="other">%d копии</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d копия</item>
+        <item quantity="few">%d копии</item>
+        <item quantity="many">%d копий</item>
+        <item quantity="other">%d копии</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">%d копия ждёт загрузки</item>
+        <item quantity="few">%d копии ждут загрузки</item>
+        <item quantity="many">%d копий ждут загрузки</item>
+        <item quantity="other">%d копии ждут загрузки</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s загрузка</item>
+        <item quantity="few">%s загрузки</item>
+        <item quantity="many">%s загрузок</item>
+        <item quantity="other">%s загрузки</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s результат</item>
+        <item quantity="few">%s результата</item>
+        <item quantity="many">%s результатов</item>
+        <item quantity="other">%s результата</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="one">%d мод из этого модпака работает только в игре, а не на сервере, поэтому он отключён. У игроков он остаётся в их игре. Включить его снова можно в разделе «Моды и плагины».</item>
+        <item quantity="few">%d мода из этого модпака работают только в игре, а не на сервере, поэтому они отключены. У игроков они остаются в их игре. Включить их снова можно в разделе «Моды и плагины».</item>
+        <item quantity="many">%d модов из этого модпака работают только в игре, а не на сервере, поэтому они отключены. У игроков они остаются в их игре. Включить их снова можно в разделе «Моды и плагины».</item>
+        <item quantity="other">%d мода из этого модпака работают только в игре, а не на сервере, поэтому они отключены. У игроков они остаются в их игре. Включить их снова можно в разделе «Моды и плагины».</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="one">Показать ещё %d</item>
+        <item quantity="few">Показать ещё %d</item>
+        <item quantity="many">Показать ещё %d</item>
+        <item quantity="other">Показать ещё %d</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d установлен</item>
+        <item quantity="few">%d установлено</item>
+        <item quantity="many">%d установлено</item>
+        <item quantity="other">%d установлено</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d в очереди</item>
+        <item quantity="few">%d в очереди</item>
+        <item quantity="many">%d в очереди</item>
+        <item quantity="other">%d в очереди</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d правило изменено</item>
+        <item quantity="few">%d правила изменены</item>
+        <item quantity="many">%d правил изменено</item>
+        <item quantity="other">%d правила изменено</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d задача</item>
+        <item quantity="few">%d задачи</item>
+        <item quantity="many">%d задач</item>
+        <item quantity="other">%d задачи</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">ещё %d строка</item>
+        <item quantity="few">ещё %d строки</item>
+        <item quantity="many">ещё %d строк</item>
+        <item quantity="other">ещё %d строки</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d строка</item>
+        <item quantity="few">%d строки</item>
+        <item quantity="many">%d строк</item>
+        <item quantity="other">%d строки</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d новая строка</item>
+        <item quantity="few">%d новые строки</item>
+        <item quantity="many">%d новых строк</item>
+        <item quantity="other">%d новой строки</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">Скопировать ещё %1$d файл?</item>
+        <item quantity="few">Скопировать ещё %1$d файла?</item>
+        <item quantity="many">Скопировать ещё %1$d файлов?</item>
+        <item quantity="other">Скопировать ещё %1$d файла?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%1$d из %2$d файла</item>
+        <item quantity="few">%1$d из %2$d файлов</item>
+        <item quantity="many">%1$d из %2$d файлов</item>
+        <item quantity="other">%1$d из %2$d файла</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%1$d файл с кодом (мод, плагин или jar) с %3$s добавлен в %2$s.</item>
+        <item quantity="few">%1$d файла с кодом (моды, плагины или jar) с %3$s добавлены в %2$s.</item>
+        <item quantity="many">%1$d файлов с кодом (моды, плагины или jar) с %3$s добавлены в %2$s.</item>
+        <item quantity="other">%1$d файла с кодом (моды, плагины или jar) с %3$s добавлены в %2$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">%d друг использовал ваш код, но ещё не оплатил.</item>
+        <item quantity="few">%d друга использовали ваш код, но ещё не оплатили.</item>
+        <item quantity="many">%d друзей использовали ваш код, но ещё не оплатили.</item>
+        <item quantity="other">%d друзей использовали ваш код, но ещё не оплатили.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">Ещё %d друг с подпиской, и Premium навсегда.</item>
+        <item quantity="few">Ещё %d друга с подпиской, и Premium навсегда.</item>
+        <item quantity="many">Ещё %d друзей с подпиской, и Premium навсегда.</item>
+        <item quantity="other">Ещё %d друзей с подпиской, и Premium навсегда.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d дополнение имеет сборку для новой версии и обновится вместе с ней</item>
+        <item quantity="few">%d дополнения имеют сборку для новой версии и обновятся вместе с ней</item>
+        <item quantity="many">%d дополнений имеют сборку для новой версии и обновятся вместе с ней</item>
+        <item quantity="other">%d дополнений имеют сборку для новой версии и обновятся вместе с ней</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s игрок</item>
+        <item quantity="few">%1$s игрока</item>
+        <item quantity="many">%1$s игроков</item>
+        <item quantity="other">%1$s игрока</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">смерть всего</item>
+        <item quantity="few">смерти всего</item>
+        <item quantity="many">смертей всего</item>
+        <item quantity="other">смерти всего</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">смерть</item>
+        <item quantity="few">смерти</item>
+        <item quantity="many">смертей</item>
+        <item quantity="other">смерти</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">час</item>
+        <item quantity="few">часа</item>
+        <item quantity="many">часов</item>
+        <item quantity="other">часа</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s час</item>
+        <item quantity="few">%1$s часа</item>
+        <item quantity="many">%1$s часов</item>
+        <item quantity="other">%1$s часа</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">убил ваших игроков %1$s раз</item>
+        <item quantity="few">убил ваших игроков %1$s раза</item>
+        <item quantity="many">убил ваших игроков %1$s раз</item>
+        <item quantity="other">убил ваших игроков %1$s раза</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">Это %1$s круг по стадиону.</item>
+        <item quantity="few">Это %1$s круга по стадиону.</item>
+        <item quantity="many">Это %1$s кругов по стадиону.</item>
+        <item quantity="other">Это %1$s круга по стадиону.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">Это %1$s марафон.</item>
+        <item quantity="few">Это %1$s марафона.</item>
+        <item quantity="many">Это %1$s марафонов.</item>
+        <item quantity="other">Это %1$s марафона.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">Достижений: %1$s, все за один день.</item>
+        <item quantity="few">Достижений: %1$s за %2$s дня.</item>
+        <item quantity="many">Достижений: %1$s за %2$s дней.</item>
+        <item quantity="other">Достижений: %1$s за %2$s дня.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s час в игре</item>
+        <item quantity="few">%1$s часа в игре</item>
+        <item quantity="many">%1$s часов в игре</item>
+        <item quantity="other">%1$s часа в игре</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s игрок</item>
+        <item quantity="few">%1$s игрока</item>
+        <item quantity="many">%1$s игроков</item>
+        <item quantity="other">%1$s игрока</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"игрок побывал
+в ваших мирах"</item>
+        <item quantity="few">"игрока побывали
+в ваших мирах"</item>
+        <item quantity="many">"игроков побывали
+в ваших мирах"</item>
+        <item quantity="other">"игрока побывали
+в ваших мирах"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">сервер</item>
+        <item quantity="few">сервера</item>
+        <item quantity="many">серверов</item>
+        <item quantity="other">сервера</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">Это %1$s день без перерыва.</item>
+        <item quantity="few">Это %1$s дня без перерыва.</item>
+        <item quantity="many">Это %1$s дней без перерыва.</item>
+        <item quantity="other">Это %1$s дня без перерыва.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s день в Minecraft</item>
+        <item quantity="few">%1$s дня в Minecraft</item>
+        <item quantity="many">%1$s дней в Minecraft</item>
+        <item quantity="other">%1$s дня в Minecraft</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">Это %1$s минута игры.</item>
+        <item quantity="few">Это %1$s минуты игры.</item>
+        <item quantity="many">Это %1$s минут игры.</item>
+        <item quantity="other">Это %1$s минуты игры.</item>
+    </plurals>
+</resources>

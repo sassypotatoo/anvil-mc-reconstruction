@@ -1,0 +1,328 @@
+.class public final Lz7/A;
+.super Le7/c;
+.source "SourceFile"
+
+# interfaces
+.implements Ly7/i;
+
+
+# instance fields
+.field public final a:Ly7/i;
+
+.field public final b:Lc7/k;
+
+.field public final c:I
+
+.field public d:Lc7/k;
+
+.field public e:Lc7/f;
+
+
+# direct methods
+.method public constructor <init>(Ly7/i;Lc7/k;)V
+    .locals 2
+
+    sget-object v0, Lz7/y;->a:Lz7/y;
+
+    sget-object v1, Lc7/l;->a:Lc7/l;
+
+    invoke-direct {p0, v0, v1}, Le7/c;-><init>(Lc7/f;Lc7/k;)V
+
+    iput-object p1, p0, Lz7/A;->a:Ly7/i;
+
+    iput-object p2, p0, Lz7/A;->b:Lc7/k;
+
+    const/4 p1, 0x0
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    new-instance v0, LA1/c;
+
+    const/16 v1, 0x14
+
+    invoke-direct {v0, v1}, LA1/c;-><init>(I)V
+
+    invoke-interface {p2, p1, v0}, Lc7/k;->fold(Ljava/lang/Object;Ll7/p;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Number;
+
+    invoke-virtual {p1}, Ljava/lang/Number;->intValue()I
+
+    move-result p1
+
+    iput p1, p0, Lz7/A;->c:I
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final b(Lc7/f;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 4
+
+    invoke-interface {p1}, Lc7/f;->getContext()Lc7/k;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lv7/B;->h(Lc7/k;)V
+
+    iget-object v1, p0, Lz7/A;->d:Lc7/k;
+
+    if-eq v1, v0, :cond_2
+
+    instance-of v2, v1, Lz7/u;
+
+    if-nez v2, :cond_1
+
+    const/4 v1, 0x0
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    new-instance v2, LP1/o0;
+
+    const/16 v3, 0x9
+
+    invoke-direct {v2, p0, v3}, LP1/o0;-><init>(Ljava/lang/Object;I)V
+
+    invoke-interface {v0, v1, v2}, Lc7/k;->fold(Ljava/lang/Object;Ll7/p;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Number;
+
+    invoke-virtual {v1}, Ljava/lang/Number;->intValue()I
+
+    move-result v1
+
+    iget v2, p0, Lz7/A;->c:I
+
+    if-ne v1, v2, :cond_0
+
+    iput-object v0, p0, Lz7/A;->d:Lc7/k;
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v1, "Flow invariant is violated:\n\t\tFlow was collected in "
+
+    invoke-direct {p2, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v1, p0, Lz7/A;->b:Lc7/k;
+
+    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ",\n\t\tbut emission happened in "
+
+    invoke-virtual {p2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v0, ".\n\t\tPlease refer to \'flow\' documentation or use \'flowOn\' instead"
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_1
+    check-cast v1, Lz7/u;
+
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    const-string v2, "\n            Flow exception transparency is violated:\n                Previous \'emit\' call has thrown exception "
+
+    invoke-direct {v0, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    iget-object v1, v1, Lz7/u;->b:Ljava/lang/Throwable;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string v1, ", but then emission attempt of value \'"
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    const-string p2, "\' has been detected.\n                Emissions from \'catch\' blocks are prohibited in order to avoid unspecified behaviour, \'Flow.catch\' operator can be used instead.\n                For a more detailed explanation, please refer to Flow documentation.\n            "
+
+    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-static {p2}, Lt7/m;->f0(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_2
+    :goto_0
+    iput-object p1, p0, Lz7/A;->e:Lc7/f;
+
+    sget-object p1, Lz7/C;->a:Lz7/B;
+
+    iget-object v0, p0, Lz7/A;->a:Ly7/i;
+
+    const-string v1, "null cannot be cast to non-null type kotlinx.coroutines.flow.FlowCollector<kotlin.Any?>"
+
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->c(Ljava/lang/Object;Ljava/lang/String;)V
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-interface {v0, p2, p0}, Ly7/i;->c(Ljava/lang/Object;Lc7/f;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    sget-object p2, Ld7/a;->a:Ld7/a;
+
+    invoke-static {p1, p2}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p2
+
+    if-nez p2, :cond_3
+
+    const/4 p2, 0x0
+
+    iput-object p2, p0, Lz7/A;->e:Lc7/f;
+
+    :cond_3
+    return-object p1
+.end method
+
+.method public final c(Ljava/lang/Object;Lc7/f;)Ljava/lang/Object;
+    .locals 1
+
+    :try_start_0
+    invoke-virtual {p0, p2, p1}, Lz7/A;->b(Lc7/f;Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    sget-object p2, Ld7/a;->a:Ld7/a;
+
+    if-ne p1, p2, :cond_0
+
+    return-object p1
+
+    :cond_0
+    sget-object p1, LX6/r;->a:LX6/r;
+
+    return-object p1
+
+    :catchall_0
+    move-exception p1
+
+    new-instance v0, Lz7/u;
+
+    invoke-interface {p2}, Lc7/f;->getContext()Lc7/k;
+
+    move-result-object p2
+
+    invoke-direct {v0, p2, p1}, Lz7/u;-><init>(Lc7/k;Ljava/lang/Throwable;)V
+
+    iput-object v0, p0, Lz7/A;->d:Lc7/k;
+
+    throw p1
+.end method
+
+.method public final getCallerFrame()Le7/d;
+    .locals 2
+
+    iget-object v0, p0, Lz7/A;->e:Lc7/f;
+
+    instance-of v1, v0, Le7/d;
+
+    if-eqz v1, :cond_0
+
+    check-cast v0, Le7/d;
+
+    return-object v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public final getContext()Lc7/k;
+    .locals 1
+
+    iget-object v0, p0, Lz7/A;->d:Lc7/k;
+
+    if-nez v0, :cond_0
+
+    sget-object v0, Lc7/l;->a:Lc7/l;
+
+    :cond_0
+    return-object v0
+.end method
+
+.method public final getStackTraceElement()Ljava/lang/StackTraceElement;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public final invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 3
+
+    invoke-static {p1}, LX6/i;->a(Ljava/lang/Object;)Ljava/lang/Throwable;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    new-instance v1, Lz7/u;
+
+    invoke-virtual {p0}, Lz7/A;->getContext()Lc7/k;
+
+    move-result-object v2
+
+    invoke-direct {v1, v2, v0}, Lz7/u;-><init>(Lc7/k;Ljava/lang/Throwable;)V
+
+    iput-object v1, p0, Lz7/A;->d:Lc7/k;
+
+    :cond_0
+    iget-object v0, p0, Lz7/A;->e:Lc7/f;
+
+    if-eqz v0, :cond_1
+
+    invoke-interface {v0, p1}, Lc7/f;->resumeWith(Ljava/lang/Object;)V
+
+    :cond_1
+    sget-object p1, Ld7/a;->a:Ld7/a;
+
+    return-object p1
+.end method

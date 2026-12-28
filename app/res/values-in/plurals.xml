@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="other">%d add-on belum terpasang. Kami coba lagi saat server dimulai berikutnya.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="other">%d cadangan</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="other">%d cadangan</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="other">%d cadangan menunggu diunggah</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="other">%s unduhan</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="other">%s hasil</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="other">%d mod di modpack ini hanya jalan di game, bukan di server, jadi dimatikan. Pemain tetap punya mod itu di game mereka. Kamu bisa menyalakannya lagi di Mods &amp; Plugin.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="other">Tampilkan %d lagi</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="other">%d terpasang</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="other">%d dalam antrean</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="other">%d aturan diubah</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="other">%d tugas</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="other">%d baris lagi</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="other">%d baris</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="other">%d baris baru</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="other">Salin %1$d file lagi?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="other">%1$d dari %2$d file</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="other">%1$d file kode (mod, plugin, atau jar) dari %3$s ditambahkan ke %2$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="other">%d teman memakai kodemu tapi belum membayar.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="other">%d teman berlangganan lagi menuju Premium seumur hidup.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="other">%d add-on punya build untuk versi baru dan akan ikut diperbarui</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="other">%1$s pemain</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="other">kematian total</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="other">kematian</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="other">jam</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="other">%1$s jam</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="other">mengalahkan pemainmu %1$s kali</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="other">Itu setara %1$s putaran lintasan lari.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="other">Itu setara %1$s maraton.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="other">%1$s pencapaian dalam %2$s hari.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="other">%1$s jam bermain</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="other">%1$s pemain</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="other">"pemain bergabung
+ke duniamu"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="other">server</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="other">Itu %1$s hari tanpa henti.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="other">%1$s hari Minecraft</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="other">Itu %1$s menit bermain.</item>
+    </plurals>
+</resources>

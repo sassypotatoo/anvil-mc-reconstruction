@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24.0dp" android:paddingEnd="24.0dp">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="20.0dp" />
+        <LinearLayout android:orientation="vertical" android:id="@id/overviewStep" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp">
+                <FrameLayout android:layout_width="44.0dp" android:layout_height="44.0dp">
+                    <View android:background="@drawable/bg_header_icon_accent_small" android:layout_width="match_parent" android:layout_height="match_parent" />
+                    <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_crown" android:importantForAccessibility="no" app:tint="?colorAccentText" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                    <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:id="@id/manageSubPlanText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/manage_sub_plan_generic" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/manageSubStatusText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/manage_sub_subtitle" />
+                </LinearLayout>
+                <ProgressBar android:id="@id/manageSubLoading" android:layout_width="20.0dp" android:layout_height="20.0dp" android:layout_marginStart="8.0dp" android:indeterminateTint="?colorSecondaryText" />
+            </LinearLayout>
+            <com.google.android.material.card.MaterialCardView android:id="@id/manageSubStayRow" android:visibility="gone" app:strokeColor="?colorHighlight" style="@style/Widget.ArmMC.ManageSubRow">
+                <LinearLayout style="@style/Widget.ArmMC.ManageSubRowContent">
+                    <FrameLayout android:background="@drawable/bg_icon_container_green_tint" android:layout_width="36.0dp" android:layout_height="36.0dp">
+                        <ImageView android:layout_gravity="center" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_gift" android:importantForAccessibility="no" app:tint="?colorHighlight" />
+                    </FrameLayout>
+                    <LinearLayout style="@style/Widget.ArmMC.ManageSubRowText">
+                        <TextView android:id="@id/manageSubStayTitle" style="@style/Widget.ArmMC.ManageSubRowTitle" />
+                        <TextView android:text="@string/manage_sub_stay_desc" style="@style/Widget.ArmMC.ManageSubRowDesc" />
+                    </LinearLayout>
+                    <ImageView style="@style/Widget.ArmMC.ManageSubRowChevron" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/manageSubResubscribeRow" android:visibility="gone" style="@style/Widget.ArmMC.ManageSubRow">
+                <LinearLayout style="@style/Widget.ArmMC.ManageSubRowContent">
+                    <FrameLayout android:background="@drawable/bg_icon_container_neutral" android:layout_width="36.0dp" android:layout_height="36.0dp">
+                        <ImageView android:layout_gravity="center" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_update" android:importantForAccessibility="no" app:tint="?colorContrast" />
+                    </FrameLayout>
+                    <LinearLayout style="@style/Widget.ArmMC.ManageSubRowText">
+                        <TextView android:text="@string/manage_sub_resubscribe" style="@style/Widget.ArmMC.ManageSubRowTitle" />
+                        <TextView android:text="@string/manage_sub_resubscribe_desc" style="@style/Widget.ArmMC.ManageSubRowDesc" />
+                    </LinearLayout>
+                    <ImageView style="@style/Widget.ArmMC.ManageSubRowChevron" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/manageSubHelpRow" style="@style/Widget.ArmMC.ManageSubRow">
+                <LinearLayout style="@style/Widget.ArmMC.ManageSubRowContent">
+                    <FrameLayout android:background="@drawable/bg_icon_container_neutral" android:layout_width="36.0dp" android:layout_height="36.0dp">
+                        <ImageView android:layout_gravity="center" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_discord" android:importantForAccessibility="no" app:tint="?colorContrast" />
+                    </FrameLayout>
+                    <LinearLayout style="@style/Widget.ArmMC.ManageSubRowText">
+                        <TextView android:text="@string/manage_sub_help" style="@style/Widget.ArmMC.ManageSubRowTitle" />
+                        <TextView android:text="@string/manage_sub_help_desc" style="@style/Widget.ArmMC.ManageSubRowDesc" />
+                    </LinearLayout>
+                    <ImageView style="@style/Widget.ArmMC.ManageSubRowChevron" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@id/manageSubCancelRow" style="@style/Widget.ArmMC.ManageSubRow">
+                <LinearLayout style="@style/Widget.ArmMC.ManageSubRowContent">
+                    <FrameLayout android:background="@drawable/bg_icon_container_neutral" android:layout_width="36.0dp" android:layout_height="36.0dp">
+                        <ImageView android:layout_gravity="center" android:layout_width="18.0dp" android:layout_height="18.0dp" android:src="@drawable/ic_close" android:importantForAccessibility="no" app:tint="?colorContrast" />
+                    </FrameLayout>
+                    <LinearLayout style="@style/Widget.ArmMC.ManageSubRowText">
+                        <TextView android:text="@string/manage_sub_cancel" style="@style/Widget.ArmMC.ManageSubRowTitle" />
+                        <TextView android:text="@string/manage_sub_cancel_desc" style="@style/Widget.ArmMC.ManageSubRowDesc" />
+                    </LinearLayout>
+                    <ImageView style="@style/Widget.ArmMC.ManageSubRowChevron" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/reasonStep" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16.0dp">
+                <FrameLayout android:layout_width="44.0dp" android:layout_height="44.0dp">
+                    <View android:background="@drawable/bg_header_icon_accent_small" android:layout_width="match_parent" android:layout_height="match_parent" />
+                    <ImageView android:layout_gravity="center" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_chat" android:importantForAccessibility="no" app:tint="?colorAccentText" />
+                </FrameLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                    <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cancel_reason_title" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/cancel_reason_subtitle" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/reasonList" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <com.google.android.material.button.MaterialButton android:id="@id/reasonContinueButton" android:layout_width="match_parent" android:layout_marginTop="12.0dp" android:text="@string/cancel_reason_continue" android:alpha="0.4" style="@style/Widget.ArmMC.Button.Primary" />
+            <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:id="@id/reasonSkipButton" android:layout_width="match_parent" android:layout_height="52.0dp" android:text="@string/cancel_reason_skip" android:textAllCaps="false" android:letterSpacing="0.0" style="@style/Widget.MaterialComponents.Button.TextButton" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/offerStep" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="?colorHighlightText" android:layout_gravity="center_horizontal" android:id="@id/offerBadge" android:background="@drawable/bg_best_pill" android:paddingTop="4.0dp" android:paddingBottom="4.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:paddingStart="12.0dp" android:paddingEnd="12.0dp" android:letterSpacing="0.08" />
+            <TextView android:textAppearance="@style/TextAppearance.ArmMC.Hero" android:textSize="26.0sp" android:gravity="center" android:id="@id/offerTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" />
+            <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:text="@string/retention_offer_subtitle" android:lineSpacingExtra="3.0dp" />
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:layout_marginBottom="20.0dp" app:cardBackgroundColor="?colorCardElevated" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorHighlight" app:strokeWidth="1.5dp">
+                <LinearLayout android:orientation="vertical" android:padding="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:baselineAligned="true">
+                        <TextView android:textSize="18.0sp" android:textColor="?colorSecondaryText" android:id="@id/offerOldPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="10.0dp" />
+                        <TextView android:textSize="32.0sp" android:textColor="?colorContrast" android:id="@id/offerNewPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/space_grotesk_bold" />
+                    </LinearLayout>
+                    <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="14.0dp" android:layout_marginBottom="16.0dp" />
+                    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="26.0dp" android:layout_height="match_parent">
+                            <ImageView android:background="@drawable/bg_paywall_step" android:padding="6.0dp" android:layout_width="26.0dp" android:layout_height="26.0dp" android:src="@drawable/ic_check" android:importantForAccessibility="no" app:tint="?colorAccentText" />
+                            <View android:background="?colorBorder" android:layout_width="2.0dp" android:layout_height="0.0dp" android:layout_marginTop="2.0dp" android:layout_marginBottom="2.0dp" android:layout_weight="1.0" />
+                        </LinearLayout>
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/offerStepToday" android:paddingTop="4.0dp" android:paddingBottom="14.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="26.0dp" android:layout_height="match_parent">
+                            <ImageView android:background="@drawable/bg_paywall_step" android:padding="6.0dp" android:layout_width="26.0dp" android:layout_height="26.0dp" android:src="@drawable/ic_local_offer" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+                            <View android:background="?colorBorder" android:layout_width="2.0dp" android:layout_height="0.0dp" android:layout_marginTop="2.0dp" android:layout_marginBottom="2.0dp" android:layout_weight="1.0" />
+                        </LinearLayout>
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/offerStepDiscount" android:paddingTop="4.0dp" android:paddingBottom="14.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="26.0dp" android:layout_height="wrap_content">
+                            <ImageView android:background="@drawable/bg_paywall_step" android:padding="6.0dp" android:layout_width="26.0dp" android:layout_height="26.0dp" android:src="@drawable/ic_clock" android:importantForAccessibility="no" app:tint="?colorSecondaryText" />
+                        </LinearLayout>
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/offerStepAfter" android:paddingTop="4.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton android:id="@id/offerAcceptButton" android:layout_width="match_parent" android:layout_marginBottom="8.0dp" style="@style/Widget.ArmMC.Button.Primary" />
+            <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="2.0dp" android:text="@string/retention_offer_cancel_anytime" />
+            <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:id="@id/offerDeclineButton" android:layout_width="match_parent" android:layout_height="52.0dp" android:text="@string/retention_offer_decline" android:textAllCaps="false" android:letterSpacing="0.0" style="@style/Widget.MaterialComponents.Button.TextButton" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/successStep" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <FrameLayout android:layout_width="96.0dp" android:layout_height="96.0dp" android:layout_marginTop="4.0dp" android:layout_marginBottom="18.0dp">
+                <View android:id="@id/successGlow" android:background="@drawable/bg_success_circle" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.18" />
+                <View android:layout_gravity="center" android:id="@id/successCircle" android:background="@drawable/bg_success_circle" android:layout_width="68.0dp" android:layout_height="68.0dp" />
+                <ImageView android:layout_gravity="center" android:id="@id/successCheck" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_check" android:importantForAccessibility="no" app:tint="?colorOnAccent" />
+            </FrameLayout>
+            <TextView android:textAppearance="@style/TextAppearance.ArmMC.Hero" android:textSize="24.0sp" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/retention_offer_success_title" />
+            <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/retention_offer_success_body" android:lineSpacingExtra="3.0dp" />
+            <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:layout_marginBottom="24.0dp" app:cardBackgroundColor="?colorCardTinted" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:padding="18.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="26.0sp" android:textColor="?colorContrast" android:id="@id/successPrice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/space_grotesk_regular" />
+                    <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/successBilled" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" />
+                    <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="?colorHighlightText" android:id="@id/successDuration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" />
+                    <View android:id="@id/successDivider" android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="14.0dp" android:layout_marginBottom="12.0dp" />
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/successStartsRow" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <ImageView android:layout_width="16.0dp" android:layout_height="16.0dp" android:src="@drawable/ic_clock" android:importantForAccessibility="no" android:layout_marginEnd="6.0dp" app:tint="?colorSecondaryText" />
+                        <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:id="@id/successStarts" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.button.MaterialButton android:id="@id/successDoneButton" android:layout_width="match_parent" android:text="@string/retention_offer_done" style="@style/Widget.ArmMC.Button.Primary" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

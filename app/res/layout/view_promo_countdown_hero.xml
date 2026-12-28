@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:id="@id/countdownLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:textAllCaps="true" android:importantForAccessibility="no" android:fontFamily="@font/space_grotesk_bold" android:letterSpacing="0.14" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:baselineAligned="false" android:importantForAccessibility="noHideDescendants">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/countdownDaysColumn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dp">
+            <TextView android:id="@id/countdownDays" style="@style/PromoCountdownDigit" />
+            <TextView android:text="@string/promo_bf_unit_days" style="@style/PromoCountdownUnit" />
+        </LinearLayout>
+        <TextView android:id="@id/countdownDaysColon" style="@style/PromoCountdownColon" />
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/countdownHoursColumn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dp">
+            <TextView android:id="@id/countdownHours" style="@style/PromoCountdownDigit" />
+            <TextView android:text="@string/promo_bf_unit_hours" style="@style/PromoCountdownUnit" />
+        </LinearLayout>
+        <TextView style="@style/PromoCountdownColon" />
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/countdownMinutesColumn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dp">
+            <TextView android:id="@id/countdownMinutes" style="@style/PromoCountdownDigit" />
+            <TextView android:text="@string/promo_bf_unit_minutes" style="@style/PromoCountdownUnit" />
+        </LinearLayout>
+        <TextView style="@style/PromoCountdownColon" />
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/countdownSecondsColumn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="48.0dp">
+            <TextView android:id="@id/countdownSeconds" style="@style/PromoCountdownDigit" />
+            <TextView android:text="@string/promo_bf_unit_seconds" style="@style/PromoCountdownUnit" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

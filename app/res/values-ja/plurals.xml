@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="other">%d 個のアドオンがまだインストールされていません。次回の起動時に再試行します。</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="other">%d 件</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="other">%d 件</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="other">%d 件のバックアップがアップロード待ち</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="other">%s ダウンロード</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="other">%s 件</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="other">このModパックの %d 個のModはゲーム内でのみ動作し、サーバーでは動かないためオフにしました。プレイヤーのゲームにはそのまま残ります。Mods &amp; プラグインで再びオンにできます。</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="other">さらに %d 件を表示</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="other">%d個インストール済み</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="other">%d個待機中</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="other">%d件のルールを変更</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="other">%d件のタスク</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="other">他 %d 行</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="other">%d 行</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="other">新着 %d 行</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="other">あと%1$d個のファイルをコピーしますか？</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="other">%1$d / %2$d ファイル</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="other">%3$sからのコードファイル%1$d個（Mod、プラグイン、jar）が%2$sに追加されました。</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="other">%d人があなたのコードを使いましたがまだ未購入です。</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="other">永久Premiumまであと%d人。</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="other">%d個のアドオンに新バージョン用ビルドがあり、一緒に更新されます</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="other">プレイヤー%1$s人</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="other">回の死亡</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="other">回の死亡</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="other">時間</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="other">%1$s時間</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="other">プレイヤーを %1$s 回倒した</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="other">陸上トラック %1$s 周分です。</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="other">フルマラソン %1$s 回分です。</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="other">%2$s日間で%1$s個の初達成。</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="other">%1$s 時間プレイ</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="other">%1$s 人</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="other">"人がワールドに
+参加しました"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="other">台</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="other">ぶっ通しで %1$s 日分です。</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="other">Minecraftの%1$s日</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="other">%1$s 分のプレイです。</item>
+    </plurals>
+</resources>

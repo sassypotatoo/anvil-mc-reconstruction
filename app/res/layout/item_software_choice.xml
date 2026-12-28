@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?selectableItemBackground" android:paddingTop="12.0dp" android:paddingBottom="12.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="12.0dp" android:paddingEnd="16.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RadioButton android:id="@id/choiceRadio" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0.0dp" android:minHeight="0.0dp" android:paddingStart="0.0dp" android:paddingEnd="0.0dp" android:layout_marginEnd="10.0dp" android:buttonTint="?colorAccent" />
+    <ImageView android:id="@id/choiceIcon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:importantForAccessibility="no" android:layout_marginEnd="12.0dp" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="3.0dp">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="?colorPrimaryText" android:ellipsize="end" android:id="@id/choiceTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="@font/space_grotesk_regular" android:layout_marginEnd="8.0dp" />
+            <TextView android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:ellipsize="end" android:id="@id/choiceTag" android:background="@drawable/bg_tag_neutral" android:paddingTop="2.0dp" android:paddingBottom="2.0dp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:fontFamily="@font/space_grotesk_regular" android:paddingStart="6.0dp" android:paddingEnd="6.0dp" />
+        </LinearLayout>
+        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/choiceDesc" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/space_grotesk_regular" />
+    </LinearLayout>
+</LinearLayout>

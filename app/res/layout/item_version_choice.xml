@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="?selectableItemBackground" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52.0dp" android:paddingStart="20.0dp" android:paddingEnd="24.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RadioButton android:id="@id/versionChoiceRadio" android:focusable="false" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0.0dp" android:minHeight="0.0dp" android:importantForAccessibility="no" android:paddingStart="0.0dp" android:paddingEnd="0.0dp" android:layout_marginEnd="12.0dp" android:buttonTint="?colorAccent" />
+    <TextView android:textSize="15.0sp" android:textColor="?colorPrimaryText" android:ellipsize="end" android:id="@id/versionChoiceText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" />
+</LinearLayout>

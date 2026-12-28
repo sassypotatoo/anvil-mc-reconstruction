@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="other">애드온 %d개가 아직 설치되지 않았어요. 다음 시작 때 다시 시도할게요.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="other">백업 %d개</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="other">백업 %d개</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="other">업로드 대기 중인 백업 %d개</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="other">다운로드 %s회</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="other">결과 %s개</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="other">이 모드팩의 모드 %d개는 서버가 아닌 게임에서만 작동해서 껐어요. 플레이어 게임에는 그대로 있어요. 모드 &amp; 플러그인에서 다시 켤 수 있어요.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="other">%d개 더 보기</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="other">%d개 설치됨</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="other">%d개 대기 중</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="other">규칙 %d개 변경됨</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="other">작업 %d개</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="other">%d줄 더 보기</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="other">%d줄</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="other">새 줄 %d개</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="other">파일 %1$d개를 더 복사할까요?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="other">파일 %1$d / %2$d개</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="other">%3$s의 코드 파일 %1$d개(모드, 플러그인, jar)가 %2$s에 추가됐어요.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="other">친구 %d명이 내 코드를 썼지만 아직 결제하지 않았어요.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="other">평생 프리미엄까지 구독한 친구 %d명 남았어요.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="other">애드온 %d개는 새 버전용 빌드가 있어서 함께 업데이트돼요</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="other">플레이어 %1$s명</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="other">번 사망</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="other">번 사망</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="other">시간</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="other">%1$s시간</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="other">플레이어를 %1$s번 쓰러뜨림</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="other">육상 트랙 %1$s바퀴예요.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="other">마라톤 %1$s번 거리예요.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="other">%2$s일 동안 %1$s개의 첫 기록.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="other">%1$s시간 플레이</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="other">플레이어 %1$s명</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="other">"명이 내 월드에
+들어왔어요"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="other">개</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="other">쉬지 않고 %1$s일입니다.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="other">Minecraft %1$s일</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="other">%1$s분 플레이입니다.</item>
+    </plurals>
+</resources>

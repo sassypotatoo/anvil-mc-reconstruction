@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="arm_mrp_addons_left_behind">
+        <item quantity="one">%d add-on nog niet geïnstalleerd. We proberen het opnieuw bij de volgende start.</item>
+        <item quantity="other">%d add-ons nog niet geïnstalleerd. We proberen het opnieuw bij de volgende start.</item>
+    </plurals>
+    <plurals name="backup_keep_option">
+        <item quantity="one">%d back-up</item>
+        <item quantity="other">%d back-ups</item>
+    </plurals>
+    <plurals name="backups_count">
+        <item quantity="one">%d back-up</item>
+        <item quantity="other">%d back-ups</item>
+    </plurals>
+    <plurals name="backups_pending_upload">
+        <item quantity="one">%d back-up wacht op upload</item>
+        <item quantity="other">%d back-ups wachten op upload</item>
+    </plurals>
+    <plurals name="browse_downloads">
+        <item quantity="one">%s download</item>
+        <item quantity="other">%s downloads</item>
+    </plurals>
+    <plurals name="browse_result_count">
+        <item quantity="one">%s resultaat</item>
+        <item quantity="other">%s resultaten</item>
+    </plurals>
+    <plurals name="client_mods_message">
+        <item quantity="one">%d mod in deze modpack werkt alleen in de game, niet op een server, dus die is uitgezet. Spelers hebben hem nog in hun game. Je kunt hem weer aanzetten in Mods &amp; Plugins.</item>
+        <item quantity="other">%d mods in deze modpack werken alleen in de game, niet op een server, dus die zijn uitgezet. Spelers hebben ze nog in hun game. Je kunt ze weer aanzetten in Mods &amp; Plugins.</item>
+    </plurals>
+    <plurals name="client_mods_show_more">
+        <item quantity="other">Nog %d tonen</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_installed">
+        <item quantity="one">%d geïnstalleerd</item>
+        <item quantity="other">%d geïnstalleerd</item>
+    </plurals>
+    <plurals name="create_server_hub_addons_queued">
+        <item quantity="one">%d in wachtrij</item>
+        <item quantity="other">%d in wachtrij</item>
+    </plurals>
+    <plurals name="create_server_hub_rules_changed">
+        <item quantity="one">%d regel gewijzigd</item>
+        <item quantity="other">%d regels gewijzigd</item>
+    </plurals>
+    <plurals name="create_server_hub_tasks">
+        <item quantity="one">%d taak</item>
+        <item quantity="other">%d taken</item>
+    </plurals>
+    <plurals name="logs_hidden_lines">
+        <item quantity="one">nog %d regel</item>
+        <item quantity="other">nog %d regels</item>
+    </plurals>
+    <plurals name="logs_match_count">
+        <item quantity="one">%d regel</item>
+        <item quantity="other">%d regels</item>
+    </plurals>
+    <plurals name="logs_new_lines">
+        <item quantity="one">%d nieuwe regel</item>
+        <item quantity="other">%d nieuwe regels</item>
+    </plurals>
+    <plurals name="phone_transfer_ask_title">
+        <item quantity="one">Nog %1$d bestand kopiëren?</item>
+        <item quantity="other">Nog %1$d bestanden kopiëren?</item>
+    </plurals>
+    <plurals name="phone_transfer_progress_files">
+        <item quantity="one">%1$d van %2$d bestand</item>
+        <item quantity="other">%1$d van %2$d bestanden</item>
+    </plurals>
+    <plurals name="phone_transfer_summary_text">
+        <item quantity="one">%1$d codebestand (mod, plugin of jar) van %3$s is toegevoegd aan %2$s.</item>
+        <item quantity="other">%1$d codebestanden (mods, plugins of jars) van %3$s zijn toegevoegd aan %2$s.</item>
+    </plurals>
+    <plurals name="referral_pending_hint">
+        <item quantity="one">%d vriend gebruikte je code maar heeft nog niet betaald.</item>
+        <item quantity="other">%d vrienden gebruikten je code maar hebben nog niet betaald.</item>
+    </plurals>
+    <plurals name="referral_progress_hint_remaining">
+        <item quantity="one">Nog %d geabonneerde vriend tot levenslang Premium.</item>
+        <item quantity="other">Nog %d geabonneerde vrienden tot levenslang Premium.</item>
+    </plurals>
+    <plurals name="server_update_addons_will_update">
+        <item quantity="one">%d add-on heeft een build voor de nieuwe versie en wordt mee geüpdatet</item>
+        <item quantity="other">%d add-ons hebben een build voor de nieuwe versie en worden mee geüpdatet</item>
+    </plurals>
+    <plurals name="world_map_players">
+        <item quantity="one">%1$s speler</item>
+        <item quantity="other">%1$s spelers</item>
+    </plurals>
+    <plurals name="wrapped_deaths_total">
+        <item quantity="one">sterfgeval in totaal</item>
+        <item quantity="other">sterfgevallen in totaal</item>
+    </plurals>
+    <plurals name="wrapped_deaths_unit">
+        <item quantity="one">keer dood</item>
+        <item quantity="other">keer dood</item>
+    </plurals>
+    <plurals name="wrapped_hours_unit">
+        <item quantity="one">uur</item>
+        <item quantity="other">uur</item>
+    </plurals>
+    <plurals name="wrapped_hours_value">
+        <item quantity="one">%1$s uur</item>
+        <item quantity="other">%1$s uur</item>
+    </plurals>
+    <plurals name="wrapped_killer_times">
+        <item quantity="one">pakte je spelers %1$s keer</item>
+        <item quantity="other">pakte je spelers %1$s keer</item>
+    </plurals>
+    <plurals name="wrapped_laps">
+        <item quantity="one">Dat is %1$s rondje atletiekbaan.</item>
+        <item quantity="other">Dat zijn %1$s rondjes atletiekbaan.</item>
+    </plurals>
+    <plurals name="wrapped_marathons">
+        <item quantity="one">Dat is %1$s marathon.</item>
+        <item quantity="other">Dat zijn %1$s marathons.</item>
+    </plurals>
+    <plurals name="wrapped_moments_span">
+        <item quantity="one">%1$s mijlpalen, allemaal op één dag.</item>
+        <item quantity="other">%1$s mijlpalen in %2$s dagen.</item>
+    </plurals>
+    <plurals name="wrapped_mvp_hours">
+        <item quantity="one">%1$s uur gespeeld</item>
+        <item quantity="other">%1$s uur gespeeld</item>
+    </plurals>
+    <plurals name="wrapped_players_short">
+        <item quantity="one">%1$s speler</item>
+        <item quantity="other">%1$s spelers</item>
+    </plurals>
+    <plurals name="wrapped_players_unit">
+        <item quantity="one">"speler kwam
+in je werelden"</item>
+        <item quantity="other">"spelers kwamen
+in je werelden"</item>
+    </plurals>
+    <plurals name="wrapped_servers_unit">
+        <item quantity="one">server</item>
+        <item quantity="other">servers</item>
+    </plurals>
+    <plurals name="wrapped_time_days">
+        <item quantity="one">Dat is %1$s dag, non-stop.</item>
+        <item quantity="other">Dat is %1$s dagen, non-stop.</item>
+    </plurals>
+    <plurals name="wrapped_time_mc_days">
+        <item quantity="one">%1$s Minecraft-dag</item>
+        <item quantity="other">%1$s Minecraft-dagen</item>
+    </plurals>
+    <plurals name="wrapped_time_minutes">
+        <item quantity="one">Dat is %1$s minuut speeltijd.</item>
+        <item quantity="other">Dat is %1$s minuten speeltijd.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,82 @@
+.class public final Lr3/M;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/google/android/gms/internal/ads/zzher;
+
+
+# instance fields
+.field public final a:Lcom/google/android/gms/internal/ads/zzhfa;
+
+.field public final b:Lcom/google/android/gms/internal/ads/zzhfa;
+
+.field public final c:Lcom/google/android/gms/internal/ads/zzhfa;
+
+.field public final d:Lcom/google/android/gms/internal/ads/zzhfa;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/gms/internal/ads/zzhfa;Lcom/google/android/gms/internal/ads/zzhfa;Lcom/google/android/gms/internal/ads/zzhfa;Lcom/google/android/gms/internal/ads/zzhfa;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lr3/M;->a:Lcom/google/android/gms/internal/ads/zzhfa;
+
+    iput-object p2, p0, Lr3/M;->b:Lcom/google/android/gms/internal/ads/zzhfa;
+
+    iput-object p3, p0, Lr3/M;->c:Lcom/google/android/gms/internal/ads/zzhfa;
+
+    iput-object p4, p0, Lr3/M;->d:Lcom/google/android/gms/internal/ads/zzhfa;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final bridge synthetic zzb()Ljava/lang/Object;
+    .locals 5
+
+    iget-object v0, p0, Lr3/M;->a:Lcom/google/android/gms/internal/ads/zzhfa;
+
+    invoke-interface {v0}, Lcom/google/android/gms/internal/ads/zzhfj;->zzb()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/google/android/gms/internal/ads/zzdrq;
+
+    iget-object v1, p0, Lr3/M;->b:Lcom/google/android/gms/internal/ads/zzhfa;
+
+    invoke-interface {v1}, Lcom/google/android/gms/internal/ads/zzhfj;->zzb()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lr3/K;
+
+    iget-object v2, p0, Lr3/M;->c:Lcom/google/android/gms/internal/ads/zzhfa;
+
+    invoke-interface {v2}, Lcom/google/android/gms/internal/ads/zzhfj;->zzb()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
+
+    iget-object v3, p0, Lr3/M;->d:Lcom/google/android/gms/internal/ads/zzhfa;
+
+    invoke-interface {v3}, Lcom/google/android/gms/internal/ads/zzhfj;->zzb()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/Integer;
+
+    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    new-instance v4, Lr3/L;
+
+    invoke-direct {v4, v0, v1, v2, v3}, Lr3/L;-><init>(Lcom/google/android/gms/internal/ads/zzdrq;Lr3/K;Ljava/lang/String;I)V
+
+    return-object v4
+.end method

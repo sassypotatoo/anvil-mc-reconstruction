@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EditText android:textSize="14.0sp" android:textColor="?colorContrast" android:textColorHint="?colorSecondaryText" android:id="@id/backupNameInput" android:background="@drawable/bg_input_field" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:maxLines="1" android:maxLength="80" android:inputType="textCapSentences" android:imeOptions="actionDone" android:fontFamily="@font/space_grotesk_regular" android:importantForAutofill="no"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

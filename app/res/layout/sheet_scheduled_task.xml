@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:focusable="true" android:focusableInTouchMode="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="32.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24.0dp" android:paddingEnd="24.0dp">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="20.0dp" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dp">
+            <FrameLayout android:layout_width="44.0dp" android:layout_height="44.0dp">
+                <View android:background="@drawable/bg_header_icon_accent_small" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <ImageView android:layout_gravity="center" android:layout_width="22.0dp" android:layout_height="22.0dp" android:src="@drawable/ic_clock" android:importantForAccessibility="no" app:tint="?colorAccentText" />
+            </FrameLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+                <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="?colorContrast" android:id="@id/sheetTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/scheduled_sheet_title_add" android:fontFamily="@font/space_grotesk_regular" />
+                <TextView android:textSize="13.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/scheduled_sheet_subtitle" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+            <LinearLayout android:orientation="vertical" android:paddingTop="14.0dp" android:paddingBottom="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/scheduled_sheet_label_action" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" android:layout_marginEnd="8.0dp" />
+                    <Spinner android:id="@id/actionSpinner" android:background="@drawable/bg_spinner_button" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="150.0dp" android:popupBackground="@drawable/bg_spinner_dropdown" android:paddingStart="12.0dp" android:paddingEnd="32.0dp" />
+                </LinearLayout>
+                <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/actionDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:lineSpacingExtra="2.0dp" />
+                <LinearLayout android:orientation="vertical" android:id="@id/textGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp">
+                    <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:id="@id/textLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="@string/scheduled_sheet_label_message" android:fontFamily="@font/space_grotesk_regular" />
+                    <EditText android:textSize="13.0sp" android:textColor="?colorContrast" android:textColorHint="?colorSecondaryText" android:id="@id/textInput" android:background="@drawable/bg_input_field" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:maxLength="200" android:inputType="text" android:imeOptions="actionDone" android:fontFamily="@font/space_grotesk_regular" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/presetGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp">
+                    <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:id="@id/presetLabel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/scheduled_sheet_label_time_preset" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" android:layout_marginEnd="8.0dp" />
+                    <Spinner android:id="@id/presetSpinner" android:background="@drawable/bg_spinner_button" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="130.0dp" android:popupBackground="@drawable/bg_spinner_dropdown" android:paddingStart="12.0dp" android:paddingEnd="32.0dp" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/warnGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginEnd="12.0dp">
+                            <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/scheduled_sheet_label_warn" android:fontFamily="@font/space_grotesk_regular" />
+                            <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/warnDesc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" />
+                        </LinearLayout>
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@id/warnSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:id="@id/warnMessageGroup" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp">
+                        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/warnMessageDesc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" />
+                        <EditText android:textSize="13.0sp" android:textColor="?colorContrast" android:textColorHint="?colorSecondaryText" android:id="@id/warnInput" android:background="@drawable/bg_input_field" android:padding="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:maxLength="200" android:inputType="textCapSentences" android:imeOptions="actionDone" android:fontFamily="@font/space_grotesk_regular" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="20.0dp" app:cardBackgroundColor="?colorCard" app:cardCornerRadius="14.0dp" app:cardElevation="0.0dp" app:strokeColor="?colorBorder" app:strokeWidth="1.0dp">
+            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="14.0dp" android:paddingBottom="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+                    <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/scheduled_sheet_label_repeat" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" android:layout_marginEnd="8.0dp" />
+                    <Spinner android:id="@id/repeatSpinner" android:background="@drawable/bg_spinner_button" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="150.0dp" android:popupBackground="@drawable/bg_spinner_dropdown" android:paddingStart="12.0dp" android:paddingEnd="32.0dp" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/dailyTimeRow" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/dailyTimeButton" android:background="?selectableItemBackground" android:paddingTop="14.0dp" android:paddingBottom="14.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+                        <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/scheduled_sheet_label_time" android:layout_weight="1.0" android:fontFamily="@font/space_grotesk_regular" android:layout_marginEnd="8.0dp" />
+                        <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:id="@id/dailyTimeText" android:background="@drawable/bg_input_field" android:paddingTop="8.0dp" android:paddingBottom="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:drawablePadding="8.0dp" android:drawableEnd="@drawable/ic_edit" android:fontFamily="@font/space_grotesk_regular" android:paddingStart="12.0dp" android:paddingEnd="12.0dp" android:drawableTint="?colorSecondaryText" />
+                    </LinearLayout>
+                </LinearLayout>
+                <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="14.0dp" android:paddingBottom="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+                    <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginEnd="12.0dp">
+                        <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/scheduled_sheet_label_only_players" android:fontFamily="@font/space_grotesk_regular" />
+                        <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/scheduled_sheet_desc_only_players" />
+                    </LinearLayout>
+                    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@id/onlyPlayersSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/enabledRow" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="14.0dp" android:paddingBottom="14.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="16.0dp">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginEnd="12.0dp">
+                            <TextView android:textSize="15.0sp" android:textColor="?colorContrast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/scheduled_sheet_label_enabled" android:fontFamily="@font/space_grotesk_regular" />
+                            <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="@string/scheduled_sheet_desc_enabled" />
+                        </LinearLayout>
+                        <com.google.android.material.switchmaterial.SwitchMaterial android:id="@id/enabledSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" app:thumbTint="@color/white" app:trackTint="@color/switch_track_tint" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton android:textSize="16.0sp" android:textStyle="bold" android:textColor="?colorOnAccent" android:id="@id/saveTaskButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:text="@string/scheduled_sheet_save" app:backgroundTint="?colorAccent" app:cornerRadius="50.0dp" />
+        <com.google.android.material.button.MaterialButton android:textSize="15.0sp" android:textColor="?colorSecondaryText" android:id="@id/cancelTaskButton" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginTop="8.0dp" android:text="@string/action_cancel" app:backgroundTint="@android:color/transparent" app:cornerRadius="50.0dp" style="@style/Widget.MaterialComponents.Button.TextButton" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

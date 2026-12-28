@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:paddingTop="16.0dp" android:paddingBottom="20.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <View android:layout_gravity="center_horizontal" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="18.0dp" />
+        <TextView android:textSize="20.0sp" android:textColor="?colorContrast" android:id="@id/waypointsTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/world_map_waypoints" android:fontFamily="@font/space_grotesk_bold" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" />
+        <TextView android:textSize="14.0sp" android:textColor="?colorSecondaryText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="10.0dp" android:text="@string/world_map_waypoints_hint" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" />
+        <LinearLayout android:orientation="vertical" android:id="@id/waypointsRows" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.google.android.material.button.MaterialButton android:id="@id/waypointsAdd" android:layout_width="match_parent" android:layout_height="52.0dp" android:layout_marginTop="20.0dp" android:text="@string/world_map_add_waypoint" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" style="@style/Widget.ArmMC.Button.Primary" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
