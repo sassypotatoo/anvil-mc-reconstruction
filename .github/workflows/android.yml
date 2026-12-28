@@ -57,6 +57,9 @@ jobs:
           "$BT_DST/aapt2" version
           "$BT_DST/apksigner" --version
 
+      - name: Normalize resource entry names (aapt2-safe)
+        run: bash tools/normalize-resources.sh
+
       - name: Prepare native libraries
         run: bash tools/prepare-build.sh
 

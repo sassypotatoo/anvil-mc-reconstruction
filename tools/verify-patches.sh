@@ -50,6 +50,11 @@ check("FirebaseAuth" not in xb_body and "LB1/p;" not in xb_body,
 check("Ljava/lang/Boolean;->TRUE" in xb_body,
       "B1/x.b(l7/l) invokes callback with TRUE")
 
+# --- aapt2-safe resource names ------------------------------------------
+res_dir = "app/res"
+bad = [os.path.join(dp, fn) for dp, _, fns in os.walk(res_dir) for fn in fns if fn.startswith("$")]
+check(not bad, "no '$'-prefixed resource files remain under app/res")
+
 # --- Native libraries must be present for packaging ----------------------
 for arch in ("arm64-v8a", "x86_64"):
     so = f"app/lib/{arch}/libpumpkin.so"
