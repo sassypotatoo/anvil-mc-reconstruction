@@ -1,100 +1,132 @@
 # Current State
 
 ## Current phase
-**Phase 1 — Build pipeline + premium entitlement unlock (in progress: first CI
-run pending).** Phase 2 (gray-out/disable of backend- and Google-auth-dependent
-UI) has not started.
+**Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
+**Phase 2 — backend/Google-auth UI gray-out: IN PROGRESS, not yet applied.**
 
 ## Branch
-`main` (all development for this project is done directly on `main` per the
-project owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy
-and the recovery-point scheme).
+`main` (development for this repo is done directly on `main` per the project
+owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
+recovery-point scheme).
 
 ## Latest commit
-`da9636e` — "Initial reconstruction: stock 2.4.2 apktool project, premium unlock
-patches, CI build pipeline, docs" (pushed to `main`).
+- `d094588a` — "Normalize $ prefixed aapt2 drawable entries to rc_ prefix;
+  wire into CI" (contains the full Phase 1 state).
+- Previous commits: `f788fe66` (CI aapt2 staging), `70d344fe` (CI SDK fix),
+  `e085974` (initial reconstruction).
+- Recovery tag: `recovery/20261229-d094588a`.
 
 ## CI status
-Run 1 (`52408136011`) failed in `Set up Android SDK tools` because `android-actions/setup-android@v3` could not install the removed `tools` package on the runner SDK. Fixed by removing that action and using the runner `sdkmanager` directly; re-running. The workflow is
-`.github/workflows/android.yml` (apktool 3.0.3 + aapt2 build, zipalign,
-apksigner sign + verify, static patch verification, APK artifact upload).
+**Green — run `52408645604` (workflow `Android Build`, push on `main`),
+conclusion `success`, 1m05s.** All steps passed: build-tools install,
+resource-name normalization, native lib expansion, static patch verification,
+apktool 3.0.3 + aapt2 build, zipalign, apksigner sign + verify, checksums,
+artifact upload.
+
+Artifact `anvil-mc-2.4.2-reconstruction-apk` (ID 18097128621, 30-day
+retention, zip 206,886,566 bytes) contains:
+- `anvil-mc-2.4.2-reconstruction.apk` — **215,123,083 bytes**, sha256
+  `967ea22b863fc12c58c370a698d5c0918b5aedc574dfbe43067194dd6353f01e`
+- `SHA256SUMS.txt`
+- `apksigner verify`: Verifies; Signer #1 DN
+  `CN=Anvil MC Reconstruction, O=Open Source Reconstruction, C=US`.
+
+Earlier failed runs (fixed): `52408136011` (setup-android action),
+`52408251114` (aapt2 not writable in SDK path), `52408405482` (aapt2
+rejected `$`-prefixed drawable entry names).
 
 ## Completed
-- Reference APK identified and verified: `anvil-mc_2.4.2.apk`,
-  `com.armmc.mobile` v2.4.2 (versionCode 142), minSdk 26 / targetSdk 36,
-  sha256 `1922152458ae3df3ee9bf32764b3bc5a79444f7f779283db805fd66e23944a3d`.
-- Fresh apktool 3.0.3 decode of stock 2.4.2 into `app/` (17,778 Smali files,
-  resources, assets, two native architectures).
-- Reverse engineered the premium entitlement system for 2.4.2:
-  - central gate `LB1/C` (`d()Z` isSupporter, `b(Ll7/l;)V` Firestore
-    callback, `a(Z)V` cache write, `c(Ls5/o;)V` auth-change refresh);
-  - all `d()` and `b()` callers enumerated;
-  - secondary manager `LB1/x` (`b`, `c`, `e`), Paywall/upsell map
-    `LX1/Z`, premium themes enum `Lu1/t`, profile theme gate
-    `ProfileFragment.w0`, claim-IP/tunnel/AI/voice/dashboard consumers;
-  - full backend endpoint inventory and `libarmor` usage (see `docs/RE/`).
-- **Patch set 1 applied** (stock snapshots in `reference/stock-2.4.2/`,
-  diffs in `docs/patches/premium-unlock.md`):
-  - `LB1/C.d()Z` → unconditional true;
+
+### Phase 1 (verified in CI)
+- Reference APK identified: `anvil-mc_2.4.2.apk`, `com.armmc.mobile`
+  v2.4.2 (versionCode 142), minSdk 26 / targetSdk 36, 215 MB, sha256
+  `1922152458ae3df3ee9bf32764b3bc5a79444f7f779283db805fd66e23944a3d`.
+- Fresh apktool 3.0.3 decode of stock 2.4.2 into `app/` (17,778 Smali
+  files, resources, assets, two native architectures).
+- Reverse engineering of the 2.4.2 premium system (see
+  `docs/RE/anvil-mc-2.4.2-reverse-engineering.md`): central entitlement gate
+  `LB1/C` (`d()Z`, `b(Ll7/l;)V`, `a(Z)V`, `c(Ls5/o;)V`), all callers,
+  secondary manager `LB1/x`, paywall map `LX1/Z`, premium themes `Lu1/t`
+  + `ProfileFragment.w0`, claim-IP/tunnel/AI/voice/dashboard consumers,
+  full backend endpoint inventory, `libarmor` usage.
+- **Patch set 1 (premium unlock)** applied, stock snapshots in
+  `reference/stock-2.4.2/`, diffs in `docs/patches/premium-unlock.md`:
+  - `LB1/C.d()Z` → unconditional `true`;
   - `LB1/C.b(Ll7/l;)V` → cache true + callback `Boolean.TRUE`, no Firestore;
   - `LB1/x.b(Ll7/l;)V` → callback `Boolean.TRUE`, no Firestore.
-- Repository scaffolding: `tools/prepare-build.sh`,
-  `tools/verify-patches.sh`, vendored `tools/apktool_3.0.3.jar` (sha256
-  `dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423`),
-  non-production signing keystore `signing/anvil-reconstruction.p12`,
-  `.github/workflows/android.yml`, `.gitignore`.
-- Native libraries `libpumpkin.so` (arm64-v8a 110,010,112 bytes; x86_64
-  63,899,976 bytes) committed as `.xz` to stay under GitHub's 100 MB file
-  limit; CI expands them before building.
-- Project documents written: `PROJECT_MASTER.md`, `CURRENT_STATE.md`,
-  `GITHUB_WORKFLOW.md`, `README.md`, `NOTICE`,
-  `docs/RE/anvil-mc-2.4.2-reverse-engineering.md`.
+- **Resource normalization** for aapt2: 61 `$`-prefixed inline drawables
+  (e.g. `$avd_hide_password__0.xml`) renamed to `rc_…` across filenames,
+  `public.xml` and 13 referencing XML files (`tools/normalize-resources.sh`,
+  idempotent; static check in `tools/verify-patches.sh`). No Smali code
+  references these resources by name.
+- Repository + CI pipeline: `tools/prepare-build.sh`,
+  `tools/verify-patches.sh`, `tools/normalize-resources.sh`, vendored
+  `tools/apktool_3.0.3.jar` (sha256 `dbf930b0…49423`), non-production
+  keystore `signing/anvil-reconstruction.p12`, `.github/workflows/android.yml`,
+  `.gitignore`; native libs committed as `.xz` (arm64-v8a 110,010,112 →
+  archive; x86_64 63,899,976 → archive) and expanded in CI.
+- Docs: `PROJECT_MASTER.md`, `CURRENT_STATE.md`, `GITHUB_WORKFLOW.md`,
+  `README.md`, `NOTICE`, `docs/RE/`, `docs/patches/`.
+- CI pipeline itself verified working end-to-end (build, align, sign,
+  verify, artifact upload).
+
+### Phase 2 (in progress)
+- Analysis started: mapped auth screens (`LoginFragment`, `SignUpFragment`,
+  `LinkAccountFragment`, onboarding page 3 in `W1/A`) and backend screens
+  (`SubscriptionFragment`, `ClaimAddressFragment`,
+  `ChangeSubdomainFragment`, tunnel/AI call sites in `Y1/*`,
+  `ServersFragment`). No Phase 2 patch has been applied yet.
 
 ## Ongoing
-- Waiting for `xz` re-compression of the two `libpumpkin.so` files (the
-  initial archives were removed accidentally by `prepare-build.sh`; the
-  script is fixed so archives are kept when the raw library already exists).
-- Initial commit + push to `main` and the first CI run/monitoring.
+- Phase 2: add `com.armmc.reconstruction.BackendGate` helper and gray-out /
+  disable patches for backend- and Google-auth-dependent UI, with static
+  verification and docs per patch.
 
 ## Remaining
-1. **Phase 2 — backend/Google-auth UI gray-out.** Keep UI and navigation,
-   disable/gray-out: sign-in/account linking, subscription & Play Billing &
-   Stripe, claim subdomain/custom IP, tunnel, AI crash analysis, dashboard,
-   voice/WebRTC, referrals, Discord, Drive backup, benchmark submit, feedback,
-   self-update, FCM. Not started; no feature may be claimed as disabled until
-   the patch is applied and statically verified.
-2. Verify the CI-built APK at runtime on an emulator/device (launch, premium
-   themes selectable, no crash) — not yet available in CI.
-3. Determine actual behaviour of `libarmor`-sealed assets
-   (`arm-mrp.jar.enc`) under the new signing certificate; document result.
-4. Confirm Google Play services / Firebase / App Check behaviour of the
-   re-signed app; document honestly.
-5. Optional CI emulator smoke test.
+1. **Phase 2 — backend/Google-auth UI gray-out** (visible but disabled):
+   - Google Sign-In / email auth screens (`LoginFragment`,
+     `SignUpFragment`, `LinkAccountFragment`, onboarding page 3 buttons);
+   - Subscription / Play Billing / Stripe (`SubscriptionFragment`, X1/X0,
+     `B5/a`);
+   - Claim subdomain / custom IP (`ClaimAddressFragment`,
+     `ChangeSubdomainFragment`, `Y1/O4`, `Y1/V4`);
+   - Tunnel (`Y1/A2`, `Y1/L6`, `R1/j`, `R1/i`);
+   - AI crash analysis (`Y1/Z4`, `Y1/m3`, `S1/c`);
+   - Web dashboard, voice chat/WebRTC, referrals, Discord, Drive backup
+     (`BackupUploadWorker`, `RestoreWorker`), benchmark submit, feedback,
+     self-update, FCM, remote dashboard socket;
+   - Show a visible "unavailable in reconstruction" indicator where feasible.
+2. Runtime verification on emulator/device (not yet available in CI): app
+   launch, premium theme selection, no crashes; optional CI emulator smoke
+   test.
+3. Verify `libarmor` unsealing of `arm-mrp.jar.enc` under the reconstruction
+   certificate; document actual result.
+4. Confirm Firebase/App Check behaviour of the re-signed app; document.
 
 ## Known problems / limitations
-- **Not yet built:** no APK has been produced by CI yet; nothing about the
-  rebuilt APK is runtime-verified.
-- **Backend/auth gray-out not implemented yet** (Phase 2). Backend- and
-  Google-auth-dependent features are currently left in their stock form
-  (their entitlement is unlocked, but they still attempt real backend calls;
-  nothing is faked). This is incomplete against the requirement and is the
-  next task.
-- **Signing certificate differs from the Play release.** Google Sign-In OAuth
-  (SHA-1 binding), Play Billing and possibly Play Integrity/App Check will
-  reject the re-signed app. Inherent to any reconstruction.
-- **`libarmor.so`** (`Armor.unsealAsset`) is package/signature-bound; the
-  encrypted `arm-mrp.jar.enc` asset may fail to unseal ("Unseal failed") with
-  the reconstruction signature. Only two call sites use it (Glide asset
-  loader and QuickSetupFragment).
-- **Runtime behaviour of the rebuilt APK is unverified** (no emulator/device
-  run yet).
-- **Direct development on `main`** is mandated by the project owner for this
-  repo; the earlier "never develop directly on main" preference is
-  superseded for this project and documented in `GITHUB_WORKFLOW.md`.
+- **Phase 2 not implemented yet**: backend/auth features are still in stock
+  form. Their entitlement gate is unlocked (patch set 1), but they still make
+  real backend/Google calls; they are not yet grayed out/disabled. This is
+  incomplete against the requirement.
+- **Runtime behaviour of the rebuilt APK is unverified** (no device/emulator
+  run; only CI build + sign/verify + static patch checks are verified).
+- **Signing certificate differs from the Play release** (by design): Google
+  Sign-In OAuth (SHA-1 binding), Play Billing and possibly Play Integrity /
+  App Check will reject the re-signed app.
+- **`libarmor.so`** is package/signature-bound; `arm-mrp.jar.enc` may fail
+  to unseal ("Unseal failed") with the reconstruction signature. Only two
+  call sites (Glide asset loader, QuickSetupFragment).
+- **Resource renames**: the 61 `$`-prefixed drawables now compile as
+  `rc_…`; public.xml IDs are unchanged and no Smali references them by name;
+  the original names cannot be reproduced through aapt2.
+- **Direct development on `main`** per project owner instruction (documented
+  exception in `GITHUB_WORKFLOW.md`).
+- Node.js 20 deprecation warning from `actions/upload-artifact@v4` in CI
+  logs (non-failing; cosmetic).
 
 ## Next task
-Commit and push the repository to
-`https://github.com/sassypotatoo/anvil-mc-reconstruction` (`main`), monitor
-the `Android Build` workflow to completion, fix any failures until green, then
-start Phase 2 (backend/auth gray-out) starting with Google Sign-In /
-subscription entry points.
+Start Phase 2: create `app/smali/com/armmc/reconstruction/BackendGate.smali`
+(gray-out helper) and patch the Google-auth entry points
+(`LoginFragment`, `SignUpFragment`, `LinkAccountFragment`, onboarding page 3
+buttons) to be visible but disabled; add static assertions, document the
+patch, push and monitor CI.
