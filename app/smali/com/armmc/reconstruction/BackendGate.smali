@@ -1,4 +1,4 @@
-class public final Lcom/armmc/reconstruction/BackendGate;
+.class public final Lcom/armmc/reconstruction/BackendGate;
 .super Ljava/lang/Object;
 .source "BackendGate.java"
 

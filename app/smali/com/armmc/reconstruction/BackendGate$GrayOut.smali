@@ -1,4 +1,4 @@
-class public final Lcom/armmc/reconstruction/BackendGate$GrayOut;
+.class public final Lcom/armmc/reconstruction/BackendGate$GrayOut;
 .super Ljava/lang/Object;
 .source "BackendGate.java"
 
