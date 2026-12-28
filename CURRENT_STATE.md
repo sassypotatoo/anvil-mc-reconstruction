@@ -15,7 +15,7 @@ and the recovery-point scheme).
 patches, CI build pipeline, docs" (pushed to `main`).
 
 ## CI status
-Pending — no workflow run exists yet. The workflow is
+Run 1 (`52408136011`) failed in `Set up Android SDK tools` because `android-actions/setup-android@v3` could not install the removed `tools` package on the runner SDK. Fixed by removing that action and using the runner `sdkmanager` directly; re-running. The workflow is
 `.github/workflows/android.yml` (apktool 3.0.3 + aapt2 build, zipalign,
 apksigner sign + verify, static patch verification, APK artifact upload).
 
