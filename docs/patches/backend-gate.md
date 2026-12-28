@@ -72,6 +72,33 @@ invoke-static {v2}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/vie
 `skipForNowText` (`0x7f0a0801`) stays enabled so the user can continue into the
 local, fully working parts of the app.
 
+## Batch 3 helpers
+- `grayOutLater0(View root)` — `grayOutLater(root, 0)`, for dialogs/sheets
+  without a keep-enabled control.
+- `gateServers(View root)` — posts `BackendGate$ServersGate`.
+- `BackendGate$ServersGate.smali` — disables the backend banners on the
+  Servers screen: `dashboardBanner` (0x7f0a01ea),
+  `tunnelDisconnectBannerButton` (0x7f0a0960),
+  `tunnelExpiredBannerButton` (0x7f0a0965), `updateBanner` (0x7f0a0996).
+- `gateQuickSetup(View root)` — posts `BackendGate$QuickSetupGate`.
+- `BackendGate$QuickSetupGate.smali` — disables the remote tunnel region
+  cards in Quick Setup: `tunnelEuropeCard` (0x7f0a0961),
+  `tunnelAmericaCard` (0x7f0a0959), `tunnelSingaporeCard` (0x7f0a097d),
+  `tunnelBrazilCard` (0x7f0a095c). `tunnelLocalCard` (0x7f0a0977) stays
+  enabled.
+
+## Batch 3 screen patches
+| Surface | File | Mechanism |
+|---|---|---|
+| Feedback bottom sheet | `X1/Q.smali` (`a(Lh/f;String;String;)V`) | after `setContentView`: `grayOutLater(root, 0x7f0a029e)` (keeps `feedbackCloseButton`) |
+| Web dashboard sheet | `X1/m1.smali` (`a(…)`) | after `setContentView`: `grayOutLater(root, 0)` |
+| Tunnel extend dialog | `com/armmc/app/MainActivity.smali` (`L()V`, layout `dialog_tunnel_extend`) | after `setContentView`: `grayOutLater(v0, 0x7f0a096f)` (keeps `tunnelExtendCancelButton`) |
+| Tunnel region dialog | `com/armmc/app/MainActivity.smali` (`M(LY1/O4;)V`, layout `dialog_tunnel_region`) | after `setContentView`: `grayOutLater0(v1)` (dialog stays cancelable) |
+| Tunnel reward dialog | `com/armmc/app/MainActivity.smali` (`Q(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V`, layout `dialog_tunnel_reward`) | after `setContentView`: `grayOutLater(v0, 0x7f0a0803)` (keeps `skipTunnelButton`) |
+| Servers screen banners | `com/armmc/app/ui/servers/ServersFragment.smali` (`R`) | `gateServers(p1)` after `.locals` |
+| Quick Setup tunnel options | `com/armmc/app/ui/servers/QuickSetupFragment.smali` (`R`) | `gateQuickSetup(p1)` after `.locals` |
+| Server card tunnel rows | `Y1/q4.smali` | `disable(view)` inserted immediately after the stock `setOnClickListener` for the 4 `ipPromoRow` (`LY1/m4;->U`) listeners, the `ipExpiryRow` (`LY1/m4;->X`, `LY1/Y3`, register `v4`) listener and the `ipIssueRow` (`LY1/m4;->Z`, `LY1/a4` index `0xa`, register `v3`) listener |
+
 ## Reproducibility / verification
 - Patcher: `tools/apply-backend-gate.py` (idempotent).
 - Stock snapshots of every touched Smali file:
@@ -81,13 +108,15 @@ local, fully working parts of the app.
   onboarding `disable` calls, the two inflate-time gate calls).
 
 ## Scope note
-Batches 1–2 cover the auth, subscription and claim-address screens, the
+Batches 1–3 cover the auth, subscription and claim-address screens, the
 onboarding sign-up / paywall entry points, Change Subdomain, the profile
-identities and the Drive Backups screen. Other backend-dependent features
-(tunnel toggle, AI crash analysis, dashboard, voice, referrals, Discord role
-sync, benchmark submission, feedback, self-update, FCM, profile menu actions
-outside the gated rows) are patched in later batches and listed in
-`CURRENT_STATE.md`.
+identities, the Drive Backups screen, the feedback and web dashboard sheets,
+the three tunnel dialogs, the Servers banners, the Quick Setup tunnel region
+cards and the server-card tunnel rows. Other backend-dependent features
+(AI crash analysis, dashboard socket, voice, referrals, Discord role sync,
+benchmark submission, self-update backend, FCM, profile menu actions outside
+the gated rows, remaining tunnel network calls) are patched in later batches
+and listed in `CURRENT_STATE.md`.
 
 ## Side change: native archives relocated
 `libpumpkin.so.xz` moved from `app/lib/<arch>/` to `native/<arch>/` and

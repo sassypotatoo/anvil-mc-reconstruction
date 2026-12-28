@@ -95,14 +95,26 @@ recovery-point scheme).
   under `reference/stock-2.4.2/`, static checks in
   `tools/verify-patches.sh` (30 PASS locally), doc
   `docs/patches/backend-gate.md`.
+- **Batch 3 (applied, CI pending)**: `BackendGate` extended with
+  `grayOutLater0`, `gateServers`, `gateQuickSetup`; new
+  `BackendGate$ServersGate.smali` and `BackendGate$QuickSetupGate.smali`.
+  Patched: feedback sheet `X1/Q` (keep close), web dashboard sheet `X1/m1`
+  (gray all), tunnel extend/region/reward dialogs in `MainActivity`
+  (`L`, `M`, `Q`; keep Cancel / dialog cancelable / keep Skip),
+  `ServersFragment.R` (banners), `QuickSetupFragment.R` (tunnel region
+  cards, local kept), server-card tunnel rows in `Y1/q4` (4 promo rows +
+  expiry row + issue row disabled). Stock snapshots added; static checks now
+  47 PASS locally (`bash tools/verify-patches.sh`).
 - Native transport archives moved to `native/<arch>/libpumpkin.so.xz`;
   `tools/prepare-build.sh` expands from there so no `.xz` can be packaged and
   local verification matches CI.
 
 ## Ongoing
-- Start Phase 2 batch 3: gate the remaining backend-dependent surfaces listed
-  below using `BackendGate` (static verification, stock snapshots and docs
-  per batch).
+- Phase 2 batch 3 committed and pushed; monitoring GitHub Actions.
+- After batch 3 is green: batch 4 remaining backend surfaces (AI crash
+  analysis, benchmark submit, feedback call sites, profile menu sheet,
+  voice/WebRTC, Discord role linking, Drive backup workers, FCM, referrals,
+  dashboard socket, remaining tunnel call sites).
 
 ## Remaining
 1. **Phase 2 — backend/Google-auth UI gray-out** (visible but disabled):
@@ -112,8 +124,9 @@ recovery-point scheme).
      upgrade/manage buttons (batch 2);
    - ~~Claim subdomain / custom IP screens~~ (batch 1–2; `ClaimAddressFragment`,
      `ChangeSubdomainFragment`; profile subdomain row batch 2);
-   - Tunnel (`Y1/A2`, `Y1/L6`, `R1/j`, `R1/i`, ServersFragment /
-     ServerData tunnel UI);
+   - ~~Servers banners, Quick Setup tunnel cards, tunnel dialogs, server-card
+    tunnel rows, feedback sheet, web dashboard sheet~~ (batch 3); remaining
+    tunnel call sites (`Y1/A2`, `Y1/L6`, `R1/j`, `R1/i`, runtime API calls);
    - AI crash analysis (`Y1/Z4`, `Y1/m3`, `S1/c`);
    - Web dashboard (`X1/h1`, `DashboardSocketService`, dashboard tile gated
      in batch 2), voice chat/WebRTC (`W1/m`, `G3/i`, `I5/a`),

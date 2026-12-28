@@ -1712,6 +1712,8 @@
     move-result-object v0
 
     invoke-virtual {v4, v0}, Lu4/d;->setContentView(Landroid/view/View;)V
+    const v2, 0x7f0a096f
+    invoke-static {v0, v2}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
 
     const v2, 0x7f0a09ec
 
@@ -2082,6 +2084,7 @@
     move-result-object v1
 
     invoke-virtual {v12, v1}, Lu4/d;->setContentView(Landroid/view/View;)V
+    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater0(Landroid/view/View;)V
 
     new-instance v2, LY1/R4;
 
@@ -3132,6 +3135,8 @@
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->c(Ljava/lang/Object;Ljava/lang/String;)V
 
     invoke-virtual {v10, v0}, Lu4/d;->setContentView(Landroid/view/View;)V
+    const v1, 0x7f0a0803
+    invoke-static {v0, v1}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
 
     const/4 v1, 0x0
 

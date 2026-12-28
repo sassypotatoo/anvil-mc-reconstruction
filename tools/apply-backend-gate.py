@@ -189,12 +189,155 @@ def patch_onboarding():
     return did
 
 
+# ---- Batch 3: backend sheets, tunnel dialogs, server banners, card tunnel rows ----
+
+AFTER_VIEW_INSERTS = [
+    # Feedback sheet: keep only the close button.
+    (
+        "app/smali/X1/Q.smali",
+        "invoke-virtual {v11, v0}, Lu4/d;->setContentView(Landroid/view/View;)V",
+        ["    const v1, 0x7f0a029e\n", "    invoke-static {v0, v1}, " + GRAY_CALL + "\n"],
+    ),
+    # Web dashboard sheet: no kept view.
+    (
+        "app/smali/X1/m1.smali",
+        "invoke-virtual {v3, v4}, Lu4/d;->setContentView(Landroid/view/View;)V",
+        ["    const/4 v5, 0x0\n", "    invoke-static {v4, v5}, " + GRAY_CALL + "\n"],
+    ),
+    # Tunnel extend dialog: keep the Cancel button.
+    (
+        "app/smali/com/armmc/app/MainActivity.smali",
+        "invoke-virtual {v4, v0}, Lu4/d;->setContentView(Landroid/view/View;)V",
+        ["    const v2, 0x7f0a096f\n", "    invoke-static {v0, v2}, " + GRAY_CALL + "\n"],
+    ),
+    # Tunnel region dialog: no kept view (dialog remains cancelable).
+    (
+        "app/smali/com/armmc/app/MainActivity.smali",
+        "invoke-virtual {v12, v1}, Lu4/d;->setContentView(Landroid/view/View;)V",
+        ["    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater0(Landroid/view/View;)V\n"],
+    ),
+    # Tunnel reward dialog: keep the Skip button.
+    (
+        "app/smali/com/armmc/app/MainActivity.smali",
+        "invoke-virtual {v10, v0}, Lu4/d;->setContentView(Landroid/view/View;)V",
+        ["    const v1, 0x7f0a0803\n", "    invoke-static {v0, v1}, " + GRAY_CALL + "\n"],
+    ),
+]
+
+HEAD_GATES = [
+    (
+        "app/smali/com/armmc/app/ui/servers/ServersFragment.smali",
+        "invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateServers(Landroid/view/View;)V",
+    ),
+    (
+        "app/smali/com/armmc/app/ui/servers/QuickSetupFragment.smali",
+        "invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V",
+    ),
+]
+
+
+def patch_after_anchor(path, anchor, new_lines):
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.readlines()
+    hits = [i for i, l in enumerate(lines) if anchor in l]
+    if len(hits) != 1:
+        raise SystemExit(f"ERROR: expected one anchor in {path}: {anchor!r}, found {len(hits)}")
+    i = hits[0]
+    if any("BackendGate;" in l for l in lines[i + 1:i + 2 + len(new_lines)]):
+        return False
+    lines[i + 1:i + 1] = new_lines
+    write_lines(path, lines)
+    return True
+
+
+def patch_head_gate(path, call_line):
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.readlines()
+    try:
+        start = next(i for i, l in enumerate(lines) if l.strip() == R_SIG)
+    except StopIteration:
+        raise SystemExit(f"ERROR: R method not found in {path}")
+    end = next(i for i in range(start, len(lines)) if lines[i].strip() == ".end method")
+    if any("BackendGate;->gate" in l for l in lines[start:end]):
+        return False
+    loc = next(i for i in range(start, end) if lines[i].strip().startswith(".locals "))
+    lines[loc + 1:loc + 1] = ["\n", "    " + call_line + "\n"]
+    write_lines(path, lines)
+    return True
+
+
+def patch_q4_tunnel_rows():
+    path = "app/smali/Y1/q4.smali"
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.readlines()
+    sites = []
+
+    # Four promo-row (LY1/m4;->U) click listeners, resolved by register tracking.
+    for i, line in enumerate(lines):
+        m = re.search(r"invoke-virtual \{(v\d+), v\d+\}, Landroid/view/View;->setOnClickListener", line)
+        if not m:
+            continue
+        vr = m.group(1)
+        for j in range(i - 1, max(-1, i - 30), -1):
+            t = lines[j]
+            fm = re.search(r"iget-object %s, v\d+, LY1/m4;->([A-Za-z0-9_]+):" % vr, t)
+            if fm:
+                if fm.group(1) == "U":
+                    sites.append((i, vr))
+                break
+            if re.search(r"(iget-object|move-result-object|const[^\s]*|new-instance) %s[, ]" % vr, t):
+                break
+    if len(sites) != 4:
+        raise SystemExit(f"ERROR: expected 4 U-row listeners in q4, found {len(sites)}")
+
+    # X = ipExpiryRow: listener built by LY1/Y3 with LY1/m4;->X register v4.
+    a = [i for i, l in enumerate(lines) if "invoke-direct {v1, v0, v14}, LY1/Y3;-><init>(LY1/q4;I)V" in l]
+    if len(a) != 1:
+        raise SystemExit(f"ERROR: expected one X-row listener chain, found {len(a)}")
+    xi = None
+    for j in range(a[0], min(a[0] + 8, len(lines))):
+        if "invoke-virtual {v4, v1}, Landroid/view/View;->setOnClickListener" in lines[j]:
+            xi = j
+            break
+    if xi is None:
+        raise SystemExit("ERROR: X-row setOnClickListener not found")
+    sites.append((xi, "v4"))
+
+    # Z = ipIssueRow: listener built by LY1/a4 index 0xa on register v3 (method o).
+    b = [i for i, l in enumerate(lines) if l.strip() == "const/16 p3, 0xa"]
+    if len(b) != 1:
+        raise SystemExit(f"ERROR: expected one Z-row listener chain, found {len(b)}")
+    zi = None
+    for j in range(b[0], min(b[0] + 16, len(lines))):
+        if "invoke-virtual {v3, p1}, Landroid/view/View;->setOnClickListener" in lines[j]:
+            zi = j
+            break
+    if zi is None:
+        raise SystemExit("ERROR: Z-row setOnClickListener not found")
+    sites.append((zi, "v3"))
+
+    if any("BackendGate;->disable" in "".join(lines[i + 1:i + 3]) for i, _ in sites):
+        return False
+    for i, vr in sorted(sites, reverse=True):
+        lines[i + 1:i + 1] = ["\n", f"    invoke-static {{{vr}}}, {DISABLE_CALL}\n"]
+    write_lines(path, lines)
+    return True
+
+
 for path, keep_id in R_TARGETS:
     if patch_r(path, keep_id):
         changed.append(path)
 for path, sig, root_reg, call, anchor in G_TARGETS:
     if patch_gate_return(path, sig, root_reg, call, anchor):
         changed.append(path)
+for path, anchor, ins in AFTER_VIEW_INSERTS:
+    if patch_after_anchor(path, anchor, ins):
+        changed.append(path)
+for path, call in HEAD_GATES:
+    if patch_head_gate(path, call):
+        changed.append(path)
+if patch_q4_tunnel_rows():
+    changed.append("app/smali/Y1/q4.smali")
 if patch_onboarding():
     changed.append("app/smali/W1/A.smali")
 

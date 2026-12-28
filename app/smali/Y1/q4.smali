@@ -6328,6 +6328,8 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+
     :cond_48
     const/4 v0, 0x0
 
@@ -6596,6 +6598,8 @@
     invoke-direct {v1, v14, v11}, LY1/Y3;-><init>(LY1/q4;I)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     :cond_50
     const/4 v0, 0x0
@@ -6882,6 +6886,8 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+
     :cond_5b
     move-object v2, v0
 
@@ -6994,6 +7000,8 @@
     invoke-direct {v2, v14, v3}, LY1/Y3;-><init>(LY1/q4;I)V
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     :goto_4b
     move-object v2, v0
@@ -7234,6 +7242,8 @@
     invoke-direct {v1, v0, v14}, LY1/Y3;-><init>(LY1/q4;I)V
 
     invoke-virtual {v4, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {v4}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     goto :goto_55
 
@@ -8670,6 +8680,8 @@
 
     :goto_2
     invoke-virtual {v3, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {v3}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     return-void
 .end method

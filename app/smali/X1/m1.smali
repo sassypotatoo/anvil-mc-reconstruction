@@ -104,6 +104,8 @@
     move-result-object v4
 
     invoke-virtual {v3, v4}, Lu4/d;->setContentView(Landroid/view/View;)V
+    const/4 v5, 0x0
+    invoke-static {v4, v5}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
 
     invoke-virtual {v3}, Lu4/d;->g()Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 

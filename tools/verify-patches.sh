@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 python3 - <<'PY'
-import sys, os
+import sys, os, re
 
 def read(path):
     with open(path, encoding="utf-8") as fh:
@@ -117,6 +117,67 @@ check(rid is None, "ProfileGate leaves local rows (theme, language, help, about,
 onb = read("app/smali/W1/A.smali")
 check(onb.count("Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 4,
       "onboarding W1/A disables sign-up-email, continue-Google, log-in link and purchase button")
+
+# --- Phase 2 batch 3: sheets, tunnel dialogs, banners, card rows --------
+check(".method public static grayOutLater0(Landroid/view/View;)V" in bg_src and
+      ".method public static gateServers(Landroid/view/View;)V" in bg_src and
+      ".method public static gateQuickSetup(Landroid/view/View;)V" in bg_src,
+      "BackendGate exposes grayOutLater0, gateServers and gateQuickSetup")
+
+for cls, ids in (
+    ("ServersGate", ("0x7f0a01ea", "0x7f0a0960", "0x7f0a0965", "0x7f0a0996")),
+    ("QuickSetupGate", ("0x7f0a0961", "0x7f0a0959", "0x7f0a097d", "0x7f0a095c")),
+):
+    p = "app/smali/com/armmc/reconstruction/BackendGate$" + cls + ".smali"
+    ok = os.path.exists(p)
+    if ok:
+        src = read(p)
+        body = method_body(src, ".method public final run()V")
+        ok = "Ljava/lang/Runnable;" in src and "disableById" in body and all(r in body for r in ids)
+        if cls == "QuickSetupGate":
+            ok = ok and "0x7f0a0977" not in body
+    check(ok, "BackendGate$" + cls + " runnable disables the expected backend views")
+
+ma = read("app/smali/com/armmc/app/MainActivity.smali")
+l_body = method_body(ma, ".method public final L()V")
+check("const v2, 0x7f0a096f" in l_body and GRAY_CALL in l_body,
+      "MainActivity L() (tunnel extend) grays out dialog, keeps Cancel")
+m_body = method_body(ma, ".method public final M(LY1/O4;)V")
+check("Lcom/armmc/reconstruction/BackendGate;->grayOutLater0(Landroid/view/View;)V" in m_body,
+      "MainActivity M() (tunnel region) grays out dialog")
+q_body = method_body(ma, ".method public final Q(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V")
+check("const v1, 0x7f0a0803" in q_body and GRAY_CALL in q_body,
+      "MainActivity Q() (tunnel reward) grays out dialog, keeps Skip")
+
+q_sheet = method_body(read("app/smali/X1/Q.smali"), ".method public static a(Lh/f;Ljava/lang/String;Ljava/lang/String;)V")
+check("const v1, 0x7f0a029e" in q_sheet and GRAY_CALL in q_sheet,
+      "X1/Q feedback sheet grays out backend UI, keeps close")
+m1_sheet = method_body(read("app/smali/X1/m1.smali"), ".method public static a(")
+check("const/4 v5, 0x0" in m1_sheet and GRAY_CALL in m1_sheet,
+      "X1/m1 web dashboard sheet grays out backend UI")
+
+sf = read("app/smali/com/armmc/app/ui/servers/ServersFragment.smali")
+check("invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateServers(Landroid/view/View;)V"
+      in method_body(sf, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V"),
+      "ServersFragment R() gates backend banners")
+qs = read("app/smali/com/armmc/app/ui/servers/QuickSetupFragment.smali")
+check("invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V"
+      in method_body(qs, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V"),
+      "QuickSetupFragment R() gates tunnel region options")
+
+q4 = read("app/smali/Y1/q4.smali")
+check(q4.count("Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 6,
+      "Y1/q4 disables exactly the 6 server-card tunnel rows")
+for reg, listener in (
+    ("v0", "invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"),
+    ("v1", "invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"),
+    ("v4", "invoke-virtual {v4, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"),
+    ("v3", "invoke-virtual {v3, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"),
+):
+    pat = re.escape(listener) + r"\s*(?:\.line \d+\s*)?invoke-static \{" + reg + r"\}, Lcom/armmc/reconstruction/BackendGate;->disable\(Landroid/view/View;\)V"
+    expected = 2 if reg in ("v0", "v1") else 1
+    n = len(re.findall(pat, q4))
+    check(n == expected, "Y1/q4 " + reg + " tunnel-row listener is followed by disable (" + str(n) + "/" + str(expected) + ")")
 
 # --- aapt2-safe resource names ------------------------------------------
 res_dir = "app/res"

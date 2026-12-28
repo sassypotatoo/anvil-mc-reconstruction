@@ -137,6 +137,53 @@
     return-void
 .end method
 
+# Gray out every clickable view in root (no kept view) after layout.
+.method public static grayOutLater0(Landroid/view/View;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-static {p0, v0}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
+
+    return-void
+.end method
+
+# Gray out the backend banners on the Servers screen after layout.
+.method public static gateServers(Landroid/view/View;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v0, Lcom/armmc/reconstruction/BackendGate$ServersGate;
+
+    invoke-direct {v0, p0}, Lcom/armmc/reconstruction/BackendGate$ServersGate;-><init>(Landroid/view/View;)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+# Gray out the tunnel region cards in quick setup after layout, keeping local.
+.method public static gateQuickSetup(Landroid/view/View;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v0, Lcom/armmc/reconstruction/BackendGate$QuickSetupGate;
+
+    invoke-direct {v0, p0}, Lcom/armmc/reconstruction/BackendGate$QuickSetupGate;-><init>(Landroid/view/View;)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
 # Gray out the ChangeSubdomain screen after layout, keeping its Cancel button.
 .method public static gateChangeSubdomain(Landroid/view/View;)V
     .locals 1
