@@ -541,6 +541,8 @@
 
     invoke-virtual {v1, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+
     iget-object v1, v2, LD1/p;->c:Ljava/lang/Object;
 
     check-cast v1, LD1/h;
@@ -1193,6 +1195,8 @@
     invoke-direct {v1, v0, v11}, LW1/v;-><init>(LW1/B;I)V
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {v2}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     :goto_9
     invoke-virtual {v3}, LW1/A;->q()V

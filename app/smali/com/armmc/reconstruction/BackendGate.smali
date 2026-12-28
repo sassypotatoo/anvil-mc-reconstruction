@@ -38,6 +38,29 @@
     return-void
 .end method
 
+# Disable the view with the given resource id inside root, if present.
+.method public static disableById(Landroid/view/View;I)V
+    .locals 1
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-virtual {p0, p1}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+
+    return-void
+.end method
+
 # Post a traversal so it runs after the screen's own view setup finishes.
 # p1 is the resource id of a view to keep enabled (0 keeps the stock state).
 .method public static grayOutLater(Landroid/view/View;I)V
@@ -111,5 +134,34 @@
     goto :goto_0
 
     :cond_4
+    return-void
+.end method
+
+# Gray out the ChangeSubdomain screen after layout, keeping its Cancel button.
+.method public static gateChangeSubdomain(Landroid/view/View;)V
+    .locals 1
+
+    const v0, 0x7f0a0144
+
+    invoke-static {p0, v0}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
+
+    return-void
+.end method
+
+# Gray out the backend-dependent rows of the Profile screen after layout.
+.method public static gateProfile(Landroid/view/View;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v0, Lcom/armmc/reconstruction/BackendGate$ProfileGate;
+
+    invoke-direct {v0, p0}, Lcom/armmc/reconstruction/BackendGate$ProfileGate;-><init>(Landroid/view/View;)V
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
+
     return-void
 .end method

@@ -62,6 +62,12 @@ check("Landroid/view/View;->setEnabled(Z)V" in bg_src and "Landroid/view/View;->
       "BackendGate.disable disables and dims views")
 check("Landroid/view/View;->post(Ljava/lang/Runnable;)Z" in bg_src,
       "BackendGate.grayOutLater posts after view setup")
+check(os.path.exists("app/smali/com/armmc/reconstruction/BackendGate$ProfileGate.smali"),
+      "BackendGate$ProfileGate runnable exists")
+check(".method public static gateProfile(Landroid/view/View;)V" in bg_src and
+      ".method public static gateChangeSubdomain(Landroid/view/View;)V" in bg_src and
+      ".method public static disableById(Landroid/view/View;I)V" in bg_src,
+      "BackendGate exposes profile, subdomain and row helpers")
 
 # --- Backend/auth screen gray-out (phase 2) ------------------------------
 GRAY_CALL = "Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V"
@@ -71,6 +77,7 @@ r_targets = [
     ("app/smali/com/armmc/app/ui/onboarding/LinkAccountFragment.smali", "0x7f0a0802"),
     ("app/smali/com/armmc/app/ui/profile/SubscriptionFragment.smali", "0x7f0a0175"),
     ("app/smali/com/armmc/app/ui/profile/ClaimAddressFragment.smali", "0x7f0a07ff"),
+    ("app/smali/com/armmc/app/ui/backups/BackupsFragment.smali", "0x00000000"),
 ]
 for path, keep_id in r_targets:
     src = read(path)
@@ -78,9 +85,38 @@ for path, keep_id in r_targets:
     check(GRAY_CALL in body and f"const v0, {keep_id}" in body,
           f"{os.path.basename(path)} R() grays out backend UI, keeps {keep_id}")
 
+G_SIG = ".method public final G(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;"
+g_targets = [
+    ("app/smali/com/armmc/app/ui/profile/ProfileFragment.smali", "v0",
+     "Lcom/armmc/reconstruction/BackendGate;->gateProfile(Landroid/view/View;)V"),
+    ("app/smali/com/armmc/app/ui/profile/ChangeSubdomainFragment.smali", "v1",
+     "Lcom/armmc/reconstruction/BackendGate;->gateChangeSubdomain(Landroid/view/View;)V"),
+]
+for path, reg, call in g_targets:
+    body = method_body(read(path), G_SIG)
+    check(f"invoke-static {{{reg}}}, {call}" in body,
+          f"{os.path.basename(path)} inflate() applies backend gate")
+
+pg_src = read("app/smali/com/armmc/reconstruction/BackendGate$ProfileGate.smali")
+pg_body = method_body(pg_src, ".method public final run()V")
+for rid in ("0x7f0a0107", "0x7f0a01ee", "0x7f0a0232", "0x7f0a08cd", "0x7f0a0466",
+            "0x7f0a06c8", "0x7f0a06ec", "0x7f0a07eb", "0x7f0a07ed", "0x7f0a088f",
+            "0x7f0a01ba", "0x7f0a09ab", "0x7f0a09ac"):
+    if rid not in pg_body:
+        break
+else:
+    rid = None
+check(rid is None, "ProfileGate disables backend-dependent profile rows")
+for rid in ("0x7f0a0912", "0x7f0a0422", "0x7f0a032e", "0x7f0a000e", "0x7f0a0886"):
+    if rid in pg_body:
+        break
+else:
+    rid = None
+check(rid is None, "ProfileGate leaves local rows (theme, language, help, about, storage) enabled")
+
 onb = read("app/smali/W1/A.smali")
-check(onb.count("Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 2,
-      "onboarding W1/A disables sign-up-email and continue-Google buttons")
+check(onb.count("Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 4,
+      "onboarding W1/A disables sign-up-email, continue-Google, log-in link and purchase button")
 
 # --- aapt2-safe resource names ------------------------------------------
 res_dir = "app/res"

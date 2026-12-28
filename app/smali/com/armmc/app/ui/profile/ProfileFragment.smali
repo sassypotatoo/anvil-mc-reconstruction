@@ -2106,6 +2106,8 @@
 
     invoke-static {v0, v2}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
+    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->gateProfile(Landroid/view/View;)V
+
     return-object v0
 
     :cond_1e

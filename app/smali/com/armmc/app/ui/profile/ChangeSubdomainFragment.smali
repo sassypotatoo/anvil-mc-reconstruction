@@ -1001,6 +1001,8 @@
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
+    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->gateChangeSubdomain(Landroid/view/View;)V
+
     return-object v1
 
     :cond_c

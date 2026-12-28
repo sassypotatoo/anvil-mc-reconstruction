@@ -2,7 +2,7 @@
 
 ## Current phase
 **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
-**Phase 2 — backend/Google-auth UI gray-out: IN PROGRESS, not yet applied.**
+**Phase 2 — backend/Google-auth UI gray-out: IN PROGRESS (batch 1 green, batch 2 applied and pushed, awaiting CI).**
 
 ## Branch
 `main` (development for this repo is done directly on `main` per the project
@@ -10,30 +10,27 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
-- `d094588a` — "Normalize $ prefixed aapt2 drawable entries to rc_ prefix;
-  wire into CI" (contains the full Phase 1 state).
-- Previous commits: `f788fe66` (CI aapt2 staging), `70d344fe` (CI SDK fix),
+- Phase 2 batch 1: `5ebf7c44` then `238b6545` ("Fix smali .class directive
+  in BackendGate helpers") — CI green.
+- Phase 1 final: `098860db` (docs) / `d094588a` (resource normalization).
+- Earlier: `f788fe66` (CI aapt2 staging), `70d344fe` (CI SDK fix),
   `e085974` (initial reconstruction).
-- Recovery tag: `recovery/20261229-d094588a`.
+- Recovery tags: `recovery/20261229-238b6545`,
+  `recovery/20261229-098860db`, `recovery/20261229-d094588a`.
+- Phase 2 batch 2 is committed and pushed on top of this (see CI status).
 
 ## CI status
-**Green — run `52408645604` (workflow `Android Build`, push on `main`),
-conclusion `success`, 1m05s.** All steps passed: build-tools install,
-resource-name normalization, native lib expansion, static patch verification,
-apktool 3.0.3 + aapt2 build, zipalign, apksigner sign + verify, checksums,
-artifact upload.
-
-Artifact `anvil-mc-2.4.2-reconstruction-apk` (ID 18097128621, 30-day
-retention, zip 206,886,566 bytes) contains:
-- `anvil-mc-2.4.2-reconstruction.apk` — **215,123,083 bytes**, sha256
-  `967ea22b863fc12c58c370a698d5c0918b5aedc574dfbe43067194dd6353f01e`
-- `SHA256SUMS.txt`
-- `apksigner verify`: Verifies; Signer #1 DN
-  `CN=Anvil MC Reconstruction, O=Open Source Reconstruction, C=US`.
-
-Earlier failed runs (fixed): `52408136011` (setup-android action),
-`52408251114` (aapt2 not writable in SDK path), `52408405482` (aapt2
-rejected `$`-prefixed drawable entry names).
+- **Batch 1 green — run `52409754020` (commit `238b6545`), conclusion
+  `success`, ~45s.**
+- **Phase 1 green — run `52408945552` (commit `098860db`), conclusion
+  `success`; artifact verified (APK 215,123,083 bytes, sha256
+  `967ea22b863fc12c58c370a698d5c0918b5aedc574dfbe43067194dd6353f01e`).**
+- Earlier failed runs (fixed): `52408136011` (setup-android action),
+  `52408251114` (aapt2 not writable in SDK path), `52408405482` (aapt2
+  rejected `$`-prefixed drawable entry names), `52409754020` predecessor
+  (smali `.class` directive typo, fixed in `238b6545`).
+- **Batch 2 committed/pushed; CI result recorded when the run completes
+  (see Latest CI result below once updated).**
 
 ## Completed
 
@@ -76,39 +73,55 @@ rejected `$`-prefixed drawable entry names).
   (`SubscriptionFragment`, `ClaimAddressFragment`,
   `ChangeSubdomainFragment`, tunnel/AI call sites in `Y1/*`,
   `ServersFragment`, profile menu `X1/d0`).
-- **Batch 1 applied (pending CI verification)**: new helper
+- **Batch 1 (CI green, run `52409754020`)**: new helper
   `app/smali/com/armmc/reconstruction/BackendGate.smali` +
   `BackendGate$GrayOut.smali` and calls inserted into `R()` of
   `LoginFragment`, `SignUpFragment`, `LinkAccountFragment`,
   `SubscriptionFragment`, `ClaimAddressFragment` (post-layout traversal that
   disables + dims every clickable view except back/skip/close), and the
   onboarding welcome page (`W1/A`) sign-up-email / continue-Google buttons
-  disabled while "skip for now" stays active. Patcher
-  `tools/apply-backend-gate.py`, stock snapshots under
-  `reference/stock-2.4.2/`, static checks in `tools/verify-patches.sh`, doc
+  disabled while "skip for now" stays active.
+- **Batch 2 (applied, committed, pushed; CI pending)**: `BackendGate` extended
+  with `disableById`, `gateChangeSubdomain`, `gateProfile`, new
+  `BackendGate$ProfileGate.smali`; applied to `ChangeSubdomainFragment.G`
+  (gray out, keep Cancel), `ProfileFragment.G` (backend/auth rows disabled,
+  local theme/language/help/about/storage kept), `BackupsFragment.R` (whole
+  Drive screen grayed out), and `W1/A` onboarding paywall (log-in link and
+  Play Billing purchase button disabled). Patcher
+  `tools/apply-backend-gate.py` (idempotent, batch 1 + 2), stock snapshots
+  under `reference/stock-2.4.2/`, static checks in
+  `tools/verify-patches.sh` (30 PASS locally), doc
   `docs/patches/backend-gate.md`.
 - Native transport archives moved to `native/<arch>/libpumpkin.so.xz`;
   `tools/prepare-build.sh` expands from there so no `.xz` can be packaged and
   local verification matches CI.
 
 ## Ongoing
-- Phase 2 batch 1 waiting for CI verification; continue with the remaining
+- Phase 2 batch 2 pushed; CI result pending. Continue with the remaining
   backend-dependent screens listed below using `BackendGate` (static
   verification and docs per batch).
 
 ## Remaining
 1. **Phase 2 — backend/Google-auth UI gray-out** (visible but disabled):
-   - Google Sign-In / email auth screens (`LoginFragment`,
-     `SignUpFragment`, `LinkAccountFragment`, onboarding page 3 buttons);
-   - Subscription / Play Billing / Stripe (`SubscriptionFragment`, X1/X0,
-     `B5/a`);
-   - Claim subdomain / custom IP (`ClaimAddressFragment`,
-     `ChangeSubdomainFragment`, `Y1/O4`, `Y1/V4`);
-   - Tunnel (`Y1/A2`, `Y1/L6`, `R1/j`, `R1/i`);
+   - ~~Google Sign-In / email auth screens~~ (batch 1), ~~onboarding sign-up
+     and paywall buttons~~ (batches 1–2);
+   - ~~Subscription / Play Billing / Stripe screen~~ (batch 1), profile
+     upgrade/manage buttons (batch 2);
+   - ~~Claim subdomain / custom IP screens~~ (batch 1–2; `ClaimAddressFragment`,
+     `ChangeSubdomainFragment`; profile subdomain row batch 2);
+   - Tunnel (`Y1/A2`, `Y1/L6`, `R1/j`, `R1/i`, ServersFragment /
+     ServerData tunnel UI);
    - AI crash analysis (`Y1/Z4`, `Y1/m3`, `S1/c`);
-   - Web dashboard, voice chat/WebRTC, referrals, Discord, Drive backup
-     (`BackupUploadWorker`, `RestoreWorker`), benchmark submit, feedback,
-     self-update, FCM, remote dashboard socket;
+   - Web dashboard (`X1/h1`, `DashboardSocketService`, dashboard tile gated
+     in batch 2), voice chat/WebRTC (`W1/m`, `G3/i`, `I5/a`),
+     referrals (rows gated in batch 2; check profile menu sheet actions),
+     Discord role sync (`/api/discord/*`; row gated in batch 2),
+     Drive backup workers (`BackupUploadWorker`, `RestoreWorker`),
+     benchmark submit (`BenchmarkService` `/api/benchmarks/submit`,
+     `BenchmarkResultFragment` — keep local benchmark runnable),
+     feedback (`/api/feedback` call sites), self-update
+     (`download.anvil-mc.com`), FCM (`ArmMCMessagingService`), profile menu
+     sheet actions (`X1/d0`, `X1/e0`, `U1/A0`);
    - Show a visible "unavailable in reconstruction" indicator where feasible.
 2. Runtime verification on emulator/device (not yet available in CI): app
    launch, premium theme selection, no crashes; optional CI emulator smoke
@@ -118,12 +131,14 @@ rejected `$`-prefixed drawable entry names).
 4. Confirm Firebase/App Check behaviour of the re-signed app; document.
 
 ## Known problems / limitations
-- **Phase 2 partially implemented**: batch 1 grays out the auth, subscription,
-  claim-address and onboarding sign-up screens. Tunnel toggle, AI crash
-  analysis, web dashboard, voice chat, referrals, Discord, Drive backup,
-  benchmark submit, feedback, self-update, FCM and profile backend rows are
-  still in stock form (entitlement unlocked, but real calls still possible).
-  This is incomplete against the requirement.
+- **Phase 2 partially implemented**: batches 1–2 gray out the auth,
+  subscription, claim-address, change-subdomain, onboarding sign-up/paywall
+  entry points, the profile auth/backend rows and the Drive Backups screen.
+  Tunnel toggle, AI crash analysis, web dashboard actions, voice chat,
+  referrals, Discord role linking, benchmark submit, feedback, self-update,
+  FCM and the profile menu sheet remain in stock form (entitlement unlocked
+  so real backend calls can still be attempted). This is incomplete against
+  the requirement.
 - **Runtime behaviour of the rebuilt APK is unverified** (no device/emulator
   run; only CI build + sign/verify + static patch checks are verified).
 - **Signing certificate differs from the Play release** (by design): Google
@@ -135,18 +150,20 @@ rejected `$`-prefixed drawable entry names).
 - **Resource renames**: the 61 `$`-prefixed drawables now compile as
   `rc_…`; public.xml IDs are unchanged and no Smali references them by name;
   the original names cannot be reproduced through aapt2.
-- **Phase 2 batch 1 runtime is unverified** (static checks only; no emulator
-  in CI yet). The GrayOut traversal disables clickable views only; any
-  non-clickable view with a touch listener would not be affected until
-  runtime testing confirms.
+- **Phase 2 batches 1–2 runtime are unverified** (static checks only; no
+  emulator in CI yet). The GrayOut traversal disables clickable views only;
+  any non-clickable view with a touch listener would not be affected until
+  runtime testing confirms. `grayOutLater` posts before the view is attached;
+  confirm the posted runnable really runs after the fragment's own setup on a
+  device.
 - **Direct development on `main`** per project owner instruction (documented
   exception in `GITHUB_WORKFLOW.md`).
 - Node.js 20 deprecation warning from `actions/upload-artifact@v4` in CI
   logs (non-failing; cosmetic).
 
 ## Next task
-Start Phase 2: create `app/smali/com/armmc/reconstruction/BackendGate.smali`
-(gray-out helper) and patch the Google-auth entry points
-(`LoginFragment`, `SignUpFragment`, `LinkAccountFragment`, onboarding page 3
-buttons) to be visible but disabled; add static assertions, document the
-patch, push and monitor CI.
+Verify batch 2 CI green, tag `recovery/20261229-<sha>`, then continue Phase 2
+batch 3: gate the remaining backend-dependent surfaces (tunnel toggle, AI
+crash analysis, dashboard actions, voice chat, benchmark submit, feedback,
+self-update, profile menu sheet actions) with `BackendGate`, adding static
+assertions, stock snapshots, docs, commit + push + CI monitoring per batch.
