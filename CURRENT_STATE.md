@@ -71,16 +71,30 @@ rejected `$`-prefixed drawable entry names).
   verify, artifact upload).
 
 ### Phase 2 (in progress)
-- Analysis started: mapped auth screens (`LoginFragment`, `SignUpFragment`,
+- Analyzed auth screens (`LoginFragment`, `SignUpFragment`,
   `LinkAccountFragment`, onboarding page 3 in `W1/A`) and backend screens
   (`SubscriptionFragment`, `ClaimAddressFragment`,
   `ChangeSubdomainFragment`, tunnel/AI call sites in `Y1/*`,
-  `ServersFragment`). No Phase 2 patch has been applied yet.
+  `ServersFragment`, profile menu `X1/d0`).
+- **Batch 1 applied (pending CI verification)**: new helper
+  `app/smali/com/armmc/reconstruction/BackendGate.smali` +
+  `BackendGate$GrayOut.smali` and calls inserted into `R()` of
+  `LoginFragment`, `SignUpFragment`, `LinkAccountFragment`,
+  `SubscriptionFragment`, `ClaimAddressFragment` (post-layout traversal that
+  disables + dims every clickable view except back/skip/close), and the
+  onboarding welcome page (`W1/A`) sign-up-email / continue-Google buttons
+  disabled while "skip for now" stays active. Patcher
+  `tools/apply-backend-gate.py`, stock snapshots under
+  `reference/stock-2.4.2/`, static checks in `tools/verify-patches.sh`, doc
+  `docs/patches/backend-gate.md`.
+- Native transport archives moved to `native/<arch>/libpumpkin.so.xz`;
+  `tools/prepare-build.sh` expands from there so no `.xz` can be packaged and
+  local verification matches CI.
 
 ## Ongoing
-- Phase 2: add `com.armmc.reconstruction.BackendGate` helper and gray-out /
-  disable patches for backend- and Google-auth-dependent UI, with static
-  verification and docs per patch.
+- Phase 2 batch 1 waiting for CI verification; continue with the remaining
+  backend-dependent screens listed below using `BackendGate` (static
+  verification and docs per batch).
 
 ## Remaining
 1. **Phase 2 — backend/Google-auth UI gray-out** (visible but disabled):
@@ -104,10 +118,12 @@ rejected `$`-prefixed drawable entry names).
 4. Confirm Firebase/App Check behaviour of the re-signed app; document.
 
 ## Known problems / limitations
-- **Phase 2 not implemented yet**: backend/auth features are still in stock
-  form. Their entitlement gate is unlocked (patch set 1), but they still make
-  real backend/Google calls; they are not yet grayed out/disabled. This is
-  incomplete against the requirement.
+- **Phase 2 partially implemented**: batch 1 grays out the auth, subscription,
+  claim-address and onboarding sign-up screens. Tunnel toggle, AI crash
+  analysis, web dashboard, voice chat, referrals, Discord, Drive backup,
+  benchmark submit, feedback, self-update, FCM and profile backend rows are
+  still in stock form (entitlement unlocked, but real calls still possible).
+  This is incomplete against the requirement.
 - **Runtime behaviour of the rebuilt APK is unverified** (no device/emulator
   run; only CI build + sign/verify + static patch checks are verified).
 - **Signing certificate differs from the Play release** (by design): Google
@@ -119,6 +135,10 @@ rejected `$`-prefixed drawable entry names).
 - **Resource renames**: the 61 `$`-prefixed drawables now compile as
   `rc_…`; public.xml IDs are unchanged and no Smali references them by name;
   the original names cannot be reproduced through aapt2.
+- **Phase 2 batch 1 runtime is unverified** (static checks only; no emulator
+  in CI yet). The GrayOut traversal disables clickable views only; any
+  non-clickable view with a touch listener would not be affected until
+  runtime testing confirms.
 - **Direct development on `main`** per project owner instruction (documented
   exception in `GITHUB_WORKFLOW.md`).
 - Node.js 20 deprecation warning from `actions/upload-artifact@v4` in CI

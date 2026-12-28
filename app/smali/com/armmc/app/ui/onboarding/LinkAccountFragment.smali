@@ -83,6 +83,10 @@
 .method public final R(Landroid/view/View;Landroid/os/Bundle;)V
     .locals 3
 
+    const v0, 0x7f0a0802
+
+    invoke-static {p1, v0}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
+
     const-string p2, "view"
 
     invoke-static {p1, p2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V

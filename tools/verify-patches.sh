@@ -50,6 +50,38 @@ check("FirebaseAuth" not in xb_body and "LB1/p;" not in xb_body,
 check("Ljava/lang/Boolean;->TRUE" in xb_body,
       "B1/x.b(l7/l) invokes callback with TRUE")
 
+# --- BackendGate helper classes -----------------------------------------
+bg_path = "app/smali/com/armmc/reconstruction/BackendGate.smali"
+check(os.path.exists(bg_path), "BackendGate helper class exists")
+bg_src = read(bg_path) if os.path.exists(bg_path) else ""
+check(os.path.exists("app/smali/com/armmc/reconstruction/BackendGate$GrayOut.smali"),
+      "BackendGate$GrayOut runnable exists")
+check("Lcom/armmc/reconstruction/BackendGate$GrayOut;-><init>(Landroid/view/View;I)V" in bg_src,
+      "BackendGate.grayOutLater constructs the posted runnable")
+check("Landroid/view/View;->setEnabled(Z)V" in bg_src and "Landroid/view/View;->setAlpha(F)V" in bg_src,
+      "BackendGate.disable disables and dims views")
+check("Landroid/view/View;->post(Ljava/lang/Runnable;)Z" in bg_src,
+      "BackendGate.grayOutLater posts after view setup")
+
+# --- Backend/auth screen gray-out (phase 2) ------------------------------
+GRAY_CALL = "Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V"
+r_targets = [
+    ("app/smali/com/armmc/app/ui/onboarding/LoginFragment.smali", "0x7f0a00dc"),
+    ("app/smali/com/armmc/app/ui/onboarding/SignUpFragment.smali", "0x7f0a00dc"),
+    ("app/smali/com/armmc/app/ui/onboarding/LinkAccountFragment.smali", "0x7f0a0802"),
+    ("app/smali/com/armmc/app/ui/profile/SubscriptionFragment.smali", "0x7f0a0175"),
+    ("app/smali/com/armmc/app/ui/profile/ClaimAddressFragment.smali", "0x7f0a07ff"),
+]
+for path, keep_id in r_targets:
+    src = read(path)
+    body = method_body(src, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V")
+    check(GRAY_CALL in body and f"const v0, {keep_id}" in body,
+          f"{os.path.basename(path)} R() grays out backend UI, keeps {keep_id}")
+
+onb = read("app/smali/W1/A.smali")
+check(onb.count("Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 2,
+      "onboarding W1/A disables sign-up-email and continue-Google buttons")
+
 # --- aapt2-safe resource names ------------------------------------------
 res_dir = "app/res"
 bad = [os.path.join(dp, fn) for dp, _, fns in os.walk(res_dir) for fn in fns if fn.startswith("$")]
@@ -62,6 +94,8 @@ for arch in ("arm64-v8a", "x86_64"):
           f"native library present: {so}")
     check(not os.path.exists(so + ".xz"),
           f"no leftover xz archive to package: {so}.xz")
+    check(os.path.exists(f"native/{arch}/libpumpkin.so.xz"),
+          f"native archive present outside app/: native/{arch}/libpumpkin.so.xz")
 
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)

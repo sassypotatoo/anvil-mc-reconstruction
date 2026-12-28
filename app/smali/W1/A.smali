@@ -351,6 +351,8 @@
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
+    invoke-static {v2}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+
     const v2, 0x7f0a01b6
 
     invoke-virtual {v3, v2}, LW1/A;->z(I)Landroid/view/View;
@@ -364,6 +366,8 @@
     invoke-direct {v4, v0, v5}, LW1/v;-><init>(LW1/B;I)V
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    invoke-static {v2}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     const v2, 0x7f0a0801
 

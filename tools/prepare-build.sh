@@ -1,22 +1,23 @@
 #!/usr/bin/env bash
-# Expands the compressed native libraries committed to the repository so the
-# apktool build can package them. The .xz archives are removed afterwards so
-# they are never bundled inside the rebuilt APK.
+# Expands the compressed native libraries stored under native/ so the apktool
+# build can package them. The archives are kept out of app/ so they can never
+# be bundled inside the rebuilt APK.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 for arch in arm64-v8a x86_64; do
   so="app/lib/$arch/libpumpkin.so"
-  xz="${so}.xz"
-  if [ -f "$xz" ] && [ ! -f "$so" ]; then
-    xz -dk "$xz"
-    # The archive was only a transport container; never package it.
-    rm -f "$xz"
-  fi
+  xz="native/$arch/libpumpkin.so.xz"
+  mkdir -p "app/lib/$arch"
   if [ ! -f "$so" ]; then
-    echo "ERROR: missing $so (and no $xz archive to expand)" >&2
-    exit 1
+    if [ ! -f "$xz" ]; then
+      echo "ERROR: missing $so and archive $xz" >&2
+      exit 1
+    fi
+    xz -dc "$xz" > "$so"
   fi
+  # Never leave a transport archive inside app/lib (it would be packaged).
+  rm -f "$so.xz"
   echo "prepared $so ($(stat -c%s "$so") bytes)"
 done
