@@ -2,7 +2,7 @@
 
 ## Current phase
 **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
-**Phase 2 — backend/Google-auth UI gray-out: IN PROGRESS (batch 1 green, batch 2 applied and pushed, awaiting CI).**
+**Phase 2 — backend/Google-auth UI gray-out: IN PROGRESS (batches 1–2 CI green; batch 3 next).**
 
 ## Branch
 `main` (development for this repo is done directly on `main` per the project
@@ -10,16 +10,20 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Phase 2 batch 2: `2a44f553` — CI green (run `52410988328`).
 - Phase 2 batch 1: `5ebf7c44` then `238b6545` ("Fix smali .class directive
   in BackendGate helpers") — CI green.
 - Phase 1 final: `098860db` (docs) / `d094588a` (resource normalization).
 - Earlier: `f788fe66` (CI aapt2 staging), `70d344fe` (CI SDK fix),
   `e085974` (initial reconstruction).
-- Recovery tags: `recovery/20261229-238b6545`,
-  `recovery/20261229-098860db`, `recovery/20261229-d094588a`.
-- Phase 2 batch 2 is committed and pushed on top of this (see CI status).
+- Recovery tags: `recovery/20261229-2a44f553`,
+  `recovery/20261229-238b6545`, `recovery/20261229-098860db`,
+  `recovery/20261229-d094588a`.
 
 ## CI status
+- **Batch 2 green — run `52410988328` (commit `2a44f553`), conclusion
+  `success`, 1m0s** (all steps passed: static patch verification, apktool
+  build, zipalign, apksigner sign+verify, artifact upload).
 - **Batch 1 green — run `52409754020` (commit `238b6545`), conclusion
   `success`, ~45s.**
 - **Phase 1 green — run `52408945552` (commit `098860db`), conclusion
@@ -29,8 +33,7 @@ recovery-point scheme).
   `52408251114` (aapt2 not writable in SDK path), `52408405482` (aapt2
   rejected `$`-prefixed drawable entry names), `52409754020` predecessor
   (smali `.class` directive typo, fixed in `238b6545`).
-- **Batch 2 committed/pushed; CI result recorded when the run completes
-  (see Latest CI result below once updated).**
+
 
 ## Completed
 
@@ -81,7 +84,7 @@ recovery-point scheme).
   disables + dims every clickable view except back/skip/close), and the
   onboarding welcome page (`W1/A`) sign-up-email / continue-Google buttons
   disabled while "skip for now" stays active.
-- **Batch 2 (applied, committed, pushed; CI pending)**: `BackendGate` extended
+- **Batch 2 (CI green, run `52410988328`)**: `BackendGate` extended
   with `disableById`, `gateChangeSubdomain`, `gateProfile`, new
   `BackendGate$ProfileGate.smali`; applied to `ChangeSubdomainFragment.G`
   (gray out, keep Cancel), `ProfileFragment.G` (backend/auth rows disabled,
@@ -97,9 +100,9 @@ recovery-point scheme).
   local verification matches CI.
 
 ## Ongoing
-- Phase 2 batch 2 pushed; CI result pending. Continue with the remaining
-  backend-dependent screens listed below using `BackendGate` (static
-  verification and docs per batch).
+- Start Phase 2 batch 3: gate the remaining backend-dependent surfaces listed
+  below using `BackendGate` (static verification, stock snapshots and docs
+  per batch).
 
 ## Remaining
 1. **Phase 2 — backend/Google-auth UI gray-out** (visible but disabled):
@@ -162,8 +165,8 @@ recovery-point scheme).
   logs (non-failing; cosmetic).
 
 ## Next task
-Verify batch 2 CI green, tag `recovery/20261229-<sha>`, then continue Phase 2
-batch 3: gate the remaining backend-dependent surfaces (tunnel toggle, AI
-crash analysis, dashboard actions, voice chat, benchmark submit, feedback,
-self-update, profile menu sheet actions) with `BackendGate`, adding static
-assertions, stock snapshots, docs, commit + push + CI monitoring per batch.
+Phase 2 batch 3: gate the remaining backend-dependent surfaces (tunnel
+toggle, AI crash analysis, dashboard actions, voice chat, benchmark submit,
+feedback, self-update, profile menu sheet actions) with `BackendGate`,
+adding static assertions, stock snapshots, docs, commit + push + CI
+monitoring per batch.
