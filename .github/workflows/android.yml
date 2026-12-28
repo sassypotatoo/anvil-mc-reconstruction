@@ -45,10 +45,17 @@ jobs:
           fi
           echo "sdkmanager=$SDKM"
           yes | "$SDKM" --sdk_root="$ANDROID_HOME" --install "build-tools;36.0.0" "platforms;android-36" > /dev/null || true
-          echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
-          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          ls -la "$ANDROID_HOME/build-tools/36.0.0/aapt2" "$ANDROID_HOME/build-tools/36.0.0/zipalign" "$ANDROID_HOME/build-tools/36.0.0/apksigner"
-          "$ANDROID_HOME/build-tools/36.0.0/aapt2" version
+          # apktool needs a writable/executable aapt2; the SDK copy may be
+          # owned by root, so stage a private copy in RUNNER_TEMP.
+          BT_SRC="$ANDROID_HOME/build-tools/36.0.0"
+          BT_DST="$RUNNER_TEMP/android-build-tools"
+          rm -rf "$BT_DST"
+          cp -a "$BT_SRC" "$BT_DST"
+          chmod -R u+rwX "$BT_DST"
+          echo "$BT_DST" >> "$GITHUB_PATH"
+          echo "AAPT2=$BT_DST/aapt2" >> "$GITHUB_ENV"
+          "$BT_DST/aapt2" version
+          "$BT_DST/apksigner" --version
 
       - name: Prepare native libraries
         run: bash tools/prepare-build.sh
@@ -60,7 +67,7 @@ jobs:
         run: |
           mkdir -p dist
           java -Xmx6G -jar tools/apktool_3.0.3.jar b app \
-            --aapt "$(command -v aapt2)" \
+            --aapt "$AAPT2" \
             -j 4 \
             -o dist/anvil-mc-2.4.2-reconstruction-unsigned.apk
 
