@@ -95,7 +95,8 @@ recovery-point scheme).
   under `reference/stock-2.4.2/`, static checks in
   `tools/verify-patches.sh` (30 PASS locally), doc
   `docs/patches/backend-gate.md`.
-- **Batch 3 (applied, CI pending)**: `BackendGate` extended with
+- **Batch 3 (CI green, run `52412669554`, commit `a3ccc776`, tag
+  `recovery/20261229-a3ccc776`)**: `BackendGate` extended with
   `grayOutLater0`, `gateServers`, `gateQuickSetup`; new
   `BackendGate$ServersGate.smali` and `BackendGate$QuickSetupGate.smali`.
   Patched: feedback sheet `X1/Q` (keep close), web dashboard sheet `X1/m1`
@@ -110,11 +111,10 @@ recovery-point scheme).
   local verification matches CI.
 
 ## Ongoing
-- Phase 2 batch 3 committed and pushed; monitoring GitHub Actions.
-- After batch 3 is green: batch 4 remaining backend surfaces (AI crash
-  analysis, benchmark submit, feedback call sites, profile menu sheet,
-  voice/WebRTC, Discord role linking, Drive backup workers, FCM, referrals,
-  dashboard socket, remaining tunnel call sites).
+- Phase 2 batch 4: remaining backend surfaces (AI crash analysis, benchmark
+  submit, feedback call sites, profile menu sheet, voice/WebRTC, Discord role
+  linking, Drive backup workers, FCM, referrals, dashboard socket, remaining
+  tunnel call sites).
 
 ## Remaining
 1. **Phase 2 — backend/Google-auth UI gray-out** (visible but disabled):
@@ -147,14 +147,16 @@ recovery-point scheme).
 4. Confirm Firebase/App Check behaviour of the re-signed app; document.
 
 ## Known problems / limitations
-- **Phase 2 partially implemented**: batches 1–2 gray out the auth,
+- **Phase 2 partially implemented**: batches 1–3 gray out the auth,
   subscription, claim-address, change-subdomain, onboarding sign-up/paywall
-  entry points, the profile auth/backend rows and the Drive Backups screen.
-  Tunnel toggle, AI crash analysis, web dashboard actions, voice chat,
-  referrals, Discord role linking, benchmark submit, feedback, self-update,
-  FCM and the profile menu sheet remain in stock form (entitlement unlocked
-  so real backend calls can still be attempted). This is incomplete against
-  the requirement.
+  entry points, the profile auth/backend rows, the Drive Backups screen, the
+  feedback and web dashboard sheets, the three tunnel dialogs, Servers
+  banners, Quick Setup tunnel region cards, server-card tunnel rows and the
+  onboarding paywall. AI crash analysis, dashboard socket actions, voice
+  chat, referrals, Discord role linking, Drive backup workers, benchmark
+  submit, self-update, FCM, profile menu sheet actions and remaining tunnel
+  network calls remain in stock form (entitlement unlocked so real backend
+  calls can still be attempted). This is incomplete against the requirement.
 - **Runtime behaviour of the rebuilt APK is unverified** (no device/emulator
   run; only CI build + sign/verify + static patch checks are verified).
 - **Signing certificate differs from the Play release** (by design): Google
