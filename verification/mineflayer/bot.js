@@ -20,10 +20,16 @@ for (const v of envVersions.split(',')) {
 }
 // false lets mineflayer pick its newest supported protocol; explicit versions
 // are fallbacks for ViaVersion compatibility with the server build.
-for (const v of [false, '1.21.4', '1.21.3', '1.21.1', '1.21', '1.20.6',
-  '1.20.4', '1.20.2', '1.20.1', '1.19.4', '1.18.2', '1.16.5', '1.12.2', '1.8.9']) {
+// Explicit client versions come first: mineflayer auto-detection would read
+// the newer server protocol from the status ping and fail before ViaVersion
+// can translate an older client. The server runs ViaVersion, so try the
+// newest mineflayer-supported versions first and fall back to older ones.
+for (const v of ['1.21.11', '1.21.10', '1.21.9', '1.21.8', '1.21.7', '1.21.6',
+  '1.21.5', '1.21.4', '1.21.3', '1.21.1', '1.21', '1.20.6', '1.20.4', '1.20.2',
+  '1.20.1', '1.19.4', '1.18.2', '1.16.5', '1.12.2', '1.8.9']) {
   if (!versions.includes(v)) versions.push(v);
 }
+if (!versions.includes(false)) versions.push(false);
 
 const attemptTimeoutMs = parseInt(process.env.MC_ATTEMPT_TIMEOUT_MS || '25000', 10);
 const maxAttempts = parseInt(process.env.MC_MAX_ATTEMPTS || String(versions.length), 10);
@@ -46,7 +52,9 @@ function attempt(version) {
       if (settled) return;
       settled = true;
       if (timer) clearTimeout(timer);
-      try { bot.removeAllListeners(); } catch (e) {}
+      // Keep the error listener attached: removing all listeners lets a late
+      // protocol/socket error crash the process as an uncaught exception and
+      // prevents the fallback version loop from running.
       try { bot.end(); } catch (e) {}
       resolve(ok);
     }
@@ -69,6 +77,7 @@ function attempt(version) {
     }, attemptTimeoutMs);
 
     bot.once('spawn', () => {
+      if (settled) return;
       spawned = true;
       console.log('MINEFLAYER_BOT_SPAWNED version=' + versionLabel + ' user=' + username
         + ' entity=' + (bot.entity ? bot.entity.id : '?'));
@@ -80,17 +89,16 @@ function attempt(version) {
     });
     bot.on('kicked', (reason) => {
       console.log('MINEFLAYER_BOT_KICKED version=' + versionLabel + ' reason=' + describe(reason));
-      if (!spawned) finish(false);
+      if (!settled && !spawned) finish(false);
     });
     bot.on('error', (err) => {
       console.log('MINEFLAYER_BOT_ERROR version=' + versionLabel + ' '
         + describe(err && err.message ? err.message : err));
-      if (!spawned) finish(false);
+      if (!settled && !spawned) finish(false);
     });
     bot.once('end', (reason) => {
       console.log('MINEFLAYER_BOT_END version=' + versionLabel + ' reason=' + describe(reason));
-      if (spawned) finish(true);
-      else finish(false);
+      if (!settled && !spawned) finish(false);
     });
   });
 }

@@ -1402,11 +1402,19 @@ if logs_visited:
     edits = [n for n in parse_all_nodes(LAST_XML) if n["class"].endswith("EditText")]
     edit_node = None
     for n in edits:
-        if "Search" in n["text"]:
+        if "Search" in n["text"] or n["text"].strip() in ("server_ready", "BatchBot"):
             edit_node = n
             break
     if edit_node is None and edits:
-        edit_node = min(edits, key=lambda n: int(re.findall(r"-?[0-9]+", n["bounds"])[1]))
+        # Timeline filters sit in the top half; prefer the lowest of those
+        # (the search row is below the date fields), never the Logs command
+        # input at the bottom of the screen.
+        upper = [n for n in edits
+                 if int(re.findall(r"-?[0-9]+", n["bounds"])[1]) < SCREEN_H // 2]
+        if upper:
+            edit_node = max(upper, key=lambda n: int(re.findall(r"-?[0-9]+", n["bounds"])[1]))
+        else:
+            edit_node = edits[0]
     if edit_node is not None:
         b = [int(x) for x in re.findall(r"-?[0-9]+", edit_node["bounds"])]
         x = (b[0] + b[2]) // 2
