@@ -36,7 +36,7 @@
 
 .field public static volatile c:Ljava/lang/Integer;
 
-.field public static d:Lcom/minehost/app/frp/FRPClient;
+.field public static d:Lcom/armmc/app/frp/FRPClient;
 
 .field public static final e:Ljava/lang/Object;
 
@@ -1144,13 +1144,13 @@
     :goto_0
     monitor-exit p0
 
-    sget-object p0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object p0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     const/4 v0, 0x0
 
     if-eqz p0, :cond_3
 
-    invoke-virtual {p0, v0}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {p0, v0}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
     :cond_3
     invoke-static {}, Lu1/A1;->m()V
@@ -2266,20 +2266,20 @@
     .catchall {:try_start_3 .. :try_end_3} :catchall_d
 
     :try_start_4
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
-    invoke-virtual {v0}, LF1/a;->a()Lcom/minehost/app/frp/FRPClient;
+    invoke-virtual {v0}, LF1/a;->a()Lcom/armmc/app/frp/FRPClient;
 
     move-result-object v0
 
-    sput-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_e
 
     :try_start_5
     monitor-exit v10
 
-    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
 
     move-result v10
     :try_end_5
@@ -2296,9 +2296,9 @@
 
     invoke-static {v10, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v0, v14}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v0, v14}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
-    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->stop()Z
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -2313,7 +2313,7 @@
     add-long v15, v18, v14
 
     :goto_0
-    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
 
     move-result v10
 
@@ -2347,7 +2347,7 @@
     goto/16 :goto_e
 
     :cond_2
-    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
 
     move-result v0
 
@@ -2373,7 +2373,7 @@
     :cond_4
     :goto_1
     :try_start_7
-    sget-object v10, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v10, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_d
 
@@ -2393,7 +2393,7 @@
     move-object v2, v3
 
     :try_start_9
-    invoke-virtual {v10, v0}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v10, v0}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
     :try_end_9
     .catchall {:try_start_9 .. :try_end_9} :catchall_3
 
@@ -2526,7 +2526,7 @@
 
     invoke-static {v3, v10}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v3, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v3, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_c
 
@@ -2577,7 +2577,7 @@
 
     invoke-direct/range {v7 .. v17}, LF1/b;-><init>(Ljava/lang/String;ILjava/lang/String;IILF1/c;IILjava/lang/Integer;Ljava/lang/Integer;)V
 
-    invoke-virtual {v3, v7}, Lcom/minehost/app/frp/FRPClient;->configure(LF1/b;)Z
+    invoke-virtual {v3, v7}, Lcom/armmc/app/frp/FRPClient;->configure(LF1/b;)Z
 
     move-result v7
     :try_end_e
@@ -2621,14 +2621,14 @@
     :try_start_f
     const-string v3, "TunnelManager"
 
-    sget-object v7, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v7, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
     :try_end_f
     .catchall {:try_start_f .. :try_end_f} :catchall_8
 
     if-eqz v7, :cond_9
 
     :try_start_10
-    invoke-virtual {v7}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object v14
     :try_end_10
@@ -2737,11 +2737,11 @@
 
     move v7, v5
 
-    sget-object v3, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v3, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     if-eqz v3, :cond_b
 
-    invoke-virtual {v3}, Lcom/minehost/app/frp/FRPClient;->start()Z
+    invoke-virtual {v3}, Lcom/armmc/app/frp/FRPClient;->start()Z
 
     move-result v3
 
@@ -2755,11 +2755,11 @@
 
     const-string v3, "TunnelManager"
 
-    sget-object v4, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v4, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     if-eqz v4, :cond_c
 
-    invoke-virtual {v4}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {v4}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object v14
 
@@ -3147,19 +3147,19 @@
     const/4 v1, 0x0
 
     :try_start_3
-    sget-object v2, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v2, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     if-eqz v2, :cond_2
 
-    invoke-virtual {v2, v1}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v2, v1}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
-    invoke-virtual {v2}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v2}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
 
     move-result v4
 
     if-eqz v4, :cond_2
 
-    invoke-virtual {v2}, Lcom/minehost/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v2}, Lcom/armmc/app/frp/FRPClient;->stop()Z
 
     move-result v4
 
@@ -3186,7 +3186,7 @@
     :cond_1
     const-string v4, "TunnelManager"
 
-    invoke-virtual {v2}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object v2
 
@@ -3210,7 +3210,7 @@
     monitor-enter v3
 
     :try_start_4
-    sput-object v1, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v1, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     sput-boolean p0, Lu1/A1;->q:Z
     :try_end_4
@@ -3242,7 +3242,7 @@
     monitor-enter v0
 
     :try_start_6
-    sput-object v1, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v1, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     sput-boolean p0, Lu1/A1;->q:Z
     :try_end_6
@@ -3265,7 +3265,7 @@
     monitor-enter v2
 
     :try_start_7
-    sput-object v1, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v1, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     sput-boolean p0, Lu1/A1;->q:Z
     :try_end_7

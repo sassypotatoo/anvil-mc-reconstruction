@@ -301,12 +301,12 @@ nodes = advance_to("navProfile", "skipForNowText", "account", "step4_main", time
 screenshot("step4_main")
 expect_present(nodes, "navProfile", "main")
 expect_present(nodes, "navServers", "main")
-toolbar_title = nodes.get("toolbar_title", {}).get("text", "")
-if toolbar_title == "MineHost":
-    print("PASS branding: main toolbar title is MineHost")
+toolbar_logo_desc = nodes.get("toolbar_logo", {}).get("content-desc", "")
+if toolbar_logo_desc == "MineHost":
+    print("PASS branding: main toolbar logo label is MineHost")
 else:
-    failures.append("branding: main toolbar title %r expected 'MineHost'" % toolbar_title)
-    print("FAIL branding: main toolbar title %r" % toolbar_title)
+    failures.append("branding: main toolbar logo content-desc %r expected 'MineHost'" % toolbar_logo_desc)
+    print("FAIL branding: main toolbar logo content-desc %r" % toolbar_logo_desc)
 
 # 5) Profile screen gates.
 tap(nodes, "navProfile", "main")

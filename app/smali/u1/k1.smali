@@ -398,9 +398,9 @@
     iput-boolean v0, v3, Lcom/minehost/app/PumpkinService;->u:Z
 
     :try_start_10
-    iget-object v0, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
+    iget-object v0, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
 
-    invoke-virtual {v0}, Lcom/minehost/app/PumpkinServer;->stopServer()V
+    invoke-virtual {v0}, Lcom/armmc/app/PumpkinServer;->stopServer()V
     :try_end_10
     .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_10} :catch_c
 
@@ -461,11 +461,11 @@
     invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     :try_start_11
-    iget-object v0, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
+    iget-object v0, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
 
     const-string v4, "tellraw @a [{\"text\":\"[\",\"color\":\"gray\"},{\"text\":\"ANVIL-MC\",\"color\":\"green\",\"bold\":true},{\"text\":\"] \",\"color\":\"gray\"},{\"text\":\"Warning: Server is running low on memory and may stop soon.\",\"color\":\"red\"}]"
 
-    invoke-virtual {v0, v4}, Lcom/minehost/app/PumpkinServer;->executeCommand(Ljava/lang/String;)Z
+    invoke-virtual {v0, v4}, Lcom/armmc/app/PumpkinServer;->executeCommand(Ljava/lang/String;)Z
     :try_end_11
     .catch Ljava/lang/Exception; {:try_start_11 .. :try_end_11} :catch_d
 

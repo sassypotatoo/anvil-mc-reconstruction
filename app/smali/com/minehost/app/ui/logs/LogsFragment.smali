@@ -721,9 +721,9 @@
 
     invoke-virtual {v0, v1}, Landroidx/recyclerview/widget/RecyclerView;->h(LP0/Y;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v0}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v0}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v0
 
@@ -1288,9 +1288,9 @@
 
     iget-object v3, p0, Lcom/minehost/app/ui/logs/LogsFragment;->r0:Ljava/lang/Object;
 
-    sget-object v4, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v4, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v4}, Lcom/minehost/app/LogManager;->getEpoch()I
+    invoke-virtual {v4}, Lcom/armmc/app/LogManager;->getEpoch()I
 
     move-result v4
 
@@ -2057,9 +2057,9 @@
 
     :cond_3
     :try_start_0
-    sget-object v4, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v4, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v4, v0}, Lcom/minehost/app/LogManager;->addCommand(Ljava/lang/String;)V
+    invoke-virtual {v4, v0}, Lcom/armmc/app/LogManager;->addCommand(Ljava/lang/String;)V
 
     invoke-virtual {p0}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 

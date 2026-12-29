@@ -902,7 +902,7 @@
     :cond_5
     const-string v0, "[JRE] Stripping JAR signatures for JDK 25 compatibility..."
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     new-instance v0, Ljava/io/File;
 
@@ -1179,7 +1179,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :try_start_11
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
@@ -1537,7 +1537,7 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     move p1, v1
 
@@ -1622,7 +1622,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -2060,7 +2060,7 @@
 
     move-result-object v6
 
-    invoke-static {v6}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v6}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     goto :goto_0
 
@@ -2207,7 +2207,7 @@
 
     move-result-object v6
 
-    invoke-static {v6}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v6}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_3
     :try_start_3
@@ -2348,7 +2348,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_6
     if-nez v32, :cond_8
@@ -2386,7 +2386,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_7
     .catch Ljava/lang/Exception; {:try_start_7 .. :try_end_7} :catch_5
 
@@ -2463,7 +2463,7 @@
 
     move-result-object v3
 
-    invoke-static {v3}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v3}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
@@ -2563,7 +2563,7 @@
     const-string v0, "[JRE] JAR header check FAILED: not a ZIP archive"
 
     :goto_9
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_b
     const-string v0, "jre"
@@ -2597,15 +2597,15 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
-    invoke-static {v7}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v7}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-static {v1, v4}, LH/e;->o(Landroid/content/Context;Ljava/lang/String;)V
 
     const-string v0, "[JRE] Extraction complete"
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     goto :goto_a
 
@@ -2626,9 +2626,9 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
-    invoke-static {v7}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v7}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :goto_a
     invoke-static {v1, v4}, LH/e;->y(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
@@ -2685,7 +2685,7 @@
 
     move-result-object v2
 
-    invoke-static {v2}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v2}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     move/from16 v2, p2
 
@@ -2722,9 +2722,9 @@
     :cond_d
     move-object/from16 v8, v25
 
-    sget-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v0}, Lcom/minehost/app/jre/VMLauncher;->ensureLoaded()V
+    invoke-virtual {v0}, Lcom/armmc/app/jre/VMLauncher;->ensureLoaded()V
 
     const/4 v14, 0x2
 
@@ -2737,7 +2737,7 @@
     if-nez v9, :cond_11
 
     :try_start_12
-    invoke-virtual {v0}, Lcom/minehost/app/jre/VMLauncher;->nativeSetBigCoreAffinity()I
+    invoke-virtual {v0}, Lcom/armmc/app/jre/VMLauncher;->nativeSetBigCoreAffinity()I
 
     move-result v9
     :try_end_12
@@ -2746,7 +2746,7 @@
     if-lt v9, v14, :cond_10
 
     :try_start_13
-    invoke-virtual {v0}, Lcom/minehost/app/jre/VMLauncher;->nativeEffectiveCpuCount()I
+    invoke-virtual {v0}, Lcom/armmc/app/jre/VMLauncher;->nativeEffectiveCpuCount()I
 
     move-result v0
     :try_end_13
@@ -2797,7 +2797,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_14
     .catchall {:try_start_14 .. :try_end_14} :catchall_3
 
@@ -2820,7 +2820,7 @@
     :try_start_15
     const-string v0, "[JRE] Performance Mode: big.LITTLE not detected, CPU affinity skipped"
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_15
     .catchall {:try_start_15 .. :try_end_15} :catchall_5
 
@@ -2891,9 +2891,9 @@
     :catch_9
     :goto_12
     :try_start_18
-    sget-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v0}, Lcom/minehost/app/jre/VMLauncher;->nativeSetupPipes()I
+    invoke-virtual {v0}, Lcom/armmc/app/jre/VMLauncher;->nativeSetupPipes()I
 
     move-result v0
     :try_end_18
@@ -2906,7 +2906,7 @@
 
     const-string v2, "[JRE] ERROR: Failed to set up I/O pipes"
 
-    invoke-static {v2}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v2}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_19
     .catch Ljava/lang/Exception; {:try_start_19 .. :try_end_19} :catch_a
 
@@ -3435,7 +3435,7 @@
 
     move-result-object v4
 
-    invoke-static {v4}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v4}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     goto :goto_1e
 
@@ -3874,7 +3874,7 @@
 
     move-result-object v2
 
-    invoke-static {v2}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v2}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-virtual {v3, v1}, Ljava/util/ArrayList;->addAll(Ljava/util/Collection;)Z
 
@@ -4286,7 +4286,7 @@
 
     move-result-object v2
 
-    invoke-static {v2}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v2}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-static {v1}, LY6/k;->o0([Ljava/lang/Object;)Ljava/util/List;
 
@@ -4332,11 +4332,11 @@
 
     move-result-object v2
 
-    invoke-static {v2}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v2}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/JarServerService;->p()V
 
-    sget-object v2, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v2, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
     invoke-virtual/range {v17 .. v17}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -4346,7 +4346,7 @@
 
     invoke-static {v3, v5}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v2, v1, v3, v4}, Lcom/minehost/app/jre/VMLauncher;->launchJvmOnce([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v2, v1, v3, v4}, Lcom/armmc/app/jre/VMLauncher;->launchJvmOnce([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v1
     :try_end_22
@@ -4422,7 +4422,7 @@
 
     move-result-object v3
 
-    invoke-static {v3}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v3}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_24
     .catch Ljava/lang/Exception; {:try_start_24 .. :try_end_24} :catch_e
 
@@ -4482,7 +4482,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-virtual {v10}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -4570,7 +4570,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
@@ -4619,9 +4619,9 @@
 
     :cond_0
     :try_start_0
-    sget-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v0, p1}, Lcom/minehost/app/jre/VMLauncher;->nativeWriteStdin(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/armmc/app/jre/VMLauncher;->nativeWriteStdin(Ljava/lang/String;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -4653,11 +4653,11 @@
     .locals 3
 
     :try_start_0
-    sget-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
     const-string v1, "stop"
 
-    invoke-virtual {v0, v1}, Lcom/minehost/app/jre/VMLauncher;->nativeWriteStdin(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/armmc/app/jre/VMLauncher;->nativeWriteStdin(Ljava/lang/String;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -4735,7 +4735,7 @@
 
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const/4 v1, 0x0
 
@@ -4743,7 +4743,7 @@
 
     const/4 v3, 0x0
 
-    invoke-static {v0, p0, v1, v2, v3}, Lcom/minehost/app/LogManager;->init$default(Lcom/minehost/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
+    invoke-static {v0, p0, v1, v2, v3}, Lcom/armmc/app/LogManager;->init$default(Lcom/armmc/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
 
     invoke-static {p0}, LW3/f;->f(Landroid/app/Service;)V
 
@@ -5196,9 +5196,9 @@
 
     if-nez v0, :cond_b
 
-    sget-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v0}, Lcom/minehost/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
+    invoke-virtual {v0}, Lcom/armmc/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
 
     move-result v0
 
@@ -5531,7 +5531,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     goto/16 :goto_5
 
@@ -5740,9 +5740,9 @@
 
     if-nez v3, :cond_25
 
-    sget-object v3, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v3, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v3}, Lcom/minehost/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
+    invoke-virtual {v3}, Lcom/armmc/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
 
     move-result v3
 
@@ -6247,7 +6247,7 @@
 
     invoke-static {v11}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-static {v11}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v11}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     const/4 v11, 0x1
 
@@ -6715,7 +6715,7 @@
 
     sput-object v3, LH1/k;->c:Ll7/l;
 
-    sget-object v3, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v3, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     new-instance v27, Ll2/z0;
 
@@ -6735,7 +6735,7 @@
 
     move-object/from16 v7, v27
 
-    invoke-virtual {v3, v7}, Lcom/minehost/app/LogManager;->setServerLineTap(Ll7/l;)V
+    invoke-virtual {v3, v7}, Lcom/armmc/app/LogManager;->setServerLineTap(Ll7/l;)V
 
     move-object v3, v2
 
@@ -7261,7 +7261,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     const/16 v0, 0x50
 
@@ -7285,14 +7285,14 @@
 
     const-string p1, "[JRE] Critical memory pressure, flushing world save"
 
-    invoke-static {p1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :try_start_0
-    sget-object p1, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object p1, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
     const-string v0, "save-all flush"
 
-    invoke-virtual {p1, v0}, Lcom/minehost/app/jre/VMLauncher;->nativeWriteStdin(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/armmc/app/jre/VMLauncher;->nativeWriteStdin(Ljava/lang/String;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -7897,7 +7897,7 @@
 
     const-string p1, "[JRE] Server stopped responding while starting and never opened its port"
 
-    invoke-static {p1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     new-instance p1, Lu1/c0;
 

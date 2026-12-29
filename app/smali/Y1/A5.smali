@@ -174,7 +174,7 @@
     return-object v12
 
     :cond_4
-    sget-object v13, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v13, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     invoke-interface {v6}, Ljava/util/List;->size()I
 
@@ -216,7 +216,7 @@
 
     move-result-object v7
 
-    invoke-virtual {v13, v7}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v13, v7}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 

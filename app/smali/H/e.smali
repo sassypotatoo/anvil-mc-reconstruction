@@ -5968,9 +5968,9 @@
 
     invoke-static/range {v5 .. v10}, LH/e;->f(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Ljava/lang/String;)V
 
-    sget-object p0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object p0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {p0}, Lcom/minehost/app/jre/VMLauncher;->ensureLoaded()V
+    invoke-virtual {p0}, Lcom/armmc/app/jre/VMLauncher;->ensureLoaded()V
 
     new-instance p1, Ljava/io/File;
 
@@ -5992,7 +5992,7 @@
 
     invoke-static {p1, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p0, p1}, Lcom/minehost/app/jre/VMLauncher;->nativeSetExecutable(Ljava/lang/String;)Z
+    invoke-virtual {p0, p1}, Lcom/armmc/app/jre/VMLauncher;->nativeSetExecutable(Ljava/lang/String;)Z
 
     move-result p0
 
@@ -6043,7 +6043,7 @@
 
     if-eqz v7, :cond_9
 
-    sget-object v7, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v7, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
     invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
@@ -6051,7 +6051,7 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v7, v0}, Lcom/minehost/app/jre/VMLauncher;->nativeSetExecutable(Ljava/lang/String;)Z
+    invoke-virtual {v7, v0}, Lcom/armmc/app/jre/VMLauncher;->nativeSetExecutable(Ljava/lang/String;)Z
 
     :cond_9
     add-int/lit8 v3, v3, 0x1

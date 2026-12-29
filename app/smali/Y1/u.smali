@@ -925,11 +925,11 @@
 
     move-result v6
 
-    sget-object v9, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v9, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const-string v10, "[JRE] NeoForge installation complete. Starting server automatically..."
 
-    invoke-virtual {v9, v10}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v9, v10}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     invoke-virtual {v2, v8, v7}, LY1/C4;->J(IZ)V
 

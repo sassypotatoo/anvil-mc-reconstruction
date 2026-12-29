@@ -53,9 +53,9 @@
 
     invoke-direct {v1, v0, v2}, LA1/a0;-><init>(Ljava/util/concurrent/CountDownLatch;I)V
 
-    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v2, v1}, Lcom/minehost/app/LogManager;->addLineTap(Ll7/l;)V
+    invoke-virtual {v2, v1}, Lcom/armmc/app/LogManager;->addLineTap(Ll7/l;)V
 
     :try_start_0
     invoke-virtual {p1, p0}, LB1/A;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
@@ -70,16 +70,16 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    invoke-virtual {v2, v1}, Lcom/minehost/app/LogManager;->removeLineTap(Ll7/l;)V
+    invoke-virtual {v2, v1}, Lcom/armmc/app/LogManager;->removeLineTap(Ll7/l;)V
 
     return p0
 
     :catchall_0
     move-exception p0
 
-    sget-object p1, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object p1, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {p1, v1}, Lcom/minehost/app/LogManager;->removeLineTap(Ll7/l;)V
+    invoke-virtual {p1, v1}, Lcom/armmc/app/LogManager;->removeLineTap(Ll7/l;)V
 
     throw p0
 .end method
@@ -164,9 +164,9 @@
 
     invoke-direct {v4, v1, v5}, LA1/a0;-><init>(Ljava/util/concurrent/CountDownLatch;I)V
 
-    sget-object v5, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v5, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v5, v4}, Lcom/minehost/app/LogManager;->addLineTap(Ll7/l;)V
+    invoke-virtual {v5, v4}, Lcom/armmc/app/LogManager;->addLineTap(Ll7/l;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_2
 
@@ -192,7 +192,7 @@
     if-nez v1, :cond_6
 
     :try_start_3
-    invoke-virtual {v5, v4}, Lcom/minehost/app/LogManager;->removeLineTap(Ll7/l;)V
+    invoke-virtual {v5, v4}, Lcom/armmc/app/LogManager;->removeLineTap(Ll7/l;)V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 
@@ -282,16 +282,16 @@
 
     :cond_6
     :try_start_5
-    invoke-virtual {v5, v4}, Lcom/minehost/app/LogManager;->removeLineTap(Ll7/l;)V
+    invoke-virtual {v5, v4}, Lcom/armmc/app/LogManager;->removeLineTap(Ll7/l;)V
 
     goto :goto_5
 
     :catchall_3
     move-exception p3
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v0, v4}, Lcom/minehost/app/LogManager;->removeLineTap(Ll7/l;)V
+    invoke-virtual {v0, v4}, Lcom/armmc/app/LogManager;->removeLineTap(Ll7/l;)V
 
     throw p3
 

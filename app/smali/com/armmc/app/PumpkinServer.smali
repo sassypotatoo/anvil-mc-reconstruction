@@ -1,4 +1,4 @@
-.class public final Lcom/minehost/app/PumpkinServer;
+.class public final Lcom/armmc/app/PumpkinServer;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -28,7 +28,7 @@
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/PumpkinServer;->Companion:Lu1/h1;
+    sput-object v0, Lcom/armmc/app/PumpkinServer;->Companion:Lu1/h1;
 
     return-void
 .end method
@@ -44,7 +44,7 @@
 .method public static final synthetic access$getLoadedLibraryPath$cp()Ljava/lang/String;
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/PumpkinServer;->loadedLibraryPath:Ljava/lang/String;
+    sget-object v0, Lcom/armmc/app/PumpkinServer;->loadedLibraryPath:Ljava/lang/String;
 
     return-object v0
 .end method
@@ -52,7 +52,7 @@
 .method public static final synthetic access$getLoadedModuleName$cp()Ljava/lang/String;
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/PumpkinServer;->loadedModuleName:Ljava/lang/String;
+    sget-object v0, Lcom/armmc/app/PumpkinServer;->loadedModuleName:Ljava/lang/String;
 
     return-object v0
 .end method
@@ -60,7 +60,7 @@
 .method public static final synthetic access$isLibraryLoaded$cp()Z
     .locals 1
 
-    sget-boolean v0, Lcom/minehost/app/PumpkinServer;->isLibraryLoaded:Z
+    sget-boolean v0, Lcom/armmc/app/PumpkinServer;->isLibraryLoaded:Z
 
     return v0
 .end method
@@ -68,7 +68,7 @@
 .method public static final synthetic access$setLibraryLoaded$cp(Z)V
     .locals 0
 
-    sput-boolean p0, Lcom/minehost/app/PumpkinServer;->isLibraryLoaded:Z
+    sput-boolean p0, Lcom/armmc/app/PumpkinServer;->isLibraryLoaded:Z
 
     return-void
 .end method
@@ -76,7 +76,7 @@
 .method public static final synthetic access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
     .locals 0
 
-    sput-object p0, Lcom/minehost/app/PumpkinServer;->loadedLibraryPath:Ljava/lang/String;
+    sput-object p0, Lcom/armmc/app/PumpkinServer;->loadedLibraryPath:Ljava/lang/String;
 
     return-void
 .end method
@@ -84,7 +84,7 @@
 .method public static final synthetic access$setLoadedModuleName$cp(Ljava/lang/String;)V
     .locals 0
 
-    sput-object p0, Lcom/minehost/app/PumpkinServer;->loadedModuleName:Ljava/lang/String;
+    sput-object p0, Lcom/armmc/app/PumpkinServer;->loadedModuleName:Ljava/lang/String;
 
     return-void
 .end method

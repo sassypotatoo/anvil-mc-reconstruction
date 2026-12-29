@@ -389,7 +389,7 @@
     goto/16 :goto_d
 
     :cond_8
-    invoke-static {v6}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v6}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     iget-boolean v0, v2, Lcom/minehost/app/JarServerService;->D:Z
 
@@ -883,7 +883,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :goto_a
     iget-object v0, v2, Lcom/minehost/app/JarServerService;->m0:Lj2/C;
@@ -1034,7 +1034,7 @@
 
     const-string v0, "[MineHost] Bedrock players outside your network can\'t join until the server restarts"
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_20
     iget-boolean v0, v2, Lcom/minehost/app/JarServerService;->J:Z
@@ -1095,7 +1095,7 @@
 
     const-string v0, "[Geyser] Bedrock 26.60+ players cannot join this run. Java players are not affected"
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_24
     :goto_d

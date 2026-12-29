@@ -1478,9 +1478,9 @@
     throw v0
 
     :cond_31
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v0, v4}, Lcom/minehost/app/LogManager;->receiveLogsFromBroadcast(Ljava/util/List;)V
+    invoke-virtual {v0, v4}, Lcom/armmc/app/LogManager;->receiveLogsFromBroadcast(Ljava/util/List;)V
 
     :cond_32
     :goto_1c

@@ -986,7 +986,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-static {v1, v6}, LH/e;->o(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_10
@@ -1161,11 +1161,11 @@
 
     :cond_16
     :try_start_17
-    sget-object v7, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v7, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v7}, Lcom/minehost/app/jre/VMLauncher;->ensureLoaded()V
+    invoke-virtual {v7}, Lcom/armmc/app/jre/VMLauncher;->ensureLoaded()V
 
-    invoke-virtual {v7}, Lcom/minehost/app/jre/VMLauncher;->nativeSetupPipes()I
+    invoke-virtual {v7}, Lcom/armmc/app/jre/VMLauncher;->nativeSetupPipes()I
 
     move-result v0
     :try_end_17
@@ -1353,7 +1353,7 @@
 
     const-string v8, "[ARM-MRP] Starting modpack installer..."
 
-    invoke-static {v8}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v8}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     const v8, 0x7f14009b
 
@@ -1393,7 +1393,7 @@
 
     invoke-static {v6, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v7, v0, v3, v6}, Lcom/minehost/app/jre/VMLauncher;->launchJvmOnce([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v7, v0, v3, v6}, Lcom/armmc/app/jre/VMLauncher;->launchJvmOnce([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 

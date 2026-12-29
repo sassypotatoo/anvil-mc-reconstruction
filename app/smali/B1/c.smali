@@ -862,9 +862,9 @@
 
     if-eqz v0, :cond_2d
 
-    sget-object v7, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v7, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v7}, Lcom/minehost/app/LogManager;->getEpoch()I
+    invoke-virtual {v7}, Lcom/armmc/app/LogManager;->getEpoch()I
 
     move-result v7
 

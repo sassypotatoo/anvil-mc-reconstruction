@@ -304,9 +304,9 @@
 
     if-nez v1, :cond_1
 
-    sget-object v1, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v1, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v1}, Lcom/minehost/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
+    invoke-virtual {v1}, Lcom/armmc/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
 
     move-result v1
 

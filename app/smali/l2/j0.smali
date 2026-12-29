@@ -207,7 +207,7 @@
     :pswitch_8
     check-cast p1, LV1/s;
 
-    invoke-static {p1}, Lcom/minehost/app/LogManager;->d(LV1/s;)Ljava/lang/CharSequence;
+    invoke-static {p1}, Lcom/armmc/app/LogManager;->d(LV1/s;)Ljava/lang/CharSequence;
 
     move-result-object p1
 
@@ -216,7 +216,7 @@
     :pswitch_9
     check-cast p1, LV1/s;
 
-    invoke-static {p1}, Lcom/minehost/app/LogManager;->a(LV1/s;)Ljava/lang/CharSequence;
+    invoke-static {p1}, Lcom/armmc/app/LogManager;->a(LV1/s;)Ljava/lang/CharSequence;
 
     move-result-object p1
 

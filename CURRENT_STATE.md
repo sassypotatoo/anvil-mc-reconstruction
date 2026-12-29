@@ -1,13 +1,21 @@
 # Current State
 
 ## Current phase
-- **MineHost identity migration — implemented, awaiting CI verification:**
-  package/namespace `com.minehost.package` / `com.minehost.app.*`,
-  user-facing branding, icons and assets migrated to MineHost; build
-  workflow, smoke test, runtime driver, patch scripts and docs updated.
-  Must pass a green CI run (build + sign + install + launch + on-device smoke
-  test under the new package, including engine start / `libarmor` unseal) to
-  be complete.
+- **MineHost identity migration — implemented; first CI run found a JNI
+  binding issue, fix awaiting CI verification:** package/namespace
+  `com.minehost.package` / `com.minehost.app.*`, user-facing branding, icons
+  and assets migrated to MineHost; build workflow, smoke test, runtime driver,
+  patch scripts and docs updated. Run `52539565295` (commit `a9d2acb1`)
+  passed the build job and on-device onboarding/gates/premium/Quick Setup
+  until server start, which failed with `UnsatisfiedLinkError` on
+  `com.minehost.app.security.Armor.nativeUnseal` (JNI symbol bound to
+  `com.armmc.app.security.Armor`). Fix: six JNI-bound classes kept at their
+  original `com.armmc.app.*` descriptors and
+  `com.minehost.app.security.ArmorPackageContext` supplies the original
+  `"com.armmc.mobile"` package id to `libarmor`; the toolbar branding check
+  now reads the logo `content-desc`. Must pass a green CI run (build + sign
+  + install + launch + on-device smoke test under the new package, including
+  engine start / `libarmor` unseal) to be complete.
 - **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
 - **Phase 2 — backend/Google-auth UI gray-out: COMPLETE; core gates, premium
   theme unlock and Quick Setup entry verified on-device in the CI emulator
@@ -23,8 +31,12 @@ recovery-point scheme).
 
 ## Latest commit
 - MineHost identity migration (package `com.minehost.package`, namespace
-  `com/minehost`, MineHost branding/assets/tooling/docs) — commit recorded
-  once pushed; earlier history below is pre-migration (`com.armmc.mobile`).
+  `com/minehost`, MineHost branding/assets/tooling/docs): `a9d2acb1` — CI
+  run `52539565295` build green, emulator smoke failed at server start (JNI
+  `UnsatisfiedLinkError` for `Armor.nativeUnseal`) plus toolbar branding
+  check; fixed in the next commit (JNI-bound classes + `ArmorPackageContext`,
+  result recorded once CI completes). Earlier history below is pre-migration
+  (`com.armmc.mobile`).
 - Onboarding retry-safe step transitions in the UI driver: `e31c5d00` — CI
   run `52429688998` (result recorded below once complete).
 - Android settings background-optimization dialog matcher + Logs Web
@@ -74,13 +86,31 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
-- **MineHost migration run: pending** (commit pushed with this change). The
-  runs listed below are pre-migration green runs on package
+- **MineHost migration run `52539565295` (commit `a9d2acb1`) — build job
+  `success`, emulator smoke job `failure`**: build job passed the MineHost
+  identity assertions and produced the signed APK. Emulator run installed
+  and launched `com.minehost.package`, passed welcome/account gates, profile
+  gates, premium theme (Dracula), Quick Setup through Step 7/7 and the legacy
+  Anvil-MC text scan; failed two checks:
+  (1) `branding: main toolbar title '' expected 'MineHost'` — the main screen
+  shows `toolbar_logo` (content-desc `MineHost`), no `toolbar_title`;
+  (2) `quick-setup: wizard did not reach Start server completion` — logcat
+  shows `UnsatisfiedLinkError: No implementation found for byte[]
+  com.minehost.app.security.Armor.nativeUnseal(android.content.Context,
+  byte[])`. Fix in the next commit: six JNI-bound classes restored to
+  `com.armmc.app.*` descriptors (`security/Armor`, `CrashGuard`,
+  `frp/FRPClient`, `jre/VMLauncher`, `PumpkinServer`, `LogManager`),
+  `ArmorPackageContext` wrapper returns `"com.armmc.mobile"` for `libarmor`
+  key derivation, runtime-check asserts `toolbar_logo` content-desc; static
+  verifier allowlists exactly those six descriptors/classes. Pending CI
+  verification.
+- The runs listed below are pre-migration green runs on package
   `com.armmc.mobile`; build + emulator smoke test must be re-verified under
-  `com.minehost.package`. Expected new checks: build job MineHost identity
+  `com.minehost.package`. New checks: build job MineHost identity
   assertions in `tools/verify-patches.sh`; runtime driver asserts installed
-  package `com.minehost.package` versionName 2.4.2, main toolbar title
-  `MineHost`, and no legacy Anvil-MC text captured in UI dumps.
+  package `com.minehost.package` versionName 2.4.2, main toolbar logo
+  `content-desc` `MineHost`, and no legacy Anvil-MC text captured in UI
+  dumps.
 - **Latest green — run `52437430509` (commit `31f8751e`), conclusion
   `success`, tag `recovery/20261229-31f8751e`**: build job (72 static
   patch checks, apktool build, zipalign, apksigner sign+verify, artifact

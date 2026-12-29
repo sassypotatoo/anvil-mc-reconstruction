@@ -12,7 +12,7 @@
 
 .field public final a:Landroid/os/Binder;
 
-.field public final b:Lcom/minehost/app/PumpkinServer;
+.field public final b:Lcom/armmc/app/PumpkinServer;
 
 .field public c:I
 
@@ -49,11 +49,11 @@
 
     iput-object v0, p0, Lcom/minehost/app/PumpkinService;->a:Landroid/os/Binder;
 
-    new-instance v0, Lcom/minehost/app/PumpkinServer;
+    new-instance v0, Lcom/armmc/app/PumpkinServer;
 
-    invoke-direct {v0}, Lcom/minehost/app/PumpkinServer;-><init>()V
+    invoke-direct {v0}, Lcom/armmc/app/PumpkinServer;-><init>()V
 
-    iput-object v0, p0, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
+    iput-object v0, p0, Lcom/minehost/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
 
     const/4 v0, -0x1
 
@@ -309,11 +309,11 @@
 
     invoke-static {v0, v1, v2}, Lh1/w;->p(ILjava/lang/String;Ljava/lang/String;)V
 
-    sget-object v0, Lcom/minehost/app/PumpkinServer;->Companion:Lu1/h1;
+    sget-object v0, Lcom/armmc/app/PumpkinServer;->Companion:Lu1/h1;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
 
     move-result v0
 
@@ -344,9 +344,9 @@
 
     iput-object v0, p0, Lcom/minehost/app/PumpkinService;->v:Lb7/a;
 
-    iget-object v0, p0, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
+    iget-object v0, p0, Lcom/minehost/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
 
-    invoke-virtual {v0}, Lcom/minehost/app/PumpkinServer;->stopServer()V
+    invoke-virtual {v0}, Lcom/armmc/app/PumpkinServer;->stopServer()V
 
     return-void
 .end method
@@ -541,9 +541,9 @@
 
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
 
-    sget-object v0, Lcom/minehost/app/CrashGuard;->INSTANCE:Lcom/minehost/app/CrashGuard;
+    sget-object v0, Lcom/armmc/app/CrashGuard;->INSTANCE:Lcom/armmc/app/CrashGuard;
 
-    invoke-virtual {v0}, Lcom/minehost/app/CrashGuard;->install()V
+    invoke-virtual {v0}, Lcom/armmc/app/CrashGuard;->install()V
 
     invoke-static {}, Ljava/lang/Thread;->getDefaultUncaughtExceptionHandler()Ljava/lang/Thread$UncaughtExceptionHandler;
 
@@ -557,7 +557,7 @@
 
     invoke-static {p0}, LW4/a;->a(Landroid/content/ContextWrapper;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const/4 v1, 0x0
 
@@ -565,7 +565,7 @@
 
     const/4 v3, 0x0
 
-    invoke-static {v0, p0, v1, v2, v3}, Lcom/minehost/app/LogManager;->init$default(Lcom/minehost/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
+    invoke-static {v0, p0, v1, v2, v3}, Lcom/armmc/app/LogManager;->init$default(Lcom/armmc/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
 
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
@@ -620,19 +620,19 @@
 
     iput-boolean v0, p0, Lcom/minehost/app/PumpkinService;->e:Z
 
-    sget-object v0, Lcom/minehost/app/PumpkinServer;->Companion:Lu1/h1;
+    sget-object v0, Lcom/armmc/app/PumpkinServer;->Companion:Lu1/h1;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
+    iget-object v0, p0, Lcom/minehost/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
 
-    invoke-virtual {v0}, Lcom/minehost/app/PumpkinServer;->stopServer()V
+    invoke-virtual {v0}, Lcom/armmc/app/PumpkinServer;->stopServer()V
 
     :cond_0
     iget-object v0, p0, Lcom/minehost/app/PumpkinService;->w:LX6/k;
@@ -827,11 +827,11 @@
     goto/16 :goto_3a
 
     :cond_8
-    sget-object v2, Lcom/minehost/app/PumpkinServer;->Companion:Lu1/h1;
+    sget-object v2, Lcom/armmc/app/PumpkinServer;->Companion:Lu1/h1;
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
 
     move-result v2
 
@@ -857,9 +857,9 @@
     invoke-static {v2, v3}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
     :try_start_0
-    iget-object v2, v1, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
+    iget-object v2, v1, Lcom/minehost/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
 
-    invoke-virtual {v2, v0}, Lcom/minehost/app/PumpkinServer;->executeCommand(Ljava/lang/String;)Z
+    invoke-virtual {v2, v0}, Lcom/armmc/app/PumpkinServer;->executeCommand(Ljava/lang/String;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -1006,7 +1006,7 @@
 
     invoke-static {v0, v6}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v7, Lcom/minehost/app/PumpkinServer;->Companion:Lu1/h1;
+    sget-object v7, Lcom/armmc/app/PumpkinServer;->Companion:Lu1/h1;
 
     const-string v0, "libpumpkin.so"
 
@@ -1023,13 +1023,13 @@
     monitor-enter v7
 
     :try_start_2
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
 
     move-result v12
 
     if-eqz v12, :cond_11
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$getLoadedModuleName$cp()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$getLoadedModuleName$cp()Ljava/lang/String;
 
     move-result-object v12
 
@@ -1063,13 +1063,13 @@
 
     :cond_11
     :try_start_3
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
 
     move-result v11
 
     if-eqz v11, :cond_12
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$getLoadedModuleName$cp()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$getLoadedModuleName$cp()Ljava/lang/String;
 
     move-result-object v11
 
@@ -1081,7 +1081,7 @@
 
     const-string v0, "PumpkinServer"
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$getLoadedModuleName$cp()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$getLoadedModuleName$cp()Ljava/lang/String;
 
     move-result-object v6
 
@@ -1136,11 +1136,11 @@
 
     if-eqz v0, :cond_13
 
-    invoke-static {v15}, Lcom/minehost/app/PumpkinServer;->access$setLibraryLoaded$cp(Z)V
+    invoke-static {v15}, Lcom/armmc/app/PumpkinServer;->access$setLibraryLoaded$cp(Z)V
 
-    invoke-static {v5}, Lcom/minehost/app/PumpkinServer;->access$setLoadedModuleName$cp(Ljava/lang/String;)V
+    invoke-static {v5}, Lcom/armmc/app/PumpkinServer;->access$setLoadedModuleName$cp(Ljava/lang/String;)V
 
-    invoke-static {v3}, Lcom/minehost/app/PumpkinServer;->access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
+    invoke-static {v3}, Lcom/armmc/app/PumpkinServer;->access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
 
     const-string v0, "PumpkinServer"
 
@@ -1237,7 +1237,7 @@
 
     invoke-static {v0, v5}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v5, Lcom/minehost/app/PumpkinServer;->Companion:Lu1/h1;
+    sget-object v5, Lcom/armmc/app/PumpkinServer;->Companion:Lu1/h1;
 
     const-string v0, "Loading native library from: "
 
@@ -1250,13 +1250,13 @@
     monitor-enter v5
 
     :try_start_7
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
 
     move-result v10
 
     if-eqz v10, :cond_16
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$getLoadedLibraryPath$cp()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$getLoadedLibraryPath$cp()Ljava/lang/String;
 
     move-result-object v10
 
@@ -1287,13 +1287,13 @@
 
     :cond_16
     :try_start_8
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$isLibraryLoaded$cp()Z
 
     move-result v9
 
     if-eqz v9, :cond_17
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$getLoadedLibraryPath$cp()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$getLoadedLibraryPath$cp()Ljava/lang/String;
 
     move-result-object v9
 
@@ -1305,7 +1305,7 @@
 
     const-string v0, "PumpkinServer"
 
-    invoke-static {}, Lcom/minehost/app/PumpkinServer;->access$getLoadedLibraryPath$cp()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/PumpkinServer;->access$getLoadedLibraryPath$cp()Ljava/lang/String;
 
     move-result-object v9
 
@@ -1353,11 +1353,11 @@
 
     invoke-static {v6}, Ljava/lang/System;->load(Ljava/lang/String;)V
 
-    invoke-static {v15}, Lcom/minehost/app/PumpkinServer;->access$setLibraryLoaded$cp(Z)V
+    invoke-static {v15}, Lcom/armmc/app/PumpkinServer;->access$setLibraryLoaded$cp(Z)V
 
-    invoke-static {v6}, Lcom/minehost/app/PumpkinServer;->access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
+    invoke-static {v6}, Lcom/armmc/app/PumpkinServer;->access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
 
-    invoke-static {v3}, Lcom/minehost/app/PumpkinServer;->access$setLoadedModuleName$cp(Ljava/lang/String;)V
+    invoke-static {v3}, Lcom/armmc/app/PumpkinServer;->access$setLoadedModuleName$cp(Ljava/lang/String;)V
 
     const-string v0, "PumpkinServer"
 
@@ -1391,9 +1391,9 @@
 
     invoke-static {v6, v7, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    invoke-static {v4}, Lcom/minehost/app/PumpkinServer;->access$setLibraryLoaded$cp(Z)V
+    invoke-static {v4}, Lcom/armmc/app/PumpkinServer;->access$setLibraryLoaded$cp(Z)V
 
-    invoke-static {v3}, Lcom/minehost/app/PumpkinServer;->access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
+    invoke-static {v3}, Lcom/armmc/app/PumpkinServer;->access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
 
     :goto_13
     move v0, v4
@@ -1407,9 +1407,9 @@
 
     invoke-static {v6, v7, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    invoke-static {v4}, Lcom/minehost/app/PumpkinServer;->access$setLibraryLoaded$cp(Z)V
+    invoke-static {v4}, Lcom/armmc/app/PumpkinServer;->access$setLibraryLoaded$cp(Z)V
 
-    invoke-static {v3}, Lcom/minehost/app/PumpkinServer;->access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
+    invoke-static {v3}, Lcom/armmc/app/PumpkinServer;->access$setLoadedLibraryPath$cp(Ljava/lang/String;)V
     :try_end_a
     .catchall {:try_start_a .. :try_end_a} :catchall_2
 
@@ -1432,9 +1432,9 @@
     return v17
 
     :cond_18
-    sget-object v0, Lcom/minehost/app/CrashGuard;->INSTANCE:Lcom/minehost/app/CrashGuard;
+    sget-object v0, Lcom/armmc/app/CrashGuard;->INSTANCE:Lcom/armmc/app/CrashGuard;
 
-    invoke-virtual {v0}, Lcom/minehost/app/CrashGuard;->reinstall()V
+    invoke-virtual {v0}, Lcom/armmc/app/CrashGuard;->reinstall()V
 
     iget-object v0, v1, Lcom/minehost/app/PumpkinService;->w:LX6/k;
 
@@ -1792,7 +1792,7 @@
 
     sput-object v2, LH1/k;->c:Ll7/l;
 
-    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     new-instance v28, Ll2/z0;
 
@@ -1812,7 +1812,7 @@
 
     move-object/from16 v6, v28
 
-    invoke-virtual {v2, v6}, Lcom/minehost/app/LogManager;->setServerLineTap(Ll7/l;)V
+    invoke-virtual {v2, v6}, Lcom/armmc/app/LogManager;->setServerLineTap(Ll7/l;)V
 
     iget v2, v1, Lcom/minehost/app/PumpkinService;->c:I
 

@@ -1361,9 +1361,9 @@
 
     sput-boolean p1, LY1/u1;->l:Z
 
-    sget-object p1, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object p1, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {p1}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {p1}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object p1
 

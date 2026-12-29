@@ -845,9 +845,9 @@
     return-object v0
 
     :cond_2d
-    sget-object v3, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v3, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v3}, Lcom/minehost/app/LogManager;->clearLogs()V
+    invoke-virtual {v3}, Lcom/armmc/app/LogManager;->clearLogs()V
 
     invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 

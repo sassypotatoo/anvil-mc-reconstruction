@@ -110,14 +110,28 @@ pass, keeping engines, functionality and architecture intact:
   (manifest `package`; authorities `com.minehost.package.{fileprovider,files,
   mobileadsinitprovider,firebaseinitprovider,androidx-startup}`; permission
   `com.minehost.package.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
-- **App classes**: all `com.armmc.*` Smali classes (97 app files) moved from
-  `app/smali/com/armmc/` to `app/smali/com/minehost/`; descriptors
+- **App classes**: the `com.armmc.*` Smali app classes (97 app files) moved
+  from `app/smali/com/armmc/` to `app/smali/com/minehost/`; descriptors
   `Lcom/armmc/…` → `Lcom/minehost/…`; internal `com.armmc.` string literals
   (intent actions/extras, reflection signatures, Kotlin cast messages) →
   `com.minehost.`; custom view/nav class names in `res/` XML updated. Stock
   snapshots in `reference/stock-2.4.2/` keep the original `com/armmc` paths
   and class names. `tools/verify-patches.sh` maps the moved files back to
   their stock snapshots.
+- **JNI-bound classes kept at original descriptors**: the prebuilt native
+  libraries export JNI symbols bound to the original class names, so six
+  classes remain under `app/smali/com/armmc/app/` with `com.armmc.app.*`
+  descriptors: `security/Armor` (`libarmor.so`
+  `Java_com_armmc_app_security_Armor_nativeUnseal`), `CrashGuard`
+  (`libcrashguard.so`), `frp/FRPClient` (`libfrp.so`), `jre/VMLauncher`
+  (`libjrelauncher.so`), `PumpkinServer` (`libpumpkin.so`) and `LogManager`
+  (`libpumpkin.so` `FindClass("com/armmc/app/LogManager")`). All other app
+  classes live under `com.minehost.*`. `libarmor.so` also derives its
+  `ArmorV1` unseal key from `Context.getPackageName()`, so
+  `com.minehost.app.security.ArmorPackageContext` (a `ContextWrapper`) returns
+  the original `"com.armmc.mobile"` package id and `Armor.unseal` passes it to
+  `nativeUnseal`; this keeps `arm-mrp.jar.enc` unsealing without modifying
+  the native binaries.
 - **User-facing branding**: app label, launcher label, titles, menus, dialogs,
   notifications, settings, onboarding, console/log prefix `[MineHost]`, MOTD,
   chat prefixes, clipboard label, WebAuthn display name, bug-report header,
@@ -134,11 +148,14 @@ pass, keeping engines, functionality and architecture intact:
   `minehost-2.4.2-reconstruction-apk`, `apktool.yml` `apkFileName:
   minehost_2.4.2.apk`.
 - **Verification**: `tools/verify-patches.sh` asserts the new manifest package,
-  absence of `com.armmc` in manifest/res/smali, `app_name` = MineHost, no
-  legacy Anvil-MC branding strings, and the new smoke-test / runtime-check
-  package targets. `tools/runtime-check.py` asserts the installed package is
-  `com.minehost.package` versionName 2.4.2, the main toolbar title reads
-  "MineHost", and no captured UI text contains legacy Anvil-MC branding.
+  absence of `com.armmc` in the manifest and in res/smali except the six
+  JNI-bound class descriptors and the `ArmorPackageContext` literal, the
+  wrapper/patch in `Armor.unseal`, `app_name` = MineHost, no legacy
+  Anvil-MC branding strings, and the new smoke-test / runtime-check package
+  targets. `tools/runtime-check.py` asserts the installed package is
+  `com.minehost.package` versionName 2.4.2, the main toolbar logo
+  `content-desc` reads "MineHost", and no captured UI text contains legacy
+  Anvil-MC branding.
 - **Intentionally kept technical identifiers** (not user-facing branding;
   changing them would break backend/engine/asset compatibility): backend and
   service domains `anvil-mc.com`, `api.anvil-mc.com`, `dashboard.anvil-mc.com`,
@@ -152,12 +169,19 @@ pass, keeping engines, functionality and architecture intact:
   `supportsAnvilCommands`, `AnvilMC:ChunkyPregen`, `anvilmc` waypoint
   namespace), preference/channel names (`armmc_prefs`, `armmc:*`), keyword
   filters, resource *names* (`anvil_cmd_*`, `ic_stat_anvil_mc`), Geyser plugin
-  classes `com/armmc/geyser/*`, and `reference/stock-2.4.2/`.
-- **Runtime risk under the new package**: `com.minehost.app.security.Armor`
-  (`libarmor.so`) may bind unsealing of `arm-mrp.jar.enc` to the package name
-  and/or signing certificate; the CI smoke test exercises server start to
-  confirm whether unsealing still works under `com.minehost.package`
-  (see `CURRENT_STATE.md`).
+  classes `com/armmc/geyser/*`, the six JNI-bound `com.armmc.app.*` classes,
+  the original `"com.armmc.mobile"` package id passed to `libarmor` via
+  `ArmorPackageContext`, and `reference/stock-2.4.2/`.
+- **Runtime JNI/package-key finding and fix**: the first MineHost CI run
+  (`52539565295`) built, signed, installed and launched
+  `com.minehost.package`, but server start failed with
+  `UnsatisfiedLinkError` for
+  `com.minehost.app.security.Armor.nativeUnseal` because the JNI symbol is
+  bound to `com.armmc.app.security.Armor`. The JNI-bound classes and
+  `ArmorPackageContext` wrapper above fix this; `arm-mrp.jar.enc` unsealing
+  and the remaining native classes (`PumpkinServer`, `LogManager`,
+  `VMLauncher`, `FRPClient`, `CrashGuard`) are re-verified in the CI smoke
+  test (see `CURRENT_STATE.md`).
 
 ## 4. 1:1 Fidelity
 

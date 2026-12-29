@@ -88,9 +88,9 @@
 
     if-eqz v1, :cond_3
 
-    sget-object v1, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v1, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v1}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v1}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v1
 

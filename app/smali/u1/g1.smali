@@ -361,7 +361,7 @@
     move-result-object v0
 
     :goto_1
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-virtual {p0}, Lu1/d1;->a()Z
 

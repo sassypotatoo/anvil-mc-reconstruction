@@ -296,7 +296,7 @@
 
     move-result-object v4
 
-    invoke-static {v4}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v4}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-virtual {v5, v7, v6, v3}, Lcom/minehost/app/ArmMrpService;->d(ILjava/io/File;Z)Z
 

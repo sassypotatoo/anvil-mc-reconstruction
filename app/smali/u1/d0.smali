@@ -111,7 +111,7 @@
 
     const-string v0, "[JRE] Stopped while starting"
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     new-instance v0, Lu1/c0;
 

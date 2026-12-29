@@ -179,7 +179,7 @@
 
     if-lez v2, :cond_4
 
-    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -197,7 +197,7 @@
 
     move-result-object v3
 
-    invoke-virtual {v2, v3}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v2, v3}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     filled-new-array {p1}, [Ljava/lang/Object;
 

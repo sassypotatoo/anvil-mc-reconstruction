@@ -1,4 +1,4 @@
-.class public final Lcom/minehost/app/CrashGuard;
+.class public final Lcom/armmc/app/CrashGuard;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -9,7 +9,7 @@
 
 
 # static fields
-.field public static final INSTANCE:Lcom/minehost/app/CrashGuard;
+.field public static final INSTANCE:Lcom/armmc/app/CrashGuard;
 
 .field private static final TAG:Ljava/lang/String; = "CrashGuard"
 
@@ -20,11 +20,11 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    new-instance v0, Lcom/minehost/app/CrashGuard;
+    new-instance v0, Lcom/armmc/app/CrashGuard;
 
-    invoke-direct {v0}, Lcom/minehost/app/CrashGuard;-><init>()V
+    invoke-direct {v0}, Lcom/armmc/app/CrashGuard;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/CrashGuard;->INSTANCE:Lcom/minehost/app/CrashGuard;
+    sput-object v0, Lcom/armmc/app/CrashGuard;->INSTANCE:Lcom/armmc/app/CrashGuard;
 
     return-void
 .end method
@@ -51,7 +51,7 @@
     monitor-enter p0
 
     :try_start_0
-    sget-boolean v0, Lcom/minehost/app/CrashGuard;->installed:Z
+    sget-boolean v0, Lcom/armmc/app/CrashGuard;->installed:Z
 
     if-eqz v0, :cond_0
 
@@ -78,11 +78,11 @@
 
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 
-    invoke-static {}, Lcom/minehost/app/CrashGuard;->nativeInstallSignalHandlers()V
+    invoke-static {}, Lcom/armmc/app/CrashGuard;->nativeInstallSignalHandlers()V
 
     const/4 v0, 0x1
 
-    sput-boolean v0, Lcom/minehost/app/CrashGuard;->installed:Z
+    sput-boolean v0, Lcom/armmc/app/CrashGuard;->installed:Z
 
     const-string v0, "CrashGuard"
 
@@ -144,7 +144,7 @@
 
     const-string v0, "CrashGuard"
 
-    sget-boolean v1, Lcom/minehost/app/CrashGuard;->installed:Z
+    sget-boolean v1, Lcom/armmc/app/CrashGuard;->installed:Z
 
     if-nez v1, :cond_0
 
@@ -152,7 +152,7 @@
 
     :cond_0
     :try_start_0
-    invoke-static {}, Lcom/minehost/app/CrashGuard;->nativeReinstallSignalHandlers()V
+    invoke-static {}, Lcom/armmc/app/CrashGuard;->nativeReinstallSignalHandlers()V
 
     const-string v1, "Signal handlers re-installed"
 

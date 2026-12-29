@@ -189,11 +189,11 @@
 
     if-ne v0, v8, :cond_6
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const-string v5, "Server stopped: device ran out of memory. Free up RAM before restarting."
 
-    invoke-virtual {v0, v5}, Lcom/minehost/app/LogManager;->addCrashLog(Ljava/lang/String;)V
+    invoke-virtual {v0, v5}, Lcom/armmc/app/LogManager;->addCrashLog(Ljava/lang/String;)V
 
     iget-object v0, v1, LY1/v5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
@@ -1126,7 +1126,7 @@
 
     invoke-static {v11, v6}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v6, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v6, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const-string v9, "Server crashed: "
 
@@ -1134,7 +1134,7 @@
 
     move-result-object v3
 
-    invoke-virtual {v6, v3}, Lcom/minehost/app/LogManager;->addCrashLog(Ljava/lang/String;)V
+    invoke-virtual {v6, v3}, Lcom/armmc/app/LogManager;->addCrashLog(Ljava/lang/String;)V
 
     if-eqz v0, :cond_35
 

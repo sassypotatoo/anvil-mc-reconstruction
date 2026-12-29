@@ -187,9 +187,9 @@
 
     :cond_0
     :try_start_4
-    sget-object v3, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v3, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v3}, Lcom/minehost/app/jre/VMLauncher;->ensureLoaded()V
+    invoke-virtual {v3}, Lcom/armmc/app/jre/VMLauncher;->ensureLoaded()V
 
     new-instance v4, Ljava/io/File;
 
@@ -272,7 +272,7 @@
 
     invoke-static {v4, v8}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3, v0, v2, v4}, Lcom/minehost/app/jre/VMLauncher;->launchJvmOnce([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v3, v0, v2, v4}, Lcom/armmc/app/jre/VMLauncher;->launchJvmOnce([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 
@@ -366,7 +366,7 @@
     :try_start_6
     const-string v0, "[JRE] Java startup cache created. Future server starts will be faster"
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_6
     .catchall {:try_start_6 .. :try_end_6} :catchall_0
 

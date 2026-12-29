@@ -666,9 +666,9 @@
     throw v7
 
     :cond_5
-    sget-object p1, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object p1, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {p1}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {p1}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object p1
 
@@ -781,9 +781,9 @@
 .method public final e0()V
     .locals 9
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v0}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v0}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v0
 

@@ -4562,9 +4562,9 @@
 
     iput-object v0, v4, Lj2/a0;->f:Ll7/l;
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v0}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v0}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v0
 
@@ -6309,9 +6309,9 @@
     goto/16 :goto_5
 
     :cond_1
-    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v2}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v2}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v2
 

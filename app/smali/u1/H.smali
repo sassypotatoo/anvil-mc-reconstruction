@@ -558,9 +558,9 @@
     :cond_15
     invoke-virtual {v10, v9}, Lcom/minehost/app/BenchmarkService;->b(I)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v0}, Lcom/minehost/app/LogManager;->clearLogs()V
+    invoke-virtual {v0}, Lcom/armmc/app/LogManager;->clearLogs()V
 
     iget v0, v10, Lcom/minehost/app/BenchmarkService;->a:I
 

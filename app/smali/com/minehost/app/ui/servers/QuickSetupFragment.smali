@@ -20697,11 +20697,11 @@
 
     move-result-object v11
 
-    sget-object v14, Lcom/minehost/app/security/Armor;->INSTANCE:Lcom/minehost/app/security/Armor;
+    sget-object v14, Lcom/armmc/app/security/Armor;->INSTANCE:Lcom/armmc/app/security/Armor;
 
     const-string v15, "arm-mrp.jar.enc"
 
-    invoke-virtual {v14, v11, v15}, Lcom/minehost/app/security/Armor;->unsealAsset(Landroid/content/Context;Ljava/lang/String;)[B
+    invoke-virtual {v14, v11, v15}, Lcom/armmc/app/security/Armor;->unsealAsset(Landroid/content/Context;Ljava/lang/String;)[B
 
     move-result-object v11
 

@@ -114,20 +114,20 @@
     return-void
 
     :pswitch_5
-    invoke-static {}, Lcom/minehost/app/LogManager;->e()V
+    invoke-static {}, Lcom/armmc/app/LogManager;->e()V
 
     return-void
 
     :pswitch_6
-    invoke-static {}, Lcom/minehost/app/LogManager;->b()V
+    invoke-static {}, Lcom/armmc/app/LogManager;->b()V
 
     return-void
 
     :pswitch_7
     :try_start_0
-    sget-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v0}, Lcom/minehost/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
+    invoke-virtual {v0}, Lcom/armmc/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

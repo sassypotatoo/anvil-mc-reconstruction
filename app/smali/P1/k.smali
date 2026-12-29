@@ -316,11 +316,11 @@
     monitor-exit v7
 
     :try_start_1
-    sget-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     if-eqz v0, :cond_6
 
-    invoke-virtual {v0, v3}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v0, v3}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
     goto :goto_4
 
@@ -331,11 +331,11 @@
 
     :cond_6
     :goto_4
-    sget-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     if-eqz v0, :cond_7
 
-    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->stop()Z
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
@@ -355,7 +355,7 @@
     monitor-enter v7
 
     :try_start_2
-    sput-object v3, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v3, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     sput-boolean v19, Lu1/A1;->q:Z
     :try_end_2

@@ -313,8 +313,51 @@ manifest = read("app/AndroidManifest.xml")
 check('package="com.minehost.package"' in manifest,
       "manifest package is com.minehost.package")
 check("com.armmc" not in manifest, "no legacy com.armmc identifiers remain in manifest")
-check(os.path.isdir("app/smali/com/minehost") and not os.path.isdir("app/smali/com/armmc"),
+# Six classes keep the original com.armmc.app.* descriptors because the native
+# libraries bind JNI symbols to them (libarmor, libcrashguard, libfrp,
+# libjrelauncher, libpumpkin). Everything else lives under com/minehost.
+JNI_BOUND_CLASSES = (
+    "app/smali/com/armmc/app/CrashGuard.smali",
+    "app/smali/com/armmc/app/LogManager.smali",
+    "app/smali/com/armmc/app/PumpkinServer.smali",
+    "app/smali/com/armmc/app/frp/FRPClient.smali",
+    "app/smali/com/armmc/app/jre/VMLauncher.smali",
+    "app/smali/com/armmc/app/security/Armor.smali",
+)
+JNI_BOUND_DESCRIPTORS = (
+    "Lcom/armmc/app/CrashGuard;",
+    "Lcom/armmc/app/LogManager;",
+    "Lcom/armmc/app/PumpkinServer;",
+    "Lcom/armmc/app/frp/FRPClient;",
+    "Lcom/armmc/app/jre/VMLauncher;",
+    "Lcom/armmc/app/security/Armor;",
+)
+check(os.path.isdir("app/smali/com/minehost"),
       "smali app classes live under com/minehost")
+armmc_files = []
+for root in ("app/smali", "app/smali_classes2"):
+    base = os.path.join(root, "com", "armmc")
+    if os.path.isdir(base):
+        for dp, _, fns in os.walk(base):
+            for fn in fns:
+                armmc_files.append(os.path.join(dp, fn).replace(os.sep, "/"))
+check(sorted(armmc_files) == sorted(JNI_BOUND_CLASSES),
+      "only the six JNI-bound classes remain under com/armmc (found: %s)" % ", ".join(sorted(armmc_files)))
+for rel in JNI_BOUND_CLASSES:
+    check(os.path.exists(rel), "JNI-bound class present: " + rel)
+    mirror = rel.replace("com/armmc/", "com/minehost/")
+    check(not os.path.exists(mirror), "no duplicate com/minehost copy of " + rel)
+check(os.path.exists("app/smali/com/minehost/app/security/ArmorPackageContext.smali"),
+      "ArmorPackageContext wrapper present")
+apc_src = read("app/smali/com/minehost/app/security/ArmorPackageContext.smali")
+check('const-string v0, "com.armmc.mobile"' in apc_src and
+      ".method public getPackageName()Ljava/lang/String;" in apc_src,
+      "ArmorPackageContext.getPackageName returns the original package id for libarmor")
+armor_src = read("app/smali/com/armmc/app/security/Armor.smali")
+check("Lcom/armmc/app/security/Armor;->nativeUnseal(Landroid/content/Context;[B)[B" in armor_src,
+      "Armor.unseal calls the JNI-bound nativeUnseal")
+check("Lcom/minehost/app/security/ArmorPackageContext;-><init>(Landroid/content/Context;)V" in armor_src,
+      "Armor.unseal wraps context in ArmorPackageContext for libarmor key derivation")
 check("apkFileName: minehost_2.4.2.apk" in read("app/apktool.yml"),
       "apktool output name is minehost_2.4.2.apk")
 
@@ -326,10 +369,14 @@ for root in ("app/res", "app/smali", "app/smali_classes2"):
                 continue
             p = os.path.join(dp, fn)
             src = read(p)
-            if "com.armmc" in src or "Lcom/armmc" in src:
+            for desc in JNI_BOUND_DESCRIPTORS:
+                src = src.replace(desc, "")
+            if p == "app/smali/com/minehost/app/security/ArmorPackageContext.smali":
+                src = src.replace('"com.armmc.mobile"', "")
+            if "com.armmc" in src or "Lcom/armmc" in src or "com/armmc" in src:
                 legacy_hits.append(p)
 check(not legacy_hits,
-      "no legacy com.armmc references remain in res/smali (found: %s)" % ", ".join(legacy_hits[:5]))
+      "no legacy com.armmc references remain in res/smali outside JNI-bound descriptors (found: %s)" % ", ".join(legacy_hits[:5]))
 
 def strings_xml():
     out = {}

@@ -238,7 +238,7 @@
     return-object v2
 
     :cond_6
-    sget-object p1, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object p1, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     iget-object v3, p0, LY1/u5;->d:La2/p0;
 
@@ -264,7 +264,7 @@
 
     move-result-object v1
 
-    invoke-virtual {p1, v1}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {p1, v1}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     iget-object p1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->P0:Ljava/lang/Integer;
 

@@ -374,11 +374,11 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const-string v1, "[JRE] Forge installation complete. Starting server automatically..."
 
-    invoke-virtual {v0, v1}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     new-instance v0, LY1/C4;
 
@@ -1111,13 +1111,13 @@
 
     :cond_8
     :goto_4
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     invoke-virtual {v1}, Lcom/minehost/app/ArmMCApplication;->c()Z
 
     move-result v3
 
-    invoke-virtual {v0, v1, v3}, Lcom/minehost/app/LogManager;->init(Landroid/content/Context;Z)V
+    invoke-virtual {v0, v1, v3}, Lcom/armmc/app/LogManager;->init(Landroid/content/Context;Z)V
 
     invoke-virtual {v1}, Lcom/minehost/app/ArmMCApplication;->c()Z
 

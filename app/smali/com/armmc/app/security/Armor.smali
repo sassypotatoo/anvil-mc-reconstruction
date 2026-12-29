@@ -1,4 +1,4 @@
-.class public final Lcom/minehost/app/security/Armor;
+.class public final Lcom/armmc/app/security/Armor;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -9,7 +9,7 @@
 
 
 # static fields
-.field public static final INSTANCE:Lcom/minehost/app/security/Armor;
+.field public static final INSTANCE:Lcom/armmc/app/security/Armor;
 
 .field private static final TAG:Ljava/lang/String; = "Armor"
 
@@ -22,11 +22,11 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    new-instance v0, Lcom/minehost/app/security/Armor;
+    new-instance v0, Lcom/armmc/app/security/Armor;
 
-    invoke-direct {v0}, Lcom/minehost/app/security/Armor;-><init>()V
+    invoke-direct {v0}, Lcom/armmc/app/security/Armor;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/security/Armor;->INSTANCE:Lcom/minehost/app/security/Armor;
+    sput-object v0, Lcom/armmc/app/security/Armor;->INSTANCE:Lcom/armmc/app/security/Armor;
 
     return-void
 .end method
@@ -42,7 +42,7 @@
 .method private final ensureLoaded()Z
     .locals 5
 
-    sget-boolean v0, Lcom/minehost/app/security/Armor;->loaded:Z
+    sget-boolean v0, Lcom/armmc/app/security/Armor;->loaded:Z
 
     const/4 v1, 0x1
 
@@ -51,7 +51,7 @@
     return v1
 
     :cond_0
-    sget-boolean v0, Lcom/minehost/app/security/Armor;->loadFailed:Z
+    sget-boolean v0, Lcom/armmc/app/security/Armor;->loadFailed:Z
 
     const/4 v2, 0x0
 
@@ -63,7 +63,7 @@
     monitor-enter p0
 
     :try_start_0
-    sget-boolean v0, Lcom/minehost/app/security/Armor;->loaded:Z
+    sget-boolean v0, Lcom/armmc/app/security/Armor;->loaded:Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -75,7 +75,7 @@
 
     :cond_2
     :try_start_1
-    sget-boolean v0, Lcom/minehost/app/security/Armor;->loadFailed:Z
+    sget-boolean v0, Lcom/armmc/app/security/Armor;->loadFailed:Z
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
@@ -91,7 +91,7 @@
 
     invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
 
-    sput-boolean v1, Lcom/minehost/app/security/Armor;->loaded:Z
+    sput-boolean v1, Lcom/armmc/app/security/Armor;->loaded:Z
     :try_end_2
     .catch Ljava/lang/UnsatisfiedLinkError; {:try_start_2 .. :try_end_2} :catch_0
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
@@ -113,7 +113,7 @@
 
     invoke-static {v3, v4, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    sput-boolean v1, Lcom/minehost/app/security/Armor;->loadFailed:Z
+    sput-boolean v1, Lcom/armmc/app/security/Armor;->loadFailed:Z
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
@@ -146,7 +146,7 @@
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-direct {p0}, Lcom/minehost/app/security/Armor;->ensureLoaded()Z
+    invoke-direct {p0}, Lcom/armmc/app/security/Armor;->ensureLoaded()Z
 
     move-result v0
 
@@ -160,13 +160,17 @@
     :try_start_0
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
-    move-result-object p1
+    move-result-object v0
 
-    const-string v0, "getApplicationContext(...)"
+    const-string v1, "getApplicationContext(...)"
 
-    invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
+    invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p1, p2}, Lcom/minehost/app/security/Armor;->nativeUnseal(Landroid/content/Context;[B)[B
+    new-instance p1, Lcom/minehost/app/security/ArmorPackageContext;
+
+    invoke-direct {p1, v0}, Lcom/minehost/app/security/ArmorPackageContext;-><init>(Landroid/content/Context;)V
+
+    invoke-static {p1, p2}, Lcom/armmc/app/security/Armor;->nativeUnseal(Landroid/content/Context;[B)[B
 
     move-result-object p1
     :try_end_0
@@ -224,7 +228,7 @@
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
 
-    invoke-virtual {p0, p1, v2}, Lcom/minehost/app/security/Armor;->unseal(Landroid/content/Context;[B)[B
+    invoke-virtual {p0, p1, v2}, Lcom/armmc/app/security/Armor;->unseal(Landroid/content/Context;[B)[B
 
     move-result-object p1
 

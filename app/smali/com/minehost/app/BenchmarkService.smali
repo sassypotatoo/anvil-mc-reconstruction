@@ -1769,7 +1769,7 @@
 
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const/4 v1, 0x0
 
@@ -1777,7 +1777,7 @@
 
     const/4 v3, 0x0
 
-    invoke-static {v0, p0, v1, v2, v3}, Lcom/minehost/app/LogManager;->init$default(Lcom/minehost/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
+    invoke-static {v0, p0, v1, v2, v3}, Lcom/armmc/app/LogManager;->init$default(Lcom/armmc/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
 
     const-string v0, "notification"
 

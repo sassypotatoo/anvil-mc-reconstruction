@@ -65,8 +65,10 @@ Runner: `ubuntu-latest`. Two jobs:
    unlock, every Phase 2 backend gate, native library and
    resource-normalization checks, and the MineHost identity (manifest package
    `com.minehost.package`, no legacy `com.armmc` references in
-   manifest/res/smali, `app_name` = MineHost, no legacy Anvil-MC branding
-   strings, smoke-test/runtime-check package targets).
+   manifest/res/smali except the six JNI-bound `com.armmc.app.*` class
+   descriptors, `ArmorPackageContext` wrapper for `libarmor`,
+   `app_name` = MineHost, no legacy Anvil-MC branding strings,
+   smoke-test/runtime-check package targets).
 7. `java -Xmx6G -jar tools/apktool_3.0.3.jar b app --aapt "$AAPT2" -j 4
    -o dist/minehost-2.4.2-reconstruction-unsigned.apk`.
 8. `zipalign -f -p 4` → aligned APK.
@@ -109,8 +111,9 @@ Runs on `ubuntu-latest` with `reactivecircus/android-emulator-runner@v2`
      Quick Setup name step is reached; `ui_dump()` dismisses stray
      "isn't responding" system dialogs (Wait/BACK) and retries; saves XML
      dumps and screenshots per step; also asserts the installed package is
-     `com.minehost.package` versionName 2.4.2, the main toolbar title is
-     `MineHost`, and no captured UI text contains legacy Anvil-MC branding;
+     `com.minehost.package` versionName 2.4.2, the main toolbar logo
+     `content-desc` is `MineHost`, and no captured UI text contains legacy
+     Anvil-MC branding;
    - re-checks crash buffers after UI verification.
 3. Uploads `smoke-logs/` as artifact `smoke-test-logs` (`if: always()`).
 

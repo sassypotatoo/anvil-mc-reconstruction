@@ -1,4 +1,4 @@
-.class public final Lcom/minehost/app/jre/VMLauncher;
+.class public final Lcom/armmc/app/jre/VMLauncher;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -11,7 +11,7 @@
 # static fields
 .field public static final EXIT_ALREADY_LAUNCHED:I = -0x2
 
-.field public static final INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+.field public static final INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
 .field private static final TAG:Ljava/lang/String; = "VMLauncher"
 
@@ -24,11 +24,11 @@
 .method static constructor <clinit>()V
     .locals 1
 
-    new-instance v0, Lcom/minehost/app/jre/VMLauncher;
+    new-instance v0, Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-direct {v0}, Lcom/minehost/app/jre/VMLauncher;-><init>()V
+    invoke-direct {v0}, Lcom/armmc/app/jre/VMLauncher;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sput-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
     return-void
 .end method
@@ -49,14 +49,14 @@
 .method public final ensureLoaded()V
     .locals 2
 
-    sget-boolean v0, Lcom/minehost/app/jre/VMLauncher;->loaded:Z
+    sget-boolean v0, Lcom/armmc/app/jre/VMLauncher;->loaded:Z
 
     if-nez v0, :cond_1
 
     monitor-enter p0
 
     :try_start_0
-    sget-boolean v0, Lcom/minehost/app/jre/VMLauncher;->loaded:Z
+    sget-boolean v0, Lcom/armmc/app/jre/VMLauncher;->loaded:Z
 
     if-nez v0, :cond_0
 
@@ -66,7 +66,7 @@
 
     const/4 v0, 0x1
 
-    sput-boolean v0, Lcom/minehost/app/jre/VMLauncher;->loaded:Z
+    sput-boolean v0, Lcom/armmc/app/jre/VMLauncher;->loaded:Z
 
     const-string v0, "VMLauncher"
 
@@ -101,7 +101,7 @@
 .method public final getJvmAlreadyCreated()Z
     .locals 1
 
-    sget-boolean v0, Lcom/minehost/app/jre/VMLauncher;->jvmCreated:Z
+    sget-boolean v0, Lcom/armmc/app/jre/VMLauncher;->jvmCreated:Z
 
     return v0
 .end method
@@ -126,7 +126,7 @@
     monitor-enter p0
 
     :try_start_0
-    sget-boolean v1, Lcom/minehost/app/jre/VMLauncher;->jvmCreated:Z
+    sget-boolean v1, Lcom/armmc/app/jre/VMLauncher;->jvmCreated:Z
 
     if-eqz v1, :cond_0
 
@@ -158,7 +158,7 @@
 
     const-string p1, "[JRE] Ignored duplicate JVM launch, a server is already running in this process"
 
-    invoke-static {p1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -177,13 +177,13 @@
     const/4 v0, 0x1
 
     :try_start_1
-    sput-boolean v0, Lcom/minehost/app/jre/VMLauncher;->jvmCreated:Z
+    sput-boolean v0, Lcom/armmc/app/jre/VMLauncher;->jvmCreated:Z
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     monitor-exit p0
 
-    invoke-direct {p0, p1, p2, p3}, Lcom/minehost/app/jre/VMLauncher;->nativeLaunchJvm([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, p1, p2, p3}, Lcom/armmc/app/jre/VMLauncher;->nativeLaunchJvm([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
 

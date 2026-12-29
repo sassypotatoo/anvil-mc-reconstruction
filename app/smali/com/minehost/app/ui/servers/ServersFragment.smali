@@ -993,9 +993,9 @@
     :goto_3
     iput-boolean v1, p0, Lcom/minehost/app/ui/servers/ServersFragment;->p0:Z
 
-    sget-object v3, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v3, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v3, p1}, Lcom/minehost/app/LogManager;->addCrashLog(Ljava/lang/String;)V
+    invoke-virtual {v3, p1}, Lcom/armmc/app/LogManager;->addCrashLog(Ljava/lang/String;)V
 
     invoke-static {v6}, LY1/M3;->c(I)V
 
@@ -3180,9 +3180,9 @@
 .method public final D1(Ljava/lang/Integer;)Ljava/util/ArrayList;
     .locals 9
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v0}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v0}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v0
 
@@ -8125,19 +8125,19 @@
     monitor-exit v1
 
     :try_start_3
-    sget-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     if-eqz v0, :cond_25
 
-    invoke-virtual {v0, v2}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v0, v2}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
-    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
 
     move-result v5
 
     if-eqz v5, :cond_25
 
-    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->stop()Z
     :try_end_3
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_2
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
@@ -8159,7 +8159,7 @@
     monitor-enter v1
 
     :try_start_4
-    sput-object v2, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v2, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     sput-boolean v4, Lu1/A1;->q:Z
     :try_end_4
@@ -8191,7 +8191,7 @@
     monitor-enter v0
 
     :try_start_6
-    sput-object v2, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v2, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     sput-boolean v4, Lu1/A1;->q:Z
     :try_end_6
@@ -8236,7 +8236,7 @@
     monitor-enter v1
 
     :try_start_7
-    sput-object v2, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v2, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     sput-boolean v4, Lu1/A1;->q:Z
     :try_end_7
@@ -17515,9 +17515,9 @@
     throw v17
 
     :cond_1b
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v0}, Lcom/minehost/app/LogManager;->clearLogs()V
+    invoke-virtual {v0}, Lcom/armmc/app/LogManager;->clearLogs()V
 
     invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
@@ -18563,9 +18563,9 @@
     invoke-virtual {v2}, Ljava/io/File;->mkdirs()Z
 
     :cond_0
-    sget-object v1, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v1, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v1}, Lcom/minehost/app/LogManager;->clearLogs()V
+    invoke-virtual {v1}, Lcom/armmc/app/LogManager;->clearLogs()V
 
     invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
@@ -20040,9 +20040,9 @@
 
     if-nez v4, :cond_b
 
-    sget-object v4, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v4, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-virtual {v4}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v4}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v4
 
@@ -22284,7 +22284,7 @@
     goto :goto_1
 
     :cond_8
-    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     iget-object v8, v1, LY1/w6;->a:Ljava/util/ArrayList;
 
@@ -22308,7 +22308,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v2, v1}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
@@ -22403,7 +22403,7 @@
     goto :goto_2
 
     :cond_c
-    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     iget-object v8, v1, LY1/t6;->a:Ljava/util/ArrayList;
 
@@ -22427,7 +22427,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v2, v1}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 

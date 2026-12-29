@@ -59,7 +59,7 @@
     const-string p1, "jre25"
 
     :cond_1
-    sget-object p2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object p2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const/4 p3, 0x0
 
@@ -67,7 +67,7 @@
 
     const/4 v1, 0x0
 
-    invoke-static {p2, p0, p3, v0, v1}, Lcom/minehost/app/LogManager;->init$default(Lcom/minehost/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
+    invoke-static {p2, p0, p3, v0, v1}, Lcom/armmc/app/LogManager;->init$default(Lcom/armmc/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
 
     new-instance p2, Lj2/z1;
 

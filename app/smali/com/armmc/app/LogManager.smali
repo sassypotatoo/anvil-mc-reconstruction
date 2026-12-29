@@ -1,4 +1,4 @@
-.class public final Lcom/minehost/app/LogManager;
+.class public final Lcom/armmc/app/LogManager;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -23,7 +23,7 @@
 
 .field private static final FLUSH_SIZE:I = 0x14
 
-.field public static final INSTANCE:Lcom/minehost/app/LogManager;
+.field public static final INSTANCE:Lcom/armmc/app/LogManager;
 
 .field private static final LOG_FILE:Ljava/lang/String; = "console_logs.tmp"
 
@@ -100,11 +100,11 @@
 .method static constructor <clinit>()V
     .locals 3
 
-    new-instance v0, Lcom/minehost/app/LogManager;
+    new-instance v0, Lcom/armmc/app/LogManager;
 
-    invoke-direct {v0}, Lcom/minehost/app/LogManager;-><init>()V
+    invoke-direct {v0}, Lcom/armmc/app/LogManager;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sput-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     new-instance v0, Landroidx/lifecycle/E;
 
@@ -112,13 +112,13 @@
 
     invoke-direct {v0, v1}, Landroidx/lifecycle/B;-><init>(Ljava/lang/Object;)V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->_logs:Landroidx/lifecycle/E;
+    sput-object v0, Lcom/armmc/app/LogManager;->_logs:Landroidx/lifecycle/E;
 
     new-instance v0, LY6/j;
 
     invoke-direct {v0}, LY6/j;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sput-object v0, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     new-instance v0, Ljava/util/concurrent/atomic/AtomicLong;
 
@@ -126,7 +126,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicLong;-><init>(J)V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->nextSeq:Ljava/util/concurrent/atomic/AtomicLong;
+    sput-object v0, Lcom/armmc/app/LogManager;->nextSeq:Ljava/util/concurrent/atomic/AtomicLong;
 
     new-instance v0, Ljava/text/SimpleDateFormat;
 
@@ -138,13 +138,13 @@
 
     invoke-direct {v0, v1, v2}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->dateFormat:Ljava/text/SimpleDateFormat;
+    sput-object v0, Lcom/armmc/app/LogManager;->dateFormat:Ljava/text/SimpleDateFormat;
 
     new-instance v0, Lu1/j0;
 
     invoke-direct {v0}, Lu1/j0;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->broadcastBacklog:Lu1/j0;
+    sput-object v0, Lcom/armmc/app/LogManager;->broadcastBacklog:Lu1/j0;
 
     new-instance v0, Ljava/util/concurrent/atomic/AtomicBoolean;
 
@@ -152,25 +152,25 @@
 
     invoke-direct {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>(Z)V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->flushPosted:Ljava/util/concurrent/atomic/AtomicBoolean;
+    sput-object v0, Lcom/armmc/app/LogManager;->flushPosted:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     new-instance v0, Lu1/k0;
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->flushRunnable:Lu1/k0;
+    sput-object v0, Lcom/armmc/app/LogManager;->flushRunnable:Lu1/k0;
 
     invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
 
     move-result-object v0
 
-    sput-object v0, Lcom/minehost/app/LogManager;->fileExecutor:Ljava/util/concurrent/ExecutorService;
+    sput-object v0, Lcom/armmc/app/LogManager;->fileExecutor:Ljava/util/concurrent/ExecutorService;
 
     new-instance v0, Ljava/util/concurrent/CopyOnWriteArraySet;
 
     invoke-direct {v0}, Ljava/util/concurrent/CopyOnWriteArraySet;-><init>()V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
+    sput-object v0, Lcom/armmc/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
 
     new-instance v0, Lt7/i;
 
@@ -180,7 +180,7 @@
 
     invoke-direct {v0, v2, v1}, Lt7/i;-><init>(Ljava/lang/String;Lt7/j;)V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->ERROR_WORD:Lt7/i;
+    sput-object v0, Lcom/armmc/app/LogManager;->ERROR_WORD:Lt7/i;
 
     new-instance v0, Lt7/i;
 
@@ -188,7 +188,7 @@
 
     invoke-direct {v0, v2, v1}, Lt7/i;-><init>(Ljava/lang/String;Lt7/j;)V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->WARN_WORD:Lt7/i;
+    sput-object v0, Lcom/armmc/app/LogManager;->WARN_WORD:Lt7/i;
 
     new-instance v0, Lt7/i;
 
@@ -196,7 +196,7 @@
 
     invoke-direct {v0, v2, v1}, Lt7/i;-><init>(Ljava/lang/String;Lt7/j;)V
 
-    sput-object v0, Lcom/minehost/app/LogManager;->DEBUG_WORD:Lt7/i;
+    sput-object v0, Lcom/armmc/app/LogManager;->DEBUG_WORD:Lt7/i;
 
     return-void
 .end method
@@ -212,17 +212,17 @@
 .method public static synthetic a(LV1/s;)Ljava/lang/CharSequence;
     .locals 0
 
-    invoke-static {p0}, Lcom/minehost/app/LogManager;->persistBatchAsync$lambda$12$lambda$10(LV1/s;)Ljava/lang/CharSequence;
+    invoke-static {p0}, Lcom/armmc/app/LogManager;->persistBatchAsync$lambda$12$lambda$10(LV1/s;)Ljava/lang/CharSequence;
 
     move-result-object p0
 
     return-object p0
 .end method
 
-.method public static final synthetic access$flushBroadcastBuffer(Lcom/minehost/app/LogManager;)V
+.method public static final synthetic access$flushBroadcastBuffer(Lcom/armmc/app/LogManager;)V
     .locals 0
 
-    invoke-direct {p0}, Lcom/minehost/app/LogManager;->flushBroadcastBuffer()V
+    invoke-direct {p0}, Lcom/armmc/app/LogManager;->flushBroadcastBuffer()V
 
     return-void
 .end method
@@ -230,7 +230,7 @@
 .method public static final synthetic access$getBroadcastHandler$p()Landroid/os/Handler;
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/LogManager;->broadcastHandler:Landroid/os/Handler;
+    sget-object v0, Lcom/armmc/app/LogManager;->broadcastHandler:Landroid/os/Handler;
 
     return-object v0
 .end method
@@ -238,7 +238,7 @@
 .method public static synthetic b()V
     .locals 0
 
-    invoke-static {}, Lcom/minehost/app/LogManager;->enqueueBroadcast$lambda$15()V
+    invoke-static {}, Lcom/armmc/app/LogManager;->enqueueBroadcast$lambda$15()V
 
     return-void
 .end method
@@ -252,7 +252,7 @@
 
     new-instance v0, LV1/s;
 
-    sget-object v1, Lcom/minehost/app/LogManager;->dateFormat:Ljava/text/SimpleDateFormat;
+    sget-object v1, Lcom/armmc/app/LogManager;->dateFormat:Ljava/text/SimpleDateFormat;
 
     new-instance v2, Ljava/util/Date;
 
@@ -272,16 +272,16 @@
 
     if-nez p1, :cond_0
 
-    invoke-direct {p0, v2}, Lcom/minehost/app/LogManager;->detectLogLevel(Ljava/lang/String;)LV1/t;
+    invoke-direct {p0, v2}, Lcom/armmc/app/LogManager;->detectLogLevel(Ljava/lang/String;)LV1/t;
 
     move-result-object p1
 
     :cond_0
-    invoke-direct {p0, v2}, Lcom/minehost/app/LogManager;->capLength(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, v2}, Lcom/armmc/app/LogManager;->capLength(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    sget-object v2, Lcom/minehost/app/LogManager;->nextSeq:Ljava/util/concurrent/atomic/AtomicLong;
+    sget-object v2, Lcom/armmc/app/LogManager;->nextSeq:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-virtual {v2}, Ljava/util/concurrent/atomic/AtomicLong;->getAndIncrement()J
 
@@ -297,7 +297,7 @@
 .method public static synthetic c(Ljava/io/File;)V
     .locals 0
 
-    invoke-static {p0}, Lcom/minehost/app/LogManager;->loadPersistedLogs$lambda$7(Ljava/io/File;)V
+    invoke-static {p0}, Lcom/armmc/app/LogManager;->loadPersistedLogs$lambda$7(Ljava/io/File;)V
 
     return-void
 .end method
@@ -333,7 +333,7 @@
     .locals 3
 
     :try_start_0
-    sget-object v0, Lcom/minehost/app/LogManager;->filesDir:Ljava/io/File;
+    sget-object v0, Lcom/armmc/app/LogManager;->filesDir:Ljava/io/File;
 
     if-eqz v0, :cond_0
 
@@ -351,7 +351,7 @@
     :cond_0
     const/4 v0, 0x0
 
-    sput v0, Lcom/minehost/app/LogManager;->persistedLines:I
+    sput v0, Lcom/armmc/app/LogManager;->persistedLines:I
 
     return-void
 .end method
@@ -359,7 +359,7 @@
 .method public static synthetic d(LV1/s;)Ljava/lang/CharSequence;
     .locals 0
 
-    invoke-static {p0}, Lcom/minehost/app/LogManager;->persistBatchAsync$lambda$12$lambda$11(LV1/s;)Ljava/lang/CharSequence;
+    invoke-static {p0}, Lcom/armmc/app/LogManager;->persistBatchAsync$lambda$12$lambda$11(LV1/s;)Ljava/lang/CharSequence;
 
     move-result-object p0
 
@@ -369,7 +369,7 @@
 .method private final detectLogLevel(Ljava/lang/String;)LV1/t;
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/LogManager;->ERROR_WORD:Lt7/i;
+    sget-object v0, Lcom/armmc/app/LogManager;->ERROR_WORD:Lt7/i;
 
     invoke-virtual {v0, p1}, Lt7/i;->a(Ljava/lang/CharSequence;)Z
 
@@ -382,7 +382,7 @@
     return-object p1
 
     :cond_0
-    sget-object v0, Lcom/minehost/app/LogManager;->WARN_WORD:Lt7/i;
+    sget-object v0, Lcom/armmc/app/LogManager;->WARN_WORD:Lt7/i;
 
     invoke-virtual {v0, p1}, Lt7/i;->a(Ljava/lang/CharSequence;)Z
 
@@ -395,7 +395,7 @@
     return-object p1
 
     :cond_1
-    sget-object v0, Lcom/minehost/app/LogManager;->DEBUG_WORD:Lt7/i;
+    sget-object v0, Lcom/armmc/app/LogManager;->DEBUG_WORD:Lt7/i;
 
     invoke-virtual {v0, p1}, Lt7/i;->a(Ljava/lang/CharSequence;)Z
 
@@ -416,7 +416,7 @@
 .method public static synthetic e()V
     .locals 0
 
-    invoke-static {}, Lcom/minehost/app/LogManager;->clearLogs$lambda$23()V
+    invoke-static {}, Lcom/armmc/app/LogManager;->clearLogs$lambda$23()V
 
     return-void
 .end method
@@ -434,7 +434,7 @@
 
     iget-object p1, p1, LV1/s;->c:Ljava/lang/String;
 
-    invoke-direct {p0, p1}, Lcom/minehost/app/LogManager;->escape(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, p1}, Lcom/armmc/app/LogManager;->escape(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
@@ -468,14 +468,14 @@
 .method private final enqueueBroadcast(Ljava/lang/String;)V
     .locals 5
 
-    sget-object v0, Lcom/minehost/app/LogManager;->appContext:Landroid/content/Context;
+    sget-object v0, Lcom/armmc/app/LogManager;->appContext:Landroid/content/Context;
 
     if-nez v0, :cond_0
 
     goto :goto_3
 
     :cond_0
-    sget-object v0, Lcom/minehost/app/LogManager;->broadcastHandler:Landroid/os/Handler;
+    sget-object v0, Lcom/armmc/app/LogManager;->broadcastHandler:Landroid/os/Handler;
 
     if-nez v0, :cond_1
 
@@ -508,7 +508,7 @@
     move-result-object p1
 
     :goto_0
-    sget-object v1, Lcom/minehost/app/LogManager;->broadcastBacklog:Lu1/j0;
+    sget-object v1, Lcom/armmc/app/LogManager;->broadcastBacklog:Lu1/j0;
 
     monitor-enter v1
 
@@ -551,7 +551,7 @@
 
     if-eqz p1, :cond_5
 
-    sget-object p1, Lcom/minehost/app/LogManager;->flushPosted:Ljava/util/concurrent/atomic/AtomicBoolean;
+    sget-object p1, Lcom/armmc/app/LogManager;->flushPosted:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {p1, v4, v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
 
@@ -582,15 +582,15 @@
 .method private static final enqueueBroadcast$lambda$15()V
     .locals 2
 
-    sget-object v0, Lcom/minehost/app/LogManager;->flushPosted:Ljava/util/concurrent/atomic/AtomicBoolean;
+    sget-object v0, Lcom/armmc/app/LogManager;->flushPosted:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-direct {v0}, Lcom/minehost/app/LogManager;->flushBroadcastBuffer()V
+    invoke-direct {v0}, Lcom/armmc/app/LogManager;->flushBroadcastBuffer()V
 
     return-void
 .end method
@@ -718,7 +718,7 @@
 .method public static synthetic f(Ljava/io/File;Ljava/util/List;J)V
     .locals 0
 
-    invoke-static {p0, p1, p2, p3}, Lcom/minehost/app/LogManager;->persistBatchAsync$lambda$12(Ljava/io/File;Ljava/util/List;J)V
+    invoke-static {p0, p1, p2, p3}, Lcom/armmc/app/LogManager;->persistBatchAsync$lambda$12(Ljava/io/File;Ljava/util/List;J)V
 
     return-void
 .end method
@@ -726,7 +726,7 @@
 .method private final flushBroadcastBuffer()V
     .locals 9
 
-    sget-object v0, Lcom/minehost/app/LogManager;->appContext:Landroid/content/Context;
+    sget-object v0, Lcom/armmc/app/LogManager;->appContext:Landroid/content/Context;
 
     if-nez v0, :cond_0
 
@@ -737,7 +737,7 @@
 
     move-result-wide v1
 
-    sget-wide v3, Lcom/minehost/app/LogManager;->windowStartMs:J
+    sget-wide v3, Lcom/armmc/app/LogManager;->windowStartMs:J
 
     sub-long v3, v1, v3
 
@@ -749,14 +749,14 @@
 
     if-ltz v3, :cond_1
 
-    sput-wide v1, Lcom/minehost/app/LogManager;->windowStartMs:J
+    sput-wide v1, Lcom/armmc/app/LogManager;->windowStartMs:J
 
-    sput v4, Lcom/minehost/app/LogManager;->windowSentChars:I
+    sput v4, Lcom/armmc/app/LogManager;->windowSentChars:I
 
     :cond_1
     const v1, 0x8000
 
-    sget v2, Lcom/minehost/app/LogManager;->windowSentChars:I
+    sget v2, Lcom/armmc/app/LogManager;->windowSentChars:I
 
     sub-int/2addr v1, v2
 
@@ -765,7 +765,7 @@
     goto/16 :goto_3
 
     :cond_2
-    sget-object v2, Lcom/minehost/app/LogManager;->broadcastBacklog:Lu1/j0;
+    sget-object v2, Lcom/armmc/app/LogManager;->broadcastBacklog:Lu1/j0;
 
     monitor-enter v2
 
@@ -798,7 +798,7 @@
 
     monitor-exit v2
 
-    sget v2, Lcom/minehost/app/LogManager;->windowSentChars:I
+    sget v2, Lcom/armmc/app/LogManager;->windowSentChars:I
 
     invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
 
@@ -830,7 +830,7 @@
     :cond_4
     add-int/2addr v2, v5
 
-    sput v2, Lcom/minehost/app/LogManager;->windowSentChars:I
+    sput v2, Lcom/armmc/app/LogManager;->windowSentChars:I
 
     new-instance v2, Ljava/util/ArrayList;
 
@@ -967,7 +967,7 @@
     throw v0
 .end method
 
-.method public static synthetic init$default(Lcom/minehost/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
+.method public static synthetic init$default(Lcom/armmc/app/LogManager;Landroid/content/Context;ZILjava/lang/Object;)V
     .locals 0
 
     and-int/lit8 p3, p3, 0x2
@@ -977,7 +977,7 @@
     const/4 p2, 0x0
 
     :cond_0
-    invoke-virtual {p0, p1, p2}, Lcom/minehost/app/LogManager;->init(Landroid/content/Context;Z)V
+    invoke-virtual {p0, p1, p2}, Lcom/armmc/app/LogManager;->init(Landroid/content/Context;Z)V
 
     return-void
 .end method
@@ -985,14 +985,14 @@
 .method private final loadPersistedLogs()V
     .locals 4
 
-    sget-object v0, Lcom/minehost/app/LogManager;->filesDir:Ljava/io/File;
+    sget-object v0, Lcom/armmc/app/LogManager;->filesDir:Ljava/io/File;
 
     if-nez v0, :cond_0
 
     return-void
 
     :cond_0
-    sget-object v1, Lcom/minehost/app/LogManager;->fileExecutor:Ljava/util/concurrent/ExecutorService;
+    sget-object v1, Lcom/armmc/app/LogManager;->fileExecutor:Ljava/util/concurrent/ExecutorService;
 
     new-instance v2, LU1/f0;
 
@@ -1102,7 +1102,7 @@
 
     move-result p0
 
-    sput p0, Lcom/minehost/app/LogManager;->persistedLines:I
+    sput p0, Lcom/armmc/app/LogManager;->persistedLines:I
 
     const/16 p0, 0x7d0
 
@@ -1196,7 +1196,7 @@
 
     check-cast v9, Ljava/lang/String;
 
-    sget-object v5, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v5, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     invoke-interface {v4, v7}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
@@ -1204,7 +1204,7 @@
 
     check-cast v4, Ljava/lang/String;
 
-    invoke-direct {v5, v4}, Lcom/minehost/app/LogManager;->unescape(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v5, v4}, Lcom/armmc/app/LogManager;->unescape(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v11
 
@@ -1229,7 +1229,7 @@
     goto :goto_8
 
     :cond_8
-    sget-object v4, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v4, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     monitor-enter v4
     :try_end_2
@@ -1270,7 +1270,7 @@
 
     check-cast v2, LV1/s;
 
-    sget-object v7, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v7, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     invoke-interface {p0}, Ljava/util/List;->size()I
 
@@ -1305,15 +1305,15 @@
     throw v1
 
     :cond_b
-    sget p0, Lcom/minehost/app/LogManager;->epoch:I
+    sget p0, Lcom/armmc/app/LogManager;->epoch:I
 
     add-int/2addr p0, v5
 
-    sput p0, Lcom/minehost/app/LogManager;->epoch:I
+    sput p0, Lcom/armmc/app/LogManager;->epoch:I
 
-    sget-object p0, Lcom/minehost/app/LogManager;->_logs:Landroidx/lifecycle/E;
+    sget-object p0, Lcom/armmc/app/LogManager;->_logs:Landroidx/lifecycle/E;
 
-    sget-object v0, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v0, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     invoke-static {v0}, LY6/m;->c1(Ljava/lang/Iterable;)Ljava/util/List;
 
@@ -1351,7 +1351,7 @@
         }
     .end annotation
 
-    sget-object v0, Lcom/minehost/app/LogManager;->filesDir:Ljava/io/File;
+    sget-object v0, Lcom/armmc/app/LogManager;->filesDir:Ljava/io/File;
 
     if-nez v0, :cond_0
 
@@ -1376,7 +1376,7 @@
 
     iget-wide v1, v1, LV1/s;->d:J
 
-    sget-object v3, Lcom/minehost/app/LogManager;->fileExecutor:Ljava/util/concurrent/ExecutorService;
+    sget-object v3, Lcom/armmc/app/LogManager;->fileExecutor:Ljava/util/concurrent/ExecutorService;
 
     new-instance v4, LA5/u;
 
@@ -1397,7 +1397,7 @@
 
     invoke-direct {v0, p0, v1}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    sget p0, Lcom/minehost/app/LogManager;->persistedLines:I
+    sget p0, Lcom/armmc/app/LogManager;->persistedLines:I
 
     invoke-interface {p1}, Ljava/util/List;->size()I
 
@@ -1409,7 +1409,7 @@
 
     if-le p0, v1, :cond_2
 
-    sget-object p0, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object p0, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     monitor-enter p0
     :try_end_0
@@ -1487,7 +1487,7 @@
 
     move-result p0
 
-    sput p0, Lcom/minehost/app/LogManager;->persistedLines:I
+    sput p0, Lcom/armmc/app/LogManager;->persistedLines:I
 
     return-void
 
@@ -1519,7 +1519,7 @@
 
     invoke-static {v0, p0}, Lj7/l;->a0(Ljava/io/File;Ljava/lang/String;)V
 
-    sget p0, Lcom/minehost/app/LogManager;->persistedLines:I
+    sget p0, Lcom/armmc/app/LogManager;->persistedLines:I
 
     invoke-interface {v1}, Ljava/util/List;->size()I
 
@@ -1527,7 +1527,7 @@
 
     add-int/2addr p0, p1
 
-    sput p0, Lcom/minehost/app/LogManager;->persistedLines:I
+    sput p0, Lcom/armmc/app/LogManager;->persistedLines:I
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
 
@@ -1542,9 +1542,9 @@
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-direct {v0, p0}, Lcom/minehost/app/LogManager;->encode(LV1/s;)Ljava/lang/String;
+    invoke-direct {v0, p0}, Lcom/armmc/app/LogManager;->encode(LV1/s;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -1558,9 +1558,9 @@
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-direct {v0, p0}, Lcom/minehost/app/LogManager;->encode(LV1/s;)Ljava/lang/String;
+    invoke-direct {v0, p0}, Lcom/armmc/app/LogManager;->encode(LV1/s;)Ljava/lang/String;
 
     move-result-object p0
 
@@ -1574,11 +1574,11 @@
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-direct {v0, p0}, Lcom/minehost/app/LogManager;->enqueueBroadcast(Ljava/lang/String;)V
+    invoke-direct {v0, p0}, Lcom/armmc/app/LogManager;->enqueueBroadcast(Ljava/lang/String;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->serverLineTap:Ll7/l;
+    sget-object v0, Lcom/armmc/app/LogManager;->serverLineTap:Ll7/l;
 
     if-eqz v0, :cond_0
 
@@ -1713,14 +1713,14 @@
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v1, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v1, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     monitor-enter v1
 
     :try_start_0
     new-instance v2, LV1/s;
 
-    sget-object v3, Lcom/minehost/app/LogManager;->dateFormat:Ljava/text/SimpleDateFormat;
+    sget-object v3, Lcom/armmc/app/LogManager;->dateFormat:Ljava/text/SimpleDateFormat;
 
     new-instance v4, Ljava/util/Date;
 
@@ -1736,7 +1736,7 @@
 
     sget-object v4, LV1/t;->e:LV1/t;
 
-    sget-object v5, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v5, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     invoke-static {p1}, Lt7/l;->l1(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
 
@@ -1756,11 +1756,11 @@
 
     move-result-object p1
 
-    invoke-direct {v5, p1}, Lcom/minehost/app/LogManager;->capLength(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v5, p1}, Lcom/armmc/app/LogManager;->capLength(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    sget-object p1, Lcom/minehost/app/LogManager;->nextSeq:Ljava/util/concurrent/atomic/AtomicLong;
+    sget-object p1, Lcom/armmc/app/LogManager;->nextSeq:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-virtual {p1}, Ljava/util/concurrent/atomic/AtomicLong;->getAndIncrement()J
 
@@ -1771,7 +1771,7 @@
     invoke-virtual {v1, v2}, LY6/j;->addLast(Ljava/lang/Object;)V
 
     :goto_0
-    sget-object p1, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object p1, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     iget v0, p1, LY6/j;->c:I
 
@@ -1791,7 +1791,7 @@
     goto :goto_1
 
     :cond_0
-    sget-object v0, Lcom/minehost/app/LogManager;->_logs:Landroidx/lifecycle/E;
+    sget-object v0, Lcom/armmc/app/LogManager;->_logs:Landroidx/lifecycle/E;
 
     invoke-static {p1}, LY6/m;->c1(Ljava/lang/Iterable;)Ljava/util/List;
 
@@ -1807,7 +1807,7 @@
 
     move-result-object p1
 
-    invoke-direct {p0, p1}, Lcom/minehost/app/LogManager;->persistBatchAsync(Ljava/util/List;)V
+    invoke-direct {p0, p1}, Lcom/armmc/app/LogManager;->persistBatchAsync(Ljava/util/List;)V
 
     return-void
 
@@ -1826,12 +1826,12 @@
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v1, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v1, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     monitor-enter v1
 
     :try_start_0
-    sget-object v2, Lcom/minehost/app/LogManager;->dateFormat:Ljava/text/SimpleDateFormat;
+    sget-object v2, Lcom/armmc/app/LogManager;->dateFormat:Ljava/text/SimpleDateFormat;
 
     new-instance v3, Ljava/util/Date;
 
@@ -1847,17 +1847,17 @@
 
     sget-object v6, LV1/t;->c:LV1/t;
 
-    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    invoke-direct {v2, p1}, Lcom/minehost/app/LogManager;->capLength(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {v2, p1}, Lcom/armmc/app/LogManager;->capLength(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v7
 
-    sget-object p1, Lcom/minehost/app/LogManager;->nextSeq:Ljava/util/concurrent/atomic/AtomicLong;
+    sget-object p1, Lcom/armmc/app/LogManager;->nextSeq:Ljava/util/concurrent/atomic/AtomicLong;
 
     invoke-virtual {p1}, Ljava/util/concurrent/atomic/AtomicLong;->getAndIncrement()J
 
@@ -1868,7 +1868,7 @@
     invoke-virtual {v1, v4}, LY6/j;->addLast(Ljava/lang/Object;)V
 
     :goto_0
-    sget-object p1, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object p1, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     iget v0, p1, LY6/j;->c:I
 
@@ -1888,7 +1888,7 @@
     goto :goto_1
 
     :cond_0
-    sget-object v0, Lcom/minehost/app/LogManager;->_logs:Landroidx/lifecycle/E;
+    sget-object v0, Lcom/armmc/app/LogManager;->_logs:Landroidx/lifecycle/E;
 
     invoke-static {p1}, LY6/m;->c1(Ljava/lang/Iterable;)Ljava/util/List;
 
@@ -1922,7 +1922,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
+    sget-object v0, Lcom/armmc/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
 
     invoke-interface {v0, p1}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
 
@@ -1932,20 +1932,20 @@
 .method public final clearLogs()V
     .locals 3
 
-    sget-object v0, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v0, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     monitor-enter v0
 
     :try_start_0
     invoke-virtual {v0}, LY6/j;->clear()V
 
-    sget v1, Lcom/minehost/app/LogManager;->epoch:I
+    sget v1, Lcom/armmc/app/LogManager;->epoch:I
 
     add-int/lit8 v1, v1, 0x1
 
-    sput v1, Lcom/minehost/app/LogManager;->epoch:I
+    sput v1, Lcom/armmc/app/LogManager;->epoch:I
 
-    sget-object v1, Lcom/minehost/app/LogManager;->_logs:Landroidx/lifecycle/E;
+    sget-object v1, Lcom/armmc/app/LogManager;->_logs:Landroidx/lifecycle/E;
 
     sget-object v2, LY6/v;->a:LY6/v;
 
@@ -1955,7 +1955,7 @@
 
     monitor-exit v0
 
-    sget-object v0, Lcom/minehost/app/LogManager;->fileExecutor:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/armmc/app/LogManager;->fileExecutor:Ljava/util/concurrent/ExecutorService;
 
     new-instance v1, LA1/H;
 
@@ -1978,7 +1978,7 @@
 .method public final getEpoch()I
     .locals 1
 
-    sget v0, Lcom/minehost/app/LogManager;->epoch:I
+    sget v0, Lcom/armmc/app/LogManager;->epoch:I
 
     return v0
 .end method
@@ -1992,7 +1992,7 @@
         }
     .end annotation
 
-    sget-object v0, Lcom/minehost/app/LogManager;->_logs:Landroidx/lifecycle/E;
+    sget-object v0, Lcom/armmc/app/LogManager;->_logs:Landroidx/lifecycle/E;
 
     return-object v0
 .end method
@@ -2006,7 +2006,7 @@
         }
     .end annotation
 
-    sget-object v0, Lcom/minehost/app/LogManager;->serverLineTap:Ll7/l;
+    sget-object v0, Lcom/armmc/app/LogManager;->serverLineTap:Ll7/l;
 
     return-object v0
 .end method
@@ -2022,15 +2022,15 @@
 
     move-result-object v0
 
-    sput-object v0, Lcom/minehost/app/LogManager;->appContext:Landroid/content/Context;
+    sput-object v0, Lcom/armmc/app/LogManager;->appContext:Landroid/content/Context;
 
     invoke-virtual {p1}, Landroid/content/Context;->getFilesDir()Ljava/io/File;
 
     move-result-object p1
 
-    sput-object p1, Lcom/minehost/app/LogManager;->filesDir:Ljava/io/File;
+    sput-object p1, Lcom/armmc/app/LogManager;->filesDir:Ljava/io/File;
 
-    sget-object p1, Lcom/minehost/app/LogManager;->broadcastHandler:Landroid/os/Handler;
+    sget-object p1, Lcom/armmc/app/LogManager;->broadcastHandler:Landroid/os/Handler;
 
     if-nez p1, :cond_0
 
@@ -2042,11 +2042,11 @@
 
     invoke-virtual {p1}, Ljava/lang/Thread;->start()V
 
-    sput-object p1, Lcom/minehost/app/LogManager;->broadcastThread:Landroid/os/HandlerThread;
+    sput-object p1, Lcom/armmc/app/LogManager;->broadcastThread:Landroid/os/HandlerThread;
 
     new-instance p1, Landroid/os/Handler;
 
-    sget-object v0, Lcom/minehost/app/LogManager;->broadcastThread:Landroid/os/HandlerThread;
+    sget-object v0, Lcom/armmc/app/LogManager;->broadcastThread:Landroid/os/HandlerThread;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -2056,18 +2056,18 @@
 
     invoke-direct {p1, v0}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->flushRunnable:Lu1/k0;
+    sget-object v0, Lcom/armmc/app/LogManager;->flushRunnable:Lu1/k0;
 
     const-wide/16 v1, 0x64
 
     invoke-virtual {p1, v0, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    sput-object p1, Lcom/minehost/app/LogManager;->broadcastHandler:Landroid/os/Handler;
+    sput-object p1, Lcom/armmc/app/LogManager;->broadcastHandler:Landroid/os/Handler;
 
     :cond_0
     if-eqz p2, :cond_1
 
-    invoke-direct {p0}, Lcom/minehost/app/LogManager;->loadPersistedLogs()V
+    invoke-direct {p0}, Lcom/armmc/app/LogManager;->loadPersistedLogs()V
 
     :cond_1
     return-void
@@ -2084,7 +2084,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p0, p1}, Lcom/minehost/app/LogManager;->receiveLogsFromBroadcast(Ljava/util/List;)V
+    invoke-virtual {p0, p1}, Lcom/armmc/app/LogManager;->receiveLogsFromBroadcast(Ljava/util/List;)V
 
     return-void
 .end method
@@ -2121,7 +2121,7 @@
 
     invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(I)V
 
-    sget-object v1, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v1, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     monitor-enter v1
 
@@ -2143,15 +2143,15 @@
 
     check-cast v3, Ljava/lang/String;
 
-    sget-object v4, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v4, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
-    invoke-direct {v4, v3}, Lcom/minehost/app/LogManager;->buildEntry(Ljava/lang/String;)LV1/s;
+    invoke-direct {v4, v3}, Lcom/armmc/app/LogManager;->buildEntry(Ljava/lang/String;)LV1/s;
 
     move-result-object v3
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    sget-object v4, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v4, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     invoke-virtual {v4, v3}, LY6/j;->addLast(Ljava/lang/Object;)V
 
@@ -2164,7 +2164,7 @@
 
     :cond_1
     :goto_1
-    sget-object v2, Lcom/minehost/app/LogManager;->logEntries:LY6/j;
+    sget-object v2, Lcom/armmc/app/LogManager;->logEntries:LY6/j;
 
     iget v3, v2, LY6/j;->c:I
 
@@ -2177,7 +2177,7 @@
     goto :goto_1
 
     :cond_2
-    sget-object v3, Lcom/minehost/app/LogManager;->_logs:Landroidx/lifecycle/E;
+    sget-object v3, Lcom/armmc/app/LogManager;->_logs:Landroidx/lifecycle/E;
 
     invoke-static {v2}, LY6/m;->c1(Ljava/lang/Iterable;)Ljava/util/List;
 
@@ -2189,9 +2189,9 @@
 
     monitor-exit v1
 
-    invoke-direct {p0, v0}, Lcom/minehost/app/LogManager;->persistBatchAsync(Ljava/util/List;)V
+    invoke-direct {p0, v0}, Lcom/armmc/app/LogManager;->persistBatchAsync(Ljava/util/List;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
+    sget-object v0, Lcom/armmc/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
 
     invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
 
@@ -2216,7 +2216,7 @@
 
     check-cast v0, Ljava/lang/String;
 
-    sget-object v1, Lcom/minehost/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
+    sget-object v1, Lcom/armmc/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
 
     invoke-interface {v1}, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
 
@@ -2263,7 +2263,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v0, Lcom/minehost/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
+    sget-object v0, Lcom/armmc/app/LogManager;->lineTaps:Ljava/util/concurrent/CopyOnWriteArraySet;
 
     invoke-interface {v0, p1}, Ljava/util/Collection;->remove(Ljava/lang/Object;)Z
 
@@ -2280,7 +2280,7 @@
         }
     .end annotation
 
-    sput-object p1, Lcom/minehost/app/LogManager;->serverLineTap:Ll7/l;
+    sput-object p1, Lcom/armmc/app/LogManager;->serverLineTap:Ll7/l;
 
     return-void
 .end method

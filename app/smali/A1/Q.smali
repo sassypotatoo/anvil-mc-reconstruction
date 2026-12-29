@@ -1063,9 +1063,9 @@
     const-string v3, "Output reader ended: "
 
     :try_start_0
-    sget-object v4, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v4, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v4}, Lcom/minehost/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
+    invoke-virtual {v4}, Lcom/armmc/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

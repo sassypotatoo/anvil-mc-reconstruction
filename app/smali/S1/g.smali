@@ -234,7 +234,7 @@
     const-string v1, "NeoForge"
 
     :goto_4
-    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     new-instance v8, Ljava/lang/StringBuilder;
 
@@ -250,7 +250,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v2, v1}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     sget-boolean v1, LY1/q6;->a:Z
 

@@ -124,7 +124,7 @@
 
     iget-object v2, v1, Lu1/j1;->C:Ljava/lang/String;
 
-    iget-object v1, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
+    iget-object v1, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
 
     invoke-static {v5}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -158,7 +158,7 @@
 
     move-object v13, v0
 
-    invoke-virtual/range {v4 .. v19}, Lcom/minehost/app/PumpkinServer;->startServer(Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;)V
+    invoke-virtual/range {v4 .. v19}, Lcom/armmc/app/PumpkinServer;->startServer(Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;)V
 
     const-string v1, "PumpkinService"
 

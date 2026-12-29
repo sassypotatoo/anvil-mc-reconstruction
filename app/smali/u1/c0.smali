@@ -194,7 +194,7 @@
 
     const-string v0, "[JRE] The server crashed and did not exit, stopping it"
 
-    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     iget-object v0, v13, Lcom/minehost/app/JarServerService;->C:Lb7/a;
 
@@ -302,7 +302,7 @@
 
     const-string v5, "[JRE] Server failed to start and did not exit, stopping it"
 
-    invoke-static {v5}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v5}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     iget-object v5, v0, Lcom/minehost/app/JarServerService;->C:Lb7/a;
 
@@ -345,9 +345,9 @@
     const-string v5, "r"
 
     :try_start_5
-    sget-object v6, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
+    sget-object v6, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
 
-    invoke-virtual {v6}, Lcom/minehost/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
+    invoke-virtual {v6}, Lcom/armmc/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_2
 

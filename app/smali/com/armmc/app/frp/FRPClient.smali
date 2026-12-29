@@ -1,4 +1,4 @@
-.class public final Lcom/minehost/app/frp/FRPClient;
+.class public final Lcom/armmc/app/frp/FRPClient;
 .super Ljava/lang/Object;
 .source "SourceFile"
 
@@ -27,7 +27,7 @@
 
 .field private static final TAG:Ljava/lang/String; = "FRPClient"
 
-.field private static volatile instance:Lcom/minehost/app/frp/FRPClient;
+.field private static volatile instance:Lcom/armmc/app/frp/FRPClient;
 
 .field private static nativesRegistered:Z
 
@@ -54,7 +54,7 @@
 
     invoke-direct {v1}, Ljava/lang/Object;-><init>()V
 
-    sput-object v1, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sput-object v1, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     :try_start_0
     const-string v1, "frp"
@@ -70,9 +70,9 @@
     const/4 v1, 0x1
 
     :try_start_1
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$registerNativeMethods()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$registerNativeMethods()I
 
-    sput-boolean v1, Lcom/minehost/app/frp/FRPClient;->nativesRegistered:Z
+    sput-boolean v1, Lcom/armmc/app/frp/FRPClient;->nativesRegistered:Z
 
     const-string v2, "Native methods registered via explicit registration"
 
@@ -84,7 +84,7 @@
 
     :catch_0
     :try_start_2
-    sput-boolean v1, Lcom/minehost/app/frp/FRPClient;->nativesRegistered:Z
+    sput-boolean v1, Lcom/armmc/app/frp/FRPClient;->nativesRegistered:Z
 
     const-string v1, "Native methods already registered by JNI_OnLoad"
 
@@ -123,23 +123,23 @@
     .locals 0
 
     .line 1
-    invoke-direct {p0}, Lcom/minehost/app/frp/FRPClient;-><init>()V
+    invoke-direct {p0}, Lcom/armmc/app/frp/FRPClient;-><init>()V
 
     return-void
 .end method
 
-.method public static final synthetic access$getInstance$cp()Lcom/minehost/app/frp/FRPClient;
+.method public static final synthetic access$getInstance$cp()Lcom/armmc/app/frp/FRPClient;
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->instance:Lcom/minehost/app/frp/FRPClient;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->instance:Lcom/armmc/app/frp/FRPClient;
 
     return-object v0
 .end method
 
-.method public static final synthetic access$initialize(Lcom/minehost/app/frp/FRPClient;)Z
+.method public static final synthetic access$initialize(Lcom/armmc/app/frp/FRPClient;)Z
     .locals 0
 
-    invoke-direct {p0}, Lcom/minehost/app/frp/FRPClient;->initialize()Z
+    invoke-direct {p0}, Lcom/armmc/app/frp/FRPClient;->initialize()Z
 
     move-result p0
 
@@ -149,7 +149,7 @@
 .method public static final synthetic access$nativeConfigure(Ljava/lang/String;)I
     .locals 0
 
-    invoke-static {p0}, Lcom/minehost/app/frp/FRPClient;->nativeConfigure(Ljava/lang/String;)I
+    invoke-static {p0}, Lcom/armmc/app/frp/FRPClient;->nativeConfigure(Ljava/lang/String;)I
 
     move-result p0
 
@@ -159,7 +159,7 @@
 .method public static final synthetic access$nativeConfigureSimple(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;II)I
     .locals 0
 
-    invoke-static/range {p0 .. p5}, Lcom/minehost/app/frp/FRPClient;->nativeConfigureSimple(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;II)I
+    invoke-static/range {p0 .. p5}, Lcom/armmc/app/frp/FRPClient;->nativeConfigureSimple(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;II)I
 
     move-result p0
 
@@ -169,7 +169,7 @@
 .method public static final synthetic access$nativeGetLastError()Ljava/lang/String;
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->nativeGetLastError()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->nativeGetLastError()Ljava/lang/String;
 
     move-result-object v0
 
@@ -179,7 +179,7 @@
 .method public static final synthetic access$nativeGetStatus()I
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->nativeGetStatus()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->nativeGetStatus()I
 
     move-result v0
 
@@ -189,7 +189,7 @@
 .method public static final synthetic access$nativeGetStatusString()Ljava/lang/String;
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->nativeGetStatusString()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->nativeGetStatusString()Ljava/lang/String;
 
     move-result-object v0
 
@@ -199,7 +199,7 @@
 .method public static final synthetic access$nativeGetVersion()Ljava/lang/String;
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->nativeGetVersion()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->nativeGetVersion()Ljava/lang/String;
 
     move-result-object v0
 
@@ -209,7 +209,7 @@
 .method public static final synthetic access$nativeInitialize()I
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->nativeInitialize()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->nativeInitialize()I
 
     move-result v0
 
@@ -219,7 +219,7 @@
 .method public static final synthetic access$nativeIsRunning()I
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->nativeIsRunning()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->nativeIsRunning()I
 
     move-result v0
 
@@ -229,7 +229,7 @@
 .method public static final synthetic access$nativeSetStatusCallback(Ljava/lang/Object;)I
     .locals 0
 
-    invoke-static {p0}, Lcom/minehost/app/frp/FRPClient;->nativeSetStatusCallback(Ljava/lang/Object;)I
+    invoke-static {p0}, Lcom/armmc/app/frp/FRPClient;->nativeSetStatusCallback(Ljava/lang/Object;)I
 
     move-result p0
 
@@ -239,7 +239,7 @@
 .method public static final synthetic access$nativeStart()I
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->nativeStart()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->nativeStart()I
 
     move-result v0
 
@@ -249,7 +249,7 @@
 .method public static final synthetic access$nativeStop()I
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->nativeStop()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->nativeStop()I
 
     move-result v0
 
@@ -259,22 +259,22 @@
 .method public static final synthetic access$registerNativeMethods()I
     .locals 1
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->registerNativeMethods()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->registerNativeMethods()I
 
     move-result v0
 
     return v0
 .end method
 
-.method public static final synthetic access$setInstance$cp(Lcom/minehost/app/frp/FRPClient;)V
+.method public static final synthetic access$setInstance$cp(Lcom/armmc/app/frp/FRPClient;)V
     .locals 0
 
-    sput-object p0, Lcom/minehost/app/frp/FRPClient;->instance:Lcom/minehost/app/frp/FRPClient;
+    sput-object p0, Lcom/armmc/app/frp/FRPClient;->instance:Lcom/armmc/app/frp/FRPClient;
 
     return-void
 .end method
 
-.method public static synthetic configureSimple$default(Lcom/minehost/app/frp/FRPClient;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;IIILjava/lang/Object;)Z
+.method public static synthetic configureSimple$default(Lcom/armmc/app/frp/FRPClient;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;IIILjava/lang/Object;)Z
     .locals 7
 
     and-int/lit8 p8, p7, 0x2
@@ -330,7 +330,7 @@
     goto :goto_1
 
     :goto_2
-    invoke-virtual/range {v0 .. v6}, Lcom/minehost/app/frp/FRPClient;->configureSimple(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;II)Z
+    invoke-virtual/range {v0 .. v6}, Lcom/armmc/app/frp/FRPClient;->configureSimple(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;II)Z
 
     move-result p0
 
@@ -340,11 +340,11 @@
 .method private final initialize()Z
     .locals 4
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$nativeInitialize()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$nativeInitialize()I
 
     move-result v0
 
@@ -361,7 +361,7 @@
     return v0
 
     :cond_0
-    invoke-virtual {p0}, Lcom/minehost/app/frp/FRPClient;->getVersion()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/armmc/app/frp/FRPClient;->getVersion()Ljava/lang/String;
 
     move-result-object v0
 
@@ -585,17 +585,17 @@
 
     invoke-static {v2, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {p1}, Lcom/minehost/app/frp/FRPClient;->access$nativeConfigure(Ljava/lang/String;)I
+    invoke-static {p1}, Lcom/armmc/app/frp/FRPClient;->access$nativeConfigure(Ljava/lang/String;)I
 
     move-result p1
 
     if-eqz p1, :cond_6
 
-    invoke-virtual {p0}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object p1
 
@@ -668,17 +668,17 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static/range {p1 .. p6}, Lcom/minehost/app/frp/FRPClient;->access$nativeConfigureSimple(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;II)I
+    invoke-static/range {p1 .. p6}, Lcom/armmc/app/frp/FRPClient;->access$nativeConfigureSimple(Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;II)I
 
     move-result p1
 
     if-eqz p1, :cond_0
 
-    invoke-virtual {p0}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object p1
 
@@ -699,11 +699,11 @@
 .method public final getLastError()Ljava/lang/String;
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$nativeGetLastError()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$nativeGetLastError()Ljava/lang/String;
 
     move-result-object v0
 
@@ -713,11 +713,11 @@
 .method public final getStatus()I
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$nativeGetStatus()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$nativeGetStatus()I
 
     move-result v0
 
@@ -727,11 +727,11 @@
 .method public final getStatusString()Ljava/lang/String;
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$nativeGetStatusString()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$nativeGetStatusString()Ljava/lang/String;
 
     move-result-object v0
 
@@ -741,11 +741,11 @@
 .method public final getVersion()Ljava/lang/String;
     .locals 1
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$nativeGetVersion()Ljava/lang/String;
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$nativeGetVersion()Ljava/lang/String;
 
     move-result-object v0
 
@@ -755,11 +755,11 @@
 .method public final isRunning()Z
     .locals 2
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$nativeIsRunning()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$nativeIsRunning()I
 
     move-result v0
 
@@ -804,7 +804,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object v0, p0, Lcom/minehost/app/frp/FRPClient;->statusListener:Ll7/p;
+    iget-object v0, p0, Lcom/armmc/app/frp/FRPClient;->statusListener:Ll7/p;
 
     if-eqz v0, :cond_0
 
@@ -828,21 +828,21 @@
         }
     .end annotation
 
-    iput-object p1, p0, Lcom/minehost/app/frp/FRPClient;->statusListener:Ll7/p;
+    iput-object p1, p0, Lcom/armmc/app/frp/FRPClient;->statusListener:Ll7/p;
 
     const-string v0, "FRPClient"
 
     if-eqz p1, :cond_1
 
-    iget-boolean v1, p0, Lcom/minehost/app/frp/FRPClient;->callbackRegistered:Z
+    iget-boolean v1, p0, Lcom/armmc/app/frp/FRPClient;->callbackRegistered:Z
 
     if-nez v1, :cond_1
 
-    sget-object p1, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object p1, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {p0}, Lcom/minehost/app/frp/FRPClient;->access$nativeSetStatusCallback(Ljava/lang/Object;)I
+    invoke-static {p0}, Lcom/armmc/app/frp/FRPClient;->access$nativeSetStatusCallback(Ljava/lang/Object;)I
 
     move-result p1
 
@@ -850,7 +850,7 @@
 
     const/4 p1, 0x1
 
-    iput-boolean p1, p0, Lcom/minehost/app/frp/FRPClient;->callbackRegistered:Z
+    iput-boolean p1, p0, Lcom/armmc/app/frp/FRPClient;->callbackRegistered:Z
 
     const-string p1, "Native status callback registered successfully"
 
@@ -878,21 +878,21 @@
     :cond_1
     if-nez p1, :cond_2
 
-    iget-boolean p1, p0, Lcom/minehost/app/frp/FRPClient;->callbackRegistered:Z
+    iget-boolean p1, p0, Lcom/armmc/app/frp/FRPClient;->callbackRegistered:Z
 
     if-eqz p1, :cond_2
 
-    sget-object p1, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object p1, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     const/4 p1, 0x0
 
-    invoke-static {p1}, Lcom/minehost/app/frp/FRPClient;->access$nativeSetStatusCallback(Ljava/lang/Object;)I
+    invoke-static {p1}, Lcom/armmc/app/frp/FRPClient;->access$nativeSetStatusCallback(Ljava/lang/Object;)I
 
     const/4 p1, 0x0
 
-    iput-boolean p1, p0, Lcom/minehost/app/frp/FRPClient;->callbackRegistered:Z
+    iput-boolean p1, p0, Lcom/armmc/app/frp/FRPClient;->callbackRegistered:Z
 
     const-string p1, "Native status callback cleared"
 
@@ -911,17 +911,17 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$nativeStart()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$nativeStart()I
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {p0}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object v0
 
@@ -952,17 +952,17 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$nativeStop()I
+    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$nativeStop()I
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {p0}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object v0
 

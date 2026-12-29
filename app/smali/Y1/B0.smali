@@ -92,7 +92,7 @@
 
     iput-wide v7, v3, Lcom/minehost/app/ArmMrpService;->z:J
 
-    invoke-static {v6}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v6}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     const-string v7, "[ARM-MRP]"
 
@@ -622,7 +622,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     goto :goto_d
 

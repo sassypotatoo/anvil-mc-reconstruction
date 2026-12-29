@@ -1426,11 +1426,11 @@
 .method public static S(Landroid/content/Context;Ljava/io/File;)Z
     .locals 4
 
-    sget-object v0, Lcom/minehost/app/security/Armor;->INSTANCE:Lcom/minehost/app/security/Armor;
+    sget-object v0, Lcom/armmc/app/security/Armor;->INSTANCE:Lcom/armmc/app/security/Armor;
 
     const-string v1, "arm-mrp.jar.enc"
 
-    invoke-virtual {v0, p0, v1}, Lcom/minehost/app/security/Armor;->unsealAsset(Landroid/content/Context;Ljava/lang/String;)[B
+    invoke-virtual {v0, p0, v1}, Lcom/armmc/app/security/Armor;->unsealAsset(Landroid/content/Context;Ljava/lang/String;)[B
 
     move-result-object p0
 

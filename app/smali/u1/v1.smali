@@ -589,11 +589,11 @@
     monitor-exit v11
 
     :try_start_9
-    sget-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     if-eqz v0, :cond_10
 
-    invoke-virtual {v0, v12}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v0, v12}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
     goto :goto_3
 
@@ -604,11 +604,11 @@
 
     :cond_10
     :goto_3
-    sget-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sget-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     if-eqz v0, :cond_11
 
-    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->stop()Z
     :try_end_9
     .catch Ljava/lang/Exception; {:try_start_9 .. :try_end_9} :catch_0
 
@@ -628,7 +628,7 @@
     monitor-enter v2
 
     :try_start_a
-    sput-object v12, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
+    sput-object v12, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
 
     sput-boolean p1, Lu1/A1;->q:Z
     :try_end_a
@@ -791,7 +791,7 @@
 
     if-eqz v9, :cond_16
 
-    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
+    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     new-instance v4, Ljava/lang/StringBuilder;
 
@@ -809,7 +809,7 @@
 
     move-result-object v4
 
-    invoke-virtual {v0, v4}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v0, v4}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     :cond_16
     :try_start_d
