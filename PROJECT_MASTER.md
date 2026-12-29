@@ -177,17 +177,24 @@ pass, keeping engines, functionality and architecture intact:
   `com.minehost.package`, but server start failed with
   `UnsatisfiedLinkError` for
   `com.minehost.app.security.Armor.nativeUnseal` because the JNI symbol is
-  bound to `com.armmc.app.security.Armor`. The JNI-bound classes and
-  `ArmorPackageContext` wrapper above fix this. The follow-up run
+  bound to `com.armmc.app.security.Armor`. The follow-up run
   (`52541952466`, commit `1f038c8a`) verified the logo branding and passed
   Quick Setup until Start server, which exposed a verifier error in the
   patched `Armor.unseal` (the try block reused `v1` for a String while the
   catch handler returned `v1` as `byte[]`); fixed by resetting `v1` to null
-  in the catch handler. JNI binding confirmation, `arm-mrp.jar.enc` unsealing
-  and the remaining native classes
-  (`PumpkinServer`, `LogManager`, `VMLauncher`, `FRPClient`,
-  `CrashGuard`) are re-verified in the CI smoke test (see
-  `CURRENT_STATE.md`).
+  in the catch handler and adding a static assertion. Run `52545303264`
+  (commit `933bce70`, tag `recovery/20261229-933bce70`) is green: the app
+  installed and launched as `com.minehost.package` v2.4.2, passed onboarding,
+  gates, premium theme, full Quick Setup, live engine start
+  (`com.minehost.package/com.minehost.app.JarServerService`, process
+  `:jar_server`, `libjrelauncher.so loaded`, jre25 running Paper
+  26.4.1-94 with Geyser/ViaVersion/floodgate/spark/bStats), Logs with real
+  console output (`[Geyser-Spigot]`, `[MineHost]`), `webConsoleButton`
+  disabled, empty crash buffer and no legacy Anvil-MC text across 1552
+  captured UI texts. The JNI-bound `Armor` and `VMLauncher` paths are
+  exercised by the Paper start flow; `CrashGuard`, `FRPClient` and
+  `PumpkinServer`/`LogManager` (libpumpkin) are not exercised by this smoke
+  path and remain bound to their original descriptors.
 
 ## 4. 1:1 Fidelity
 

@@ -1,27 +1,28 @@
 # Current State
 
 ## Current phase
-- **MineHost identity migration — implemented; second CI run found an
-  Armor.unseal verifier error, fix awaiting CI verification:**
-  package/namespace `com.minehost.package` / `com.minehost.app.*`,
-  user-facing branding, icons and assets migrated to MineHost; build workflow,
-  smoke test, runtime driver, patch scripts and docs updated.
-  Run `52539565295` (commit `a9d2acb1`) passed the build job and on-device
-  onboarding/gates/premium/Quick Setup until server start, which failed with
-  `UnsatisfiedLinkError` on `com.minehost.app.security.Armor.nativeUnseal`
-  (JNI symbol bound to `com.armmc.app.security.Armor`). Fix in `1f038c8a`:
-  six JNI-bound classes kept at their original `com.armmc.app.*` descriptors
-  and `com.minehost.app.security.ArmorPackageContext` supplies the original
-  `"com.armmc.mobile"` package id to `libarmor`; the toolbar branding check
-  reads the logo `content-desc`. Run `52541952466` (commit `1f038c8a`)
-  passed the build job and on-device checks (branding `MineHost`, gates,
-  Dracula, Quick Setup through summary, legacy text scan) but clicking Start
-  server crashed with `VerifyError` on `Armor.unseal`: the try block reused
-  `v1` for a String while the catch handler returned `v1` as `byte[]`.
-  Fixed by resetting `v1` to null in the catch handler and adding a static
-  assertion; pending CI verification. Must pass a green CI run (build + sign
-  + install + launch + on-device smoke test under the new package, including
-  engine start / `libarmor` unseal) to be complete.
+- **MineHost identity migration — COMPLETE (CI green):** package/namespace
+  `com.minehost.package` / `com.minehost.app.*`, user-facing branding, icons
+  and assets migrated to MineHost; build workflow, smoke test, runtime driver,
+  patch scripts and docs updated. Verified end-to-end in run `52545303264`
+  (commit `933bce70`, tag `recovery/20261229-933bce70`): build job green
+  (static MineHost/JNI assertions, apktool build, zipalign, sign/verify);
+  emulator smoke green with installed package `com.minehost.package`
+  versionName 2.4.2, onboarding/profile/premium gates, Dracula theme, full
+  Quick Setup, live engine service
+  `com.minehost.package/com.minehost.app.JarServerService` (process
+  `com.minehost.package:jar_server`, `libjrelauncher.so loaded`, jre25
+  launching Paper 26.4.1-94 with Geyser/ViaVersion/floodgate/spark/bStats),
+  Logs showing real console output (`[Geyser-Spigot]`, `[MineHost]`),
+  `webConsoleButton enabled=false`, `sendCommandButton enabled=true`, empty
+  crash buffer, and no legacy Anvil-MC text across 1552 captured UI texts.
+  Migration history: run `52539565295` (`a9d2acb1`, build green, smoke
+  failed: `UnsatisfiedLinkError` for `Armor.nativeUnseal` + toolbar branding
+  check) → `1f038c8a` (JNI-bound classes, `ArmorPackageContext`, logo
+  `content-desc` check); run `52541952466` (build green, smoke failed:
+  `VerifyError` in `Armor.unseal` catch handler returning String in `v1`)
+  → `933bce70` (catch handler `v1` reset + static assertion) → run
+  `52545303264` green.
 - **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
 - **Phase 2 — backend/Google-auth UI gray-out: COMPLETE; core gates, premium
   theme unlock and Quick Setup entry verified on-device in the CI emulator
@@ -43,8 +44,9 @@ recovery-point scheme).
   check; `1f038c8a` (JNI-bound classes + `ArmorPackageContext` + logo
   branding check) — CI run `52541952466` build green, emulator smoke failed
   with `VerifyError` in `Armor.unseal` (catch handler returned String in
-  `v1`); fixed in the next commit (catch-handler `v1` reset, result recorded
-  once CI completes). Earlier history below is pre-migration
+  `v1`); `933bce70` (catch-handler `v1` reset + static assertion) — CI
+  run `52545303264` green (build + emulator smoke), tag
+  `recovery/20261229-933bce70`. Earlier history below is pre-migration
   (`com.armmc.mobile`).
 - Onboarding retry-safe step transitions in the UI driver: `e31c5d00` — CI
   run `52429688998` (result recorded below once complete).
@@ -129,6 +131,26 @@ recovery-point scheme).
   UI dumps explain `server-create` / `engine` failures. Fix: reset
   `const/4 v1, 0x0` before `return-object v1` in the catch handler and add
   a `verify-patches.sh` assertion; pending CI verification.
+- **Latest green — run `52545303264` (commit `933bce70`), conclusion
+  `success`, tag `recovery/20261229-933bce70`**: build job green (static
+  checks incl. JNI-bound allowlist, `ArmorPackageContext`, catch-handler
+  assertion, MineHost identity) and emulator smoke-job green under
+  `com.minehost.package`: `PASS identity: com.minehost.package installed
+  (versionName=2.4.2)`, welcome/account gates, `PASS branding: main toolbar
+  logo label is MineHost`, profile gates, premium Dracula theme, setup-type,
+  Quick Setup name→…→summary, `PASS server-create: engine service running`,
+  `PASS engine: engine service listed in dumpsys` (dumpsys:
+  `com.minehost.package/com.minehost.app.JarServerService`, process
+  `com.minehost.package:jar_server`; logcat: `VMLauncher:
+  libjrelauncher.so loaded`, jre25 → `paper-26.4.1-94.jar` with
+  Geyser/ViaVersion/floodgate/spark/bStats; crash buffer empty; `arm-mrp`
+  unseal worked because the engine started), `PASS logs: real server console
+  output present ([Geyser-Spigot], [MineHost])`, `PASS logs-gate:
+  webConsoleButton enabled=false`, `PASS logs-console: sendCommandButton
+  enabled=true`, `PASS branding: no legacy Anvil-MC text seen across 1552
+  captured UI texts`. The `list` console command response was not captured
+  this run (`uiautomator dump` unavailable on the live engine screen);
+  Quick Setup / engine / Logs round-trip had been verified pre-migration.
 - The runs listed below are pre-migration green runs on package
   `com.armmc.mobile`; build + emulator smoke test must be re-verified under
   `com.minehost.package`. New checks: build job MineHost identity
