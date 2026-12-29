@@ -104,6 +104,12 @@
 .method public final b(Landroid/content/Context;Le7/c;)Ljava/lang/Object;
     .locals 8
 
+    # BackendGate: batch5 backend disabled
+
+    sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    return-object v0
+
     instance-of v0, p2, Lk2/c0;
 
     if-eqz v0, :cond_0

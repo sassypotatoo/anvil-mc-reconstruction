@@ -843,6 +843,10 @@
 .method public final d()V
     .locals 5
 
+    # BackendGate: batch5 backend disabled
+
+    return-void
+
     :try_start_0
     iget-object v0, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
 
@@ -1233,6 +1237,10 @@
 
 .method public final h(Le7/c;)V
     .locals 7
+
+    # BackendGate: batch5 backend disabled
+
+    return-void
 
     instance-of v0, p1, Lg2/g;
 
@@ -1704,6 +1712,10 @@
 .method public final k()V
     .locals 14
 
+    # BackendGate: batch5 backend disabled
+
+    return-void
+
     const/16 v0, 0x1d
 
     const/4 v1, 0x0
@@ -2097,6 +2109,10 @@
 
 .method public final l(Lg8/b;Ljava/lang/String;Ll7/a;)V
     .locals 17
+
+    # BackendGate: batch5 backend disabled
+
+    return-void
 
     move-object/from16 v0, p0
 

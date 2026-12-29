@@ -44,5 +44,11 @@
     const v1, 0x7f0a0996    # updateBanner
     invoke-static {v0, v1}, Lcom/armmc/reconstruction/BackendGate;->disableById(Landroid/view/View;I)V
 
+    const v1, 0x7f0a0681    # promoHomeBanner
+    invoke-static {v0, v1}, Lcom/armmc/reconstruction/BackendGate;->disableById(Landroid/view/View;I)V
+
+    const v1, 0x7f0a0aa6    # wrappedHomeBanner
+    invoke-static {v0, v1}, Lcom/armmc/reconstruction/BackendGate;->disableById(Landroid/view/View;I)V
+
     return-void
 .end method

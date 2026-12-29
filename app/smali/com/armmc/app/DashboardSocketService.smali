@@ -3003,6 +3003,14 @@
 .method public final onStartCommand(Landroid/content/Intent;II)I
     .locals 5
 
+    # BackendGate: batch5 backend disabled
+
+    invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V
+
+    const/4 p3, 0x2
+
+    return p3
+
     invoke-static {}, Lcom/google/firebase/auth/FirebaseAuth;->getInstance()Lcom/google/firebase/auth/FirebaseAuth;
 
     move-result-object p2

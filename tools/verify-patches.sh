@@ -125,7 +125,7 @@ check(".method public static grayOutLater0(Landroid/view/View;)V" in bg_src and
       "BackendGate exposes grayOutLater0, gateServers and gateQuickSetup")
 
 for cls, ids in (
-    ("ServersGate", ("0x7f0a01ea", "0x7f0a0960", "0x7f0a0965", "0x7f0a0996")),
+    ("ServersGate", ("0x7f0a01ea", "0x7f0a0960", "0x7f0a0965", "0x7f0a0996", "0x7f0a0681", "0x7f0a0aa6")),
     ("QuickSetupGate", ("0x7f0a0961", "0x7f0a0959", "0x7f0a097d", "0x7f0a095c")),
 ):
     p = "app/smali/com/armmc/reconstruction/BackendGate$" + cls + ".smali"
@@ -212,6 +212,57 @@ check("invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateBenchmark
       "BenchmarkIntroFragment R() gates backend benchmark actions")
 check(os.path.exists("reference/stock-2.4.2/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali"),
       "stock snapshot exists for BenchmarkIntroFragment")
+
+# --- Phase 2 batch 5: self-update, wrapped recap, dashboard socket -------
+def leading_instructions(body, count):
+    out = []
+    saw_locals = False
+    for raw in body.splitlines()[1:]:
+        s = raw.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith(".locals"):
+            saw_locals = True
+            continue
+        if not saw_locals:
+            continue
+        if s.startswith("."):
+            break
+        out.append(s)
+        if len(out) == count:
+            break
+    return out
+
+m_src = read("app/smali/g2/m.smali")
+for sig, label in (
+    (".method public final k()V", "g2/m.k() (update dialog)"),
+    (".method public final l(Lg8/b;Ljava/lang/String;Ll7/a;)V", "g2/m.l() (manual update check)"),
+    (".method public final d()V", "g2/m.d() (update download)"),
+    (".method public final h(Le7/c;)V", "g2/m.h() (periodic update check)"),
+):
+    check(leading_instructions(method_body(m_src, sig), 1) == ["return-void"],
+          label + " returns immediately")
+
+f0_src = read("app/smali/k2/f0.smali")
+check(leading_instructions(method_body(f0_src, ".method public final b(Landroid/content/Context;Le7/c;)Ljava/lang/Object;"), 2) ==
+      ["sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;", "return-object v0"],
+      "k2/f0.b() returns false immediately (wrapped recap fetch disabled)")
+
+c5_src = read("app/smali_classes2/C5/q.smali")
+check(leading_instructions(method_body(c5_src, ".method public u()V"), 1) == ["return-void"],
+      "C5/q.u() returns immediately (wrapped home banner never rendered)")
+
+ds_src = read("app/smali/com/armmc/app/DashboardSocketService.smali")
+check(leading_instructions(method_body(ds_src, ".method public final onStartCommand(Landroid/content/Intent;II)I"), 3) ==
+      ["invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V", "const/4 p3, 0x2", "return p3"],
+      "DashboardSocketService.onStartCommand stops before connecting")
+
+for rel in ("app/smali/g2/m.smali", "app/smali/k2/f0.smali",
+            "app/smali_classes2/C5/q.smali",
+            "app/smali/com/armmc/app/DashboardSocketService.smali"):
+    stock = "reference/stock-2.4.2/" + rel[len("app/"):]
+    check(os.path.exists(stock) and "batch5 backend disabled" not in read(stock),
+          "stock snapshot exists and is unpatched: " + stock)
 
 # --- aapt2-safe resource names ------------------------------------------
 res_dir = "app/res"

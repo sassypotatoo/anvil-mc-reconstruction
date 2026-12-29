@@ -2501,6 +2501,10 @@
 .method public u()V
     .locals 35
 
+    # BackendGate: batch5 backend disabled
+
+    return-void
+
     move-object/from16 v6, p0
 
     const/4 v0, 0x1

@@ -383,6 +383,73 @@ def patch_benchmark_intro():
     )
 
 
+def patch_early_return(path, sig, body_lines):
+    tag = "# BackendGate: batch5 backend disabled"
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.readlines()
+    try:
+        start = next(i for i, l in enumerate(lines) if l.strip() == sig)
+    except StopIteration:
+        raise SystemExit(f"ERROR: {sig} not found in {path}")
+    end = next(i for i in range(start, len(lines)) if lines[i].strip() == ".end method")
+    if any(tag in l for l in lines[start:end]):
+        return False
+    loc = next(i for i in range(start, end) if lines[i].strip().startswith(".locals "))
+    ins = ["\n", f"    {tag}\n"]
+    for b in body_lines:
+        ins.append("\n")
+        ins.append("    " + b + "\n")
+    lines[loc + 1:loc + 1] = ins
+    write_lines(path, lines)
+    return True
+
+
+def patch_self_update():
+    path = "app/smali/g2/m.smali"
+    did = False
+    for sig in (
+        ".method public final k()V",
+        ".method public final l(Lg8/b;Ljava/lang/String;Ll7/a;)V",
+        ".method public final d()V",
+        ".method public final h(Le7/c;)V",
+    ):
+        if patch_early_return(path, sig, ["return-void"]):
+            did = True
+    return did
+
+
+def patch_wrapped_recap():
+    did = False
+    if patch_early_return(
+        "app/smali/k2/f0.smali",
+        ".method public final b(Landroid/content/Context;Le7/c;)Ljava/lang/Object;",
+        [
+            "sget-object v0, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;",
+            "return-object v0",
+        ],
+    ):
+        did = True
+    if patch_early_return(
+        "app/smali_classes2/C5/q.smali",
+        ".method public u()V",
+        ["return-void"],
+    ):
+        did = True
+    return did
+
+
+def patch_dashboard_socket():
+    return patch_early_return(
+        "app/smali/com/armmc/app/DashboardSocketService.smali",
+        ".method public final onStartCommand(Landroid/content/Intent;II)I",
+        [
+            "invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V",
+            "const/4 p3, 0x2",
+            "return p3",
+        ],
+    )
+
+
 for path, keep_id in R_TARGETS:
     if patch_r(path, keep_id):
         changed.append(path)
@@ -405,5 +472,11 @@ if patch_startup_failure_ai():
     changed.append("app/smali/com/armmc/app/ui/servers/ServersFragment.smali")
 if patch_benchmark_intro():
     changed.append("app/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali")
+if patch_self_update():
+    changed.append("app/smali/g2/m.smali")
+if patch_wrapped_recap():
+    changed.append("app/smali/k2/f0.smali, app/smali_classes2/C5/q.smali")
+if patch_dashboard_socket():
+    changed.append("app/smali/com/armmc/app/DashboardSocketService.smali")
 
 print("patched:", ", ".join(changed) if changed else "nothing (already applied)")

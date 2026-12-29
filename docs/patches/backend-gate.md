@@ -134,16 +134,45 @@ local, fully working parts of the app.
 | Startup-failure AI analyze button | `com/armmc/app/ui/servers/ServersFragment.smali` (`T0`, `LY1/k5` listener) | after the `setOnClickListener` that follows `LY1/k5.<init>`: `disable(v2)` (button 0x7f0a0847, backend `/api/ai/analyze-crash`) |
 | Benchmark intro actions | `com/armmc/app/ui/servers/BenchmarkIntroFragment.smali` (`R`) | `gateBenchmarkIntro(p1)` after the last listener setup |
 
+## Batch 5 patches
+
+| Surface | File | Mechanism |
+|---|---|---|
+| Servers promo banner (Black Friday / subscription discount) | `com/armmc/reconstruction/BackendGate$ServersGate.smali` | `disableById` for `promoHomeBanner` (0x7f0a0681); click target opens the already-gated Subscription screen |
+| Servers wrapped recap banner | same | `disableById` for `wrappedHomeBanner` (0x7f0a0aa6); defense in depth with the render/fetch patches below |
+| Wrapped recap data fetch and reminders | `k2/f0.smali` (`b(Landroid/content/Context;Le7/c;)Ljava/lang/Object;`) | early return `Boolean.FALSE`; stops `/api/wrapped/` fetch from `k2/V`, `k2/Y`, `k2/c0` and `WrappedReminder$Worker` |
+| Wrapped recap home banner render | `smali_classes2/C5/q.smali` (`u()V`) | early `return-void`; banner is never built or shown |
+| Self-update dialog / manual check | `g2/m.smali` (`k()V`, `l(Lg8/b;Ljava/lang/String;Ll7/a;)V`) | early `return-void` |
+| Self-update download URL | `g2/m.smali` (`d()V`) | early `return-void` (would open `https://download.anvil-mc.com/anvil-mc_<version>.apk`) |
+| Periodic update check loop | `g2/m.smali` (`h(Le7/c;)V`) | early `return-void`; stops the delayed polling coroutine launched from the Servers screen (`Y1/Z5`) |
+| Live dashboard socket | `com/armmc/app/DashboardSocketService.smali` (`onStartCommand(Landroid/content/Intent;II)I`) | immediate `stopSelf()` + `return 2` before FirebaseAuth/socket connection; service never connects to the dashboard backend |
+
+Notes:
+- The Logs screen share button (`V1/z` index 8) uploads logs to the
+  third-party `https://api.mclo.gs/1/log` service and is not an Anvil
+  backend/auth feature, so it stays enabled.
+- Feedback triggers (`x1/A`, `X1/O`) and `U1/A0` only fire after the
+  already-gated feedback sheet `X1/Q` or Firebase token, so no additional
+  patch is needed.
+- Voice chat over local LAN works without a backend; tunnel voice requires
+  a claimed address and the claim/tunnel UI is already gated (batches 1–3).
+- `ArmMCMessagingService` only receives background FCM pushes (no UI); FCM
+  registration/App Check depend on Google services that the re-signed build
+  cannot satisfy, so it is left as stock background plumbing.
+
 ## Scope note
-Batches 1–4 cover the auth, subscription and claim-address screens, the
+Batches 1–5 cover the auth, subscription and claim-address screens, the
 onboarding sign-up / paywall entry points, Change Subdomain, the profile
 identities, the Drive Backups screen, the feedback and web dashboard sheets,
-the three tunnel dialogs, the Servers banners, the Quick Setup tunnel region
-cards, the server-card tunnel rows, the Profile menu rows, the AI
-crash-analysis button and the Benchmark intro actions. Other
-backend-dependent surfaces (dashboard socket, voice/WebRTC, referrals,
-Discord role sync, FCM, remaining feedback/tunnel call sites, self-update
-backend) remain for later batches and are listed in `CURRENT_STATE.md`.
+the three tunnel dialogs, the Servers banners (including the promo and
+wrapped recap banners), the Quick Setup tunnel region cards, the server-card
+tunnel rows, the Profile menu rows, the AI crash-analysis button, the
+Benchmark intro actions, the wrapped recap fetch/render/reminder paths, the
+self-update check/dialog/download paths and the live dashboard socket
+service. Remaining backend surfaces (voice/WebRTC tunnel paths, referrals,
+Discord role sync, Drive backup workers, FCM) are either reachable only
+through already-gated UI or background-only plumbing and are listed in
+`CURRENT_STATE.md`.
 
 ## Side change: native archives relocated
 `libpumpkin.so.xz` moved from `app/lib/<arch>/` to `native/<arch>/` and
