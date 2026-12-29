@@ -46,27 +46,58 @@
 ## Workflow: `.github/workflows/android.yml`
 
 Trigger: push to `main`, pull request to `main`, `workflow_dispatch`.
-Runner: `ubuntu-latest`, timeout 120 minutes, JDK 21 (Temurin).
+Runner: `ubuntu-latest`. Two jobs:
 
-Steps:
-1. `actions/checkout@v4`.
-2. `actions/setup-java@v4` (Temurin 21).
-3. `android-actions/setup-android@v3` and install
-   `build-tools;36.0.0` + `platforms;android-36`.
-4. `bash tools/prepare-build.sh` — expands
-   `app/lib/{arm64-v8a,x86_64}/libpumpkin.so.xz` and removes the archive.
-5. `bash tools/verify-patches.sh` — static assertions for every patch
-   (entitlement gate signatures, native library presence).
-6. `java -Xmx6G -jar tools/apktool_3.0.3.jar b app --aapt "$(command -v
-   aapt2)" -j 4 -o dist/anvil-mc-2.4.2-reconstruction-unsigned.apk`.
-7. `zipalign -f -p 4` → aligned APK.
-8. `apksigner sign` with the reconstruction keystore.
-9. `apksigner verify --verbose --print-certs` and `zipalign -c -p 4`.
-10. `sha256sum` → `dist/SHA256SUMS.txt`.
-11. `actions/upload-artifact@v4` uploads
-    `anvil-mc-2.4.2-reconstruction.apk` and `SHA256SUMS.txt` as artifact
-    `anvil-mc-2.4.2-reconstruction-apk` (retention 30 days,
+### Job `build-apk` — Build, verify and sign APK (timeout 120 min, JDK 21)
+
+1. `actions/checkout@v5`.
+2. `actions/setup-java@v5` (Temurin 21).
+3. Install `build-tools;36.0.0` via the runner's `sdkmanager`, copy the
+   package directory to `$RUNNER_TEMP/android-build-tools` (writable), and
+   use that copy's `aapt2` (the SDK path is read-only/fails on newer
+   cmdline-tools).
+4. `bash tools/normalize-resources.sh` — idempotently renames the 61
+   `$`-prefixed drawables to `rc_…` (aapt2-safe).
+5. `bash tools/prepare-build.sh` — expands
+   `native/{arm64-v8a,x86_64}/libpumpkin.so.xz` into
+   `app/lib/<arch>/libpumpkin.so` and removes any `.xz` under `app/lib`.
+6. `bash tools/verify-patches.sh` — 65 static assertions covering the
+   premium unlock and every Phase 2 backend gate (plus native library and
+   resource-normalization checks).
+7. `java -Xmx6G -jar tools/apktool_3.0.3.jar b app --aapt "$AAPT2" -j 4
+   -o dist/…-unsigned.apk`.
+8. `zipalign -f -p 4` → aligned APK.
+9. `apksigner sign` with the reconstruction keystore.
+10. `apksigner verify --verbose --print-certs` and `zipalign -c -p 4`.
+11. `sha256sum` → `dist/SHA256SUMS.txt`.
+12. `actions/upload-artifact@v4` uploads the APK and `SHA256SUMS.txt` as
+    artifact `anvil-mc-2.4.2-reconstruction-apk` (retention 30 days,
     `if-no-files-found: error`).
+
+### Job `smoke-test` — Emulator smoke test (needs `build-apk`; timeout 45 min)
+
+Runs on `ubuntu-latest` with `reactivecircus/android-emulator-runner@v2`
+(API 34, `google_apis`, x86_64, `pixel_4`, KVM udev rule enabled,
+`-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim`).
+
+1. Downloads the signed APK artifact.
+2. `bash tools/smoke-test.sh`:
+   - installs the APK and launches `com.armmc.app.MainActivity`;
+   - detects Java crashes, native crashes (`Process:` / `Cmdline:` /
+     `>>> pkg <<<` / `Fatal signal`), and ANRs; requires MainActivity to be
+     the resumed activity; retries up to 3 times on a startup crash
+     (the API 34 image's system WebView 113 intermittently SIGTRAPs during
+     first Chromium ICU init, triggered by the stock UMP/ads consent SDK);
+   - runs `tools/runtime-check.py`, which drives onboarding → account →
+     main → Profile via `uiautomator dump` + `input tap` and asserts the
+     Phase 2 gates: `logInLink`, `continueGoogleButton`,
+     `signUpEmailButton` and profile rows (`signUpBenefitButton`,
+     `signInButton`, `dashboardTile`, `backupsTile`, plus the other
+     profile rows when present) are `enabled="false"`, while
+     `getStartedButton`, `skipForNowText` and local `themeRow` are
+     enabled; saves XML dumps and screenshots per step;
+   - re-checks crash buffers after UI verification.
+3. Uploads `smoke-logs/` as artifact `smoke-test-logs` (`if: always()`).
 
 ## Toolchain pinning
 

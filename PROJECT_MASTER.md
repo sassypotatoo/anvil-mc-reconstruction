@@ -173,9 +173,12 @@ shown grayed out and disabled. Status is tracked per feature in
 
 ### Unimplemented / unverified
 - Anything not listed as completed in `CURRENT_STATE.md`.
-- Runtime behaviour of the rebuilt APK has not yet been verified on a real
-  device/emulator. Only CI compilation, packaging, signing and static checks
-  are claimed as verified until runtime testing is added.
+- CI now runs an API 34 x86_64 emulator smoke test (`smoke-test` job) that
+  installs the signed APK, launches MainActivity and drives onboarding plus
+  the Profile screen to verify the core Phase 2 gates on-device (see
+  `CURRENT_STATE.md`, run `52418729610`). Runtime verification of premium
+  theme selection, server creation/engine start, `libarmor` unsealing and
+  the remaining gated screens is still pending.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.
