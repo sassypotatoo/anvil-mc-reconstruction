@@ -178,10 +178,16 @@ pass, keeping engines, functionality and architecture intact:
   `UnsatisfiedLinkError` for
   `com.minehost.app.security.Armor.nativeUnseal` because the JNI symbol is
   bound to `com.armmc.app.security.Armor`. The JNI-bound classes and
-  `ArmorPackageContext` wrapper above fix this; `arm-mrp.jar.enc` unsealing
-  and the remaining native classes (`PumpkinServer`, `LogManager`,
-  `VMLauncher`, `FRPClient`, `CrashGuard`) are re-verified in the CI smoke
-  test (see `CURRENT_STATE.md`).
+  `ArmorPackageContext` wrapper above fix this. The follow-up run
+  (`52541952466`, commit `1f038c8a`) verified the logo branding and passed
+  Quick Setup until Start server, which exposed a verifier error in the
+  patched `Armor.unseal` (the try block reused `v1` for a String while the
+  catch handler returned `v1` as `byte[]`); fixed by resetting `v1` to null
+  in the catch handler. JNI binding confirmation, `arm-mrp.jar.enc` unsealing
+  and the remaining native classes
+  (`PumpkinServer`, `LogManager`, `VMLauncher`, `FRPClient`,
+  `CrashGuard`) are re-verified in the CI smoke test (see
+  `CURRENT_STATE.md`).
 
 ## 4. 1:1 Fidelity
 

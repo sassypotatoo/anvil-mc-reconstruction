@@ -187,6 +187,8 @@
 
     invoke-static {p2, v0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
+    const/4 v1, 0x0
+
     return-object v1
 .end method
 

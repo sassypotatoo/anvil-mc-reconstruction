@@ -358,6 +358,12 @@ check("Lcom/armmc/app/security/Armor;->nativeUnseal(Landroid/content/Context;[B)
       "Armor.unseal calls the JNI-bound nativeUnseal")
 check("Lcom/minehost/app/security/ArmorPackageContext;-><init>(Landroid/content/Context;)V" in armor_src,
       "Armor.unseal wraps context in ArmorPackageContext for libarmor key derivation")
+unseal_body = method_body(armor_src, ".method public final unseal(Landroid/content/Context;[B)[B")
+unseal_catch = unseal_body[unseal_body.index(":catchall_0"):] if ":catchall_0" in unseal_body else ""
+check('const-string v1, "getApplicationContext' in unseal_body and
+      "const/4 v1, 0x0" in unseal_catch and
+      unseal_catch.rstrip().endswith("return-object v1\n.end method"),
+      "Armor.unseal catch handler resets v1 to null before returning byte[]")
 check("apkFileName: minehost_2.4.2.apk" in read("app/apktool.yml"),
       "apktool output name is minehost_2.4.2.apk")
 

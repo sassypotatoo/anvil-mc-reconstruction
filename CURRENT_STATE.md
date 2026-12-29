@@ -1,19 +1,25 @@
 # Current State
 
 ## Current phase
-- **MineHost identity migration — implemented; first CI run found a JNI
-  binding issue, fix awaiting CI verification:** package/namespace
-  `com.minehost.package` / `com.minehost.app.*`, user-facing branding, icons
-  and assets migrated to MineHost; build workflow, smoke test, runtime driver,
-  patch scripts and docs updated. Run `52539565295` (commit `a9d2acb1`)
-  passed the build job and on-device onboarding/gates/premium/Quick Setup
-  until server start, which failed with `UnsatisfiedLinkError` on
-  `com.minehost.app.security.Armor.nativeUnseal` (JNI symbol bound to
-  `com.armmc.app.security.Armor`). Fix: six JNI-bound classes kept at their
-  original `com.armmc.app.*` descriptors and
-  `com.minehost.app.security.ArmorPackageContext` supplies the original
+- **MineHost identity migration — implemented; second CI run found an
+  Armor.unseal verifier error, fix awaiting CI verification:**
+  package/namespace `com.minehost.package` / `com.minehost.app.*`,
+  user-facing branding, icons and assets migrated to MineHost; build workflow,
+  smoke test, runtime driver, patch scripts and docs updated.
+  Run `52539565295` (commit `a9d2acb1`) passed the build job and on-device
+  onboarding/gates/premium/Quick Setup until server start, which failed with
+  `UnsatisfiedLinkError` on `com.minehost.app.security.Armor.nativeUnseal`
+  (JNI symbol bound to `com.armmc.app.security.Armor`). Fix in `1f038c8a`:
+  six JNI-bound classes kept at their original `com.armmc.app.*` descriptors
+  and `com.minehost.app.security.ArmorPackageContext` supplies the original
   `"com.armmc.mobile"` package id to `libarmor`; the toolbar branding check
-  now reads the logo `content-desc`. Must pass a green CI run (build + sign
+  reads the logo `content-desc`. Run `52541952466` (commit `1f038c8a`)
+  passed the build job and on-device checks (branding `MineHost`, gates,
+  Dracula, Quick Setup through summary, legacy text scan) but clicking Start
+  server crashed with `VerifyError` on `Armor.unseal`: the try block reused
+  `v1` for a String while the catch handler returned `v1` as `byte[]`.
+  Fixed by resetting `v1` to null in the catch handler and adding a static
+  assertion; pending CI verification. Must pass a green CI run (build + sign
   + install + launch + on-device smoke test under the new package, including
   engine start / `libarmor` unseal) to be complete.
 - **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
@@ -34,8 +40,11 @@ recovery-point scheme).
   `com/minehost`, MineHost branding/assets/tooling/docs): `a9d2acb1` — CI
   run `52539565295` build green, emulator smoke failed at server start (JNI
   `UnsatisfiedLinkError` for `Armor.nativeUnseal`) plus toolbar branding
-  check; fixed in the next commit (JNI-bound classes + `ArmorPackageContext`,
-  result recorded once CI completes). Earlier history below is pre-migration
+  check; `1f038c8a` (JNI-bound classes + `ArmorPackageContext` + logo
+  branding check) — CI run `52541952466` build green, emulator smoke failed
+  with `VerifyError` in `Armor.unseal` (catch handler returned String in
+  `v1`); fixed in the next commit (catch-handler `v1` reset, result recorded
+  once CI completes). Earlier history below is pre-migration
   (`com.armmc.mobile`).
 - Onboarding retry-safe step transitions in the UI driver: `e31c5d00` — CI
   run `52429688998` (result recorded below once complete).
@@ -104,6 +113,22 @@ recovery-point scheme).
   key derivation, runtime-check asserts `toolbar_logo` content-desc; static
   verifier allowlists exactly those six descriptors/classes. Pending CI
   verification.
+- **MineHost run `52541952466` (commit `1f038c8a`) — build job `success`,
+  emulator smoke job `failure`**: onboarding, main branding
+  (`PASS branding: main toolbar logo label is MineHost`), profile gates,
+  Dracula theme, setup-type screen, full Quick Setup (name → software → jar →
+  ram → settings → addons → summary) and legacy text scan (2612 texts) passed.
+  Tapping Start server crashed the app with
+  `java.lang.VerifyError: Verifier rejected class com.armmc.app.security.Armor:
+  byte[] com.armmc.app.security.Armor.unseal(android.content.Context,
+  byte[]) failed to verify: [0x2D] returning 'Precise Reference:
+  java.lang.String', but expected from declaration ... byte[]` (stack:
+  `QuickSetupFragment.i1` → `Y1.k3.onClick`). Root cause: the `unseal`
+  patch reused `v1` for the Kotlin null-check message String while the
+  catch-all handler returned `v1` as the null `byte[]`; empty post-crash
+  UI dumps explain `server-create` / `engine` failures. Fix: reset
+  `const/4 v1, 0x0` before `return-object v1` in the catch handler and add
+  a `verify-patches.sh` assertion; pending CI verification.
 - The runs listed below are pre-migration green runs on package
   `com.armmc.mobile`; build + emulator smoke test must be re-verified under
   `com.minehost.package`. New checks: build job MineHost identity
