@@ -65,6 +65,23 @@ def ui_dump(name):
         xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
         if not xml.strip().startswith("<?xml"):
             return {}
+        if PKG not in xml and "permissioncontroller" in xml:
+            # A runtime permission dialog (e.g. POST_NOTIFICATIONS) is on top.
+            # Allow it so the app can proceed.
+            print("INFO allowing system permission dialog")
+            try:
+                for n in ET.fromstring(xml).iter("node"):
+                    rid = n.attrib.get("resource-id", "")
+                    txt = n.attrib.get("text", "")
+                    if rid.endswith("permission_allow_button") or txt == "Allow":
+                        b = [int(x) for x in re.findall(r"-?[0-9]+", n.attrib["bounds"])]
+                        print("TAP permission Allow at (%d, %d)" % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2))
+                        adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2), check=False)
+                        break
+            except (ET.ParseError, KeyError, ValueError):
+                pass
+            time.sleep(1.5)
+            continue
         if PKG not in xml and (
             "isn&apos;t responding" in xml
             or "isn't responding" in xml
@@ -500,6 +517,29 @@ for attempt in range(40):
             time.sleep(2)
         break
 
+def dismiss_setup_sheet(name, max_taps=6):
+    """The Servers tab shows a 'Your first server!' setup-permissions sheet
+    (setupFlipper + setupContinueButton) right after the first server is
+    created. Each Continue tap advances the flipper; the final tap calls
+    ServersFragment.x0() which marks setup complete, closes the sheet and
+    starts the pending server. Returns the dict after the sheet is gone."""
+    cur = ui_dump(name)
+    for i in range(max_taps):
+        if "setupContinueButton" not in cur and "setupFlipper" not in cur:
+            break
+        if "setupContinueButton" not in cur:
+            # Swipe the bottom sheet up a little to reveal the button, or
+            # fall back to BACK (dialog is cancelable=false only while setup
+            # is incomplete, so BACK is ignored if not allowed).
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(1.2)
+        else:
+            tap(cur, "setupContinueButton", "setup-sheet-continue")
+            time.sleep(1.4)
+        cur = ui_dump("%s_%d" % (name, i))
+    return cur
+
+
 screenshot("step12_after_wizard")
 after = ui_dump("step12_after_wizard")
 print("INFO post-wizard ids:", ", ".join(sorted(after)[:80]))
@@ -510,10 +550,16 @@ if not wizard_finished:
     print("FAIL quick-setup: wizard incomplete")
 else:
     print("INFO quick-setup history: %s" % " -> ".join(qs_history))
+    # First-run setup-permissions sheet appears over the Servers tab; page
+    # through it so it closes and triggers the pending server start.
+    after_sheet = dismiss_setup_sheet("step12_setup_sheet")
+    print("INFO post-setup-sheet ids:", ", ".join(sorted(after_sheet)[:80]))
     # The app pops back to the Servers tab with the new card listed.
     deadline = time.time() + 45
     while time.time() < deadline:
         cur = ui_dump("step12_servers_after_create")
+        if "setupContinueButton" in cur:
+            cur = dismiss_setup_sheet("step12_setup_sheet_retry")
         if "serverName" in cur or "serversRecyclerView" in cur:
             break
         time.sleep(2)
@@ -566,7 +612,12 @@ if created:
                 fh.write(svc)
             print("PASS engine: engine service listed in dumpsys")
             break
-        # A dialog may block the auto-start (e.g. setup problem).
+        # The first-run setup sheet or a retry dialog may still be blocking
+        # the auto-start; handle it and keep waiting.
+        if "setupContinueButton" in nodes:
+            print("INFO engine wait: setup sheet visible, paging through it")
+            nodes = dismiss_setup_sheet("step13_setup_sheet")
+            print("INFO engine wait: post-sheet ids=%s" % ", ".join(sorted(nodes)[:60]))
         if "setupProblemRetryButton" in nodes or "retryButton" in nodes:
             print("INFO engine wait: retry dialog visible, ids=%s" % ", ".join(sorted(nodes)[:50]))
         n += 1
