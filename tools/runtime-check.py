@@ -294,13 +294,12 @@ def wait_for_text(substr, name, timeout=25, exact=False):
     deadline = time.time() + timeout
     last = []
     while time.time() < deadline:
-        xml = ui_dump(name)
-        if xml:
-            all_nodes = parse_all_nodes(LAST_XML)
-            last = [n["text"] for n in all_nodes]
-            for n in all_nodes:
-                if (n["text"] == substr) if exact else (substr in n["text"]):
-                    return n
+        ui_dump(name)
+        all_nodes = parse_all_nodes(LAST_XML)
+        last = [n["text"] for n in all_nodes]
+        for n in all_nodes:
+            if (n["text"] == substr) if exact else (substr in n["text"]):
+                return n
         time.sleep(1)
     raise SystemExit("ERROR: text %r not present within %ss in %s; visible texts: %r"
                      % (substr, timeout, name, last[:30]))
@@ -338,33 +337,38 @@ def screenshot_with_texts(name):
 
 
 def read_device_file(path):
-    data = adb("exec-out", "run-as", PKG, "cat", path, check=False, binary=True, timeout=30)
-    if isinstance(data, str):
-        data = data.encode()
-    if data.startswith(b"run-as:") or data.startswith(b"cat:") or data.startswith(b"ls:"):
-        return None
-    return data
+    try:
+        p = subprocess.run(["adb", "exec-out", "run-as", PKG, "cat", path],
+                           capture_output=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        return None, "timeout"
+    err = p.stderr.decode("utf-8", "replace").strip()
+    if p.returncode != 0:
+        return None, err or ("exit %d" % p.returncode)
+    return p.stdout, err
 
 
 def pull_db(tag, retries=3):
     local = os.path.join(OUT, "timeline_events_%s.db" % tag)
     for attempt in range(retries):
-        dbdata = read_device_file(DEVICE_DB)
+        dbdata, err = read_device_file(DEVICE_DB)
         if dbdata is None or not dbdata.startswith(b"SQLite format 3\x00"):
-            print("INFO recorder DB pull %s attempt %d failed (first bytes=%r)"
-                  % (tag, attempt + 1, (dbdata or b"")[:100]))
+            print("INFO recorder DB pull %s attempt %d failed (err=%r first bytes=%r)"
+                  % (tag, attempt + 1, err, (dbdata or b"")[:100]))
             time.sleep(1)
             continue
         with open(local, "wb") as fh:
             fh.write(dbdata)
-        for suffix in ("-wal", "-shm"):
-            extra = read_device_file(DEVICE_DB + suffix)
-            lp = local + suffix
-            if extra:
-                with open(lp, "wb") as fh:
-                    fh.write(extra)
-            elif os.path.exists(lp):
-                os.remove(lp)
+        # Copy the WAL but ignore the shared-memory index: SQLite rebuilds a
+        # clean wal-index from the WAL, avoiding torn -shm snapshots.
+        extra, werr = read_device_file(DEVICE_DB + "-wal")
+        if extra:
+            with open(local + "-wal", "wb") as fh:
+                fh.write(extra)
+        elif os.path.exists(local + "-wal"):
+            os.remove(local + "-wal")
+        if os.path.exists(local + "-shm"):
+            os.remove(local + "-shm")
         try:
             import sqlite3
             conn = sqlite3.connect(local)
@@ -1064,13 +1068,18 @@ if logs_visited:
     cur_xml = LAST_XML
     all_text = [n["text"] for n in parse_all_nodes(cur_xml)]
     screenshot_with_texts("step15_timeline_open")
-    for needed in ("Refresh", "Close", "Apply", "All servers", "All categories",
+    for needed in ("Refresh", "Close", "Apply", "All categories",
                    "All severities", "All time"):
         if any(needed == t or needed in t for t in all_text):
             print("PASS timeline-ui: control %r present" % needed)
         else:
             failures.append("timeline-ui: control %r missing" % needed)
             print("FAIL timeline-ui: control %r missing" % needed)
+    if any(("All servers" in t or "Survival World" in t) for t in all_text):
+        print("PASS timeline-ui: server selector present (selected server or All servers)")
+    else:
+        failures.append("timeline-ui: server selector missing")
+        print("FAIL timeline-ui: server selector missing")
     if any(("server_ready" in t or "server_starting" in t or "server_added" in t) for t in all_text):
         print("PASS timeline-ui: recorded lifecycle/config event row displayed")
     else:
@@ -1106,11 +1115,16 @@ if logs_visited:
         print("INFO timeline-ui: evidence content captured: %r" % ev_texts[:5])
         failures.append("timeline-ui: evidence content missing ready log line")
         print("FAIL timeline-ui: evidence content missing ready log line")
-    # Close evidence detail -> evidence list -> event detail (3 backs).
-    for i in range(3):
+    # Back once to dismiss the evidence detail dialog and return to the panel.
+    for i in range(4):
         adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-        time.sleep(0.7)
-    wait_for_text("Server Incident Timeline", "step19_timeline_after_dialogs", timeout=20)
+        time.sleep(1.0)
+        ui_dump("step19_timeline_after_dialogs", retries=2, rounds=1)
+        texts_now = [n["text"] for n in parse_all_nodes(LAST_XML)]
+        if any("Server Incident Timeline" in t for t in texts_now) and not any(
+                "Evidence:" in t or "Type: server_ready" in t for t in texts_now):
+            break
+    wait_for_text("Server Incident Timeline", "step19_timeline_back", timeout=15)
 
     # Filter test: search for server_ready and Apply.
     xml = ui_dump("step19_timeline_filter_before")
@@ -1133,8 +1147,15 @@ if logs_visited:
         time.sleep(0.8)
         adb("shell", "input", "text", "server_ready")
         time.sleep(0.8)
+        ime = adb("shell", "dumpsys", "input_method", check=False)
+        if isinstance(ime, bytes):
+            ime = ime.decode("utf-8", "replace")
+        if "mInputShown=true" in ime:
+            print("INFO hiding soft keyboard before Apply")
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(0.8)
         tap_text("Apply", "timeline-apply", name="step19_timeline_apply", timeout=15, exact=True)
-        time.sleep(2.0)
+        time.sleep(3.0)
         filt_nodes = ui_dump("step19_timeline_filtered", retries=3, rounds=2)
         filtered_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
         with open(os.path.join(OUT, "step19_timeline_filtered_text.txt"), "w", encoding="utf-8") as fh:

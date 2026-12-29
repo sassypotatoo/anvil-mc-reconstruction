@@ -77,7 +77,7 @@ public final class Recording {
             synchronized (LOCK) {
                 if (initialized) return;
                 myPid = Process.myPid();
-                db = ac.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null);
+                db = SQLiteDatabase.openOrCreateDatabase(new File(ac.getFilesDir(), DB_NAME), null);
                 execPragma(db, "PRAGMA journal_mode=WAL");
                 execPragma(db, "PRAGMA busy_timeout=5000");
                 execPragma(db, "PRAGMA synchronous=NORMAL");
