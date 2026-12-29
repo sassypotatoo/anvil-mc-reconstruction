@@ -25,6 +25,8 @@ import time
 import xml.etree.ElementTree as ET
 
 OUT = os.environ.get("SMOKE_LOG_DIR", "smoke-logs")
+LAST_XML = ""
+DEVICE_DB = "/data/data/com.minehost.package/files/minehost_events.db"
 os.makedirs(OUT, exist_ok=True)
 PKG = "com.minehost.package"
 failures = []
@@ -84,7 +86,7 @@ def _dump_once():
 
 
 def ui_dump(name, retries=3, rounds=3):
-    global ALL_TEXTS
+    global ALL_TEXTS, LAST_XML
     last_err = ""
     for _ in range(rounds):
         xml = None
@@ -164,6 +166,7 @@ def ui_dump(name, retries=3, rounds=3):
             continue
         with open(os.path.join(OUT, name + ".xml"), "w", encoding="utf-8") as fh:
             fh.write(xml)
+        LAST_XML = xml
         nodes, texts = parse_dump(xml)
         if texts:
             ALL_TEXTS = texts
@@ -264,6 +267,182 @@ def advance_to(next_rid, retap_rid, label, name, timeout=75):
         "ERROR: %s not present within %ss; visible ids: %s"
         % (next_rid, timeout, ", ".join(sorted(last)[:80]))
     )
+
+
+
+def parse_all_nodes(xml):
+    out = []
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        return out
+    for n in root.iter("node"):
+        a = n.attrib
+        txt = a.get("text", "") or a.get("content-desc", "")
+        if not txt:
+            continue
+        out.append({
+            "text": txt,
+            "bounds": a.get("bounds", ""),
+            "class": a.get("class", ""),
+            "resource": a.get("resource-id", ""),
+        })
+    return out
+
+
+def wait_for_text(substr, name, timeout=25, exact=False):
+    deadline = time.time() + timeout
+    last = []
+    while time.time() < deadline:
+        xml = ui_dump(name)
+        if xml:
+            all_nodes = parse_all_nodes(LAST_XML)
+            last = [n["text"] for n in all_nodes]
+            for n in all_nodes:
+                if (n["text"] == substr) if exact else (substr in n["text"]):
+                    return n
+        time.sleep(1)
+    raise SystemExit("ERROR: text %r not present within %ss in %s; visible texts: %r"
+                     % (substr, timeout, name, last[:30]))
+
+
+def tap_text(substr, label, name=None, timeout=25, exact=False, index=0):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        ui_dump(name or ("tap_" + re.sub(r"[^A-Za-z0-9]+", "_", label)))
+        matches = []
+        for n in parse_all_nodes(LAST_XML):
+            if (n["text"] == substr) if exact else (substr in n["text"]):
+                matches.append(n)
+        if len(matches) > index:
+            n = matches[index]
+            b = [int(x) for x in re.findall(r"-?[0-9]+", n["bounds"])]
+            x = (b[0] + b[2]) // 2
+            y = (b[1] + b[3]) // 2
+            print("TAP %s text %r at (%d, %d)" % (label, n["text"][:40], x, y))
+            adb("shell", "input", "tap", str(x), str(y))
+            time.sleep(1.0)
+            return n
+        time.sleep(1)
+    raise SystemExit("ERROR: cannot tap text %r (%s)" % (substr, label))
+
+
+def text_present(substr):
+    return any(substr in n["text"] for n in parse_all_nodes(LAST_XML))
+
+
+def screenshot_with_texts(name):
+    screenshot(name)
+    with open(os.path.join(OUT, name + "_texts.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(n["text"] for n in parse_all_nodes(LAST_XML)))
+
+
+def ensure_adb_root():
+    try:
+        adb("root", check=False, timeout=20)
+    except Exception as e:
+        print("INFO adb root: %s" % e)
+    time.sleep(1.5)
+    try:
+        adb("wait-for-device", check=False, timeout=30)
+    except Exception:
+        pass
+
+
+def query_events(tag):
+    """Read events from the device recorder DB. Returns list of row tuples
+    (id, ts, server_id, category, type, severity, title) or None."""
+    ensure_adb_root()
+    sql = ("SELECT id, ts, IFNULL(server_id,-1), category, type, severity, title "
+           "FROM events ORDER BY id ASC;")
+    out = adb("shell", "sqlite3", DEVICE_DB, sql, check=False, timeout=30)
+    if isinstance(out, bytes):
+        out = out.decode("utf-8", "replace")
+    rows = []
+    for line in out.splitlines():
+        parts = line.split("|", 6)
+        if len(parts) == 7 and parts[0].strip().isdigit():
+            rows.append(parts)
+    if rows:
+        with open(os.path.join(OUT, "timeline_db_%s.txt" % tag), "w", encoding="utf-8") as fh:
+            fh.write(out)
+        return rows
+    # Fallback: pull db/wal/shm and query locally with sqlite3.
+    local = os.path.join(OUT, "timeline_events_%s.db" % tag)
+    got = False
+    for suffix in ("", "-wal", "-shm"):
+        data = adb("exec-out", "cat", DEVICE_DB + suffix, check=False, binary=True, timeout=30)
+        if data:
+            with open(local + suffix, "wb") as fh:
+                fh.write(data)
+            if suffix == "" and data.startswith(b"SQLite format 3\x00"):
+                got = True
+    if not got:
+        print("INFO recorder DB: sqlite3 unavailable and DB pull failed (adb output: %r)"
+              % out[:200])
+        return None
+    try:
+        import sqlite3
+        conn = sqlite3.connect(local)
+        try:
+            cur = conn.execute(
+                "SELECT id, ts, IFNULL(server_id,-1), category, type, severity, title "
+                "FROM events ORDER BY id ASC")
+            rows = [[str(x) for x in r] for r in cur.fetchall()]
+        finally:
+            conn.close()
+    except Exception as e:
+        print("INFO recorder DB local read failed: %s" % e)
+        return None
+    with open(os.path.join(OUT, "timeline_db_%s.txt" % tag), "w", encoding="utf-8") as fh:
+        fh.write("\n".join("|".join(r) for r in rows))
+    return rows
+
+
+def query_evidence(tag, event_type):
+    ensure_adb_root()
+    sql = ("SELECT e.kind, IFNULL(e.label,''), IFNULL(e.content,'') FROM evidence e "
+           "JOIN events v ON v.id=e.event_id WHERE v.type='%s' ORDER BY e.id ASC;" % event_type)
+    out = adb("shell", "sqlite3", DEVICE_DB, sql, check=False, timeout=30)
+    if isinstance(out, bytes):
+        out = out.decode("utf-8", "replace")
+    rows = [l for l in out.splitlines() if "|" in l]
+    if rows or "not found" not in out.lower():
+        return rows
+    local = os.path.join(OUT, "timeline_events_%s.db" % tag)
+    if not os.path.exists(local):
+        return []
+    try:
+        import sqlite3
+        conn = sqlite3.connect(local)
+        try:
+            cur = conn.execute(
+                "SELECT e.kind, IFNULL(e.label,''), IFNULL(e.content,'') FROM evidence e "
+                "JOIN events v ON v.id=e.event_id WHERE v.type=? ORDER BY e.id ASC", (event_type,))
+            return ["|".join(str(x) for x in r) for r in cur.fetchall()]
+        finally:
+            conn.close()
+    except Exception:
+        return []
+
+
+def check_events_rows(tag, rows, required):
+    if rows is None:
+        failures.append("timeline-db %s: recorder DB was not readable" % tag)
+        print("FAIL timeline-db %s: recorder DB unreadable" % tag)
+        return False
+    types = set((r[3], r[4]) for r in rows)
+    print("INFO timeline-db %s: %d event(s): %s"
+          % (tag, len(rows), ", ".join("%s/%s" % t for t in sorted(types))))
+    ok = True
+    for cat, typ in required:
+        if (cat, typ) not in types:
+            failures.append("timeline-db %s: missing %s/%s event" % (tag, cat, typ))
+            print("FAIL timeline-db %s: missing %s/%s" % (tag, cat, typ))
+            ok = False
+        else:
+            print("PASS timeline-db %s: event %s/%s stored" % (tag, cat, typ))
+    return ok
 
 
 # 0) Installed package identity.
@@ -761,6 +940,7 @@ else:
 # show real server output and accept commands; the backend "Web Console"
 # button (opens dashboard.anvil-mc.com) must stay visible but disabled.
 # ---------------------------------------------------------------------------
+logs_visited = False
 if wizard_finished and engine_seen:
     pre = ui_dump("step14_before_logs", retries=2, rounds=2)
     if "navLogs" in pre:
@@ -777,6 +957,7 @@ if wizard_finished and engine_seen:
             break
         time.sleep(2)
     screenshot("step14_logs")
+    logs_visited = True
     logs_nodes = ui_dump("step14_logs_final", retries=3, rounds=2)
     print("INFO logs ids:", ", ".join(sorted(logs_nodes)[:60]))
     if "consoleEmptyState" in logs_nodes:
@@ -849,6 +1030,193 @@ if wizard_finished and engine_seen:
                 "logs-logcat.txt")
 else:
     print("INFO logs: skipped (engine not verified)")
+
+
+# ---------------------------------------------------------------------------
+# Shared event recorder + Server Incident Timeline verification.
+# 1) DB contains real lifecycle/config events and log evidence while running.
+# 2) Timeline UI opens from Logs, lists events, opens detail + evidence, and
+#    applies a text filter.
+# 3) Force-stop + relaunch preserves events and records an unclean shutdown.
+# ---------------------------------------------------------------------------
+if logs_visited:
+    rows_before = query_events("before_restart")
+    db_ok = check_events_rows("before_restart", rows_before, [
+        ("config", "server_added"),
+        ("server", "server_starting"),
+        ("server", "server_ready"),
+    ])
+    evidence_rows = query_evidence("before_restart", "server_ready")
+    if any((r.split("|", 2)[0] == "log") for r in evidence_rows):
+        print("PASS timeline-db: server_ready has log evidence (%s)" % evidence_rows[0][:120])
+    else:
+        failures.append("timeline-db: server_ready log evidence missing")
+        print("FAIL timeline-db: server_ready log evidence missing (%r)" % evidence_rows[:3])
+
+    # Open Timeline from the Logs screen.
+    if "navLogs" in ui_dump("step15_timeline_pre", retries=2, rounds=2):
+        pass
+    tap_text("Timeline", "timeline-toggle", name="step15_timeline_toggle", timeout=30, exact=True)
+    wait_for_text("Server Incident Timeline", "step15_timeline_open", timeout=30)
+    cur_xml = LAST_XML
+    all_text = [n["text"] for n in parse_all_nodes(cur_xml)]
+    screenshot_with_texts("step15_timeline_open")
+    for needed in ("Refresh", "Close", "Apply", "All servers", "All categories",
+                   "All severities", "All time"):
+        if any(needed == t or needed in t for t in all_text):
+            print("PASS timeline-ui: control %r present" % needed)
+        else:
+            failures.append("timeline-ui: control %r missing" % needed)
+            print("FAIL timeline-ui: control %r missing" % needed)
+    if any(("server_ready" in t or "server_starting" in t or "server_added" in t) for t in all_text):
+        print("PASS timeline-ui: recorded lifecycle/config event row displayed")
+    else:
+        failures.append("timeline-ui: no recorded event rows displayed")
+        print("FAIL timeline-ui: no event row text found")
+
+    # Open the server_ready row detail and drill into its evidence.
+    tap_text("server_ready", "timeline-row-ready", name="step16_timeline_row_ready", timeout=20)
+    wait_for_text("Type: server_ready", "step16_timeline_detail", timeout=20)
+    detail_xml = LAST_XML
+    detail_texts = [n["text"] for n in parse_all_nodes(detail_xml)]
+    with open(os.path.join(OUT, "step16_timeline_detail_text.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(detail_texts))
+    screenshot_with_texts("step16_timeline_detail")
+    if any("Evidence items: 1" in t for t in detail_texts):
+        print("PASS timeline-ui: detail shows Evidence items: 1")
+    else:
+        failures.append("timeline-ui: detail missing Evidence items: 1")
+        print("FAIL timeline-ui: detail missing Evidence items: 1")
+    tap_text("Evidence (1)", "timeline-evidence-button", name="step17_timeline_evidence_btn", timeout=20, exact=True)
+    wait_for_text("[log] Ready line", "step17_timeline_evidence_list", timeout=20)
+    screenshot_with_texts("step17_timeline_evidence_list")
+    print("PASS timeline-ui: evidence list shows [log] Ready line")
+    tap_text("[log] Ready line", "timeline-evidence-item", name="step18_timeline_evidence_item", timeout=20, exact=True)
+    wait_for_text("Evidence: log", "step18_timeline_evidence_detail", timeout=20)
+    ev_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
+    with open(os.path.join(OUT, "step18_timeline_evidence_text.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(ev_texts))
+    screenshot_with_texts("step18_timeline_evidence_detail")
+    if any("Done (" in t or "Done(" in t for t in ev_texts):
+        print("PASS timeline-ui: evidence content contains real ready log line")
+    else:
+        print("INFO timeline-ui: evidence content captured: %r" % ev_texts[:5])
+        failures.append("timeline-ui: evidence content missing ready log line")
+        print("FAIL timeline-ui: evidence content missing ready log line")
+    # Close evidence detail -> evidence list -> event detail (3 backs).
+    for i in range(3):
+        adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+        time.sleep(0.7)
+    wait_for_text("Server Incident Timeline", "step19_timeline_after_dialogs", timeout=20)
+
+    # Filter test: search for server_ready and Apply.
+    xml = ui_dump("step19_timeline_filter_before")
+    edits = [n for n in parse_all_nodes(LAST_XML) if n["class"].endswith("EditText")]
+    edit_node = None
+    for n in edits:
+        if "Search" in n["text"]:
+            edit_node = n
+            break
+    if edit_node is None and edits:
+        # Hints may not be in the accessibility tree; the search field is the
+        # last (lowest on screen) EditText in the filter rows.
+        edit_node = max(edits, key=lambda n: int(re.findall(r"-?[0-9]+", n["bounds"])[1]))
+    if edit_node is not None:
+        b = [int(x) for x in re.findall(r"-?[0-9]+", edit_node["bounds"])]
+        x = (b[0] + b[2]) // 2
+        y = (b[1] + b[3]) // 2
+        print("TAP timeline search field at (%d, %d)" % (x, y))
+        adb("shell", "input", "tap", str(x), str(y))
+        time.sleep(0.8)
+        adb("shell", "input", "text", "server_ready")
+        time.sleep(0.8)
+        tap_text("Apply", "timeline-apply", name="step19_timeline_apply", timeout=15, exact=True)
+        time.sleep(2.0)
+        filt_nodes = ui_dump("step19_timeline_filtered", retries=3, rounds=2)
+        filtered_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
+        with open(os.path.join(OUT, "step19_timeline_filtered_text.txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(filtered_texts))
+        if any("server_ready" in t for t in filtered_texts) and not any("server_added" in t for t in filtered_texts):
+            print("PASS timeline-ui: search filter shows server_ready and excludes server_added")
+        else:
+            failures.append("timeline-ui: search filter result unexpected: %r" % filtered_texts[:15])
+            print("FAIL timeline-ui: search filter result unexpected: %r" % filtered_texts[:15])
+    else:
+        failures.append("timeline-ui: search field not found")
+        print("FAIL timeline-ui: search field not found")
+    screenshot_with_texts("step19_timeline_filtered")
+
+    # Background the app, then force-stop and relaunch.
+    adb("shell", "input", "keyevent", "KEYCODE_HOME", check=False)
+    time.sleep(4)
+
+    adb("shell", "am", "force-stop", PKG, check=False)
+    time.sleep(3)
+    rows_stopped = query_events("after_force_stop")
+    if rows_stopped is not None and rows_before is not None and len(rows_stopped) >= len(rows_before):
+        print("PASS timeline-db: %d events persisted after force-stop" % len(rows_stopped))
+    else:
+        failures.append("timeline-db: events did not persist after force-stop")
+        print("FAIL timeline-db: persistence after force-stop (%s -> %s)"
+              % (len(rows_before or []), None if rows_stopped is None else len(rows_stopped)))
+
+    adb("shell", "am", "start", "-W", "-n", "%s/com.minehost.app.MainActivity" % PKG, check=False)
+    relaunch_deadline = time.time() + 75
+    relaunch_nodes = {}
+    while time.time() < relaunch_deadline:
+        relaunch_nodes = ui_dump("step20_relaunch", retries=2, rounds=2)
+        if "navLogs" in relaunch_nodes or "navServers" in relaunch_nodes:
+            break
+        time.sleep(2)
+    screenshot("step20_relaunch_ready")
+    if "navLogs" not in relaunch_nodes and "navServers" not in relaunch_nodes:
+        failures.append("timeline-restart: main screen not reached after relaunch")
+        print("FAIL timeline-restart: main screen not reached")
+    else:
+        print("PASS timeline-restart: app relaunched to main screen")
+        # Give Recording.init time to reconcile stale running state.
+        time.sleep(3)
+        rows_after = query_events("after_restart")
+        required_after = [
+            ("config", "server_added"),
+            ("server", "server_ready"),
+            ("server", "server_unclean_shutdown"),
+        ]
+        check_events_rows("after_restart", rows_after, required_after)
+        if rows_after is not None and rows_before is not None:
+            old_ids = set(r[0] for r in rows_before)
+            new_ids = set(r[0] for r in rows_after)
+            if old_ids.issubset(new_ids):
+                print("PASS timeline-db: all %d pre-restart events survived relaunch" % len(old_ids))
+            else:
+                failures.append("timeline-db: events lost across relaunch")
+                print("FAIL timeline-db: missing old ids %s" % sorted(old_ids - new_ids))
+
+        # Navigate back to Logs -> Timeline and verify the new unclean event.
+        if "navLogs" in relaunch_nodes:
+            tap(relaunch_nodes, "navLogs", "nav-logs-after-restart")
+        else:
+            print("TAP nav-logs fallback at (341, 2094)")
+            adb("shell", "input", "tap", "341", "2094")
+        deadline = time.time() + 45
+        while time.time() < deadline:
+            cur = ui_dump("step21_logs_after_restart", retries=3, rounds=2)
+            if "logsRecyclerView" in cur or "commandInput" in cur:
+                break
+            time.sleep(2)
+        tap_text("Timeline", "timeline-toggle-after-restart", name="step21_timeline_toggle", timeout=30, exact=True)
+        wait_for_text("Server Incident Timeline", "step21_timeline_open", timeout=30)
+        restart_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
+        screenshot_with_texts("step21_timeline_after_restart")
+        if any("server_unclean_shutdown" in t for t in restart_texts):
+            print("PASS timeline-restart: Timeline UI shows server_unclean_shutdown after relaunch")
+        else:
+            failures.append("timeline-restart: unclean shutdown event not visible in Timeline UI")
+            print("FAIL timeline-restart: unclean shutdown not visible in Timeline UI (%r)" % restart_texts[:20])
+        with open(os.path.join(OUT, "step21_timeline_after_restart_text.txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(restart_texts))
+else:
+    print("INFO timeline: skipped (Logs screen not reached)")
 
 with open(os.path.join(OUT, "seen_texts.txt"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(SEEN_TEXTS))
