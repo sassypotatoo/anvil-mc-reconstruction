@@ -301,12 +301,12 @@ def qs_step(nodes):
     return None
 
 
-def in_viewport(b):
+def in_viewport(b, bottom_margin=300):
     cy = (b[1] + b[3]) // 2
-    return 120 <= cy <= SCREEN_H - 240
+    return 120 <= cy <= SCREEN_H - bottom_margin
 
 
-def scroll_to(rid, name, max_swipes=10):
+def scroll_to(rid, name, max_swipes=10, bottom_margin=300):
     """Dump the UI and swipe until the element centre is tappable."""
     nodes = {}
     for _ in range(max_swipes + 1):
@@ -314,9 +314,9 @@ def scroll_to(rid, name, max_swipes=10):
         if rid not in nodes:
             return nodes
         b = [int(x) for x in re.findall(r"-?[0-9]+", nodes[rid]["bounds"])]
-        if in_viewport(b):
+        if in_viewport(b, bottom_margin):
             return nodes
-        if (b[1] + b[3]) // 2 > SCREEN_H - 240:
+        if (b[1] + b[3]) // 2 > SCREEN_H - bottom_margin:
             print("SCROLL down for %s" % rid)
             adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.70)),
                 str(SCREEN_W // 2), str(int(SCREEN_H * 0.35)), "350")
@@ -363,6 +363,22 @@ for attempt in range(40):
               % (step, ", ".join(sorted(nodes)[:60])))
         break
 
+    # A coach-mark tutorial overlay ("Skip tour" / "Got it") can appear on
+    # any wizard step and swallows all touches; dismiss it before proceeding.
+    for _ in range(4):
+        if "tutorialSkipButton" in nodes:
+            tap(nodes, "tutorialSkipButton", "tutorial-skip")
+            time.sleep(1.5)
+            nodes = ui_dump(name)
+        elif "tutorialNextButton" in nodes and "tutorialOverlay" in nodes:
+            tap(nodes, "tutorialNextButton", "tutorial-got-it")
+            time.sleep(1.5)
+            nodes = ui_dump(name)
+        else:
+            break
+    if "tutorialOverlay" in nodes:
+        print("INFO tutorial overlay still visible after dismissal attempts")
+
     # A system ANR dialog or a leftover system dialog may be covering the app;
     # ui_dump() already dismisses those. Handle app dialogs that block Next.
     if step == "name":
@@ -390,8 +406,17 @@ for attempt in range(40):
     elif step == "software":
         tap_scroll("softwarePaper", "software-paper", "step11_qs_software")
         cur = ui_dump("step11_qs_software_selected")
+        if "radioPaper" in cur and cur["radioPaper"].get("checked") != "true":
+            # Overlay or scroll offset may have eaten the tap; retry once.
+            print("INFO software: radioPaper not checked yet, retrying")
+            tap_scroll("softwarePaper", "software-paper-retry", "step11_qs_software_retry")
+            cur = ui_dump("step11_qs_software_selected")
         if "radioPaper" in cur:
             print("INFO software: radioPaper checked=%s" % cur["radioPaper"].get("checked"))
+            if cur["radioPaper"].get("checked") != "true":
+                failures.append("quick-setup: Paper radio did not become selected")
+                print("FAIL quick-setup: Paper radio not selected")
+                break
     elif step == "jar":
         # The Paper version list comes from fill.papermc.io; wait for it.
         deadline = time.time() + 120
@@ -428,8 +453,21 @@ for attempt in range(40):
     cur = ui_dump("step11_qs_eula_check")
     if "eulaSwitch" in cur and cur["eulaSwitch"].get("checked") != "true":
         tap(cur, "eulaSwitch", "eula-switch")
-        print("INFO eula: agreed via eulaSwitch")
         time.sleep(0.8)
+        cur = ui_dump("step11_qs_eula_after")
+        ok = "eulaSwitch" in cur and cur["eulaSwitch"].get("checked") == "true"
+        print("INFO eula: agreed via eulaSwitch (checked=%s)" % ok)
+        if not ok and "eulaSwitch" in cur:
+            # A second tap (e.g. the first missed) retries the toggle.
+            tap(cur, "eulaSwitch", "eula-switch-retry")
+            time.sleep(0.8)
+            cur = ui_dump("step11_qs_eula_after")
+            ok = "eulaSwitch" in cur and cur["eulaSwitch"].get("checked") == "true"
+            print("INFO eula: retry checked=%s" % ok)
+        if not ok:
+            failures.append("quick-setup: Minecraft EULA switch did not turn on")
+            print("FAIL quick-setup: EULA switch not checked")
+            break
 
     # If a blocking app dialog appeared (e.g. missing storage permission),
     # record it before continuing.
@@ -437,7 +475,7 @@ for attempt in range(40):
         if dlg_id in cur:
             print("INFO quick_setup: dialog %s visible" % dlg_id)
 
-    nodes = scroll_to("nextStepButton", "step11_qs_next_scroll")
+    nodes = scroll_to("nextStepButton", "step11_qs_next_scroll", bottom_margin=20)
     if "nextStepButton" not in nodes:
         print("INFO quick_setup: next button vanished after scrolling")
         wizard_finished = True
