@@ -2,14 +2,18 @@
 """On-device UI verification run inside the CI emulator smoke test.
 
 Drives the app through onboarding to the main screen and checks the
-BackendGate results that are visible in the UI hierarchy:
+BackendGate results and premium unlock behaviour visible in the UI hierarchy:
 
   * welcome page: logInLink disabled, getStartedButton enabled;
   * account page: continueGoogleButton and signUpEmailButton disabled,
     skipForNowText enabled;
   * main screen reached via skipForNowText (bottom nav present);
   * Profile screen: backend/auth rows present are disabled, local theme row
-    remains enabled.
+    remains enabled;
+  * Theme dialog: premium lock icons are hidden (premium unlocked) and a
+    premium theme (Dracula) can be selected and applied;
+  * Server creation: create-server button opens the setup-type screen and
+    the Quick Setup flow starts (server name step reached).
 
 Every step writes a UI XML dump and screenshot into smoke-logs/.
 """
@@ -24,6 +28,7 @@ OUT = os.environ.get("SMOKE_LOG_DIR", "smoke-logs")
 os.makedirs(OUT, exist_ok=True)
 PKG = "com.armmc.mobile"
 failures = []
+ALL_TEXTS = []
 
 
 def adb(*args, check=True, binary=False):
@@ -34,22 +39,36 @@ def adb(*args, check=True, binary=False):
     return p.stdout
 
 
+def parse_dump(xml):
+    nodes = {}
+    texts = []
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        return nodes, texts
+    for n in root.iter("node"):
+        a = n.attrib
+        rid = a.get("resource-id", "")
+        if rid.startswith(PKG + ":id/"):
+            nodes[rid.split("/", 1)[1]] = dict(a)
+        for k in ("text", "content-desc"):
+            v = a.get(k, "")
+            if v:
+                texts.append(v)
+    return nodes, texts
+
+
 def ui_dump(name):
+    global ALL_TEXTS
     adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
     xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
     if not xml.strip().startswith("<?xml"):
         return {}
     with open(os.path.join(OUT, name + ".xml"), "w", encoding="utf-8") as fh:
         fh.write(xml)
-    nodes = {}
-    try:
-        root = ET.fromstring(xml)
-    except ET.ParseError:
-        return {}
-    for n in root.iter("node"):
-        rid = n.attrib.get("resource-id", "")
-        if rid.startswith(PKG + ":id/"):
-            nodes[rid.split("/", 1)[1]] = dict(n.attrib)
+    nodes, texts = parse_dump(xml)
+    if texts:
+        ALL_TEXTS = texts
     return nodes
 
 
@@ -65,7 +84,25 @@ def wait_for_id(rid, name, timeout=25):
         time.sleep(1)
     raise SystemExit(
         "ERROR: %s not present within %ss; visible ids: %s"
-        % (rid, timeout, ", ".join(sorted(last)[:60]))
+        % (rid, timeout, ", ".join(sorted(last)[:80]))
+    )
+
+
+def wait_for_theme_applied(name, timeout=20):
+    """Wait until the theme dialog is closed and the profile shows Dracula."""
+    deadline = time.time() + timeout
+    last_ids = []
+    while time.time() < deadline:
+        nodes = ui_dump(name)
+        last_ids = sorted(nodes)
+        if "themeDraculaCard" not in nodes and any(
+            "Dracula" in t for t in ALL_TEXTS
+        ):
+            return nodes
+        time.sleep(1)
+    raise SystemExit(
+        "ERROR: Dracula theme not applied within %ss; visible ids: %s"
+        % (timeout, ", ".join(last_ids[:80]))
     )
 
 
@@ -78,7 +115,7 @@ def screenshot(name):
 def tap(nodes, rid, label):
     if rid not in nodes:
         raise SystemExit("ERROR: cannot tap %s (not in current UI dump)" % rid)
-    b = [int(x) for x in re.findall(r"-?\d+", nodes[rid]["bounds"])]
+    b = [int(x) for x in re.findall(r"-?[0-9]+", nodes[rid]["bounds"])]
     x = (b[0] + b[2]) // 2
     y = (b[1] + b[3]) // 2
     print("TAP %s %s at (%d, %d)" % (label, rid, x, y))
@@ -167,6 +204,44 @@ elif theme.get("enabled") != "true":
     print("FAIL profile-local: themeRow enabled=%s" % theme.get("enabled"))
 else:
     print("PASS profile-local: themeRow enabled=true")
+
+# 6) Premium theme unlock: open theme dialog, confirm lock icons are gone
+#    (premium unlocked) and apply the premium Dracula theme.
+if theme is not None and theme.get("enabled") == "true":
+    cur = ui_dump("step5_profile_scrolled")
+    tap(cur, "themeRow", "profile")
+    dlg = wait_for_id("themeDraculaCard", "step6_theme_dialog", timeout=20)
+    screenshot("step6_theme_dialog")
+    for lock in ("themeDraculaLock", "themeTokyoNightLock",
+                 "themeMonokaiLock", "themeRosePineLock"):
+        if lock in dlg:
+            failures.append("theme-premium: lock %s is visible (premium not unlocked)" % lock)
+            print("FAIL theme-premium: lock %s visible" % lock)
+        else:
+            print("PASS theme-premium: lock %s hidden" % lock)
+    expect(dlg, "themeDraculaCard", "true", "theme-premium")
+    tap(dlg, "themeDraculaCard", "theme")
+    after = wait_for_theme_applied("step7_theme_dracula", timeout=20)
+    screenshot("step7_theme_dracula")
+    print("PASS theme-premium: Dracula applied and dialog closed")
+
+# 7) Server creation entry point and Quick Setup probe.
+nodes = wait_for_id("navServers", "step8_servers_tab", timeout=20)
+tap(nodes, "navServers", "main")
+nodes = wait_for_id("createInstanceButton", "step8_servers_empty", timeout=20)
+screenshot("step8_servers_empty")
+print("INFO servers ids:", ", ".join(sorted(nodes)[:80]))
+tap(nodes, "createInstanceButton", "servers")
+nodes = wait_for_id("quickSetupCard", "step9_setup_type", timeout=25)
+screenshot("step9_setup_type")
+print("INFO setup_type ids:", ", ".join(sorted(nodes)[:80]))
+expect(nodes, "quickSetupCard", "true", "setup-type")
+expect(nodes, "fullSetupCard", "true", "setup-type")
+tap(nodes, "quickSetupCard", "setup-type")
+nodes = wait_for_id("serverNameInput", "step10_quick_setup_name", timeout=30)
+screenshot("step10_quick_setup_name")
+print("INFO quick_setup ids:", ", ".join(sorted(nodes)[:100]))
+print("PASS server-flow: Quick Setup name step reached")
 
 if failures:
     print("\nUI verification FAILED (%d issue(s)):" % len(failures))
