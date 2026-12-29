@@ -82,6 +82,15 @@ recovery-point scheme).
   `uiautomator dump` cannot reach idle once the live card updates, so the
   card UI dump is empty after engine start; evidence is the screenshot and
   `engine-services.txt`.
+- **Run `52439496606` (commit `f7fcd51f`), conclusion `success`, tag
+  `recovery/20261229-f7fcd51f`**: build job green (72 static assertions);
+  emulator smoke test green including **Logs/Console screen verification**
+  with the engine running: `navLogs` → `logsRecyclerView` showing real
+  server output ([Geyser-Spigot] "Minecraft JAR has been successfully
+  downloaded and loaded!", ViaVersion, [Anvil-MC] lines),
+  `PASS logs-gate: webConsoleButton enabled=false` (Phase 2 batch 6),
+  `PASS logs-console: sendCommandButton enabled=true`,
+  `commandInput` enabled; screenshot `step14_logs.png`.
 - **Previous green — run `52422599938` (commit `b7a59970`), conclusion
   `success`**: build job and emulator smoke-test job (on-device UI checks
   passed through premium theme selection and Quick Setup name step).
@@ -383,10 +392,10 @@ recovery-point scheme).
   `actions/download-artifact@v4` in CI logs (non-failing; cosmetic).
 
 ## Next task
-Verify the Logs/Console screen on-device with the server running
-(`navLogs` → `logsRecyclerView` real Paper console output,
-`sendCommandButton`/`commandInput` enabled, `webConsoleButton` visible
-but disabled per batch 6) in `tools/runtime-check.py` — under active CI
-run (`31f8751e` predecessor). Then document `libarmor`/bootstrap findings
-and App Check behaviour, optionally add visible "unavailable in
-reconstruction" indicators.
+Verify a live console command end-to-end on-device (send `list` through
+`commandInput` + `sendCommandButton` and check the server's stdout reply
+"There are … players online") in `tools/runtime-check.py` — under active
+CI. Then document `libarmor`/bootstrap findings and App Check behaviour,
+verify remaining gated surfaces on-device where feasible (Quick Setup
+tunnel cards, Profile menu rows, benchmark intro), optionally add visible
+"unavailable in reconstruction" indicators.

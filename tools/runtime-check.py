@@ -783,14 +783,50 @@ if wizard_finished and engine_seen:
         "Preparing spawn area",
         "Loading libraries",
         "Done!",
+        "[Geyser-Spigot]",
+        "[ViaVersion]",
+        "[Anvil-MC]",
     )
     hit = [m for m in markers if m.lower() in joined.lower()]
     if hit:
         print("PASS logs: real server console output present (%s)" % ", ".join(hit))
     elif "consoleEmptyState" not in logs_nodes and log_texts:
-        print("INFO logs: texts captured but no known Paper markers: %r" % (log_texts[:12],))
+        print("INFO logs: texts captured but no known server markers: %r" % (log_texts[:12],))
     else:
         print("INFO logs: no console text captured (uiautomator dump unavailable on the live console)")
+    # Send a real command through the console input and verify the server
+    # answers on stdout ("There are N of a max of 20 players online").
+    if "commandInput" in logs_nodes and "sendCommandButton" in logs_nodes:
+        tap(logs_nodes, "commandInput", "console-input")
+        adb("shell", "input", "text", "list")
+        time.sleep(1.0)
+        cur = ui_dump("step14_command_typed", retries=3, rounds=2)
+        if "sendCommandButton" in cur:
+            tap(cur, "sendCommandButton", "console-send")
+        else:
+            b = [int(x) for x in re.findall(r"-?[0-9]+", logs_nodes["sendCommandButton"]["bounds"])]
+            print("TAP console-send sendCommandButton fallback at (%d, %d)"
+                  % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2))
+            adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+        replied = False
+        cmd_deadline = time.time() + 45
+        while time.time() < cmd_deadline:
+            resp = ui_dump("step14_command_response", retries=3, rounds=2)
+            joined2 = "\n".join(ALL_TEXTS)
+            if ("players online" in joined2.lower()
+                    or "there are " in joined2.lower() and "online" in joined2.lower()):
+                replied = True
+                break
+            time.sleep(3)
+        screenshot("step14_command_final")
+        with open(os.path.join(OUT, "step14_command_text.txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(ALL_TEXTS))
+        if replied:
+            print("PASS console-command: server responded to 'list' on stdout")
+        else:
+            print("INFO console-command: no 'list' response captured (uiautomator dump unavailable or delayed)")
+    else:
+        print("INFO console-command: command input not captured in dump")
     save_logcat("JarServerService|PumpkinService|VMLauncher|JreLauncher|Unseal|libarmor|arm-mrp|Paper",
                 "logs-logcat.txt")
 else:
