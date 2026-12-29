@@ -13,3 +13,4 @@ app/lib/x86_64/libpumpkin.so
 # Local tooling scratch
 .DS_Store
 __pycache__/
+/smoke-recordings/

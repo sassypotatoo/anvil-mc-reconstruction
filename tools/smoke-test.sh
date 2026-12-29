@@ -6,6 +6,73 @@
 # verification in tools/runtime-check.py.
 set -euo pipefail
 mkdir -p smoke-logs
+RECORD_DIR="$PWD/smoke-recordings"
+RECORD_STOP_FILE=""
+RECORDER_PID=""
+RECORDING_STARTED=0
+
+# Record the emulator screen for the whole smoke run. Android's screenrecord
+# caps each invocation at 180s, so capture in 150s chunks and pull every chunk
+# into smoke-recordings/ on exit (including failures) as a best-effort artifact.
+stop_screen_recording() {
+  set +e
+  if [ -n "$RECORD_STOP_FILE" ]; then
+    touch "$RECORD_STOP_FILE"
+  fi
+  if [ "$RECORDING_STARTED" -eq 1 ]; then
+    adb shell pkill -INT screenrecord >/dev/null 2>&1
+    if [ -n "$RECORDER_PID" ]; then
+      for _ in $(seq 1 20); do
+        kill -0 "$RECORDER_PID" 2>/dev/null || break
+        sleep 0.5
+      done
+      if kill -0 "$RECORDER_PID" 2>/dev/null; then
+        kill "$RECORDER_PID" 2>/dev/null
+      fi
+      wait "$RECORDER_PID" 2>/dev/null
+    fi
+    sleep 1
+    mkdir -p "$RECORD_DIR"
+    remote_list="$(adb shell 'ls /sdcard/minehost_rec_*.mp4 2>/dev/null' 2>/dev/null | tr -d '\r')"
+    for remote in $remote_list; do
+      case "$remote" in
+        /sdcard/minehost_rec_*.mp4)
+          adb pull "$remote" "$RECORD_DIR/$(basename "$remote")" >/dev/null 2>&1
+          adb shell rm -f "$remote" >/dev/null 2>&1
+          ;;
+      esac
+    done
+    {
+      echo "recorded_at_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+      echo "chunks:"
+      ls -lh "$RECORD_DIR"/*.mp4 2>/dev/null || true
+    } > "$RECORD_DIR/recordings.txt"
+    echo "Screen recording chunks saved to $RECORD_DIR:"
+    cat "$RECORD_DIR/recordings.txt"
+  fi
+  rm -f "$RECORD_STOP_FILE" 2>/dev/null
+}
+trap stop_screen_recording EXIT
+
+start_screen_recording() {
+  mkdir -p "$RECORD_DIR"
+  adb shell rm -f /sdcard/minehost_rec_*.mp4 >/dev/null 2>&1 || true
+  RECORD_STOP_FILE="$(mktemp)"
+  RECORDING_STARTED=1
+  (
+    idx=0
+    while [ ! -f "$RECORD_STOP_FILE" ]; do
+      echo "screenrecord chunk $idx starting"
+      adb shell screenrecord --size 540x1140 --bit-rate 1500000 --time-limit 150 \
+        "/sdcard/minehost_rec_${idx}.mp4" >/dev/null 2>&1 || true
+      echo "screenrecord chunk $idx finished"
+      idx=$((idx + 1))
+      [ -f "$RECORD_STOP_FILE" ] || sleep 1
+    done
+  ) &
+  RECORDER_PID=$!
+  echo "Screen recording started (pid $RECORDER_PID)"
+}
 
 APK="${1:-$(ls dist/*.apk | head -n 1)}"
 if [ ! -f "$APK" ]; then
@@ -14,6 +81,7 @@ if [ ! -f "$APK" ]; then
 fi
 echo "Testing APK: $APK"
 adb wait-for-device
+start_screen_recording
 # Suppress system crash/ANR dialogs (e.g. a launcher ANR on slow emulators)
 # so they cannot steal focus from the app during UI automation, and stop
 # animations from delaying ViewFlipper/scroll transitions.

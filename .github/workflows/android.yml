@@ -173,3 +173,14 @@ jobs:
           name: smoke-test-logs
           path: smoke-logs/
           if-no-files-found: ignore
+
+      - name: Upload emulator screen recording
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-test-screen-recording
+          path: |
+            smoke-recordings/*.mp4
+            smoke-recordings/recordings.txt
+          if-no-files-found: ignore
+          retention-days: 14

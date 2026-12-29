@@ -494,6 +494,13 @@ check("actions/setup-node" in workflow_src and
 check("run_mineflayer_bot" in read("tools/runtime-check.py") and
       "wait_for_player_data" in read("tools/runtime-check.py"),
       "runtime smoke driver runs Mineflayer bot and checks recorder DB")
+check("screenrecord" in smoke and "--time-limit 150" in smoke and
+      "trap stop_screen_recording EXIT" in smoke and
+      'smoke-recordings' in smoke,
+      "smoke test records chunked emulator screen video and pulls it on exit")
+check("smoke-test-screen-recording" in workflow_src and
+      "smoke-recordings/*.mp4" in workflow_src,
+      "CI uploads emulator screen recording artifact even on failures")
 
 rec_descriptor = "Lcom/minehost/app/recording/Recording;->"
 ui_descriptor = "Lcom/minehost/app/recording/TimelineUi;->"
