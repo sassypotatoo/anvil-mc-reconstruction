@@ -213,24 +213,14 @@
     return-object p1
 
     :pswitch_1
-    check-cast p1, Ljava/lang/Boolean;
-
-    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result p1
+    # anvil-mc-reconstruction: premium unlocked; billing/entitlement flows
+    # must not reset the profile's premium state (q0) back to false.
+    const/4 p1, 0x1
 
     iget-object p2, p0, LX1/y0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
 
-    if-nez p1, :cond_7
-
-    iget-boolean v0, p2, Lcom/armmc/app/ui/profile/ProfileFragment;->w0:Z
-
-    if-eqz v0, :cond_8
-
-    :cond_7
     invoke-virtual {p2, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->x0(Z)V
 
-    :cond_8
     sget-object p1, LX6/r;->a:LX6/r;
 
     return-object p1

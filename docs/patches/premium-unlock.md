@@ -1,7 +1,8 @@
 # Patch Set 1 — Premium Entitlement Unlock
 
-Stock snapshots: `reference/stock-2.4.2/smali/B1/C.smali` and
-`reference/stock-2.4.2/smali/B1/x.smali`.
+Stock snapshots: `reference/stock-2.4.2/smali/B1/C.smali`,
+`reference/stock-2.4.2/smali/B1/x.smali` and
+`reference/stock-2.4.2/smali/X1/y0.smali`.
 Static assertions: `tools/verify-patches.sh`.
 Applied in: Phase 1 (see `CURRENT_STATE.md`).
 
@@ -80,7 +81,41 @@ Effect: `ProfileFragment`'s `x0(Z)` receives `true`, setting `q0 = true`,
 so the premium theme gate `w0` (`if (theme.c && !q0) paywall("theme")`)
 passes. `X1/X0` and other callers also see premium.
 
-## 3. Not modified (stock behaviour kept)
+## 3. `app/smali/X1/y0.smali` — premium state reset guard
+
+`ProfileFragment` observes the subscription manager flows through
+`X1/K0`/`X1/z0`/`X1/A0` and feeds their emissions into `X1/y0.c`
+case 0 (index 0, `:pswitch_1`). On stock firmware those billing-state
+flows emit `false` when no Google Play purchase exists, calling
+`ProfileFragment.x0(false)` and resetting `q0` after the entitlement
+callback had already set it `true`. The theme dialog then showed the
+premium lock icons and tapping a premium theme opened the paywall.
+
+Before (stock): case 0 unboxed the emitted `Boolean` and called
+`x0(value)` (when value was true or `w0` was set).
+
+After:
+
+```smali
+:pswitch_1
+    # anvil-mc-reconstruction: premium unlocked; billing/entitlement flows
+    # must not reset the profile's premium state (q0) back to false.
+    const/4 p1, 0x1
+
+    iget-object p2, p0, LX1/y0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+
+    invoke-virtual {p2, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->x0(Z)V
+
+    sget-object p1, LX6/r;->a:LX6/r;
+
+    return-object p1
+```
+
+Effect: every emission from the subscription flows keeps `q0 = true`,
+so the theme selector hides premium locks and premium themes apply
+directly through `ProfileFragment.w0` without opening the paywall.
+
+## 4. Not modified (stock behaviour kept)
 
 - `B1/x.c(Activity, String)` (Play Billing purchase flow), `B1/x.e()`
   (restore/refresh), `B1/o` (`/api/subscription/status`) — Google
@@ -89,7 +124,7 @@ passes. `X1/X0` and other callers also see premium.
 - Theme definitions (`u1/t`), paywall UI (`X1/Z`,
   `SubscriptionFragment`), ads config, engines: untouched in this phase.
 
-## 4. Verification
+## 5. Verification
 
 `bash tools/verify-patches.sh` asserts:
 - `B1/C.d()` contains no `subscription_cache`/`getBoolean` and returns

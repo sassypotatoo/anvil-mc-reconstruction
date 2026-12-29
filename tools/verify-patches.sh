@@ -50,6 +50,20 @@ check("FirebaseAuth" not in xb_body and "LB1/p;" not in xb_body,
 check("Ljava/lang/Boolean;->TRUE" in xb_body,
       "B1/x.b(l7/l) invokes callback with TRUE")
 
+# --- Premium state reset guard (X1/y0) -----------------------------------
+y0_path = "app/smali/X1/y0.smali"
+y0_src = read(y0_path)
+y0_body = method_body(y0_src, ".method public final c(Ljava/lang/Object;Lc7/f;)Ljava/lang/Object;")
+y0_start = y0_body.index(":pswitch_1")
+y0_case = y0_body[y0_start:y0_body.index(":pswitch_data_0", y0_start)]
+check("booleanValue" not in y0_case and "invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z" not in y0_case,
+      "X1/y0 case 0 no longer consumes billing-state false values")
+check("const/4 p1, 0x1" in y0_case and "ProfileFragment;->x0(Z)V" in y0_case,
+      "X1/y0 case 0 keeps premium state q0 unlocked (forces true)")
+check(os.path.exists("reference/stock-2.4.2/smali/X1/y0.smali") and
+      "booleanValue" in read("reference/stock-2.4.2/smali/X1/y0.smali"),
+      "stock X1/y0 snapshot preserved")
+
 # --- BackendGate helper classes -----------------------------------------
 bg_path = "app/smali/com/armmc/reconstruction/BackendGate.smali"
 check(os.path.exists(bg_path), "BackendGate helper class exists")
