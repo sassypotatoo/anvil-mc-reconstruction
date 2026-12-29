@@ -132,7 +132,7 @@
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "com.armmc.app.LIVE_STATE_CHANGED"
+    const-string v1, "com.minehost.app.LIVE_STATE_CHANGED"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 

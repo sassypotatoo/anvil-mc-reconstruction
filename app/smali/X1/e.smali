@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
 .field public final synthetic b:Ljava/lang/String;
 
@@ -15,10 +15,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LX1/e;->a:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iput-object p1, p0, LX1/e;->a:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
     iput-object p2, p0, LX1/e;->b:Ljava/lang/String;
 
@@ -42,9 +42,9 @@
 
     iget-object v1, p0, LX1/e;->c:Ljava/lang/String;
 
-    iget-object v2, p0, LX1/e;->a:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object v2, p0, LX1/e;->a:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LX1/e;-><init>(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LX1/e;-><init>(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
 
     return-object p1
 .end method
@@ -78,9 +78,9 @@
 
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object p1, p0, LX1/e;->a:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object p1, p0, LX1/e;->a:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    iget-object p1, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->m0:Ly1/W;
+    iget-object p1, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->m0:Ly1/W;
 
     iget-object v0, p0, LX1/e;->b:Ljava/lang/String;
 

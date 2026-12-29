@@ -9,14 +9,14 @@
 # instance fields
 .field public synthetic a:Ljava/lang/Object;
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/W0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/W0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance v0, LU1/W0;
 
-    iget-object v1, p0, LU1/W0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/W0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-direct {v0, v1, p2}, LU1/W0;-><init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+    invoke-direct {v0, v1, p2}, LU1/W0;-><init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
 
     iput-object p1, v0, LU1/W0;->a:Ljava/lang/Object;
 
@@ -72,11 +72,11 @@
 
     check-cast p1, LU1/p;
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
-    iget-object v0, p0, LU1/W0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v0, p0, LU1/W0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/files/FilesFragment;->F0(LU1/p;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/files/FilesFragment;->F0(LU1/p;)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

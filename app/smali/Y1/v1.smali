@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/MapViewerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/MapViewerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/MapViewerFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/MapViewerFragment;I)V
     .locals 0
 
     iput p2, p0, LY1/v1;->a:I
 
-    iput-object p1, p0, LY1/v1;->b:Lcom/armmc/app/ui/servers/MapViewerFragment;
+    iput-object p1, p0, LY1/v1;->b:Lcom/minehost/app/ui/servers/MapViewerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,21 +34,21 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LY1/v1;->b:Lcom/armmc/app/ui/servers/MapViewerFragment;
+    iget-object p1, p0, LY1/v1;->b:Lcom/minehost/app/ui/servers/MapViewerFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/MapViewerFragment;->c0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/MapViewerFragment;->c0()V
 
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LY1/v1;->b:Lcom/armmc/app/ui/servers/MapViewerFragment;
+    iget-object p1, p0, LY1/v1;->b:Lcom/minehost/app/ui/servers/MapViewerFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/MapViewerFragment;->c0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/MapViewerFragment;->c0()V
 
     return-void
 
     :pswitch_1
-    iget-object p1, p0, LY1/v1;->b:Lcom/armmc/app/ui/servers/MapViewerFragment;
+    iget-object p1, p0, LY1/v1;->b:Lcom/minehost/app/ui/servers/MapViewerFragment;
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 

@@ -29,7 +29,7 @@
 
 .field public final synthetic a:Ljava/lang/Boolean;
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic c:Ljava/lang/String;
 
@@ -55,14 +55,14 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/Boolean;Lcom/armmc/app/ui/servers/CreateServerFragment;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V
+.method public synthetic constructor <init>(Ljava/lang/Boolean;Lcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, LY1/g0;->a:Ljava/lang/Boolean;
 
-    iput-object p2, p0, LY1/g0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/g0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p3, p0, LY1/g0;->c:Ljava/lang/String;
 
@@ -132,7 +132,7 @@
 
     move-object/from16 v0, p0
 
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -142,13 +142,13 @@
 
     move-result v1
 
-    iget-object v2, v0, LY1/g0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v2, v0, LY1/g0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     if-eqz v1, :cond_0
 
-    iget-boolean v1, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->D4:Z
+    iget-boolean v1, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->D4:Z
 
-    iget-boolean v3, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->P4:Z
+    iget-boolean v3, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->P4:Z
 
     const-string v5, "custom"
 
@@ -218,7 +218,7 @@
 
     move/from16 v26, v1
 
-    invoke-virtual/range {v2 .. v27}, Lcom/armmc/app/ui/servers/CreateServerFragment;->v1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZ)V
+    invoke-virtual/range {v2 .. v27}, Lcom/minehost/app/ui/servers/CreateServerFragment;->v1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZ)V
 
     return-void
 

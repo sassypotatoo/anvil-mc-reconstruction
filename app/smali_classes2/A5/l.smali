@@ -89,14 +89,14 @@
 
     iget-object v0, v1, LA5/l;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iget-object v2, v1, LA5/l;->b:Ljava/lang/Object;
 
     check-cast v2, LY1/D3;
 
     :try_start_0
-    invoke-virtual {v0, v2}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->p0(LY1/D3;)LY1/E3;
+    invoke-virtual {v0, v2}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->p0(LY1/D3;)LY1/E3;
 
     move-result-object v3
     :try_end_0
@@ -121,11 +121,11 @@
     move-object v4, v3
 
     :cond_0
-    iget-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->o0:Landroid/os/Handler;
+    iget-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->o0:Landroid/os/Handler;
 
     new-instance v5, LY1/y3;
 
-    invoke-direct {v5, v4, v0, v2}, LY1/y3;-><init>(LY1/E3;Lcom/armmc/app/ui/servers/QuickSetupFragment;LY1/D3;)V
+    invoke-direct {v5, v4, v0, v2}, LY1/y3;-><init>(LY1/E3;Lcom/minehost/app/ui/servers/QuickSetupFragment;LY1/D3;)V
 
     invoke-virtual {v3, v5}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -179,7 +179,7 @@
 
     iget-object v2, v1, LA5/l;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v2, Lcom/minehost/app/ui/servers/ServerData;
 
     sget-boolean v3, LY1/H2;->d:Z
 
@@ -191,7 +191,7 @@
     :try_start_1
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -218,7 +218,7 @@
 
     sget-object v0, LH1/w;->a:LH1/w;
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -542,11 +542,11 @@
     return-void
 
     :pswitch_9
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object v0, v1, LA5/l;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -596,27 +596,27 @@
 
     move-result v3
 
-    iget-object v5, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->g2:Lcom/armmc/app/ui/components/BoundedScrollView;
+    iget-object v5, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->g2:Lcom/minehost/app/ui/components/BoundedScrollView;
 
     const-string v6, "modsListScroll"
 
     if-eqz v5, :cond_9
 
-    invoke-virtual {v5, v3}, Lcom/armmc/app/ui/components/BoundedScrollView;->setMaxHeightPx(I)V
+    invoke-virtual {v5, v3}, Lcom/minehost/app/ui/components/BoundedScrollView;->setMaxHeightPx(I)V
 
-    iget-object v5, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->N2:Lcom/armmc/app/ui/components/BoundedScrollView;
+    iget-object v5, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->N2:Lcom/minehost/app/ui/components/BoundedScrollView;
 
     if-eqz v5, :cond_8
 
-    invoke-virtual {v5, v3}, Lcom/armmc/app/ui/components/BoundedScrollView;->setMaxHeightPx(I)V
+    invoke-virtual {v5, v3}, Lcom/minehost/app/ui/components/BoundedScrollView;->setMaxHeightPx(I)V
 
-    iget-object v3, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->g2:Lcom/armmc/app/ui/components/BoundedScrollView;
+    iget-object v3, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->g2:Lcom/minehost/app/ui/components/BoundedScrollView;
 
     if-eqz v3, :cond_7
 
     new-instance v4, LY1/S;
 
-    invoke-direct {v4, v2, v0}, LY1/S;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+    invoke-direct {v4, v2, v0}, LY1/S;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
 
     invoke-virtual {v3, v4}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
@@ -644,11 +644,11 @@
     return-void
 
     :pswitch_a
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object v0, v1, LA5/l;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -949,9 +949,9 @@
     :pswitch_d
     iget-object v0, v1, LA5/l;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    check-cast v0, Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    iget-object v3, v0, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v3, v0, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     iget-object v3, v3, Lcom/google/firebase/auth/FirebaseAuth;->f:Ls5/o;
 
@@ -974,7 +974,7 @@
 
     check-cast v7, Ljava/lang/String;
 
-    invoke-direct {v6, v0, v7, v3, v4}, LX1/v;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ls5/o;Lc7/f;)V
+    invoke-direct {v6, v0, v7, v3, v4}, LX1/v;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ls5/o;Lc7/f;)V
 
     invoke-static {v5, v4, v4, v6, v2}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
@@ -1280,9 +1280,9 @@
     :pswitch_11
     iget-object v0, v1, LA5/l;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/files/FilePreviewFragment;
+    check-cast v0, Lcom/minehost/app/ui/files/FilePreviewFragment;
 
-    iget-object v0, v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v0, v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     if-eqz v0, :cond_1b
 
@@ -1321,7 +1321,7 @@
     :cond_1c
     iget-object v0, v1, LA5/l;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/components/BoundedScrollView;
+    check-cast v0, Lcom/minehost/app/ui/components/BoundedScrollView;
 
     invoke-virtual {v0, v3, v2}, Landroidx/core/widget/NestedScrollView;->scrollTo(II)V
 
@@ -1387,9 +1387,9 @@
 
     iget-object v0, v1, LA5/l;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v0, Lcom/minehost/app/ui/backups/BackupsFragment;
 
-    iget-object v2, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->m0:Landroid/os/Handler;
+    iget-object v2, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->m0:Landroid/os/Handler;
 
     new-instance v5, LI1/H;
 
@@ -1457,7 +1457,7 @@
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget-object v2, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     new-instance v2, Landroid/os/Handler;
 

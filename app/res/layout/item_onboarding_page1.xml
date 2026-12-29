@@ -2,7 +2,7 @@
 <ScrollView android:clipChildren="false" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:overScrollMode="never"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <LinearLayout android:orientation="vertical" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <com.armmc.app.ui.components.WorldPreviewView android:id="@id/worldPreview" android:layout_width="match_parent" android:layout_height="0.0dp" android:minHeight="285.0dp" android:layout_weight="1.0" android:importantForAccessibility="noHideDescendants">
+        <com.minehost.app.ui.components.WorldPreviewView android:id="@id/worldPreview" android:layout_width="match_parent" android:layout_height="0.0dp" android:minHeight="285.0dp" android:layout_weight="1.0" android:importantForAccessibility="noHideDescendants">
             <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/worldHome" android:tag="117,133" android:layout_width="wrap_content" android:layout_height="wrap_content">
                 <TextView android:textSize="13.0sp" android:textColor="#07130b" android:background="@drawable/bg_world_home" android:paddingTop="6.0dp" android:paddingBottom="6.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/world_map_home" android:includeFontPadding="false" android:fontFamily="@font/space_grotesk_bold" android:paddingStart="12.0dp" android:paddingEnd="12.0dp" />
                 <ImageView android:layout_width="10.0dp" android:layout_height="6.0dp" android:src="@drawable/ic_world_pin_tip" app:tint="#43cc6d" />
@@ -41,10 +41,10 @@
                 </LinearLayout>
                 <ImageView android:id="@id/worldChatTip" android:layout_width="12.0dp" android:layout_height="7.0dp" android:layout_marginTop="-0.5dp" android:src="@drawable/ic_world_pin_tip" app:tint="@android:color/white" />
             </LinearLayout>
-        </com.armmc.app.ui.components.WorldPreviewView>
+        </com.minehost.app.ui.components.WorldPreviewView>
         <LinearLayout android:orientation="vertical" android:id="@id/welcomeSheet" android:background="@drawable/bg_onboarding_sheet" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-28.0dp" android:paddingStart="20.0dp" android:paddingEnd="20.0dp">
             <include android:id="@id/serverPreview" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-96.0dp" android:layout_marginBottom="22.0dp" layout="@layout/item_server_card" />
-            <com.armmc.app.ui.components.LineRevealTextView android:textAppearance="@style/TextAppearance.ArmMC.Hero" android:id="@id/titleText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/onboarding_p1_hero" android:accessibilityHeading="true" />
+            <com.minehost.app.ui.components.LineRevealTextView android:textAppearance="@style/TextAppearance.ArmMC.Hero" android:id="@id/titleText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/onboarding_p1_hero" android:accessibilityHeading="true" />
             <TextView android:textAppearance="@style/TextAppearance.ArmMC.HeroSubtitle" android:id="@id/descriptionText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/onboarding_p1_description" />
             <TextView android:textSize="13.5sp" android:textColor="?colorSecondaryText" android:id="@id/socialProofText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" />
             <com.google.android.material.button.MaterialButton android:id="@id/getStartedButton" android:layout_width="match_parent" android:layout_marginTop="18.0dp" android:text="@string/onboarding_get_started" style="@style/Widget.ArmMC.Button.Primary" />

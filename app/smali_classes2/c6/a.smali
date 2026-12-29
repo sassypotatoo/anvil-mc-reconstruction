@@ -36,9 +36,9 @@
 
     packed-switch v1, :pswitch_data_0
 
-    check-cast v0, Lcom/armmc/app/PumpkinService;
+    check-cast v0, Lcom/minehost/app/PumpkinService;
 
-    sget v1, Lcom/armmc/app/PumpkinService;->B:I
+    sget v1, Lcom/minehost/app/PumpkinService;->B:I
 
     invoke-virtual {p1}, Ljava/lang/Thread;->getName()Ljava/lang/String;
 
@@ -67,7 +67,7 @@
     :try_start_0
     new-instance p1, Landroid/content/Intent;
 
-    const-string v1, "com.armmc.app.SERVER_CRASHED"
+    const-string v1, "com.minehost.app.SERVER_CRASHED"
 
     invoke-direct {p1, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 

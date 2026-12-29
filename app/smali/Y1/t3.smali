@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 .field public final synthetic c:Ly1/E;
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ly1/E;Ljava/lang/String;Ljava/lang/String;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ly1/E;Ljava/lang/String;Ljava/lang/String;I)V
     .locals 0
 
     iput p5, p0, LY1/t3;->a:I
 
-    iput-object p1, p0, LY1/t3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p1, p0, LY1/t3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iput-object p2, p0, LY1/t3;->c:Ly1/E;
 
@@ -50,9 +50,9 @@
 
     sget-object v1, LY1/i6;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    iget-object v3, v0, LY1/t3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v3, v0, LY1/t3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object v1, v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;->R4:Ly1/F;
+    iget-object v1, v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;->R4:Ly1/F;
 
     iget-object v4, v0, LY1/t3;->c:Ly1/E;
 
@@ -84,9 +84,9 @@
     :pswitch_0
     sget-object v1, LY1/C;->a:Ljava/util/Set;
 
-    iget-object v3, v0, LY1/t3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v3, v0, LY1/t3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object v1, v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;->R4:Ly1/F;
+    iget-object v1, v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;->R4:Ly1/F;
 
     const-string v2, "modrinth"
 

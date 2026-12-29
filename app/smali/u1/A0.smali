@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:Landroid/widget/TextView;
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 .field public final synthetic c:Landroid/widget/TextView;
 
@@ -21,20 +21,20 @@
 
 .field public final synthetic t:Landroid/content/Context;
 
-.field public final synthetic u:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic u:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic v:I
 
 
 # direct methods
-.method public synthetic constructor <init>(IJLandroid/content/Context;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/armmc/app/MainActivity;Lcom/armmc/app/ui/servers/ServerData;Lu4/d;)V
+.method public synthetic constructor <init>(IJLandroid/content/Context;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/minehost/app/MainActivity;Lcom/minehost/app/ui/servers/ServerData;Lu4/d;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p6, p0, Lu1/A0;->a:Landroid/widget/TextView;
 
-    iput-object p8, p0, Lu1/A0;->b:Lcom/armmc/app/MainActivity;
+    iput-object p8, p0, Lu1/A0;->b:Lcom/minehost/app/MainActivity;
 
     iput-object p7, p0, Lu1/A0;->c:Landroid/widget/TextView;
 
@@ -46,7 +46,7 @@
 
     iput-object p4, p0, Lu1/A0;->t:Landroid/content/Context;
 
-    iput-object p9, p0, Lu1/A0;->u:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p9, p0, Lu1/A0;->u:Lcom/minehost/app/ui/servers/ServerData;
 
     iput p1, p0, Lu1/A0;->v:I
 
@@ -66,9 +66,9 @@
 
     move-result p1
 
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    iget-object v1, p0, Lu1/A0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lu1/A0;->b:Lcom/minehost/app/MainActivity;
 
     if-eqz p1, :cond_0
 
@@ -123,7 +123,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
-    sget-object p1, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object p1, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-wide v2, p0, Lu1/A0;->f:J
 
@@ -150,13 +150,13 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    iget-object p1, p0, Lu1/A0;->u:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p1, p0, Lu1/A0;->u:Lcom/minehost/app/ui/servers/ServerData;
 
     iget v0, p0, Lu1/A0;->v:I
 
     iget-object v1, p0, Lu1/A0;->t:Landroid/content/Context;
 
-    invoke-static {v1, p1, v0}, Lu1/A1;->o(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-static {v1, p1, v0}, Lu1/A1;->o(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     :goto_0
     sget-object p1, LX6/r;->a:LX6/r;

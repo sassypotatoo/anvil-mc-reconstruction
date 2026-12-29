@@ -11,16 +11,16 @@
 
 .field public final synthetic b:LB1/x;
 
-.field public final synthetic c:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
 
 # direct methods
-.method public constructor <init>(LB1/x;Lc7/f;Lcom/armmc/app/ui/profile/SubscriptionFragment;)V
+.method public constructor <init>(LB1/x;Lc7/f;Lcom/minehost/app/ui/profile/SubscriptionFragment;)V
     .locals 0
 
     iput-object p1, p0, LX1/f1;->b:LB1/x;
 
-    iput-object p3, p0, LX1/f1;->c:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iput-object p3, p0, LX1/f1;->c:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     const/4 p1, 0x2
 
@@ -38,9 +38,9 @@
 
     iget-object v0, p0, LX1/f1;->b:LB1/x;
 
-    iget-object v1, p0, LX1/f1;->c:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object v1, p0, LX1/f1;->c:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
-    invoke-direct {p1, v0, p2, v1}, LX1/f1;-><init>(LB1/x;Lc7/f;Lcom/armmc/app/ui/profile/SubscriptionFragment;)V
+    invoke-direct {p1, v0, p2, v1}, LX1/f1;-><init>(LB1/x;Lc7/f;Lcom/minehost/app/ui/profile/SubscriptionFragment;)V
 
     return-object p1
 .end method
@@ -152,9 +152,9 @@
 
     :cond_5
     :goto_3
-    iget-object p1, p0, LX1/f1;->c:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object p1, p0, LX1/f1;->c:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->h0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->h0()V
 
     return-object v2
 .end method

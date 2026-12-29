@@ -63,15 +63,15 @@
 
     check-cast p3, Ljava/lang/String;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    check-cast v1, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v1, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->n1()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->n1()V
 
     const-string v2, "datapacks"
 
-    invoke-virtual {v1, p1, p2, p3, v2}, Lcom/armmc/app/ui/servers/CreateServerFragment;->s1(IILjava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v1, p1, p2, p3, v2}, Lcom/minehost/app/ui/servers/CreateServerFragment;->s1(IILjava/lang/String;Ljava/lang/String;)V
 
     return-object v0
 

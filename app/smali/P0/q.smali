@@ -36,24 +36,24 @@
     :pswitch_0
     iget-object v0, p0, LP0/q;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/logs/LogsFragment;
+    check-cast v0, Lcom/minehost/app/ui/logs/LogsFragment;
 
     const/4 v1, 0x1
 
     if-ne p2, v1, :cond_0
 
-    iput-boolean v1, v0, Lcom/armmc/app/ui/logs/LogsFragment;->t0:Z
+    iput-boolean v1, v0, Lcom/minehost/app/ui/logs/LogsFragment;->t0:Z
 
     :cond_0
     if-nez p2, :cond_3
 
-    iget-boolean p2, v0, Lcom/armmc/app/ui/logs/LogsFragment;->t0:Z
+    iget-boolean p2, v0, Lcom/minehost/app/ui/logs/LogsFragment;->t0:Z
 
     if-eqz p2, :cond_3
 
     const/4 p2, 0x0
 
-    iput-boolean p2, v0, Lcom/armmc/app/ui/logs/LogsFragment;->t0:Z
+    iput-boolean p2, v0, Lcom/minehost/app/ui/logs/LogsFragment;->t0:Z
 
     invoke-virtual {p1, v1}, Landroid/view/View;->canScrollVertically(I)Z
 
@@ -61,21 +61,21 @@
 
     xor-int/lit8 v1, p1, 0x1
 
-    iget-boolean v2, v0, Lcom/armmc/app/ui/logs/LogsFragment;->s0:Z
+    iget-boolean v2, v0, Lcom/minehost/app/ui/logs/LogsFragment;->s0:Z
 
     if-ne v1, v2, :cond_1
 
     goto :goto_0
 
     :cond_1
-    iput-boolean v1, v0, Lcom/armmc/app/ui/logs/LogsFragment;->s0:Z
+    iput-boolean v1, v0, Lcom/minehost/app/ui/logs/LogsFragment;->s0:Z
 
     if-nez p1, :cond_2
 
-    iput p2, v0, Lcom/armmc/app/ui/logs/LogsFragment;->u0:I
+    iput p2, v0, Lcom/minehost/app/ui/logs/LogsFragment;->u0:I
 
     :cond_2
-    invoke-virtual {v0}, Lcom/armmc/app/ui/logs/LogsFragment;->t0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/logs/LogsFragment;->t0()V
 
     :cond_3
     :goto_0
@@ -102,9 +102,9 @@
 
     iget-object p2, p0, LP0/q;->b:Ljava/lang/Object;
 
-    check-cast p2, Lcom/armmc/app/ui/logs/LogsFragment;
+    check-cast p2, Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iget-boolean p3, p2, Lcom/armmc/app/ui/logs/LogsFragment;->t0:Z
+    iget-boolean p3, p2, Lcom/minehost/app/ui/logs/LogsFragment;->t0:Z
 
     if-eqz p3, :cond_2
 
@@ -116,23 +116,23 @@
 
     xor-int/lit8 p3, p1, 0x1
 
-    iget-boolean v0, p2, Lcom/armmc/app/ui/logs/LogsFragment;->s0:Z
+    iget-boolean v0, p2, Lcom/minehost/app/ui/logs/LogsFragment;->s0:Z
 
     if-ne p3, v0, :cond_0
 
     goto :goto_0
 
     :cond_0
-    iput-boolean p3, p2, Lcom/armmc/app/ui/logs/LogsFragment;->s0:Z
+    iput-boolean p3, p2, Lcom/minehost/app/ui/logs/LogsFragment;->s0:Z
 
     if-nez p1, :cond_1
 
     const/4 p1, 0x0
 
-    iput p1, p2, Lcom/armmc/app/ui/logs/LogsFragment;->u0:I
+    iput p1, p2, Lcom/minehost/app/ui/logs/LogsFragment;->u0:I
 
     :cond_1
-    invoke-virtual {p2}, Lcom/armmc/app/ui/logs/LogsFragment;->t0()V
+    invoke-virtual {p2}, Lcom/minehost/app/ui/logs/LogsFragment;->t0()V
 
     :cond_2
     :goto_0

@@ -87,11 +87,11 @@
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     iget-object v0, p0, LN0/a;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
     iget-object v1, p0, LN0/a;->d:Ljava/lang/Object;
 
@@ -99,7 +99,7 @@
 
     iget v2, p0, LN0/a;->b:I
 
-    invoke-virtual {v0, v1, v2}, Lcom/armmc/app/MainActivity;->E(LD0/I;I)V
+    invoke-virtual {v0, v1, v2}, Lcom/minehost/app/MainActivity;->E(LD0/I;I)V
 
     return-void
 
@@ -274,13 +274,13 @@
     :pswitch_3
     iget-object v1, p0, LN0/a;->c:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget v2, p0, LN0/a;->b:I
 
     iget-object v5, p0, LN0/a;->d:Ljava/lang/Object;
 
-    check-cast v5, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v5, Lcom/minehost/app/ui/servers/ServerData;
 
     const-string v6, "ServersFragment"
 
@@ -309,7 +309,7 @@
     move-object v3, v4
 
     :cond_6
-    invoke-virtual {v1, v3}, Lcom/armmc/app/ui/servers/ServersFragment;->D1(Ljava/lang/Integer;)Ljava/util/ArrayList;
+    invoke-virtual {v1, v3}, Lcom/minehost/app/ui/servers/ServersFragment;->D1(Ljava/lang/Integer;)Ljava/util/ArrayList;
 
     move-result-object v0
 
@@ -335,7 +335,7 @@
 
     const/16 v3, 0x8
 
-    invoke-static {v1, v2, v0, v5, v3}, Lcom/armmc/app/ui/servers/ServersFragment;->x1(Lcom/armmc/app/ui/servers/ServersFragment;LY1/r6;Ljava/util/ArrayList;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-static {v1, v2, v0, v5, v3}, Lcom/minehost/app/ui/servers/ServersFragment;->x1(Lcom/minehost/app/ui/servers/ServersFragment;LY1/r6;Ljava/util/ArrayList;Lcom/minehost/app/ui/servers/ServerData;I)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -352,11 +352,11 @@
     return-void
 
     :pswitch_4
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     iget-object v0, p0, LN0/a;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->A()Z
 
@@ -407,7 +407,7 @@
     :goto_3
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->m0(Landroid/view/View;)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->m0(Landroid/view/View;)V
 
     :goto_4
     return-void
@@ -415,9 +415,9 @@
     :pswitch_5
     iget-object v0, p0, LN0/a;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v0, v0, Lcom/armmc/app/ui/servers/ServersFragment;->m0:Ljava/lang/Integer;
+    iget-object v0, v0, Lcom/minehost/app/ui/servers/ServersFragment;->m0:Ljava/lang/Integer;
 
     if-nez v0, :cond_b
 
@@ -478,9 +478,9 @@
 
     check-cast v6, LY1/A4;
 
-    iget-object v6, v6, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v6, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -509,11 +509,11 @@
     return-void
 
     :pswitch_7
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object v0, p0, LN0/a;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -547,7 +547,7 @@
     return-void
 
     :pswitch_8
-    sget-object v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
     iget-object v0, p0, LN0/a;->c:Ljava/lang/Object;
 

@@ -42,7 +42,7 @@
 
     packed-switch v4, :pswitch_data_0
 
-    sget-object v4, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v4, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3}, LD0/I;->h()LD0/E;
 
@@ -72,7 +72,7 @@
     return-object v0
 
     :pswitch_0
-    sget-object v4, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v4, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3}, LD0/I;->h()LD0/E;
 

@@ -370,7 +370,7 @@
     return-object p0
 .end method
 
-.method public static f(Landroid/content/Context;Ljava/lang/String;LP1/S;Lcom/armmc/app/ui/servers/ServerData;LP1/D0;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+.method public static f(Landroid/content/Context;Ljava/lang/String;LP1/S;Lcom/minehost/app/ui/servers/ServerData;LP1/D0;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 9
 
     sget-object v0, LP1/H;->j:LP1/w;
@@ -398,7 +398,7 @@
 
     move-object v3, p0
 
-    invoke-direct/range {v2 .. v8}, LP1/w;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZLP1/D0;)V
+    invoke-direct/range {v2 .. v8}, LP1/w;-><init>(Landroid/content/Context;Ljava/lang/String;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZLP1/D0;)V
 
     move-object v3, v2
 
@@ -443,7 +443,7 @@
     :try_start_0
     new-instance p2, Landroid/content/Intent;
 
-    const-class p3, Lcom/armmc/app/transfer/PcTransferService;
+    const-class p3, Lcom/minehost/app/transfer/PcTransferService;
 
     invoke-direct {p2, p0, p3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -1031,7 +1031,7 @@
 
     invoke-direct {v4, v13}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v4, v6}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v4, v6}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v4
 
@@ -1351,9 +1351,9 @@
 
     const-string v2, "serverName"
 
-    iget-object v4, v0, LP1/w;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, v0, LP1/w;->c:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 
@@ -1827,7 +1827,7 @@
 
     move-object/from16 v19, v1
 
-    invoke-static/range {v13 .. v22}, LP1/H;->f(Landroid/content/Context;Ljava/lang/String;LP1/S;Lcom/armmc/app/ui/servers/ServerData;LP1/D0;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static/range {v13 .. v22}, LP1/H;->f(Landroid/content/Context;Ljava/lang/String;LP1/S;Lcom/minehost/app/ui/servers/ServerData;LP1/D0;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
@@ -1870,7 +1870,7 @@
 
     new-instance v0, LP1/m;
 
-    invoke-virtual/range {v19 .. v19}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual/range {v19 .. v19}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 
@@ -1993,7 +1993,7 @@
 
     new-instance v3, Landroid/content/Intent;
 
-    const-class v9, Lcom/armmc/app/MainActivity;
+    const-class v9, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v3, v13, v9}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -2011,11 +2011,11 @@
 
     new-instance v10, Landroid/content/Intent;
 
-    const-class v11, Lcom/armmc/app/transfer/PcTransferService;
+    const-class v11, Lcom/minehost/app/transfer/PcTransferService;
 
     invoke-direct {v10, v13, v11}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v11, "com.armmc.app.transfer.APPROVE"
+    const-string v11, "com.minehost.app.transfer.APPROVE"
 
     invoke-virtual {v10, v11}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -2033,11 +2033,11 @@
 
     new-instance v10, Landroid/content/Intent;
 
-    const-class v14, Lcom/armmc/app/transfer/PcTransferApproval$ActionReceiver;
+    const-class v14, Lcom/minehost/app/transfer/PcTransferApproval$ActionReceiver;
 
     invoke-direct {v10, v13, v14}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v14, "com.armmc.app.transfer.DENY"
+    const-string v14, "com.minehost.app.transfer.DENY"
 
     invoke-virtual {v10, v14}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 

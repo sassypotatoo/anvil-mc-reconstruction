@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 0
 
     iput p1, p0, LY1/P0;->a:I
 
-    iput-object p2, p0, LY1/P0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/P0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -32,7 +32,7 @@
 
     const-string v0, "toLowerCase(...)"
 
-    iget-object v1, p0, LY1/P0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v1, p0, LY1/P0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget v2, p0, LY1/P0;->a:I
 
@@ -40,9 +40,9 @@
 
     check-cast p1, Ljava/io/File;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    invoke-virtual {v1, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
+    invoke-virtual {v1, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p1
 
@@ -56,7 +56,7 @@
 
     check-cast p2, Ljava/io/File;
 
-    invoke-virtual {v1, p2}, Lcom/armmc/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
+    invoke-virtual {v1, p2}, Lcom/minehost/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p2
 
@@ -75,9 +75,9 @@
     :pswitch_0
     check-cast p1, Ljava/io/File;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    invoke-virtual {v1, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
+    invoke-virtual {v1, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p1
 
@@ -91,7 +91,7 @@
 
     check-cast p2, Ljava/io/File;
 
-    invoke-virtual {v1, p2}, Lcom/armmc/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
+    invoke-virtual {v1, p2}, Lcom/minehost/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p2
 
@@ -110,9 +110,9 @@
     :pswitch_1
     check-cast p1, Ljava/io/File;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    invoke-virtual {v1, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
+    invoke-virtual {v1, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p1
 
@@ -126,7 +126,7 @@
 
     check-cast p2, Ljava/io/File;
 
-    invoke-virtual {v1, p2}, Lcom/armmc/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
+    invoke-virtual {v1, p2}, Lcom/minehost/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p2
 

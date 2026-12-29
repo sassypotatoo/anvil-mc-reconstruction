@@ -54,7 +54,7 @@
 
     packed-switch v3, :pswitch_data_0
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v2, Ljava/util/ArrayList;
 
@@ -82,17 +82,17 @@
     goto :goto_0
 
     :cond_0
-    check-cast v1, Lcom/armmc/app/ui/servers/AiCardBorderView;
+    check-cast v1, Lcom/minehost/app/ui/servers/AiCardBorderView;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/AiCardBorderView;->a()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/AiCardBorderView;->a()V
 
-    check-cast v0, Lcom/armmc/app/ui/servers/AiCardBorderView;
+    check-cast v0, Lcom/minehost/app/ui/servers/AiCardBorderView;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/AiCardBorderView;->a()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/AiCardBorderView;->a()V
 
-    check-cast p1, Lcom/armmc/app/ui/servers/AiCardBorderView;
+    check-cast p1, Lcom/minehost/app/ui/servers/AiCardBorderView;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/AiCardBorderView;->a()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/AiCardBorderView;->a()V
 
     return-void
 

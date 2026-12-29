@@ -262,7 +262,7 @@
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget p1, Lcom/armmc/app/ui/components/HistoryChartView;->U:I
+    sget p1, Lcom/minehost/app/ui/components/HistoryChartView;->U:I
 
     return-object v3
 
@@ -273,7 +273,7 @@
 
     move-result p1
 
-    sget v0, Lcom/armmc/app/ui/components/HistoryChartView;->U:I
+    sget v0, Lcom/minehost/app/ui/components/HistoryChartView;->U:I
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
 
@@ -288,7 +288,7 @@
 
     move-result p1
 
-    sget v0, Lcom/armmc/app/ui/components/HistoryChartView;->U:I
+    sget v0, Lcom/minehost/app/ui/components/HistoryChartView;->U:I
 
     invoke-static {p1}, Ljava/lang/String;->valueOf(F)Ljava/lang/String;
 

@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+.field public final synthetic b:Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/transfer/phone/PhoneTransferFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/transfer/phone/PhoneTransferFragment;I)V
     .locals 0
 
     iput p2, p0, LQ1/Q;->a:I
 
-    iput-object p1, p0, LQ1/Q;->b:Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    iput-object p1, p0, LQ1/Q;->b:Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -32,7 +32,7 @@
 
     sget-object v0, LX6/r;->a:LX6/r;
 
-    iget-object v1, p0, LQ1/Q;->b:Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    iget-object v1, p0, LQ1/Q;->b:Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
     iget v2, p0, LQ1/Q;->a:I
 
@@ -44,7 +44,7 @@
 
     invoke-virtual {v2}, LQ1/O;->f()V
 
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->l0()V
 
     return-object v0
 
@@ -55,17 +55,17 @@
 
     invoke-virtual {v2}, LQ1/O;->f()V
 
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->l0()V
 
     return-object v0
 
     :pswitch_1
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->l0()V
 
     return-object v0
 
     :pswitch_2
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->l0()V
 
     return-object v0
 
@@ -74,12 +74,12 @@
 
     invoke-static {}, LQ1/O;->u()V
 
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->u0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->u0()V
 
     return-object v0
 
     :pswitch_4
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->l0()V
 
     return-object v0
 
@@ -99,7 +99,7 @@
     return-object v0
 
     :pswitch_6
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->c0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->c0()V
 
     return-object v0
 
@@ -130,7 +130,7 @@
     move-result v4
 
     :cond_1
-    invoke-virtual {v2, v4}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v2, v4}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
@@ -159,7 +159,7 @@
 
     const/4 v3, 0x0
 
-    invoke-static {v0, v2, v1, v3}, LY1/x4;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v0, v2, v1, v3}, LY1/x4;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v0
     :try_end_1
@@ -176,17 +176,17 @@
     return-object v0
 
     :pswitch_8
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->l0()V
 
     return-object v0
 
     :pswitch_9
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->l0()V
 
     return-object v0
 
     :pswitch_a
-    invoke-virtual {v1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->l0()V
 
     return-object v0
 

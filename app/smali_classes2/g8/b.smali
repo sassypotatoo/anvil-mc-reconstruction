@@ -123,7 +123,7 @@
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
-    const-class v1, Lcom/armmc/app/transfer/phone/PhoneTransferService;
+    const-class v1, Lcom/minehost/app/transfer/phone/PhoneTransferService;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -145,7 +145,7 @@
     return-void
 .end method
 
-.method public static E(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)V
+.method public static E(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)V
     .locals 7
 
     const-string v0, "SleepMaintenance"
@@ -169,11 +169,11 @@
 
     invoke-direct {v3}, Landroid/content/IntentFilter;-><init>()V
 
-    const-string v4, "com.armmc.app.ARM_MRP_DONE"
+    const-string v4, "com.minehost.app.ARM_MRP_DONE"
 
     invoke-virtual {v3, v4}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
-    const-string v4, "com.armmc.app.ARM_MRP_ERROR"
+    const-string v4, "com.minehost.app.ARM_MRP_ERROR"
 
     invoke-virtual {v3, v4}, Landroid/content/IntentFilter;->addAction(Ljava/lang/String;)V
 
@@ -210,7 +210,7 @@
 
     invoke-direct {v2, v3, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -222,13 +222,13 @@
 
     new-instance v2, Landroid/content/Intent;
 
-    const-class v3, Lcom/armmc/app/ArmMrpService;
+    const-class v3, Lcom/minehost/app/ArmMrpService;
 
     invoke-direct {v2, p0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     const-string v3, "serverId"
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v5
 
@@ -242,7 +242,7 @@
 
     invoke-virtual {v2, v3, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getJreVersion()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getJreVersion()Ljava/lang/String;
 
     move-result-object p2
 
@@ -258,7 +258,7 @@
     :try_start_0
     invoke-virtual {p0, v2}, Landroid/content/Context;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p2
 
@@ -281,7 +281,7 @@
     :catch_0
     move-exception p2
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
@@ -620,9 +620,9 @@
 
     move-object v9, v8
 
-    check-cast v9, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v9, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v9}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v9}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v9
 
@@ -634,7 +634,7 @@
     move-object v8, v7
 
     :goto_1
-    check-cast v8, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v8, Lcom/minehost/app/ui/servers/ServerData;
 
     goto :goto_2
 
@@ -646,7 +646,7 @@
 
     sget-object v4, Li2/g;->a:Landroid/os/Handler;
 
-    invoke-static {v0, v3}, Li2/g;->b(Landroid/content/Context;Ljava/util/ArrayList;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static {v0, v3}, Li2/g;->b(Landroid/content/Context;Ljava/util/ArrayList;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v8
 
@@ -763,7 +763,7 @@
 
     new-instance v5, Landroid/content/Intent;
 
-    const-class v15, Lcom/armmc/app/MainActivity;
+    const-class v15, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v5, v0, v15}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -963,7 +963,7 @@
 
     sget-object v25, Li2/g;->a:Landroid/os/Handler;
 
-    invoke-static {v0, v8}, Li2/g;->e(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Li2/e;
+    invoke-static {v0, v8}, Li2/g;->e(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Li2/e;
 
     move-result-object v3
 
@@ -993,7 +993,7 @@
 
     mul-float v13, v13, v28
 
-    invoke-static {v0, v8, v2, v13}, LY1/x4;->g(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v0, v8, v2, v13}, LY1/x4;->g(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
@@ -1005,7 +1005,7 @@
 
     invoke-virtual {v9, v5, v2}, Landroid/widget/RemoteViews;->setImageViewIcon(ILandroid/graphics/drawable/Icon;)V
 
-    invoke-virtual {v8}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v8}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v2
 
@@ -1083,7 +1083,7 @@
 
     move-object/from16 v20, v5
 
-    const-class v5, Lcom/armmc/app/widget/ServerWidgetProvider;
+    const-class v5, Lcom/minehost/app/widget/ServerWidgetProvider;
 
     move-object/from16 v23, v15
 
@@ -1091,15 +1091,15 @@
 
     move-object/from16 v27, v2
 
-    const-string v2, "com.armmc.app.extra.LAUNCH_SOURCE"
+    const-string v2, "com.minehost.app.extra.LAUNCH_SOURCE"
 
     move-object/from16 v28, v3
 
-    const-string v3, "com.armmc.app.extra.SERVER_ID"
+    const-string v3, "com.minehost.app.extra.SERVER_ID"
 
     move/from16 v29, v11
 
-    const-string v11, "com.armmc.app.widget.ServerLaunchEntry"
+    const-string v11, "com.minehost.app.widget.ServerLaunchEntry"
 
     move/from16 v30, v10
 
@@ -1163,7 +1163,7 @@
 
     invoke-virtual {v9, v12, v6}, Landroid/widget/RemoteViews;->setImageViewIcon(ILandroid/graphics/drawable/Icon;)V
 
-    invoke-virtual/range {v18 .. v18}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual/range {v18 .. v18}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v6
 
@@ -1189,7 +1189,7 @@
 
     move-result v6
 
-    invoke-virtual/range {v18 .. v18}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {v18 .. v18}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v8
 
@@ -1207,7 +1207,7 @@
 
     invoke-virtual {v10, v12}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
 
-    const-string v11, "com.armmc.app.action.STOP_SERVER_CONFIRM"
+    const-string v11, "com.minehost.app.action.STOP_SERVER_CONFIRM"
 
     invoke-virtual {v10, v11}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -1243,7 +1243,7 @@
 
     invoke-direct {v6, v0, v5}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v8, "com.armmc.app.widget.STOP"
+    const-string v8, "com.minehost.app.widget.STOP"
 
     invoke-virtual {v6, v8}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -1251,7 +1251,7 @@
 
     const-string v8, "serverId"
 
-    invoke-virtual/range {v18 .. v18}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {v18 .. v18}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v10
 
@@ -1320,7 +1320,7 @@
 
     invoke-virtual {v9, v12, v6}, Landroid/widget/RemoteViews;->setImageViewIcon(ILandroid/graphics/drawable/Icon;)V
 
-    invoke-virtual/range {v18 .. v18}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual/range {v18 .. v18}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v6
 
@@ -1344,7 +1344,7 @@
 
     move-result v6
 
-    invoke-virtual/range {v18 .. v18}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {v18 .. v18}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v8
 
@@ -1362,7 +1362,7 @@
 
     invoke-virtual {v10, v12}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
 
-    const-string v11, "com.armmc.app.action.START_SERVER"
+    const-string v11, "com.minehost.app.action.START_SERVER"
 
     invoke-virtual {v10, v11}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -1487,7 +1487,7 @@
 
     const-string v13, "getString(...)"
 
-    iget-object v15, v14, Li2/e;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v15, v14, Li2/e;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v3, :cond_15
 
@@ -1535,7 +1535,7 @@
 
     if-eqz v8, :cond_17
 
-    invoke-virtual {v15}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v15}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v11
 
@@ -1617,7 +1617,7 @@
     :cond_1a
     const/4 v7, 0x1
 
-    invoke-virtual {v15}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v15}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v11
 
@@ -1722,7 +1722,7 @@
 
     if-ne v10, v4, :cond_1f
 
-    invoke-virtual {v15}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v15}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
@@ -1759,11 +1759,11 @@
 
     :cond_1f
     :goto_15
-    invoke-static {v15}, LY1/P1;->y0(Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {v15}, LY1/P1;->y0(Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v4
 
-    invoke-virtual {v15}, Lcom/armmc/app/ui/servers/ServerData;->getMaxPlayers()I
+    invoke-virtual {v15}, Lcom/minehost/app/ui/servers/ServerData;->getMaxPlayers()I
 
     move-result v5
 
@@ -1899,7 +1899,7 @@
 
     invoke-direct {v5, v0, v7}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v7, "com.armmc.app.widget.COPY"
+    const-string v7, "com.minehost.app.widget.COPY"
 
     invoke-virtual {v5, v7}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -2249,7 +2249,7 @@
     :cond_2e
     move/from16 v2, v21
 
-    invoke-virtual {v15}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v15}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v10
 
@@ -6567,13 +6567,13 @@
 
     invoke-direct {p2, p0}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {p2, p1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {p2, p1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object p2
 
     if-eqz p2, :cond_2
 
-    invoke-static {p0, p2, v4}, LU3/b;->M0(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)Ljava/lang/String;
+    invoke-static {p0, p2, v4}, LU3/b;->M0(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)Ljava/lang/String;
 
     move-result-object p2
 

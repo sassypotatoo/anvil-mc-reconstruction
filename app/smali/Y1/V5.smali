@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic c:I
 
@@ -17,12 +17,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;ILandroid/os/Handler;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;ILandroid/os/Handler;I)V
     .locals 0
 
     iput p4, p0, LY1/V5;->a:I
 
-    iput-object p1, p0, LY1/V5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/V5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput p2, p0, LY1/V5;->c:I
 
@@ -42,7 +42,7 @@
 
     packed-switch v0, :pswitch_data_0
 
-    iget-object v0, p0, LY1/V5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v0, p0, LY1/V5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -53,7 +53,7 @@
     goto/16 :goto_2
 
     :cond_0
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->n0:Ljava/util/LinkedHashSet;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->n0:Ljava/util/LinkedHashSet;
 
     iget v2, p0, LY1/V5;->c:I
 
@@ -177,7 +177,7 @@
     :cond_7
     new-instance v2, Landroid/content/Intent;
 
-    const-class v3, Lcom/armmc/app/DashboardSocketService;
+    const-class v3, Lcom/minehost/app/DashboardSocketService;
 
     invoke-direct {v2, v1, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -186,13 +186,13 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     :goto_2
     return-void
 
     :pswitch_0
-    iget-object v0, p0, LY1/V5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v0, p0, LY1/V5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -203,7 +203,7 @@
     goto :goto_5
 
     :cond_8
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->n0:Ljava/util/LinkedHashSet;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->n0:Ljava/util/LinkedHashSet;
 
     iget v2, p0, LY1/V5;->c:I
 
@@ -315,7 +315,7 @@
 
     invoke-interface {v1, v2}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     :goto_5
     return-void

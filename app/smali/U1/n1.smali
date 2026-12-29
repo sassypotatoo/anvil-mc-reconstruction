@@ -9,14 +9,14 @@
 # instance fields
 .field public synthetic a:Ljava/lang/Object;
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/n1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/n1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance v0, LU1/n1;
 
-    iget-object v1, p0, LU1/n1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/n1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-direct {v0, v1, p2}, LU1/n1;-><init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+    invoke-direct {v0, v1, p2}, LU1/n1;-><init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
 
     iput-object p1, v0, LU1/n1;->a:Ljava/lang/Object;
 
@@ -78,18 +78,18 @@
 
     move-result v0
 
-    iget-object v1, p0, LU1/n1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/n1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     if-eqz v0, :cond_0
 
-    iget-boolean v2, v1, Lcom/armmc/app/ui/files/FilesFragment;->p0:Z
+    iget-boolean v2, v1, Lcom/minehost/app/ui/files/FilesFragment;->p0:Z
 
     if-eqz v2, :cond_0
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/files/FilesFragment;->j0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/files/FilesFragment;->j0()V
 
     :cond_0
-    iget-object v2, v1, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object v2, v1, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -99,17 +99,17 @@
 
     const/4 v3, 0x7
 
-    invoke-direct {v6, v1, v3}, LU1/n0;-><init>(Lcom/armmc/app/ui/files/FilesFragment;I)V
+    invoke-direct {v6, v1, v3}, LU1/n0;-><init>(Lcom/minehost/app/ui/files/FilesFragment;I)V
 
     iget-boolean v4, p1, LU1/M1;->b:Z
 
-    iget-object v5, p1, LU1/M1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v5, p1, LU1/M1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v3, p1, LU1/M1;->a:Ljava/util/List;
 
-    invoke-virtual/range {v1 .. v6}, Lcom/armmc/app/ui/files/FilesFragment;->u0(Landroid/widget/LinearLayout;Ljava/util/List;ZLcom/armmc/app/ui/servers/ServerData;Ll7/l;)V
+    invoke-virtual/range {v1 .. v6}, Lcom/minehost/app/ui/files/FilesFragment;->u0(Landroid/widget/LinearLayout;Ljava/util/List;ZLcom/minehost/app/ui/servers/ServerData;Ll7/l;)V
 
-    iget-object p1, v1, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object p1, v1, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -131,7 +131,7 @@
 
     invoke-virtual {p1, v4}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v1, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object p1, v1, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -149,7 +149,7 @@
 
     invoke-virtual {p1, v4}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v1, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object p1, v1, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -162,11 +162,11 @@
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/files/FilesFragment;->R0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/files/FilesFragment;->R0()V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/files/FilesFragment;->S0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/files/FilesFragment;->S0()V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/files/FilesFragment;->T0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/files/FilesFragment;->T0()V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

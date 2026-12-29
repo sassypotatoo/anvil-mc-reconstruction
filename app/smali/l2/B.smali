@@ -10,7 +10,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Landroid/widget/TextView;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Landroid/widget/TextView;)V
     .locals 2
 
     const-string v0, "child"

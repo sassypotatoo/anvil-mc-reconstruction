@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:LY1/q4;
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic c:Ljava/lang/String;
 
@@ -19,14 +19,14 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
+.method public synthetic constructor <init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, LY1/c4;->a:LY1/q4;
 
-    iput-object p2, p0, LY1/c4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/c4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, LY1/c4;->c:Ljava/lang/String;
 
@@ -58,7 +58,7 @@
 
     move-result-object v1
 
-    iget-object v2, p0, LY1/c4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, LY1/c4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v3, p0, LY1/c4;->c:Ljava/lang/String;
 

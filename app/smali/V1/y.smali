@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/logs/LogsFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/logs/LogsFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/logs/LogsFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/logs/LogsFragment;I)V
     .locals 0
 
     iput p2, p0, LV1/y;->a:I
 
-    iput-object p1, p0, LV1/y;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iput-object p1, p0, LV1/y;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,25 +36,25 @@
 
     const/4 v0, 0x0
 
-    iget-object v1, p0, LV1/y;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, p0, LV1/y;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v1, v0}, Lcom/armmc/app/ui/logs/LogsFragment;->k0(Z)V
+    invoke-virtual {v1, v0}, Lcom/minehost/app/ui/logs/LogsFragment;->k0(Z)V
 
     return-void
 
     :pswitch_0
     const/4 v0, 0x0
 
-    iget-object v1, p0, LV1/y;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, p0, LV1/y;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v1, v0}, Lcom/armmc/app/ui/logs/LogsFragment;->k0(Z)V
+    invoke-virtual {v1, v0}, Lcom/minehost/app/ui/logs/LogsFragment;->k0(Z)V
 
     return-void
 
     :pswitch_1
-    iget-object v0, p0, LV1/y;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v0, p0, LV1/y;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/logs/LogsFragment;->c0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/logs/LogsFragment;->c0()V
 
     return-void
 

@@ -19,7 +19,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ljava/lang/String;LY1/J4;Z)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/String;LY1/J4;Z)V
     .locals 1
 
     .line 1
@@ -106,9 +106,9 @@
     return-void
 
     :pswitch_0
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    check-cast v2, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v2, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->x()Z
 
@@ -121,13 +121,13 @@
     :cond_2
     check-cast v4, Ljava/lang/String;
 
-    iput-object v4, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->o4:Ljava/lang/String;
+    iput-object v4, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->o4:Ljava/lang/String;
 
     check-cast v3, LY1/J4;
 
-    iput-object v3, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->p4:LY1/J4;
+    iput-object v3, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->p4:LY1/J4;
 
-    iget-object v4, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->l4:Landroid/widget/ImageView;
+    iget-object v4, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->l4:Landroid/widget/ImageView;
 
     if-eqz v4, :cond_7
 
@@ -135,7 +135,7 @@
 
     invoke-virtual {v4, v5}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    iget-object v4, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->m4:Landroid/widget/TextView;
+    iget-object v4, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->m4:Landroid/widget/TextView;
 
     if-eqz v4, :cond_6
 
@@ -171,7 +171,7 @@
     :goto_1
     invoke-virtual {v4, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v1, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->n4:Lcom/google/android/material/button/MaterialButton;
+    iget-object v1, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->n4:Lcom/google/android/material/button/MaterialButton;
 
     if-eqz v1, :cond_5
 
@@ -179,13 +179,13 @@
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v1, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->k4:Landroid/view/View;
+    iget-object v1, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->k4:Landroid/view/View;
 
     if-eqz v1, :cond_4
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/CreateServerFragment;->k1()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/CreateServerFragment;->k1()V
 
     :goto_2
     return-void
@@ -219,7 +219,7 @@
     throw v0
 
     :pswitch_1
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     sget-object v5, LY1/K4;->a:LY1/K4;
 
@@ -393,7 +393,7 @@
     if-lez v3, :cond_12
 
     :cond_10
-    check-cast v2, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v2, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->x()Z
 
@@ -404,11 +404,11 @@
     goto :goto_4
 
     :cond_11
-    iget-object v3, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v3, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v5, LY1/P;
 
-    invoke-direct {v5, v2, v4, v0, v1}, LY1/P;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ljava/lang/String;LY1/J4;Z)V
+    invoke-direct {v5, v2, v4, v0, v1}, LY1/P;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/String;LY1/J4;Z)V
 
     invoke-virtual {v3, v5}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

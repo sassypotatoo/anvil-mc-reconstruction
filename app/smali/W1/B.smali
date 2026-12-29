@@ -54,7 +54,7 @@
 
 .field public y:I
 
-.field public z:Lcom/armmc/app/ui/components/WorldPreviewView;
+.field public z:Lcom/minehost/app/ui/components/WorldPreviewView;
 
 
 # direct methods
@@ -238,11 +238,11 @@
     move-result-object v1
 
     :cond_1
-    instance-of v2, v1, Lcom/armmc/app/ui/components/LineRevealTextView;
+    instance-of v2, v1, Lcom/minehost/app/ui/components/LineRevealTextView;
 
     if-eqz v2, :cond_2
 
-    check-cast v1, Lcom/armmc/app/ui/components/LineRevealTextView;
+    check-cast v1, Lcom/minehost/app/ui/components/LineRevealTextView;
 
     goto :goto_0
 
@@ -254,7 +254,7 @@
 
     if-eqz v1, :cond_4
 
-    iget-object v4, v1, Lcom/armmc/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
+    iget-object v4, v1, Lcom/minehost/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
 
     if-eqz v4, :cond_3
 
@@ -265,7 +265,7 @@
 
     move-result-object v4
 
-    iput-object v4, v1, Lcom/armmc/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
+    iput-object v4, v1, Lcom/minehost/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
 
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V
 

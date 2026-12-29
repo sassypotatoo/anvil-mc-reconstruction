@@ -17,11 +17,11 @@
 
 .field public final synthetic e:Landroid/content/Context;
 
-.field public final synthetic f:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+.field public final synthetic f:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
 
 # direct methods
-.method public constructor <init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/armmc/app/wrapped/ui/WrappedActivity;Lc7/f;)V
+.method public constructor <init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/minehost/app/wrapped/ui/WrappedActivity;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, Ll2/v0;->c:Ljava/util/ArrayList;
@@ -30,7 +30,7 @@
 
     iput-object p3, p0, Ll2/v0;->e:Landroid/content/Context;
 
-    iput-object p4, p0, Ll2/v0;->f:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iput-object p4, p0, Ll2/v0;->f:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     const/4 p1, 0x2
 
@@ -46,7 +46,7 @@
 
     new-instance v0, Ll2/v0;
 
-    iget-object v4, p0, Ll2/v0;->f:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v4, p0, Ll2/v0;->f:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iget-object v1, p0, Ll2/v0;->c:Ljava/util/ArrayList;
 
@@ -56,7 +56,7 @@
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, Ll2/v0;-><init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/armmc/app/wrapped/ui/WrappedActivity;Lc7/f;)V
+    invoke-direct/range {v0 .. v5}, Ll2/v0;-><init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/minehost/app/wrapped/ui/WrappedActivity;Lc7/f;)V
 
     iput-object p1, v0, Ll2/v0;->b:Ljava/lang/Object;
 
@@ -153,13 +153,13 @@
 
     iget-object v6, p0, Ll2/v0;->d:LE7/j;
 
-    iget-object v9, p0, Ll2/v0;->f:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v9, p0, Ll2/v0;->f:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iget-object v7, p0, Ll2/v0;->e:Landroid/content/Context;
 
     const/4 v10, 0x0
 
-    invoke-direct/range {v5 .. v10}, Ll2/u0;-><init>(LE7/j;Landroid/content/Context;Ljava/lang/String;Lcom/armmc/app/wrapped/ui/WrappedActivity;Lc7/f;)V
+    invoke-direct/range {v5 .. v10}, Ll2/u0;-><init>(LE7/j;Landroid/content/Context;Ljava/lang/String;Lcom/minehost/app/wrapped/ui/WrappedActivity;Lc7/f;)V
 
     invoke-static {p1, v5}, Lv7/B;->c(Lv7/z;Ll7/p;)Lv7/F;
 

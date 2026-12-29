@@ -11,14 +11,14 @@
 
 .field public synthetic b:Ljava/lang/Object;
 
-.field public final synthetic c:Lcom/armmc/app/MainActivity;
+.field public final synthetic c:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lu1/P0;->c:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/P0;->c:Lcom/minehost/app/MainActivity;
 
     const/4 p1, 0x2
 
@@ -34,9 +34,9 @@
 
     new-instance v0, Lu1/P0;
 
-    iget-object v1, p0, Lu1/P0;->c:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lu1/P0;->c:Lcom/minehost/app/MainActivity;
 
-    invoke-direct {v0, v1, p2}, Lu1/P0;-><init>(Lcom/armmc/app/MainActivity;Lc7/f;)V
+    invoke-direct {v0, v1, p2}, Lu1/P0;-><init>(Lcom/minehost/app/MainActivity;Lc7/f;)V
 
     iput-object p1, v0, Lu1/P0;->b:Ljava/lang/Object;
 
@@ -98,9 +98,9 @@
 
     check-cast p1, Ll7/a;
 
-    iget-object v1, p0, Lu1/P0;->c:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lu1/P0;->c:Lcom/minehost/app/MainActivity;
 
-    invoke-virtual {v1}, Lcom/armmc/app/MainActivity;->z()Lg2/m;
+    invoke-virtual {v1}, Lcom/minehost/app/MainActivity;->z()Lg2/m;
 
     move-result-object v1
 

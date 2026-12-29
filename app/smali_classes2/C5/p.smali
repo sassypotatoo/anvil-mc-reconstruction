@@ -195,9 +195,9 @@
     :pswitch_5
     iget-object v0, v1, LC5/p;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CropImageView;
+    check-cast v0, Lcom/minehost/app/ui/servers/CropImageView;
 
-    invoke-static {v0}, Lcom/armmc/app/ui/servers/CropImageView;->a(Lcom/armmc/app/ui/servers/CropImageView;)V
+    invoke-static {v0}, Lcom/minehost/app/ui/servers/CropImageView;->a(Lcom/minehost/app/ui/servers/CropImageView;)V
 
     return-void
 
@@ -219,7 +219,7 @@
     :pswitch_7
     iget-object v0, v1, LC5/p;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/BenchmarkIntroFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/BenchmarkIntroFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -568,11 +568,11 @@
     :pswitch_b
     iget-object v0, v1, LC5/p;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    check-cast v0, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    iget-object v2, v0, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object v2, v0, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
-    iget-object v4, v0, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v4, v0, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     iget-object v4, v4, Lcom/google/firebase/auth/FirebaseAuth;->f:Ls5/o;
 
@@ -591,7 +591,7 @@
 
     new-instance v7, LX1/f;
 
-    invoke-direct {v7, v6, v0, v2, v4}, LX1/f;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ls5/o;)V
+    invoke-direct {v7, v6, v0, v2, v4}, LX1/f;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ls5/o;)V
 
     invoke-static {v5, v6, v6, v7, v3}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
@@ -662,9 +662,9 @@
 
     iget-object v2, v1, LC5/p;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/components/HistoryChartView;
+    check-cast v2, Lcom/minehost/app/ui/components/HistoryChartView;
 
-    iput v0, v2, Lcom/armmc/app/ui/components/HistoryChartView;->M:I
+    iput v0, v2, Lcom/minehost/app/ui/components/HistoryChartView;->M:I
 
     invoke-virtual {v2}, Landroid/view/View;->invalidate()V
 
@@ -712,9 +712,9 @@
 
     iget-object v3, v1, LC5/p;->b:Ljava/lang/Object;
 
-    check-cast v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    check-cast v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
-    iget-object v4, v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->k0:Lcom/armmc/app/transfer/phone/PhoneTransferAnimView;
+    iget-object v4, v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->k0:Lcom/minehost/app/transfer/phone/PhoneTransferAnimView;
 
     const-string v8, "anim"
 
@@ -724,7 +724,7 @@
 
     new-array v0, v0, [I
 
-    iget-object v4, v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->z0:Lcom/armmc/app/ui/servers/ConfettiView;
+    iget-object v4, v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->z0:Lcom/minehost/app/ui/servers/ConfettiView;
 
     const-string v9, "confetti"
 
@@ -732,7 +732,7 @@
 
     invoke-virtual {v4, v0}, Landroid/view/View;->getLocationInWindow([I)V
 
-    iget-object v4, v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->z0:Lcom/armmc/app/ui/servers/ConfettiView;
+    iget-object v4, v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->z0:Lcom/minehost/app/ui/servers/ConfettiView;
 
     if-eqz v4, :cond_e
 
@@ -744,7 +744,7 @@
 
     int-to-float v7, v9
 
-    iget-object v9, v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->k0:Lcom/armmc/app/transfer/phone/PhoneTransferAnimView;
+    iget-object v9, v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->k0:Lcom/minehost/app/transfer/phone/PhoneTransferAnimView;
 
     if-eqz v9, :cond_d
 
@@ -768,7 +768,7 @@
 
     int-to-float v0, v2
 
-    iget-object v2, v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->k0:Lcom/armmc/app/transfer/phone/PhoneTransferAnimView;
+    iget-object v2, v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->k0:Lcom/minehost/app/transfer/phone/PhoneTransferAnimView;
 
     if-eqz v2, :cond_c
 
@@ -784,7 +784,7 @@
 
     const/16 v0, 0x30
 
-    invoke-virtual {v4, v9, v2, v0}, Lcom/armmc/app/ui/servers/ConfettiView;->a(FFI)V
+    invoke-virtual {v4, v9, v2, v0}, Lcom/minehost/app/ui/servers/ConfettiView;->a(FFI)V
 
     return-void
 

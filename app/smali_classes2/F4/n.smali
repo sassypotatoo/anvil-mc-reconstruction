@@ -70,35 +70,35 @@
     return-void
 
     :pswitch_3
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
     :pswitch_4
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
     :pswitch_5
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
     :pswitch_6
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
     return-void
 
     :pswitch_7
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
@@ -127,7 +127,7 @@
     return-void
 
     :pswitch_b
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     if-eqz v3, :cond_1
 

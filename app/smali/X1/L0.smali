@@ -38,14 +38,14 @@
 
     packed-switch v2, :pswitch_data_0
 
-    sget-object v2, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     invoke-virtual {v1}, Lh/v;->dismiss()V
 
     return-object v0
 
     :pswitch_0
-    sget-object v2, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     invoke-virtual {v1}, Lh/v;->dismiss()V
 

@@ -11,7 +11,7 @@
 
 .field public b:I
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic d:Landroid/content/Context;
 
@@ -19,10 +19,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/q5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/q5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-object p2, p0, LY1/q5;->d:Landroid/content/Context;
 
@@ -46,9 +46,9 @@
 
     iget-object v1, p0, LY1/q5;->e:Ljava/io/File;
 
-    iget-object v2, p0, LY1/q5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, p0, LY1/q5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LY1/q5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LY1/q5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
 
     return-object p1
 .end method
@@ -116,11 +116,11 @@
 
     :cond_2
     :goto_0
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    iget-object p1, p0, LY1/q5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p1, p0, LY1/q5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServersFragment;->D0()Z
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServersFragment;->D0()Z
 
     move-result p1
 

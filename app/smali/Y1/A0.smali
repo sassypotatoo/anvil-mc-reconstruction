@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic b:Landroid/view/View;
 
@@ -15,12 +15,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Landroid/view/View;F)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Landroid/view/View;F)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/A0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/A0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/A0;->b:Landroid/view/View;
 
@@ -34,9 +34,9 @@
 .method public final run()V
     .locals 3
 
-    iget-object v0, p0, LY1/A0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v0, p0, LY1/A0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->S5:LY1/l0;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->S5:LY1/l0;
 
     if-nez v1, :cond_0
 
@@ -45,7 +45,7 @@
     :cond_0
     const/4 v2, 0x0
 
-    iput-object v2, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->S5:LY1/l0;
+    iput-object v2, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->S5:LY1/l0;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -87,7 +87,7 @@
 
     move-result-object v0
 
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->k6:Landroid/view/animation/PathInterpolator;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->k6:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {v0, v1}, Landroid/view/ViewPropertyAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)Landroid/view/ViewPropertyAnimator;
 

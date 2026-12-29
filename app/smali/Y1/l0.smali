@@ -40,22 +40,22 @@
 
     packed-switch v1, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     iget-object v0, p0, LY1/l0;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
     iget v1, p0, LY1/l0;->b:I
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/MainActivity;->B(I)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/MainActivity;->B(I)V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_0
-    sget v1, Lcom/armmc/app/BentoBoxSetupService;->A:I
+    sget v1, Lcom/minehost/app/BentoBoxSetupService;->A:I
 
     :goto_0
     const/16 v1, 0x78
@@ -68,7 +68,7 @@
 
     iget-object v1, p0, LY1/l0;->c:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/BentoBoxSetupService;
+    check-cast v1, Lcom/minehost/app/BentoBoxSetupService;
 
     const-string v2, "activity"
 
@@ -171,7 +171,7 @@
 
     invoke-static {v2, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object v0, v1, Lcom/armmc/app/BentoBoxSetupService;->w:Lu1/I;
+    iget-object v0, v1, Lcom/minehost/app/BentoBoxSetupService;->w:Lu1/I;
 
     iget-object v0, v0, Lu1/I;->a:Ljava/util/concurrent/CountDownLatch;
 
@@ -195,11 +195,11 @@
 
     invoke-static {v3, v4}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v3, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v3, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
     const-string v4, "[JRE] Could not start the server after installation. Please start it manually"
 
-    invoke-virtual {v3, v4}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v3, v4}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     :try_start_0
     new-instance v3, LY1/C4;
@@ -222,13 +222,13 @@
 
     iget-object v1, p0, LY1/l0;->c:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v1, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iput-object v0, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->T5:Ljava/lang/Integer;
+    iput-object v0, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->T5:Ljava/lang/Integer;
 
     iget v0, p0, LY1/l0;->b:I
 
-    invoke-virtual {v1, v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->y1(I)V
+    invoke-virtual {v1, v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->y1(I)V
 
     sget-object v0, LX6/r;->a:LX6/r;
 

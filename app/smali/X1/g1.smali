@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/profile/SubscriptionFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/profile/SubscriptionFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LX1/g1;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iput-object p1, p0, LX1/g1;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, LX1/g1;
 
-    iget-object v0, p0, LX1/g1;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object v0, p0, LX1/g1;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
-    invoke-direct {p1, v0, p2}, LX1/g1;-><init>(Lcom/armmc/app/ui/profile/SubscriptionFragment;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, LX1/g1;-><init>(Lcom/minehost/app/ui/profile/SubscriptionFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -104,11 +104,11 @@
 
     :cond_2
     :goto_0
-    iget-object p1, p0, LX1/g1;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object p1, p0, LX1/g1;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     const/4 v0, 0x0
 
-    iput-boolean v0, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->s0:Z
+    iput-boolean v0, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->s0:Z
 
     sget-object p1, LX6/r;->a:LX6/r;
 

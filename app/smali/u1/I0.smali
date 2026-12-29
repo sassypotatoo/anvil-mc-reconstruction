@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 .field public final synthetic c:Ls5/o;
 
@@ -17,10 +17,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Ls5/o;LD0/I;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Ls5/o;LD0/I;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lu1/I0;->b:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/I0;->b:Lcom/minehost/app/MainActivity;
 
     iput-object p2, p0, Lu1/I0;->c:Ls5/o;
 
@@ -44,9 +44,9 @@
 
     iget-object v1, p0, Lu1/I0;->d:LD0/I;
 
-    iget-object v2, p0, Lu1/I0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v2, p0, Lu1/I0;->b:Lcom/minehost/app/MainActivity;
 
-    invoke-direct {p1, v2, v0, v1, p2}, Lu1/I0;-><init>(Lcom/armmc/app/MainActivity;Ls5/o;LD0/I;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, Lu1/I0;-><init>(Lcom/minehost/app/MainActivity;Ls5/o;LD0/I;Lc7/f;)V
 
     return-object p1
 .end method
@@ -183,7 +183,7 @@
     goto :goto_3
 
     :cond_6
-    iget-object v1, p0, Lu1/I0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lu1/I0;->b:Lcom/minehost/app/MainActivity;
 
     check-cast v4, Lt5/e;
 

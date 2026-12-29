@@ -20,7 +20,7 @@
 
 .field public final b:La2/j;
 
-.field public final c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final d:Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
 
@@ -104,7 +104,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Landroid/content/Context;La2/j;Lcom/armmc/app/ui/servers/ServerData;Landroidx/lifecycle/LifecycleCoroutineScopeImpl;Ljava/lang/String;LY1/V4;)V
+.method public constructor <init>(Landroid/content/Context;La2/j;Lcom/minehost/app/ui/servers/ServerData;Landroidx/lifecycle/LifecycleCoroutineScopeImpl;Ljava/lang/String;LY1/V4;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -113,7 +113,7 @@
 
     iput-object p2, p0, La2/Y;->b:La2/j;
 
-    iput-object p3, p0, La2/Y;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p3, p0, La2/Y;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p4, p0, La2/Y;->d:Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
 
@@ -1794,7 +1794,7 @@
 
     check-cast v1, Landroid/content/ClipboardManager;
 
-    const-string v3, "Anvil-MC"
+    const-string v3, "MineHost"
 
     invoke-static {v3, p1}, Landroid/content/ClipData;->newPlainText(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Landroid/content/ClipData;
 
@@ -3411,7 +3411,7 @@
     goto :goto_9
 
     :goto_a
-    const-string v7, "**Can\'t join: help request** \u00b7 Anvil-MC 2.4.2 \u00b7 "
+    const-string v7, "**Can\'t join: help request** \u00b7 MineHost 2.4.2 \u00b7 "
 
     invoke-virtual {v7, v12}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
 
@@ -3953,7 +3953,7 @@
 
     invoke-virtual {v7, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v0, v9, La2/j;->r:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v0, v9, La2/j;->r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v0}, Ljava/lang/Enum;->name()Ljava/lang/String;
 
@@ -5985,17 +5985,17 @@
 
     iget-object v3, p0, La2/Y;->a:Landroid/content/Context;
 
-    iget-object v5, p0, La2/Y;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v5, p0, La2/Y;->c:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-static {v5}, La2/b0;->c(Lcom/armmc/app/ui/servers/ServerData;)Z
+    invoke-static {v5}, La2/b0;->c(Lcom/minehost/app/ui/servers/ServerData;)Z
 
     move-result v7
 
     if-eqz v7, :cond_2
 
-    sget-object v7, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v7, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {v7}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v7}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v7
 
@@ -6014,7 +6014,7 @@
     if-eqz v7, :cond_3
 
     :cond_2
-    invoke-static {v3, v5}, La2/b0;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/io/File;
+    invoke-static {v3, v5}, La2/b0;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/io/File;
 
     move-result-object v3
 

@@ -31,7 +31,7 @@
 .method public static final a(Landroid/content/Context;LU1/I;I)Ljava/lang/String;
     .locals 1
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     iget v0, p1, LU1/I;->a:I
 

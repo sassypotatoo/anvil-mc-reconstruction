@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/worldmap/SkyDialView;
+.field public final synthetic a:Lcom/minehost/app/worldmap/SkyDialView;
 
 .field public final synthetic b:Landroid/graphics/Canvas;
 
@@ -19,10 +19,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/worldmap/SkyDialView;Landroid/graphics/Canvas;III)V
+.method public constructor <init>(Lcom/minehost/app/worldmap/SkyDialView;Landroid/graphics/Canvas;III)V
     .locals 6
 
-    iput-object p1, p0, Lj2/r;->a:Lcom/armmc/app/worldmap/SkyDialView;
+    iput-object p1, p0, Lj2/r;->a:Lcom/minehost/app/worldmap/SkyDialView;
 
     iput-object p2, p0, Lj2/r;->b:Landroid/graphics/Canvas;
 
@@ -38,7 +38,7 @@
 
     const/4 v1, 0x5
 
-    const-string v4, "onDraw$cells(Lcom/armmc/app/worldmap/SkyDialView;Landroid/graphics/Canvas;IIIIIIII)V"
+    const-string v4, "onDraw$cells(Lcom/minehost/app/worldmap/SkyDialView;Landroid/graphics/Canvas;IIIIIIII)V"
 
     const/4 v5, 0x0
 
@@ -74,7 +74,7 @@
 
     move-result v9
 
-    iget-object v0, p0, Lj2/r;->a:Lcom/armmc/app/worldmap/SkyDialView;
+    iget-object v0, p0, Lj2/r;->a:Lcom/minehost/app/worldmap/SkyDialView;
 
     iget-object v1, p0, Lj2/r;->b:Landroid/graphics/Canvas;
 
@@ -84,7 +84,7 @@
 
     iget v4, p0, Lj2/r;->e:I
 
-    invoke-static/range {v0 .. v9}, Lcom/armmc/app/worldmap/SkyDialView;->b(Lcom/armmc/app/worldmap/SkyDialView;Landroid/graphics/Canvas;IIIIIIII)V
+    invoke-static/range {v0 .. v9}, Lcom/minehost/app/worldmap/SkyDialView;->b(Lcom/minehost/app/worldmap/SkyDialView;Landroid/graphics/Canvas;IIIIIIII)V
 
     return-void
 .end method

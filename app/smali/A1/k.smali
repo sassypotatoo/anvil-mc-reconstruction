@@ -32,7 +32,7 @@
 
 .field public final l:J
 
-.field public final m:Lcom/armmc/app/ui/servers/ServerData;
+.field public final m:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
@@ -48,7 +48,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;LA1/K;Ljava/lang/String;JILjava/lang/String;Ljava/lang/String;Ljava/lang/String;LA1/c0;Ljava/util/List;JLcom/armmc/app/ui/servers/ServerData;)V
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;LA1/K;Ljava/lang/String;JILjava/lang/String;Ljava/lang/String;Ljava/lang/String;LA1/c0;Ljava/util/List;JLcom/minehost/app/ui/servers/ServerData;)V
     .locals 2
 
     move-object/from16 v0, p15
@@ -97,7 +97,7 @@
 
     iput-wide p1, p0, LA1/k;->l:J
 
-    iput-object v0, p0, LA1/k;->m:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object v0, p0, LA1/k;->m:Lcom/minehost/app/ui/servers/ServerData;
 
     return-void
 .end method
@@ -310,7 +310,7 @@
 
     sget-object v2, LA1/k;->n:Lcom/google/gson/k;
 
-    iget-object v3, p0, LA1/k;->m:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, p0, LA1/k;->m:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {v2, v3}, Lcom/google/gson/k;->g(Ljava/lang/Object;)Ljava/lang/String;
 
@@ -496,9 +496,9 @@
     goto :goto_0
 
     :cond_d
-    iget-object v0, p0, LA1/k;->m:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LA1/k;->m:Lcom/minehost/app/ui/servers/ServerData;
 
-    iget-object p1, p1, LA1/k;->m:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p1, p1, LA1/k;->m:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v0, p1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -653,9 +653,9 @@
 
     move-result v0
 
-    iget-object v1, p0, LA1/k;->m:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LA1/k;->m:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->hashCode()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->hashCode()I
 
     move-result v1
 
@@ -769,7 +769,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, LA1/k;->m:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LA1/k;->m:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

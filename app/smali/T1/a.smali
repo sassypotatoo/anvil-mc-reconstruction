@@ -863,7 +863,7 @@
 
     move-result-object v7
 
-    check-cast v7, Lcom/armmc/app/ui/components/BoundedScrollView;
+    check-cast v7, Lcom/minehost/app/ui/components/BoundedScrollView;
 
     invoke-virtual {v6}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -883,7 +883,7 @@
 
     float-to-int v9, v9
 
-    invoke-virtual {v7, v9}, Lcom/armmc/app/ui/components/BoundedScrollView;->setMaxHeightPx(I)V
+    invoke-virtual {v7, v9}, Lcom/minehost/app/ui/components/BoundedScrollView;->setMaxHeightPx(I)V
 
     const v7, 0x7f0a09be
 
@@ -994,7 +994,7 @@
 
     move-result-object v0
 
-    check-cast v0, Lcom/armmc/app/ui/components/BoundedScrollView;
+    check-cast v0, Lcom/minehost/app/ui/components/BoundedScrollView;
 
     new-instance v2, LA5/l;
 

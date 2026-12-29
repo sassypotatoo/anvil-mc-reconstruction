@@ -30,13 +30,13 @@
 
 .field public static volatile M:Ljava/lang/Integer; = null
 
-.field public static volatile a:Lcom/armmc/app/ui/servers/ServerData; = null
+.field public static volatile a:Lcom/minehost/app/ui/servers/ServerData; = null
 
 .field public static volatile b:I = 0x63dd
 
 .field public static volatile c:Ljava/lang/Integer;
 
-.field public static d:Lcom/armmc/app/frp/FRPClient;
+.field public static d:Lcom/minehost/app/frp/FRPClient;
 
 .field public static final e:Ljava/lang/Object;
 
@@ -207,7 +207,7 @@
 
     const/4 v0, 0x0
 
-    sput-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sput-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sput-object v0, Lu1/A1;->M:Ljava/lang/Integer;
 
@@ -453,9 +453,9 @@
 
     invoke-direct {p2, p0}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    sget-object p3, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object p3, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {p2, p1, p3}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {p2, p1, p3}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -501,7 +501,7 @@
     throw p0
 .end method
 
-.method public static f(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+.method public static f(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
     .locals 10
 
     const-string v0, "context"
@@ -526,7 +526,7 @@
 
     if-nez v3, :cond_0
 
-    invoke-static {p0, p1, p2}, Lu1/A1;->o(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-static {p0, p1, p2}, Lu1/A1;->o(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     return-void
 
@@ -549,7 +549,7 @@
 
     move v6, p2
 
-    invoke-direct/range {v2 .. v9}, Lu1/B0;-><init>(Ljava/lang/Object;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IJI)V
+    invoke-direct/range {v2 .. v9}, Lu1/B0;-><init>(Ljava/lang/Object;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IJI)V
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -621,7 +621,7 @@
     return v0
 .end method
 
-.method public static j()Lcom/armmc/app/ui/servers/TunnelStatus;
+.method public static j()Lcom/minehost/app/ui/servers/TunnelStatus;
     .locals 1
 
     invoke-static {}, Lu1/A1;->i()Z
@@ -630,12 +630,12 @@
 
     if-eqz v0, :cond_0
 
-    sget-object v0, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v0, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     return-object v0
 
     :cond_0
-    sget-object v0, Lcom/armmc/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v0, Lcom/minehost/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     return-object v0
 .end method
@@ -928,10 +928,10 @@
     return-void
 .end method
 
-.method public static n(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;LI1/b;LA1/Q;)LF1/c;
+.method public static n(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;LI1/b;LA1/Q;)LF1/c;
     .locals 1
 
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -947,7 +947,7 @@
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -979,7 +979,7 @@
     return-object p0
 
     :cond_1
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object p0
 
@@ -998,7 +998,7 @@
     return-object p0
 
     :cond_2
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object p0
 
@@ -1007,7 +1007,7 @@
     return-object p0
 .end method
 
-.method public static o(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+.method public static o(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
     .locals 8
 
     const-string v0, "context"
@@ -1055,13 +1055,13 @@
 
     invoke-direct {p0, v4}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
-    sget-object p2, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object p2, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {p0, p1, p2}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {p0, p1, p2}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
 
     const p0, 0x7f140c03
 
@@ -1096,13 +1096,13 @@
 
     invoke-direct {p0, v4}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
-    sget-object p2, Lcom/armmc/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object p2, Lcom/minehost/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {p0, p1, p2}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {p0, p1, p2}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -1131,26 +1131,26 @@
 
     invoke-direct {v0, v4}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
-    sget-object v5, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTING:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v5, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTING:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {v0, v1, v5}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {v0, v1, v5}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     :goto_0
     monitor-exit p0
 
-    sget-object p0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object p0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     const/4 v0, 0x0
 
     if-eqz p0, :cond_3
 
-    invoke-virtual {p0, v0}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {p0, v0}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
     :cond_3
     invoke-static {}, Lu1/A1;->m()V
@@ -1161,7 +1161,7 @@
 
     move v7, p2
 
-    invoke-direct/range {v1 .. v7}, Lu1/x1;-><init>(JLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;LR1/i;I)V
+    invoke-direct/range {v1 .. v7}, Lu1/x1;-><init>(JLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;LR1/i;I)V
 
     const/16 p0, 0x1f
 
@@ -1727,15 +1727,15 @@
 
     move-result-object v1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v2
 
     if-nez v2, :cond_11
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v1
 
@@ -2110,14 +2110,14 @@
     return-void
 .end method
 
-.method public static r(Lcom/armmc/app/ui/servers/ServerData;IZ)V
+.method public static r(Lcom/minehost/app/ui/servers/ServerData;IZ)V
     .locals 1
 
     const-string v0, "serverData"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sput-object p0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sput-object p0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sput p1, Lu1/A1;->b:I
 
@@ -2127,7 +2127,7 @@
 
     if-eqz p2, :cond_0
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p0
 
@@ -2200,7 +2200,7 @@
 
     invoke-direct {v3, v2}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    sget-object v6, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v6, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     const/4 v8, 0x0
 
@@ -2208,7 +2208,7 @@
 
     move v4, v1
 
-    invoke-virtual/range {v3 .. v8}, LY1/C4;->L(ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
+    invoke-virtual/range {v3 .. v8}, LY1/C4;->L(ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -2266,20 +2266,20 @@
     .catchall {:try_start_3 .. :try_end_3} :catchall_d
 
     :try_start_4
-    sget-object v0, Lcom/armmc/app/frp/FRPClient;->Companion:LF1/a;
+    sget-object v0, Lcom/minehost/app/frp/FRPClient;->Companion:LF1/a;
 
-    invoke-virtual {v0}, LF1/a;->a()Lcom/armmc/app/frp/FRPClient;
+    invoke-virtual {v0}, LF1/a;->a()Lcom/minehost/app/frp/FRPClient;
 
     move-result-object v0
 
-    sput-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sput-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_e
 
     :try_start_5
     monitor-exit v10
 
-    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
 
     move-result v10
     :try_end_5
@@ -2296,9 +2296,9 @@
 
     invoke-static {v10, v15}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v0, v14}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v0, v14}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->stop()Z
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -2313,7 +2313,7 @@
     add-long v15, v18, v14
 
     :goto_0
-    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
 
     move-result v10
 
@@ -2347,7 +2347,7 @@
     goto/16 :goto_e
 
     :cond_2
-    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
 
     move-result v0
 
@@ -2373,7 +2373,7 @@
     :cond_4
     :goto_1
     :try_start_7
-    sget-object v10, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v10, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_d
 
@@ -2393,7 +2393,7 @@
     move-object v2, v3
 
     :try_start_9
-    invoke-virtual {v10, v0}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
     :try_end_9
     .catchall {:try_start_9 .. :try_end_9} :catchall_3
 
@@ -2526,7 +2526,7 @@
 
     invoke-static {v3, v10}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v3, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v3, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_c
 
@@ -2577,7 +2577,7 @@
 
     invoke-direct/range {v7 .. v17}, LF1/b;-><init>(Ljava/lang/String;ILjava/lang/String;IILF1/c;IILjava/lang/Integer;Ljava/lang/Integer;)V
 
-    invoke-virtual {v3, v7}, Lcom/armmc/app/frp/FRPClient;->configure(LF1/b;)Z
+    invoke-virtual {v3, v7}, Lcom/minehost/app/frp/FRPClient;->configure(LF1/b;)Z
 
     move-result v7
     :try_end_e
@@ -2621,14 +2621,14 @@
     :try_start_f
     const-string v3, "TunnelManager"
 
-    sget-object v7, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v7, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
     :try_end_f
     .catchall {:try_start_f .. :try_end_f} :catchall_8
 
     if-eqz v7, :cond_9
 
     :try_start_10
-    invoke-virtual {v7}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object v14
     :try_end_10
@@ -2675,7 +2675,7 @@
 
     invoke-direct {v0, v1}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    sget-object v3, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v3, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
     :try_end_13
     .catchall {:try_start_13 .. :try_end_13} :catchall_8
 
@@ -2692,7 +2692,7 @@
     move/from16 v4, v20
 
     :try_start_14
-    invoke-virtual/range {v0 .. v5}, LY1/C4;->L(ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
+    invoke-virtual/range {v0 .. v5}, LY1/C4;->L(ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -2737,11 +2737,11 @@
 
     move v7, v5
 
-    sget-object v3, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v3, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     if-eqz v3, :cond_b
 
-    invoke-virtual {v3}, Lcom/armmc/app/frp/FRPClient;->start()Z
+    invoke-virtual {v3}, Lcom/minehost/app/frp/FRPClient;->start()Z
 
     move-result v3
 
@@ -2755,11 +2755,11 @@
 
     const-string v3, "TunnelManager"
 
-    sget-object v4, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v4, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     if-eqz v4, :cond_c
 
-    invoke-virtual {v4}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {v4}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object v14
 
@@ -2803,7 +2803,7 @@
 
     invoke-direct {v0, v6}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    sget-object v3, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v3, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
     :try_end_16
     .catchall {:try_start_16 .. :try_end_16} :catchall_7
 
@@ -2812,7 +2812,7 @@
     move/from16 v4, p2
 
     :try_start_17
-    invoke-virtual/range {v0 .. v5}, LY1/C4;->L(ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
+    invoke-virtual/range {v0 .. v5}, LY1/C4;->L(ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -2934,11 +2934,11 @@
 
     invoke-direct {v0, v6}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    sget-object v3, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v3, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     const/4 v5, 0x0
 
-    invoke-virtual/range {v0 .. v5}, LY1/C4;->L(ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
+    invoke-virtual/range {v0 .. v5}, LY1/C4;->L(ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -3147,19 +3147,19 @@
     const/4 v1, 0x0
 
     :try_start_3
-    sget-object v2, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v2, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     if-eqz v2, :cond_2
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
-    invoke-virtual {v2}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v2}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
 
     move-result v4
 
     if-eqz v4, :cond_2
 
-    invoke-virtual {v2}, Lcom/armmc/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v2}, Lcom/minehost/app/frp/FRPClient;->stop()Z
 
     move-result v4
 
@@ -3186,7 +3186,7 @@
     :cond_1
     const-string v4, "TunnelManager"
 
-    invoke-virtual {v2}, Lcom/armmc/app/frp/FRPClient;->getLastError()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/frp/FRPClient;->getLastError()Ljava/lang/String;
 
     move-result-object v2
 
@@ -3210,7 +3210,7 @@
     monitor-enter v3
 
     :try_start_4
-    sput-object v1, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sput-object v1, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     sput-boolean p0, Lu1/A1;->q:Z
     :try_end_4
@@ -3242,7 +3242,7 @@
     monitor-enter v0
 
     :try_start_6
-    sput-object v1, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sput-object v1, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     sput-boolean p0, Lu1/A1;->q:Z
     :try_end_6
@@ -3265,7 +3265,7 @@
     monitor-enter v2
 
     :try_start_7
-    sput-object v1, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sput-object v1, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     sput-boolean p0, Lu1/A1;->q:Z
     :try_end_7

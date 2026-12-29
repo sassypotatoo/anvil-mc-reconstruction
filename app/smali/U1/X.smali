@@ -11,7 +11,7 @@
 
 .field public b:I
 
-.field public final synthetic c:Lcom/armmc/app/ui/files/FilePreviewFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
 .field public final synthetic d:Ljava/lang/String;
 
@@ -19,10 +19,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/lang/String;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/lang/String;Ljava/io/File;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/X;->c:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iput-object p1, p0, LU1/X;->c:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iput-object p2, p0, LU1/X;->d:Ljava/lang/String;
 
@@ -46,9 +46,9 @@
 
     iget-object v1, p0, LU1/X;->e:Ljava/io/File;
 
-    iget-object v2, p0, LU1/X;->c:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v2, p0, LU1/X;->c:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LU1/X;-><init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/lang/String;Ljava/io/File;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LU1/X;-><init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/lang/String;Ljava/io/File;Lc7/f;)V
 
     return-object p1
 .end method
@@ -86,7 +86,7 @@
 
     const/4 v9, 0x1
 
-    iget-object v10, p0, LU1/X;->c:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v10, p0, LU1/X;->c:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     if-eqz v1, :cond_1
 
@@ -132,11 +132,11 @@
 
     iget-object v5, p0, LU1/X;->e:Ljava/io/File;
 
-    iget-object v4, p0, LU1/X;->c:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v4, p0, LU1/X;->c:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     const/4 v8, 0x0
 
-    invoke-direct/range {v2 .. v8}, LU1/W;-><init>(Ljava/lang/String;Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/io/File;Ljava/lang/String;Lkotlin/jvm/internal/r;Lc7/f;)V
+    invoke-direct/range {v2 .. v8}, LU1/W;-><init>(Ljava/lang/String;Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/io/File;Ljava/lang/String;Lkotlin/jvm/internal/r;Lc7/f;)V
 
     iput-object v7, p0, LU1/X;->a:Lkotlin/jvm/internal/r;
 
@@ -156,7 +156,7 @@
     :goto_0
     check-cast p1, Ljava/lang/String;
 
-    iget-object v1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -166,7 +166,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -176,7 +176,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -188,21 +188,21 @@
 
     if-eqz v0, :cond_4
 
-    iput-object p1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->o0:Ljava/lang/String;
+    iput-object p1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->o0:Ljava/lang/String;
 
-    iget-object v0, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v0, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    iget-object v1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->p0:LD1/p;
+    iget-object v1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->p0:LD1/p;
 
     invoke-virtual {v1}, LD1/p;->getValue()Ljava/lang/Object;
 
     move-result-object v1
 
-    check-cast v1, Lcom/armmc/app/ui/files/FilePreviewFragment$a;
+    check-cast v1, Lcom/minehost/app/ui/files/FilePreviewFragment$a;
 
-    iget-object v1, v1, Lcom/armmc/app/ui/files/FilePreviewFragment$a;->d:Ljava/lang/String;
+    iget-object v1, v1, Lcom/minehost/app/ui/files/FilePreviewFragment$a;->d:Ljava/lang/String;
 
     if-nez v1, :cond_3
 
@@ -216,7 +216,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object p1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -230,17 +230,17 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v0, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->n0:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->n0:Ljava/lang/String;
 
-    invoke-virtual {v10, p1, v0}, Lcom/armmc/app/ui/files/FilePreviewFragment;->e0(Landroid/text/Editable;Ljava/lang/String;)V
+    invoke-virtual {v10, p1, v0}, Lcom/minehost/app/ui/files/FilePreviewFragment;->e0(Landroid/text/Editable;Ljava/lang/String;)V
 
-    new-instance p1, Lcom/armmc/app/ui/files/b;
+    new-instance p1, Lcom/minehost/app/ui/files/b;
 
-    invoke-direct {p1, v10}, Lcom/armmc/app/ui/files/b;-><init>(Lcom/armmc/app/ui/files/FilePreviewFragment;)V
+    invoke-direct {p1, v10}, Lcom/minehost/app/ui/files/b;-><init>(Lcom/minehost/app/ui/files/FilePreviewFragment;)V
 
-    iput-object p1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->q0:Lcom/armmc/app/ui/files/b;
+    iput-object p1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->q0:Lcom/minehost/app/ui/files/b;
 
-    iget-object v0, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v0, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -248,7 +248,7 @@
 
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->addTextChangedListener(Landroid/text/TextWatcher;)V
 
-    iget-object p1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object p1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -256,7 +256,7 @@
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object p1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -264,17 +264,17 @@
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setVisibility(I)V
 
-    iput-boolean v9, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->m0:Z
+    iput-boolean v9, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->m0:Z
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/files/FilePreviewFragment;->s0()Z
+    invoke-virtual {v10}, Lcom/minehost/app/ui/files/FilePreviewFragment;->s0()Z
 
     move-result p1
 
-    invoke-virtual {v10, p1}, Lcom/armmc/app/ui/files/FilePreviewFragment;->x0(Z)V
+    invoke-virtual {v10, p1}, Lcom/minehost/app/ui/files/FilePreviewFragment;->x0(Z)V
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/files/FilePreviewFragment;->u0()V
+    invoke-virtual {v10}, Lcom/minehost/app/ui/files/FilePreviewFragment;->u0()V
 
-    iget-object p1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object p1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -294,7 +294,7 @@
 
     if-nez p1, :cond_5
 
-    iget-object p1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object p1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -318,7 +318,7 @@
 
     check-cast p1, Landroid/view/inputmethod/InputMethodManager;
 
-    iget-object v0, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v0, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -335,11 +335,11 @@
     goto :goto_2
 
     :cond_4
-    iget-object v0, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v0, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v10, p1, v3}, Lcom/armmc/app/ui/files/FilePreviewFragment;->A0(Ljava/lang/String;Ljava/lang/String;)Landroid/text/SpannableString;
+    invoke-virtual {v10, p1, v3}, Lcom/minehost/app/ui/files/FilePreviewFragment;->A0(Ljava/lang/String;Ljava/lang/String;)Landroid/text/SpannableString;
 
     move-result-object p1
 
@@ -349,7 +349,7 @@
 
     invoke-virtual {v0, p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V
 
-    iget-object p1, v10, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object p1, v10, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 

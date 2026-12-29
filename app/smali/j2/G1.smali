@@ -95,11 +95,11 @@
 
     move-object v3, p1
 
-    check-cast v3, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v3, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget v5, p0, Lj2/G1;->e:I
 
-    invoke-direct/range {v0 .. v5}, Lj2/r0;-><init>(LA5/y;Lk2/h;Lcom/armmc/app/worldmap/WorldMapFragment;II)V
+    invoke-direct/range {v0 .. v5}, Lj2/r0;-><init>(LA5/y;Lk2/h;Lcom/minehost/app/worldmap/WorldMapFragment;II)V
 
     iget-object p1, v1, LA5/y;->d:Ljava/lang/Object;
 

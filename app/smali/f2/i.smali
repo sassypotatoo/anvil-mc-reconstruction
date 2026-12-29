@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+.field public final synthetic b:Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/tutorial/TutorialOverlayView;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/tutorial/TutorialOverlayView;I)V
     .locals 0
 
     iput p2, p0, Lf2/i;->a:I
 
-    iput-object p1, p0, Lf2/i;->b:Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+    iput-object p1, p0, Lf2/i;->b:Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,13 +34,13 @@
 
     const/4 v1, 0x0
 
-    iget-object v2, p0, Lf2/i;->b:Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+    iget-object v2, p0, Lf2/i;->b:Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
     iget v3, p0, Lf2/i;->a:I
 
     packed-switch v3, :pswitch_data_0
 
-    iget-object v0, v2, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->b:Lcom/google/android/material/card/MaterialCardView;
+    iget-object v0, v2, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->b:Lcom/google/android/material/card/MaterialCardView;
 
     invoke-virtual {v0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -48,7 +48,7 @@
 
     const/high16 v1, 0x40c00000    # 6.0f
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->e(F)F
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->e(F)F
 
     move-result v1
 
@@ -69,14 +69,14 @@
     return-void
 
     :pswitch_0
-    iget-boolean v3, v2, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->O:Z
+    iget-boolean v3, v2, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->O:Z
 
     if-nez v3, :cond_0
 
     goto :goto_0
 
     :cond_0
-    iput-boolean v1, v2, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->O:Z
+    iput-boolean v1, v2, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->O:Z
 
     const/16 v1, 0x8
 
@@ -84,15 +84,15 @@
 
     invoke-virtual {v2, v0}, Landroid/view/View;->setAlpha(F)V
 
-    iget-object v0, v2, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->a:Lcom/armmc/app/ui/tutorial/SpotlightScrimView;
+    iget-object v0, v2, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->a:Lcom/minehost/app/ui/tutorial/SpotlightScrimView;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v0, v2, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->b:Lcom/google/android/material/card/MaterialCardView;
+    iget-object v0, v2, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->b:Lcom/google/android/material/card/MaterialCardView;
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v0, v2, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->c:Landroid/widget/ImageView;
+    iget-object v0, v2, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->c:Landroid/widget/ImageView;
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setVisibility(I)V
 
@@ -100,14 +100,14 @@
     return-void
 
     :pswitch_1
-    sget v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->U:I
+    sget v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->U:I
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->f()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->f()V
 
     return-void
 
     :pswitch_2
-    iput-boolean v1, v2, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->P:Z
+    iput-boolean v1, v2, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->P:Z
 
     invoke-virtual {v2, v0}, Landroid/view/View;->setAlpha(F)V
 

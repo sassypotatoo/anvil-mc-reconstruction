@@ -12,7 +12,7 @@
         </LinearLayout>
     </LinearLayout>
     <View android:background="?colorBorder" android:layout_width="match_parent" android:layout_height="1.0dp" />
-    <com.armmc.app.ui.components.BoundedScrollView android:id="@id/versionSheetScroll" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:fadeScrollbars="true">
+    <com.minehost.app.ui.components.BoundedScrollView android:id="@id/versionSheetScroll" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:fadeScrollbars="true">
         <LinearLayout android:orientation="vertical" android:id="@id/versionSheetList" android:paddingTop="6.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" />
-    </com.armmc.app.ui.components.BoundedScrollView>
+    </com.minehost.app.ui.components.BoundedScrollView>
 </LinearLayout>

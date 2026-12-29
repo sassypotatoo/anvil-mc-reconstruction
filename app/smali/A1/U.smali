@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field public a:Lcom/armmc/app/backup/RestoreWorker;
+.field public a:Lcom/minehost/app/backup/RestoreWorker;
 
 .field public b:Landroid/content/Context;
 
@@ -20,16 +20,16 @@
 
 .field public synthetic u:Ljava/lang/Object;
 
-.field public final synthetic v:Lcom/armmc/app/backup/RestoreWorker;
+.field public final synthetic v:Lcom/minehost/app/backup/RestoreWorker;
 
 .field public w:I
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/backup/RestoreWorker;Le7/c;)V
+.method public constructor <init>(Lcom/minehost/app/backup/RestoreWorker;Le7/c;)V
     .locals 0
 
-    iput-object p1, p0, LA1/U;->v:Lcom/armmc/app/backup/RestoreWorker;
+    iput-object p1, p0, LA1/U;->v:Lcom/minehost/app/backup/RestoreWorker;
 
     invoke-direct {p0, p2}, Le7/c;-><init>(Lc7/f;)V
 
@@ -51,9 +51,9 @@
 
     iput p1, p0, LA1/U;->w:I
 
-    iget-object p1, p0, LA1/U;->v:Lcom/armmc/app/backup/RestoreWorker;
+    iget-object p1, p0, LA1/U;->v:Lcom/minehost/app/backup/RestoreWorker;
 
-    invoke-virtual {p1, p0}, Lcom/armmc/app/backup/RestoreWorker;->g(Le7/c;)Ljava/lang/Object;
+    invoke-virtual {p1, p0}, Lcom/minehost/app/backup/RestoreWorker;->g(Le7/c;)Ljava/lang/Object;
 
     move-result-object p1
 

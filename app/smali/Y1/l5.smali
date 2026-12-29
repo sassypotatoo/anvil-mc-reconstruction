@@ -7,26 +7,26 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic b:Z
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic d:Ll7/a;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServerData;ZLcom/armmc/app/ui/servers/ServersFragment;Ll7/a;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServerData;ZLcom/minehost/app/ui/servers/ServersFragment;Ll7/a;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/l5;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p1, p0, LY1/l5;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-boolean p2, p0, LY1/l5;->b:Z
 
-    iput-object p3, p0, LY1/l5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p3, p0, LY1/l5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-object p4, p0, LY1/l5;->d:Ll7/a;
 
@@ -38,11 +38,11 @@
 .method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;
     .locals 5
 
-    iget-object v0, p0, LY1/l5;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/l5;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-boolean v1, p0, LY1/l5;->b:Z
 
-    iget-object v2, p0, LY1/l5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, p0, LY1/l5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget-object v3, p0, LY1/l5;->d:Ll7/a;
 
@@ -50,11 +50,11 @@
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     sget-object p1, LP1/H;->a:LP1/H;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
@@ -65,9 +65,9 @@
     goto :goto_0
 
     :cond_0
-    iget-object v4, v0, LP1/w;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, v0, LP1/w;->c:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 

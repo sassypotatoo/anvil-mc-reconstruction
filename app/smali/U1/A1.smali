@@ -15,13 +15,13 @@
 
 .field public final synthetic d:Landroid/widget/TextView;
 
-.field public final synthetic e:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic e:Lcom/minehost/app/ui/files/FilesFragment;
 
 .field public final synthetic f:Ljava/io/File;
 
 
 # direct methods
-.method public constructor <init>(Landroid/widget/TextView;Landroid/content/Context;Landroid/widget/TextView;Lcom/armmc/app/ui/files/FilesFragment;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Landroid/widget/TextView;Landroid/content/Context;Landroid/widget/TextView;Lcom/minehost/app/ui/files/FilesFragment;Ljava/io/File;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LU1/A1;->b:Landroid/widget/TextView;
@@ -30,7 +30,7 @@
 
     iput-object p3, p0, LU1/A1;->d:Landroid/widget/TextView;
 
-    iput-object p4, p0, LU1/A1;->e:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p4, p0, LU1/A1;->e:Lcom/minehost/app/ui/files/FilesFragment;
 
     iput-object p5, p0, LU1/A1;->f:Ljava/io/File;
 
@@ -48,7 +48,7 @@
 
     new-instance v0, LU1/A1;
 
-    iget-object v4, p0, LU1/A1;->e:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v4, p0, LU1/A1;->e:Lcom/minehost/app/ui/files/FilesFragment;
 
     iget-object v5, p0, LU1/A1;->f:Ljava/io/File;
 
@@ -60,7 +60,7 @@
 
     move-object v6, p2
 
-    invoke-direct/range {v0 .. v6}, LU1/A1;-><init>(Landroid/widget/TextView;Landroid/content/Context;Landroid/widget/TextView;Lcom/armmc/app/ui/files/FilesFragment;Ljava/io/File;Lc7/f;)V
+    invoke-direct/range {v0 .. v6}, LU1/A1;-><init>(Landroid/widget/TextView;Landroid/content/Context;Landroid/widget/TextView;Lcom/minehost/app/ui/files/FilesFragment;Ljava/io/File;Lc7/f;)V
 
     return-object v0
 .end method
@@ -172,7 +172,7 @@
 
     if-eqz v0, :cond_4
 
-    iget-object v1, p0, LU1/A1;->e:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/A1;->e:Lcom/minehost/app/ui/files/FilesFragment;
 
     if-ne p1, v2, :cond_3
 

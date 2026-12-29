@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/MainActivity;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/MainActivity;I)V
     .locals 0
 
     iput p2, p0, Lu1/K0;->a:I
 
-    iput-object p1, p0, Lu1/K0;->b:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/K0;->b:Lcom/minehost/app/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,7 +36,7 @@
 
     check-cast p1, Lu1/K;
 
-    iget-object p2, p0, Lu1/K0;->b:Lcom/armmc/app/MainActivity;
+    iget-object p2, p0, Lu1/K0;->b:Lcom/minehost/app/MainActivity;
 
     const-string v0, "context"
 
@@ -177,7 +177,7 @@
     move-result p1
 
     :goto_3
-    iget-object v0, p2, Lcom/armmc/app/MainActivity;->p0:Ld2/e;
+    iget-object v0, p2, Lcom/minehost/app/MainActivity;->p0:Ld2/e;
 
     if-eqz v0, :cond_9
 
@@ -185,12 +185,12 @@
 
     invoke-direct {v0, p1}, Ljava/lang/Integer;-><init>(I)V
 
-    iput-object v0, p2, Lcom/armmc/app/MainActivity;->u0:Ljava/lang/Integer;
+    iput-object v0, p2, Lcom/minehost/app/MainActivity;->u0:Ljava/lang/Integer;
 
     goto :goto_4
 
     :cond_9
-    invoke-virtual {p2, p1}, Lcom/armmc/app/MainActivity;->s(I)V
+    invoke-virtual {p2, p1}, Lcom/minehost/app/MainActivity;->s(I)V
 
     :goto_4
     sget-object p1, LX6/r;->a:LX6/r;
@@ -204,7 +204,7 @@
 
     const/4 v0, 0x1
 
-    iget-object v1, p0, Lu1/K0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lu1/K0;->b:Lcom/minehost/app/MainActivity;
 
     if-eqz p2, :cond_a
 

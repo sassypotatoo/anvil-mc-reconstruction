@@ -17,7 +17,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(JLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public synthetic constructor <init>(JLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 1
 
     .line 1
@@ -70,11 +70,11 @@
 
     iget-object v3, p0, Ll2/S;->c:Ljava/lang/Object;
 
-    check-cast v3, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v3, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v4, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v4, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    sget-object v4, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v4, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v0, v1}, Lu1/A1;->h(J)Z
 
@@ -95,13 +95,13 @@
 
     invoke-direct {v0, v2}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
-    sget-object v2, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTING:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v2, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTING:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {v0, v1, v2}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {v0, v1, v2}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
 
     new-instance v0, Landroid/os/Handler;
 

@@ -94,7 +94,7 @@
 
     new-instance v2, Landroid/content/Intent;
 
-    const-class v3, Lcom/armmc/app/MainActivity;
+    const-class v3, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v2, p0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 

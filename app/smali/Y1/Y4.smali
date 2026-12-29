@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
     .locals 0
 
     iput p2, p0, LY1/Y4;->a:I
 
-    iput-object p1, p0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -64,15 +64,15 @@
 
     check-cast v1, LY1/G2;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     const-string v2, "playerData"
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v5, v2, Lcom/armmc/app/ui/servers/ServersFragment;->D1:LY1/q4;
+    iget-object v5, v2, Lcom/minehost/app/ui/servers/ServersFragment;->D1:LY1/q4;
 
     if-eqz v5, :cond_4
 
@@ -99,9 +99,9 @@
 
     check-cast v6, LY1/A4;
 
-    iget-object v6, v6, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v6, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -122,7 +122,7 @@
     :goto_1
     if-ltz v12, :cond_3
 
-    iget-object v2, v2, Lcom/armmc/app/ui/servers/ServersFragment;->D1:LY1/q4;
+    iget-object v2, v2, Lcom/minehost/app/ui/servers/ServersFragment;->D1:LY1/q4;
 
     if-eqz v2, :cond_2
 
@@ -169,9 +169,9 @@
 
     check-cast v1, LY1/L3;
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v5, v2, Lcom/armmc/app/ui/servers/ServersFragment;->D1:LY1/q4;
+    iget-object v5, v2, Lcom/minehost/app/ui/servers/ServersFragment;->D1:LY1/q4;
 
     if-eqz v5, :cond_9
 
@@ -198,9 +198,9 @@
 
     check-cast v6, LY1/A4;
 
-    iget-object v6, v6, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v6, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -221,7 +221,7 @@
     :goto_4
     if-ltz v12, :cond_8
 
-    iget-object v2, v2, Lcom/armmc/app/ui/servers/ServersFragment;->D1:LY1/q4;
+    iget-object v2, v2, Lcom/minehost/app/ui/servers/ServersFragment;->D1:LY1/q4;
 
     if-eqz v2, :cond_7
 
@@ -308,7 +308,7 @@
 
     check-cast v1, Ljava/lang/Boolean;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     sget-object v2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 
@@ -316,13 +316,13 @@
 
     move-result v1
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-boolean v3, v2, Lcom/armmc/app/ui/servers/ServersFragment;->F1:Z
+    iget-boolean v3, v2, Lcom/minehost/app/ui/servers/ServersFragment;->F1:Z
 
     if-eq v1, v3, :cond_a
 
-    iput-boolean v1, v2, Lcom/armmc/app/ui/servers/ServersFragment;->F1:Z
+    iput-boolean v1, v2, Lcom/minehost/app/ui/servers/ServersFragment;->F1:Z
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->x()Z
 
@@ -336,7 +336,7 @@
 
     new-instance v3, LY1/e5;
 
-    invoke-direct {v3, v2, v15}, LY1/e5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v3, v2, v15}, LY1/e5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
     invoke-virtual {v1, v3}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -354,9 +354,9 @@
 
     move-result v1
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->x()Z
 
@@ -364,9 +364,9 @@
 
     if-eqz v3, :cond_b
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServersFragment;->o0()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServersFragment;->o0()V
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->g1(I)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->g1(I)V
 
     const v1, 0x7f140be7
 
@@ -376,13 +376,13 @@
 
     invoke-static {v1, v11}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v1}, Lcom/armmc/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1}, Lcom/minehost/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    const-string v4, "tellraw @a [{\"text\":\"[\",\"color\":\"gray\"},{\"text\":\"Anvil-MC\",\"color\":\"green\",\"bold\":true},{\"text\":\"] \",\"color\":\"gray\"},{\"text\":\""
+    const-string v4, "tellraw @a [{\"text\":\"[\",\"color\":\"gray\"},{\"text\":\"MineHost\",\"color\":\"green\",\"bold\":true},{\"text\":\"] \",\"color\":\"gray\"},{\"text\":\""
 
     invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -396,9 +396,9 @@
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     :cond_b
     sget-object v1, LX6/r;->a:LX6/r;
@@ -408,19 +408,19 @@
     :pswitch_3
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v4, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v4, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {v2, v1, v3, v3}, Lcom/armmc/app/ui/servers/ServersFragment;->P0(ILjava/lang/String;Lk2/o;)V
+    invoke-virtual {v2, v1, v3, v3}, Lcom/minehost/app/ui/servers/ServersFragment;->P0(ILjava/lang/String;Lk2/o;)V
 
     sget-object v1, LX6/r;->a:LX6/r;
 
@@ -429,13 +429,13 @@
     :pswitch_4
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->x()Z
 
@@ -443,11 +443,11 @@
 
     if-eqz v3, :cond_c
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v1
 
@@ -493,15 +493,15 @@
     :pswitch_5
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->F1(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->F1(Lcom/minehost/app/ui/servers/ServerData;)V
 
     sget-object v1, LX6/r;->a:LX6/r;
 
@@ -510,15 +510,15 @@
     :pswitch_6
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     const-string v2, "it"
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v1, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->x()Z
 
@@ -543,7 +543,7 @@
 
     if-eqz v2, :cond_e
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServersFragment;->c1()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServersFragment;->c1()V
 
     goto :goto_6
 
@@ -552,13 +552,13 @@
 
     move-result-object v2
 
-    instance-of v4, v2, Lcom/armmc/app/MainActivity;
+    instance-of v4, v2, Lcom/minehost/app/MainActivity;
 
     if-eqz v4, :cond_f
 
     move-object v3, v2
 
-    check-cast v3, Lcom/armmc/app/MainActivity;
+    check-cast v3, Lcom/minehost/app/MainActivity;
 
     :cond_f
     if-eqz v3, :cond_10
@@ -567,9 +567,9 @@
 
     const/16 v4, 0x10
 
-    invoke-direct {v2, v1, v4}, LY1/O4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v2, v1, v4}, LY1/O4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
-    invoke-virtual {v3, v2}, Lcom/armmc/app/MainActivity;->M(LY1/O4;)V
+    invoke-virtual {v3, v2}, Lcom/minehost/app/MainActivity;->M(LY1/O4;)V
 
     :cond_10
     :goto_6
@@ -580,13 +580,13 @@
     :pswitch_7
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v10, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v10, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->x()Z
 
@@ -601,15 +601,15 @@
 
     move-result-object v23
 
-    iget-object v10, v2, Lcom/armmc/app/ui/servers/ServersFragment;->E1:LY1/C4;
+    iget-object v10, v2, Lcom/minehost/app/ui/servers/ServersFragment;->E1:LY1/C4;
 
     if-eqz v10, :cond_2e
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v9
 
-    invoke-virtual {v10, v9}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v10, v9}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v9
 
@@ -621,7 +621,7 @@
     move-object v1, v9
 
     :goto_7
-    iget-object v9, v2, Lcom/armmc/app/ui/servers/ServersFragment;->D1:LY1/q4;
+    iget-object v9, v2, Lcom/minehost/app/ui/servers/ServersFragment;->D1:LY1/q4;
 
     if-eqz v9, :cond_2d
 
@@ -650,13 +650,13 @@
 
     check-cast v13, LY1/A4;
 
-    iget-object v13, v13, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v13, v13, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v13}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v13}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v13
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v12
 
@@ -675,7 +675,7 @@
     :goto_9
     check-cast v10, LY1/A4;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v9
 
@@ -692,7 +692,7 @@
     goto :goto_a
 
     :cond_15
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
 
     move-result-object v9
 
@@ -707,7 +707,7 @@
     goto :goto_a
 
     :cond_16
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v9
 
@@ -776,7 +776,7 @@
 
     move-result-object v9
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->C0(Lcom/armmc/app/ui/servers/ServerData;)LY1/p1;
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->C0(Lcom/minehost/app/ui/servers/ServerData;)LY1/p1;
 
     move-result-object v10
 
@@ -806,13 +806,13 @@
     move-object/from16 v25, v3
 
     :goto_e
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v13
 
     if-nez v13, :cond_1e
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v13
 
@@ -847,7 +847,7 @@
 
     move-object/from16 v26, v10
 
-    invoke-direct/range {v22 .. v27}, LA1/P;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;LY1/p1;Lcom/armmc/app/ui/servers/ServersFragment;)V
+    invoke-direct/range {v22 .. v27}, LA1/P;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;LY1/p1;Lcom/minehost/app/ui/servers/ServersFragment;)V
 
     move-object/from16 v2, v23
 
@@ -879,7 +879,7 @@
 
     new-instance v4, LY1/N4;
 
-    invoke-direct {v4, v1, v10, v15}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v4, v1, v10, v15}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     const v15, 0x7f0801fd
 
@@ -899,19 +899,19 @@
 
     new-instance v14, LY1/N4;
 
-    invoke-direct {v14, v1, v10, v8}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v14, v1, v10, v8}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-direct {v4, v7, v6, v3, v14}, LY1/X3;-><init>(ILjava/lang/String;Ljava/lang/String;Ll7/a;)V
 
     invoke-virtual {v5, v4}, LZ6/c;->add(Ljava/lang/Object;)Z
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v4
 
     if-eqz v4, :cond_1f
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
 
     move-result-object v4
 
@@ -935,7 +935,7 @@
 
     const/4 v8, 0x1
 
-    invoke-direct {v7, v2, v10, v8}, LY1/M4;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v7, v2, v10, v8}, LY1/M4;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     const v8, 0x7f0801f6
 
@@ -952,7 +952,7 @@
 
     move-result-object v5
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v6
 
@@ -962,13 +962,13 @@
 
     if-nez v6, :cond_20
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v6
 
     if-eqz v6, :cond_21
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
 
     move-result-object v6
 
@@ -978,11 +978,11 @@
 
     if-nez v6, :cond_21
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelStatus()Lcom/armmc/app/ui/servers/TunnelStatus;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelStatus()Lcom/minehost/app/ui/servers/TunnelStatus;
 
     move-result-object v6
 
-    sget-object v7, Lcom/armmc/app/ui/servers/TunnelStatus;->WAITING_FOR_STARTUP:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v7, Lcom/minehost/app/ui/servers/TunnelStatus;->WAITING_FOR_STARTUP:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-eq v6, v7, :cond_21
 
@@ -1001,7 +1001,7 @@
 
     const/4 v14, 0x4
 
-    invoke-direct {v8, v1, v10, v14}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v8, v1, v10, v14}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     const v14, 0x7f0801e1
 
@@ -1010,7 +1010,7 @@
     invoke-virtual {v5, v6}, LZ6/c;->add(Ljava/lang/Object;)Z
 
     :cond_21
-    invoke-static {v10}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v10}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v6
 
@@ -1020,7 +1020,7 @@
 
     sget-object v6, LY1/l6;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -1030,7 +1030,7 @@
 
     move-result-object v8
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v14
 
@@ -1130,7 +1130,7 @@
 
     const/4 v7, 0x5
 
-    invoke-direct {v6, v1, v10, v7}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v6, v1, v10, v7}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     const v7, 0x7f080206
 
@@ -1147,13 +1147,13 @@
 
     :cond_24
     :goto_13
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v3
 
     if-nez v3, :cond_25
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v3
 
@@ -1163,9 +1163,9 @@
 
     if-nez v3, :cond_25
 
-    iget-object v3, v1, Lcom/armmc/app/ui/servers/ServersFragment;->n0:Ljava/util/LinkedHashSet;
+    iget-object v3, v1, Lcom/minehost/app/ui/servers/ServersFragment;->n0:Ljava/util/LinkedHashSet;
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
@@ -1193,7 +1193,7 @@
 
     const/4 v7, 0x6
 
-    invoke-direct {v6, v1, v10, v7}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v6, v1, v10, v7}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     const v7, 0x7f0801b8
 
@@ -1203,7 +1203,7 @@
 
     invoke-virtual {v5, v3}, LZ6/c;->add(Ljava/lang/Object;)Z
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
 
     move-result-object v3
 
@@ -1227,7 +1227,7 @@
 
     const/4 v7, 0x7
 
-    invoke-direct {v6, v1, v10, v7}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v6, v1, v10, v7}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     const v7, 0x7f080248
 
@@ -1246,7 +1246,7 @@
 
     const/16 v5, 0x8
 
-    invoke-direct {v4, v1, v10, v5}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v4, v1, v10, v5}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     const-string v1, "tiles"
 
@@ -1318,7 +1318,7 @@
 
     const/4 v5, 0x0
 
-    invoke-static {v8, v10, v12, v5}, LY1/x4;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v8, v10, v12, v5}, LY1/x4;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v5
 
@@ -1332,7 +1332,7 @@
 
     check-cast v5, Landroid/widget/TextView;
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v10
 
@@ -1718,19 +1718,19 @@
     :pswitch_8
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->O0(I)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->O0(I)V
 
     sget-object v1, LX6/r;->a:LX6/r;
 
@@ -1739,15 +1739,15 @@
     :pswitch_9
     move-object/from16 v2, p1
 
-    check-cast v2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v2, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v2, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v1, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v2, v1, Lcom/armmc/app/ui/servers/ServersFragment;->f1:Lq1/m;
+    iget-object v2, v1, Lcom/minehost/app/ui/servers/ServersFragment;->f1:Lq1/m;
 
     if-eqz v2, :cond_2f
 
@@ -1788,11 +1788,11 @@
 
     move-result-object v3
 
-    iget-object v4, v1, Lcom/armmc/app/ui/servers/ServersFragment;->g1:Ljava/lang/String;
+    iget-object v4, v1, Lcom/minehost/app/ui/servers/ServersFragment;->g1:Ljava/lang/String;
 
     new-instance v5, LY1/O4;
 
-    invoke-direct {v5, v1, v8}, LY1/O4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v5, v1, v8}, LY1/O4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
     new-instance v6, Lu4/d;
 
@@ -1928,7 +1928,7 @@
 
     invoke-virtual {v6}, Landroid/app/Dialog;->show()V
 
-    iput-object v7, v1, Lcom/armmc/app/ui/servers/ServersFragment;->f1:Lq1/m;
+    iput-object v7, v1, Lcom/minehost/app/ui/servers/ServersFragment;->f1:Lq1/m;
 
     :goto_1e
     sget-object v1, LX6/r;->a:LX6/r;
@@ -1938,23 +1938,23 @@
     :pswitch_a
     move-object/from16 v2, p1
 
-    check-cast v2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v2, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v2, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v1, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v3, v1, Lcom/armmc/app/ui/servers/ServersFragment;->W0:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, v1, Lcom/minehost/app/ui/servers/ServersFragment;->W0:Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v3, :cond_34
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v5
 
@@ -1968,7 +1968,7 @@
     :goto_1f
     if-eqz v3, :cond_39
 
-    iget-boolean v2, v1, Lcom/armmc/app/ui/servers/ServersFragment;->X0:Z
+    iget-boolean v2, v1, Lcom/minehost/app/ui/servers/ServersFragment;->X0:Z
 
     if-eqz v2, :cond_35
 
@@ -1977,9 +1977,9 @@
     :cond_35
     const/4 v8, 0x1
 
-    iput-boolean v8, v1, Lcom/armmc/app/ui/servers/ServersFragment;->X0:Z
+    iput-boolean v8, v1, Lcom/minehost/app/ui/servers/ServersFragment;->X0:Z
 
-    iget-object v2, v1, Lcom/armmc/app/ui/servers/ServersFragment;->f1:Lq1/m;
+    iget-object v2, v1, Lcom/minehost/app/ui/servers/ServersFragment;->f1:Lq1/m;
 
     if-eqz v2, :cond_36
 
@@ -1990,7 +1990,7 @@
     invoke-virtual {v2}, Lh/v;->dismiss()V
 
     :cond_36
-    iget-object v2, v1, Lcom/armmc/app/ui/servers/ServersFragment;->D1:LY1/q4;
+    iget-object v2, v1, Lcom/minehost/app/ui/servers/ServersFragment;->D1:LY1/q4;
 
     if-eqz v2, :cond_38
 
@@ -1998,7 +1998,7 @@
 
     if-eqz v2, :cond_38
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
@@ -2042,7 +2042,7 @@
 
     const/4 v8, 0x1
 
-    invoke-virtual {v1, v2, v8}, Lcom/armmc/app/ui/servers/ServersFragment;->s1(Lc2/g;Z)V
+    invoke-virtual {v1, v2, v8}, Lcom/minehost/app/ui/servers/ServersFragment;->s1(Lc2/g;Z)V
 
     :cond_38
     invoke-virtual {v1}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
@@ -2051,7 +2051,7 @@
 
     new-instance v4, Landroid/content/Intent;
 
-    const-string v5, "com.armmc.app.CHUNKY_CANCEL"
+    const-string v5, "com.minehost.app.CHUNKY_CANCEL"
 
     invoke-direct {v4, v5}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -2067,7 +2067,7 @@
 
     const-string v1, "serverId"
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -2078,15 +2078,15 @@
     goto :goto_22
 
     :cond_39
-    iget-object v3, v1, Lcom/armmc/app/ui/servers/ServersFragment;->K0:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, v1, Lcom/minehost/app/ui/servers/ServersFragment;->K0:Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v3, :cond_3b
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -2102,7 +2102,7 @@
 
     const/4 v8, 0x1
 
-    invoke-virtual {v1, v3, v8}, Lcom/armmc/app/ui/servers/ServersFragment;->d0(Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-virtual {v1, v3, v8}, Lcom/minehost/app/ui/servers/ServersFragment;->d0(Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     :cond_3b
     :goto_22
@@ -2115,15 +2115,15 @@
 
     check-cast v1, Landroid/view/View;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     const-string v2, "anchor"
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->m0(Landroid/view/View;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->m0(Landroid/view/View;)V
 
     sget-object v1, LX6/r;->a:LX6/r;
 
@@ -2132,15 +2132,15 @@
     :pswitch_c
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v3, v2, Lcom/armmc/app/ui/servers/ServersFragment;->D1:LY1/q4;
+    iget-object v3, v2, Lcom/minehost/app/ui/servers/ServersFragment;->D1:LY1/q4;
 
     if-eqz v3, :cond_3d
 
@@ -2156,7 +2156,7 @@
     const-string v3, "card"
 
     :goto_23
-    invoke-virtual {v2, v1, v3}, Lcom/armmc/app/ui/servers/ServersFragment;->M0(Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;)V
+    invoke-virtual {v2, v1, v3}, Lcom/minehost/app/ui/servers/ServersFragment;->M0(Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;)V
 
     sget-object v1, LX6/r;->a:LX6/r;
 
@@ -2172,15 +2172,15 @@
     :pswitch_d
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->l1(Lcom/armmc/app/ui/servers/ServerData;)Z
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->l1(Lcom/minehost/app/ui/servers/ServerData;)Z
 
     move-result v1
 
@@ -2193,15 +2193,15 @@
     :pswitch_e
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->K1(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->K1(Lcom/minehost/app/ui/servers/ServerData;)V
 
     sget-object v1, LX6/r;->a:LX6/r;
 
@@ -2212,7 +2212,7 @@
 
     check-cast v1, Ljava/util/List;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     if-nez v1, :cond_3e
 
@@ -2452,9 +2452,9 @@
     const/4 v2, 0x0
 
     :goto_2b
-    iget-object v3, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v3, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v4, v3, Lcom/armmc/app/ui/servers/ServersFragment;->P1:Landroid/view/View;
+    iget-object v4, v3, Lcom/minehost/app/ui/servers/ServersFragment;->P1:Landroid/view/View;
 
     if-nez v4, :cond_4c
 
@@ -2465,22 +2465,22 @@
 
     if-nez v1, :cond_4f
 
-    iget-object v1, v3, Lcom/armmc/app/ui/servers/ServersFragment;->R1:Landroid/animation/ObjectAnimator;
+    iget-object v1, v3, Lcom/minehost/app/ui/servers/ServersFragment;->R1:Landroid/animation/ObjectAnimator;
 
     if-eqz v1, :cond_4d
 
     invoke-virtual {v1}, Landroid/animation/Animator;->cancel()V
 
     :cond_4d
-    iget-boolean v1, v3, Lcom/armmc/app/ui/servers/ServersFragment;->Q1:Z
+    iget-boolean v1, v3, Lcom/minehost/app/ui/servers/ServersFragment;->Q1:Z
 
     if-eqz v1, :cond_4e
 
     const/4 v10, 0x0
 
-    iput-boolean v10, v3, Lcom/armmc/app/ui/servers/ServersFragment;->Q1:Z
+    iput-boolean v10, v3, Lcom/minehost/app/ui/servers/ServersFragment;->Q1:Z
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     :cond_4e
     invoke-virtual {v4}, Landroid/view/View;->getVisibility()I
@@ -2528,22 +2528,22 @@
 
     const/4 v10, 0x1
 
-    iput-boolean v10, v3, Lcom/armmc/app/ui/servers/ServersFragment;->Q1:Z
+    iput-boolean v10, v3, Lcom/minehost/app/ui/servers/ServersFragment;->Q1:Z
 
     :cond_50
-    iget-object v10, v3, Lcom/armmc/app/ui/servers/ServersFragment;->E1:LY1/C4;
+    iget-object v10, v3, Lcom/minehost/app/ui/servers/ServersFragment;->E1:LY1/C4;
 
     if-eqz v10, :cond_67
 
     iget v9, v1, LA1/m;->b:I
 
-    invoke-virtual {v10, v9}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v10, v9}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v9
 
     if-eqz v9, :cond_51
 
-    invoke-virtual {v9}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v9}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v9
 
@@ -2821,7 +2821,7 @@
     const/16 v25, 0x0
 
     :goto_31
-    iget-object v7, v3, Lcom/armmc/app/ui/servers/ServersFragment;->R1:Landroid/animation/ObjectAnimator;
+    iget-object v7, v3, Lcom/minehost/app/ui/servers/ServersFragment;->R1:Landroid/animation/ObjectAnimator;
 
     if-eqz v7, :cond_61
 
@@ -2865,7 +2865,7 @@
 
     invoke-virtual {v1}, Landroid/animation/ObjectAnimator;->start()V
 
-    iput-object v1, v3, Lcom/armmc/app/ui/servers/ServersFragment;->R1:Landroid/animation/ObjectAnimator;
+    iput-object v1, v3, Lcom/minehost/app/ui/servers/ServersFragment;->R1:Landroid/animation/ObjectAnimator;
 
     goto :goto_33
 
@@ -2928,7 +2928,7 @@
     throw v15
 
     :pswitch_10
-    iget-object v1, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v1, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     move-object/from16 v2, p1
 
@@ -2940,13 +2940,13 @@
 
     const/4 v10, 0x0
 
-    iput-boolean v10, v1, Lcom/armmc/app/ui/servers/ServersFragment;->p0:Z
+    iput-boolean v10, v1, Lcom/minehost/app/ui/servers/ServersFragment;->p0:Z
 
-    iget-object v3, v1, Lcom/armmc/app/ui/servers/ServersFragment;->E0:Landroid/content/Context;
+    iget-object v3, v1, Lcom/minehost/app/ui/servers/ServersFragment;->E0:Landroid/content/Context;
 
     if-eqz v3, :cond_68
 
-    sget-object v4, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v4, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->g()Z
 
@@ -2962,7 +2962,7 @@
 
     invoke-static {v3, v2, v4, v5}, Lu1/A1;->q(Landroid/content/Context;IJ)V
 
-    invoke-virtual {v1, v2}, Lcom/armmc/app/ui/servers/ServersFragment;->g1(I)V
+    invoke-virtual {v1, v2}, Lcom/minehost/app/ui/servers/ServersFragment;->g1(I)V
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->x()Z
 
@@ -2970,7 +2970,7 @@
 
     if-eqz v2, :cond_68
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     :cond_68
     sget-object v1, LX6/r;->a:LX6/r;
@@ -2982,7 +2982,7 @@
 
     check-cast v1, Ljava/lang/Integer;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     if-eqz v1, :cond_6d
 
@@ -2994,7 +2994,7 @@
 
     if-eq v2, v3, :cond_6d
 
-    iget-object v2, v0, LY1/Y4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/Y4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-static {v2}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -3042,7 +3042,7 @@
     check-cast v4, Ljava/lang/Integer;
 
     :cond_6a
-    iget-object v3, v2, Lcom/armmc/app/ui/servers/ServersFragment;->E1:LY1/C4;
+    iget-object v3, v2, Lcom/minehost/app/ui/servers/ServersFragment;->E1:LY1/C4;
 
     if-eqz v3, :cond_6c
 
@@ -3050,17 +3050,17 @@
 
     move-result v1
 
-    invoke-virtual {v3, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v3, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v1
 
     if-eqz v1, :cond_6d
 
-    iget-object v3, v2, Lcom/armmc/app/ui/servers/ServersFragment;->E1:LY1/C4;
+    iget-object v3, v2, Lcom/minehost/app/ui/servers/ServersFragment;->E1:LY1/C4;
 
     if-eqz v3, :cond_6b
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
@@ -3068,9 +3068,9 @@
 
     invoke-virtual {v3, v4, v8}, LY1/C4;->J(IZ)V
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->B1(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->B1(Lcom/minehost/app/ui/servers/ServerData;)V
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     goto :goto_35
 

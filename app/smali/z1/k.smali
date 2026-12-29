@@ -374,7 +374,7 @@
 
     const-string v7, "name"
 
-    const-string v8, "Anvil-MC"
+    const-string v8, "MineHost"
 
     invoke-virtual {v1, v8, v7}, Lh8/c;->y(Ljava/lang/Object;Ljava/lang/String;)V
 

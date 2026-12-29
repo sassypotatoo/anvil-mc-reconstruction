@@ -18,18 +18,18 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;I)V
     .locals 1
 
     const v0, 0x14ffffff
 
     .line 1
-    invoke-direct {p0, p1, p2, v0}, Ll2/n;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;II)V
+    invoke-direct {p0, p1, p2, v0}, Ll2/n;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;II)V
 
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;II)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;II)V
     .locals 0
 
     .line 2

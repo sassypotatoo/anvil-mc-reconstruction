@@ -54,7 +54,7 @@
 
     move-result p1
 
-    sget-object v5, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     :goto_0
     invoke-virtual {v4}, Ljava/util/ArrayList;->size()I
@@ -90,7 +90,7 @@
     :pswitch_0
     check-cast p1, LU1/o;
 
-    sget-object v5, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     const-string v5, "item"
 

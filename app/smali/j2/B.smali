@@ -87,7 +87,7 @@
 
     move-object v13, v11
 
-    const-string v11, "isSaved(Lcom/armmc/app/worldmap/WaypointMarkers$Area;)Z"
+    const-string v11, "isSaved(Lcom/minehost/app/worldmap/WaypointMarkers$Area;)Z"
 
     move-object/from16 v16, v12
 

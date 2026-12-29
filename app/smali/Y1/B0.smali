@@ -17,7 +17,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ArmMrpService;ILjava/io/File;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ArmMrpService;ILjava/io/File;)V
     .locals 1
 
     .line 1
@@ -68,7 +68,7 @@
 
     iget-object v3, v0, LY1/B0;->c:Ljava/lang/Object;
 
-    check-cast v3, Lcom/armmc/app/ArmMrpService;
+    check-cast v3, Lcom/minehost/app/ArmMrpService;
 
     iget v4, v0, LY1/B0;->b:I
 
@@ -80,7 +80,7 @@
 
     check-cast v6, Ljava/lang/String;
 
-    sget v7, Lcom/armmc/app/ArmMrpService;->N:I
+    sget v7, Lcom/minehost/app/ArmMrpService;->N:I
 
     const-string v7, "line"
 
@@ -90,9 +90,9 @@
 
     move-result-wide v7
 
-    iput-wide v7, v3, Lcom/armmc/app/ArmMrpService;->z:J
+    iput-wide v7, v3, Lcom/minehost/app/ArmMrpService;->z:J
 
-    invoke-static {v6}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v6}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     const-string v7, "[ARM-MRP]"
 
@@ -121,9 +121,9 @@
 
     sget-object v7, Lu1/w;->a:Lt7/i;
 
-    iget-boolean v7, v3, Lcom/armmc/app/ArmMrpService;->K:Z
+    iget-boolean v7, v3, Lcom/minehost/app/ArmMrpService;->K:Z
 
-    iget-object v9, v3, Lcom/armmc/app/ArmMrpService;->x:Ljava/lang/String;
+    iget-object v9, v3, Lcom/minehost/app/ArmMrpService;->x:Ljava/lang/String;
 
     const-string v10, "content"
 
@@ -394,21 +394,21 @@
 
     if-eqz v10, :cond_c
 
-    iput-boolean v2, v3, Lcom/armmc/app/ArmMrpService;->K:Z
+    iput-boolean v2, v3, Lcom/minehost/app/ArmMrpService;->K:Z
 
     iget-object v2, v1, Lu1/v;->f:Ljava/lang/String;
 
-    iput-object v2, v3, Lcom/armmc/app/ArmMrpService;->v:Ljava/lang/String;
+    iput-object v2, v3, Lcom/minehost/app/ArmMrpService;->v:Ljava/lang/String;
 
     sget-object v2, Lu1/C;->d:Lu1/C;
 
-    iput-object v2, v3, Lcom/armmc/app/ArmMrpService;->f:Lu1/C;
+    iput-object v2, v3, Lcom/minehost/app/ArmMrpService;->f:Lu1/C;
 
-    iput v9, v3, Lcom/armmc/app/ArmMrpService;->t:I
+    iput v9, v3, Lcom/minehost/app/ArmMrpService;->t:I
 
     const/4 v2, 0x0
 
-    iput-object v2, v3, Lcom/armmc/app/ArmMrpService;->u:Ljava/lang/String;
+    iput-object v2, v3, Lcom/minehost/app/ArmMrpService;->u:Ljava/lang/String;
 
     iget-object v1, v1, Lu1/v;->f:Ljava/lang/String;
 
@@ -434,7 +434,7 @@
 
     const/4 v9, 0x0
 
-    invoke-virtual {v3, v4, v9, v1, v9}, Lcom/armmc/app/ArmMrpService;->b(IILjava/lang/String;I)V
+    invoke-virtual {v3, v4, v9, v1, v9}, Lcom/minehost/app/ArmMrpService;->b(IILjava/lang/String;I)V
 
     goto/16 :goto_d
 
@@ -443,17 +443,17 @@
 
     iget-object v5, v1, Lu1/v;->a:Lu1/C;
 
-    iget-object v6, v3, Lcom/armmc/app/ArmMrpService;->f:Lu1/C;
+    iget-object v6, v3, Lcom/minehost/app/ArmMrpService;->f:Lu1/C;
 
     if-ne v5, v6, :cond_d
 
     iget v5, v1, Lu1/v;->b:I
 
-    iget v6, v3, Lcom/armmc/app/ArmMrpService;->d:I
+    iget v6, v3, Lcom/minehost/app/ArmMrpService;->d:I
 
     if-ne v5, v6, :cond_d
 
-    iget v5, v3, Lcom/armmc/app/ArmMrpService;->t:I
+    iget v5, v3, Lcom/minehost/app/ArmMrpService;->t:I
 
     iget v6, v1, Lu1/v;->d:I
 
@@ -467,15 +467,15 @@
     iget v5, v1, Lu1/v;->d:I
 
     :goto_8
-    iput v5, v3, Lcom/armmc/app/ArmMrpService;->t:I
+    iput v5, v3, Lcom/minehost/app/ArmMrpService;->t:I
 
     iget-object v5, v1, Lu1/v;->a:Lu1/C;
 
-    iput-object v5, v3, Lcom/armmc/app/ArmMrpService;->f:Lu1/C;
+    iput-object v5, v3, Lcom/minehost/app/ArmMrpService;->f:Lu1/C;
 
     iget-object v5, v1, Lu1/v;->e:Ljava/lang/String;
 
-    iput-object v5, v3, Lcom/armmc/app/ArmMrpService;->u:Ljava/lang/String;
+    iput-object v5, v3, Lcom/minehost/app/ArmMrpService;->u:Ljava/lang/String;
 
     iget-object v5, v1, Lu1/v;->a:Lu1/C;
 
@@ -553,7 +553,7 @@
 
     iget v1, v1, Lu1/v;->c:I
 
-    invoke-virtual {v3, v4, v2, v5, v1}, Lcom/armmc/app/ArmMrpService;->b(IILjava/lang/String;I)V
+    invoke-virtual {v3, v4, v2, v5, v1}, Lcom/minehost/app/ArmMrpService;->b(IILjava/lang/String;I)V
 
     goto/16 :goto_d
 
@@ -568,20 +568,20 @@
 
     if-eqz v1, :cond_15
 
-    iget-boolean v1, v3, Lcom/armmc/app/ArmMrpService;->K:Z
+    iget-boolean v1, v3, Lcom/minehost/app/ArmMrpService;->K:Z
 
     if-eqz v1, :cond_12
 
-    iget v1, v3, Lcom/armmc/app/ArmMrpService;->L:I
+    iget v1, v3, Lcom/minehost/app/ArmMrpService;->L:I
 
     add-int/2addr v1, v2
 
-    iput v1, v3, Lcom/armmc/app/ArmMrpService;->L:I
+    iput v1, v3, Lcom/minehost/app/ArmMrpService;->L:I
 
     :cond_12
     const-string v1, "file"
 
-    invoke-static {v6, v1}, Lcom/armmc/app/ArmMrpService;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v6, v1}, Lcom/minehost/app/ArmMrpService;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -592,7 +592,7 @@
     :cond_13
     const-string v2, "reason"
 
-    invoke-static {v6, v2}, Lcom/armmc/app/ArmMrpService;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v6, v2}, Lcom/minehost/app/ArmMrpService;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -622,7 +622,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     goto :goto_d
 
@@ -658,7 +658,7 @@
 
     const-string v1, "message"
 
-    invoke-static {v6, v1}, Lcom/armmc/app/ArmMrpService;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v6, v1}, Lcom/minehost/app/ArmMrpService;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -670,7 +670,7 @@
     move-object v6, v1
 
     :goto_b
-    iput-object v6, v3, Lcom/armmc/app/ArmMrpService;->J:Ljava/lang/String;
+    iput-object v6, v3, Lcom/minehost/app/ArmMrpService;->J:Ljava/lang/String;
 
     const-string v1, "plugin batch failed"
 
@@ -680,13 +680,13 @@
 
     if-eqz v1, :cond_19
 
-    iput-object v6, v3, Lcom/armmc/app/ArmMrpService;->I:Ljava/lang/String;
+    iput-object v6, v3, Lcom/minehost/app/ArmMrpService;->I:Ljava/lang/String;
 
     goto :goto_d
 
     :cond_18
     :goto_c
-    invoke-virtual {v3, v4, v5, v9}, Lcom/armmc/app/ArmMrpService;->d(ILjava/io/File;Z)Z
+    invoke-virtual {v3, v4, v5, v9}, Lcom/minehost/app/ArmMrpService;->d(ILjava/io/File;Z)Z
 
     :cond_19
     :goto_d
@@ -701,7 +701,7 @@
 
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget-object v1, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v1, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     iget-object v1, v0, LY1/B0;->c:Ljava/lang/Object;
 
@@ -715,9 +715,9 @@
 
     move-object v3, v1
 
-    check-cast v3, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v3, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v4, v3, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v4, v3, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-nez v4, :cond_1a
 
@@ -738,7 +738,7 @@
 
     iget v6, v0, LY1/B0;->b:I
 
-    invoke-direct/range {v2 .. v7}, Lj2/n0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;LD1/k;Landroid/content/Context;ILc7/f;)V
+    invoke-direct/range {v2 .. v7}, Lj2/n0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;LD1/k;Landroid/content/Context;ILc7/f;)V
 
     const/4 v3, 0x3
 
@@ -756,7 +756,7 @@
 
     check-cast v1, Landroid/widget/ImageView;
 
-    sget v2, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;->O:I
+    sget v2, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;->O:I
 
     const-string v2, "icon"
 
@@ -770,7 +770,7 @@
 
     iget-object v3, v0, LY1/B0;->c:Ljava/lang/Object;
 
-    check-cast v3, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;
+    check-cast v3, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;
 
     invoke-virtual {v3}, Lh/f;->getResources()Landroid/content/res/Resources;
 
@@ -786,11 +786,11 @@
 
     iget-object v4, v0, LY1/B0;->d:Ljava/lang/Object;
 
-    check-cast v4, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v4, Lcom/minehost/app/ui/servers/ServerData;
 
     iget v5, v0, LY1/B0;->b:I
 
-    invoke-static {v3, v4, v5, v2}, LY1/x4;->g(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v3, v4, v5, v2}, LY1/x4;->g(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
@@ -805,13 +805,13 @@
 
     check-cast v3, Ljava/lang/Boolean;
 
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object v1, v0, LY1/B0;->c:Ljava/lang/Object;
 
     move-object v4, v1
 
-    check-cast v4, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v4, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v4}, Landroidx/fragment/app/u;->x()Z
 

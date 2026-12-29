@@ -9,20 +9,20 @@
 # instance fields
 .field public final synthetic a:Landroid/content/Context;
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic c:Lk2/h;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Lk2/h;)V
+.method public synthetic constructor <init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Lk2/h;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lj2/c1;->a:Landroid/content/Context;
 
-    iput-object p2, p0, Lj2/c1;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, Lj2/c1;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, Lj2/c1;->c:Lk2/h;
 
@@ -58,9 +58,9 @@
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    iget-object p1, p0, Lj2/c1;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p1, p0, Lj2/c1;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 

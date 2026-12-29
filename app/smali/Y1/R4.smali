@@ -68,7 +68,7 @@
     return-void
 
     :pswitch_0
-    sget-object v5, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -92,7 +92,7 @@
     return-void
 
     :pswitch_1
-    sget-object p1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -112,7 +112,7 @@
     return-void
 
     :pswitch_2
-    sget-object p1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -170,7 +170,7 @@
     return-void
 
     :pswitch_5
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -190,7 +190,7 @@
     return-void
 
     :pswitch_6
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -210,7 +210,7 @@
     return-void
 
     :pswitch_7
-    sget-object v5, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -246,7 +246,7 @@
     return-void
 
     :pswitch_8
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -266,7 +266,7 @@
     return-void
 
     :pswitch_9
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -286,7 +286,7 @@
     return-void
 
     :pswitch_a
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -308,7 +308,7 @@
     return-void
 
     :pswitch_b
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -328,7 +328,7 @@
     return-void
 
     :pswitch_c
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 
@@ -348,7 +348,7 @@
     return-void
 
     :pswitch_d
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v4, Lu4/d;
 

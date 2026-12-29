@@ -42,9 +42,9 @@
 
     iget-object v3, p0, LI1/l;->b:Ljava/lang/Object;
 
-    check-cast v3, Lcom/armmc/app/BenchmarkService;
+    check-cast v3, Lcom/minehost/app/BenchmarkService;
 
-    sget-object v4, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v4, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
     invoke-virtual {p1}, Ljava/io/File;->isFile()Z
 
@@ -64,7 +64,7 @@
 
     move-result-wide v4
 
-    iget-wide v6, v3, Lcom/armmc/app/BenchmarkService;->u:J
+    iget-wide v6, v3, Lcom/minehost/app/BenchmarkService;->u:J
 
     cmp-long p1, v4, v6
 

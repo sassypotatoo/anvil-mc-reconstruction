@@ -17,7 +17,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;Lu4/d;Landroid/widget/EditText;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;Lu4/d;Landroid/widget/EditText;)V
     .locals 1
 
     .line 1
@@ -117,13 +117,13 @@
     throw p1
 
     :pswitch_0
-    sget-object v2, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
-    check-cast p1, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast p1, Lcom/minehost/app/ui/files/FilesFragment;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {v1}, Lcom/armmc/app/ui/files/FilesFragment;->k0(Lu4/d;)V
+    invoke-static {v1}, Lcom/minehost/app/ui/files/FilesFragment;->k0(Lu4/d;)V
 
     check-cast v0, Landroid/widget/EditText;
 

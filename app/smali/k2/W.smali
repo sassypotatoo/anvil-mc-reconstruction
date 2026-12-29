@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/MainActivity;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/MainActivity;I)V
     .locals 0
 
     iput p2, p0, Lk2/W;->a:I
 
-    iput-object p1, p0, Lk2/W;->b:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lk2/W;->b:Lcom/minehost/app/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -30,13 +30,13 @@
 .method public final g(Landroid/view/View;LT/r0;)LT/r0;
     .locals 7
 
-    iget-object v0, p0, Lk2/W;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lk2/W;->b:Lcom/minehost/app/MainActivity;
 
     iget v1, p0, Lk2/W;->a:I
 
     packed-switch v1, :pswitch_data_0
 
-    sget-object p1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     iget-object p1, p2, LT/r0;->a:LT/n0;
 
@@ -48,13 +48,13 @@
 
     iget v2, v1, LJ/b;->d:I
 
-    iput v2, v0, Lcom/armmc/app/MainActivity;->V:I
+    iput v2, v0, Lcom/minehost/app/MainActivity;->V:I
 
     iget v1, v1, LJ/b;->b:I
 
-    iput v1, v0, Lcom/armmc/app/MainActivity;->W:I
+    iput v1, v0, Lcom/minehost/app/MainActivity;->W:I
 
-    iget-object v2, v0, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v2, v0, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     const/4 v3, 0x0
 
@@ -66,19 +66,19 @@
 
     check-cast v2, Lcom/google/android/material/appbar/AppBarLayout;
 
-    iget-boolean v4, v0, Lcom/armmc/app/MainActivity;->X:Z
+    iget-boolean v4, v0, Lcom/minehost/app/MainActivity;->X:Z
 
     if-nez v4, :cond_0
 
-    iget-boolean v4, v0, Lcom/armmc/app/MainActivity;->Y:Z
+    iget-boolean v4, v0, Lcom/minehost/app/MainActivity;->Y:Z
 
     if-nez v4, :cond_0
 
-    iget-boolean v4, v0, Lcom/armmc/app/MainActivity;->Z:Z
+    iget-boolean v4, v0, Lcom/minehost/app/MainActivity;->Z:Z
 
     if-nez v4, :cond_0
 
-    iget-boolean v4, v0, Lcom/armmc/app/MainActivity;->a0:Z
+    iget-boolean v4, v0, Lcom/minehost/app/MainActivity;->a0:Z
 
     if-eqz v4, :cond_1
 
@@ -100,9 +100,9 @@
 
     invoke-virtual {v2, v4, v1, v5, v6}, Landroid/view/View;->setPadding(IIII)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->u()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->u()V
 
-    iget-object v0, v0, Lcom/armmc/app/MainActivity;->b0:Lv1/c;
+    iget-object v0, v0, Lcom/minehost/app/MainActivity;->b0:Lv1/c;
 
     if-eqz v0, :cond_4
 

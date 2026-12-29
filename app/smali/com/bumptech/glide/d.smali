@@ -398,7 +398,7 @@
     return-object v0
 .end method
 
-.method public static final E(Lcom/armmc/app/wrapped/ui/WrappedActivity;FI)Landroid/graphics/drawable/GradientDrawable;
+.method public static final E(Lcom/minehost/app/wrapped/ui/WrappedActivity;FI)Landroid/graphics/drawable/GradientDrawable;
     .locals 2
 
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
@@ -560,7 +560,7 @@
     return-object p0
 .end method
 
-.method public static H(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)LU1/o;
+.method public static H(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)LU1/o;
     .locals 14
 
     const-string v0, "server"
@@ -573,7 +573,7 @@
 
     move-result-object v0
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
@@ -603,7 +603,7 @@
 
     float-to-int v0, v0
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v2
 
@@ -635,7 +635,7 @@
 
     const/4 v1, 0x0
 
-    invoke-static {p0, p1, v0, v1}, LY1/x4;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {p0, p1, v0, v1}, LY1/x4;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object p0
     :try_end_0
@@ -662,7 +662,7 @@
     :cond_1
     move-object v11, p0
 
-    invoke-static {p1}, LY1/P1;->y0(Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {p1}, LY1/P1;->y0(Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v12
 
@@ -714,9 +714,9 @@
 
     move-object v2, v1
 
-    check-cast v2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v2, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v2
 
@@ -2471,7 +2471,7 @@
     return-void
 .end method
 
-.method public static final f(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/lang/Integer;FI)Landroid/graphics/drawable/GradientDrawable;
+.method public static final f(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/lang/Integer;FI)Landroid/graphics/drawable/GradientDrawable;
     .locals 2
 
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
@@ -3712,7 +3712,7 @@
     return-object p0
 .end method
 
-.method public static v(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Landroidx/core/graphics/drawable/IconCompat;
+.method public static v(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Landroidx/core/graphics/drawable/IconCompat;
     .locals 8
 
     const/16 v0, 0x6c
@@ -3735,7 +3735,7 @@
 
     sget-object v0, LY1/x4;->a:Landroid/util/LruCache;
 
-    invoke-static {p0, p1}, LY1/x4;->b(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/io/File;
+    invoke-static {p0, p1}, LY1/x4;->b(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/io/File;
 
     move-result-object v0
 
@@ -3743,17 +3743,17 @@
 
     if-nez v0, :cond_0
 
-    invoke-static {p1}, LY1/x4;->h(Lcom/armmc/app/ui/servers/ServerData;)I
+    invoke-static {p1}, LY1/x4;->h(Lcom/minehost/app/ui/servers/ServerData;)I
 
     move-result v2
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v3
 
     sget-object v0, LY1/a1;->a:[I
 
-    invoke-static {p1}, LY1/a1;->g(Lcom/armmc/app/ui/servers/ServerData;)LY1/Z0;
+    invoke-static {p1}, LY1/a1;->g(Lcom/minehost/app/ui/servers/ServerData;)LY1/Z0;
 
     move-result-object v6
 
@@ -3804,7 +3804,7 @@
 
     const/4 v3, 0x0
 
-    invoke-static {v1, p1, p0, v3}, LY1/x4;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v1, p1, p0, v3}, LY1/x4;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object p1
 

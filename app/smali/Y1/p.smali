@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/BenchmarkIntroFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/BenchmarkIntroFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/BenchmarkIntroFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/BenchmarkIntroFragment;I)V
     .locals 0
 
     iput p2, p0, LY1/p;->a:I
 
-    iput-object p1, p0, LY1/p;->b:Lcom/armmc/app/ui/servers/BenchmarkIntroFragment;
+    iput-object p1, p0, LY1/p;->b:Lcom/minehost/app/ui/servers/BenchmarkIntroFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,7 +34,7 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LY1/p;->b:Lcom/armmc/app/ui/servers/BenchmarkIntroFragment;
+    iget-object p1, p0, LY1/p;->b:Lcom/minehost/app/ui/servers/BenchmarkIntroFragment;
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -68,7 +68,7 @@
     :pswitch_0
     const-string p1, "https://www.minecraft.net/eula"
 
-    iget-object v0, p0, LY1/p;->b:Lcom/armmc/app/ui/servers/BenchmarkIntroFragment;
+    iget-object v0, p0, LY1/p;->b:Lcom/minehost/app/ui/servers/BenchmarkIntroFragment;
 
     invoke-static {v0, p1}, Lg8/b;->y(Landroidx/fragment/app/u;Ljava/lang/String;)V
 

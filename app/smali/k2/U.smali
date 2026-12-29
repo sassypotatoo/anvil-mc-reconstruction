@@ -241,13 +241,13 @@
     move-object p1, v1
 
     :goto_1
-    instance-of v0, p1, Lcom/armmc/app/MainActivity;
+    instance-of v0, p1, Lcom/minehost/app/MainActivity;
 
     if-eqz v0, :cond_2
 
     move-object v1, p1
 
-    check-cast v1, Lcom/armmc/app/MainActivity;
+    check-cast v1, Lcom/minehost/app/MainActivity;
 
     :cond_2
     if-eqz v1, :cond_3
@@ -258,7 +258,7 @@
 
     invoke-direct {p1, p0, v0}, LQ/g;-><init>(Ljava/lang/Object;I)V
 
-    invoke-virtual {v1, p1}, Lcom/armmc/app/MainActivity;->K(Ll7/a;)V
+    invoke-virtual {v1, p1}, Lcom/minehost/app/MainActivity;->K(Ll7/a;)V
 
     return-void
 

@@ -108,24 +108,24 @@
     <string name="anvil_cmd_world_saved">वर्ल्ड सेव शुरू हो गया।</string>
     <string name="app_update_banner_blocked_subtitle">Update के बाद ही Bedrock players join कर पाएंगे</string>
     <string name="app_update_banner_blocked_title">Bedrock players के लिए update</string>
-    <string name="app_update_banner_held_subtitle">Geyser updates नए Anvil-MC का इंतज़ार कर रहे हैं</string>
+    <string name="app_update_banner_held_subtitle">Geyser updates नए MineHost का इंतज़ार कर रहे हैं</string>
     <string name="app_update_banner_held_title">Geyser को नया रखने के लिए update करें</string>
-    <string name="app_update_banner_subtitle_new">Anvil-MC का नया version</string>
+    <string name="app_update_banner_subtitle_new">MineHost का नया version</string>
     <string name="app_update_banner_title">Update उपलब्ध</string>
-    <string name="app_update_blocked_message">%1$s को Bedrock के लिए नया Anvil-MC चाहिए। Update करने तक नए Bedrock वाले players join नहीं कर पाएंगे। Java players कर सकते हैं।</string>
+    <string name="app_update_blocked_message">%1$s को Bedrock के लिए नया MineHost चाहिए। Update करने तक नए Bedrock वाले players join नहीं कर पाएंगे। Java players कर सकते हैं।</string>
     <string name="app_update_blocked_title">Bedrock players join नहीं कर पा रहे</string>
     <string name="app_update_downloading">Download हो रहा है… %1$d%%</string>
     <string name="app_update_failed">Update download नहीं हो सका। अपना connection जाँचें और फिर से कोशिश करें।</string>
-    <string name="app_update_held_message">%1$s के नए Geyser को नया Anvil-MC चाहिए। सर्वर अभी पुराना रखेगा, लेकिन Minecraft update होते ही Bedrock players join नहीं कर पाएंगे।</string>
+    <string name="app_update_held_message">%1$s के नए Geyser को नया MineHost चाहिए। सर्वर अभी पुराना रखेगा, लेकिन Minecraft update होते ही Bedrock players join नहीं कर पाएंगे।</string>
     <string name="app_update_held_title">Geyser update नहीं हो सकता</string>
     <string name="app_update_later">बाद में</string>
-    <string name="app_update_message">नया Anvil-MC तैयार है। इससे आपके सर्वर नए Minecraft, Geyser और Bedrock के साथ चलते रहेंगे।</string>
+    <string name="app_update_message">नया MineHost तैयार है। इससे आपके सर्वर नए Minecraft, Geyser और Bedrock के साथ चलते रहेंगे।</string>
     <string name="app_update_now">अभी Update करें</string>
     <string name="app_update_open_browser">Browser में download करें</string>
     <string name="app_update_open_play">Google Play खोलें</string>
     <string name="app_update_opening_installer">Installer खुल रहा है…</string>
     <string name="app_update_required_hero"><annotation type="accent">Update</annotation> ज़रूरी है</string>
-    <string name="app_update_required_message">Anvil-MC का यह version अब नए Minecraft और Geyser के साथ काम नहीं करता। अपने सर्वर चलाते रहने के लिए update करें।</string>
+    <string name="app_update_required_message">MineHost का यह version अब नए Minecraft और Geyser के साथ काम नहीं करता। अपने सर्वर चलाते रहने के लिए update करें।</string>
     <string name="app_update_required_server_running">आपका सर्वर चल रहा है। Update से पहले यह रुक जाएगा, इसलिए players को बता दें।</string>
     <string name="app_update_stopping_server">सर्वर रोका जा रहा है…</string>
     <string name="app_update_title">Update उपलब्ध</string>
@@ -407,7 +407,7 @@
     <string name="cancel_reason_performance">Server performance या bugs</string>
     <string name="cancel_reason_short_term">मुझे सिर्फ़ कुछ समय के लिए चाहिए था</string>
     <string name="cancel_reason_skip">Skip करें</string>
-    <string name="cancel_reason_subtitle">आपका जवाब Anvil-MC को बेहतर बनाने में मदद करता है।</string>
+    <string name="cancel_reason_subtitle">आपका जवाब MineHost को बेहतर बनाने में मदद करता है।</string>
     <string name="cancel_reason_switched_host">मैंने दूसरा host चुन लिया</string>
     <string name="cancel_reason_title">आप क्यों जा रहे हैं?</string>
     <string name="cancel_reason_too_expensive">बहुत महंगा है</string>
@@ -678,7 +678,7 @@
     <string name="conn_help_c_login_check_issue">सर्वर हर लॉगिन की पुष्टि Microsoft से करवाता है, और यह जाँच फ़ेल हो गई। ऐसा कम होता है और अगली कोशिश में अक्सर चल जाता है।</string>
     <string name="conn_help_c_login_check_title">सर्वर उनका लॉगिन जाँच नहीं पाया</string>
     <string name="conn_help_c_maintenance_fix">बाद में फिर कोशिश करें। आपके Wi-Fi पर दोस्त %1$s वाला पता इस्तेमाल कर सकते हैं।</string>
-    <string name="conn_help_c_maintenance_issue">Anvil-MC के टनल मेंटेनेंस में हैं, इसलिए सिर्फ़ आपके Wi-Fi वाले जुड़ सकते हैं।</string>
+    <string name="conn_help_c_maintenance_issue">MineHost के टनल मेंटेनेंस में हैं, इसलिए सिर्फ़ आपके Wi-Fi वाले जुड़ सकते हैं।</string>
     <string name="conn_help_c_maintenance_title">पब्लिक पते रुके हुए हैं</string>
     <string name="conn_help_c_modpack_fix">वही मॉडपैक उसी वर्ज़न में इंस्टॉल करें, जैसे Modrinth App या Prism Launcher से।</string>
     <string name="conn_help_c_modpack_issue">यह सर्वर मॉडपैक चलाता है, और सामान्य Minecraft इससे नहीं जुड़ सकता।</string>
@@ -890,8 +890,8 @@
     <string name="copy_toast_msg">लिंक क्लिपबोर्ड पर कॉपी किया गया</string>
     <string name="crash_pack_incomplete">इसे ऐसे मॉड चाहिए जो इसके बनाने वाले ने शामिल नहीं किए और जो Modrinth पर नहीं हैं: %1$s। कोई और मॉडपैक आज़माएं, या बनाने वाले को बताएं।</string>
     <string name="crash_restart_channel">क्रैश के बाद रीस्टार्ट</string>
-    <string name="crash_restart_console_gave_up">[Anvil] सर्वर %2$d मिनट में %1$d बार क्रैश हुआ, इसलिए अब रीस्टार्ट नहीं होगा</string>
-    <string name="crash_restart_console_restarting">[Anvil] सर्वर क्रैश हो गया। रीस्टार्ट हो रहा है...</string>
+    <string name="crash_restart_console_gave_up">[MineHost] सर्वर %2$d मिनट में %1$d बार क्रैश हुआ, इसलिए अब रीस्टार्ट नहीं होगा</string>
+    <string name="crash_restart_console_restarting">[MineHost] सर्वर क्रैश हो गया। रीस्टार्ट हो रहा है...</string>
     <string name="crash_restart_desc">चलते समय क्रैश होने पर इसे फिर से शुरू करता है</string>
     <string name="crash_restart_notif_gave_up">%1$s बार-बार क्रैश हो रहा है</string>
     <string name="crash_restart_notif_gave_up_text">यह %2$d मिनट में %1$d बार क्रैश हुआ, इसलिए बंद छोड़ा गया। वजह देखने के लिए ऐप खोलें।</string>
@@ -1131,7 +1131,7 @@
     <string name="datapack_unqueue">कतार से हटाएं</string>
     <string name="default_error_msg">अनजान गड़बड़ी</string>
     <string name="dialog_drive_backup_btn">कनेक्ट करें और बैकअप लें</string>
-    <string name="dialog_drive_backup_permission_body">Google आपसे Anvil-MC को Drive में फ़ाइलें बनाने की अनुमति मांगेगा। हम केवल अपनी बनाई फ़ाइलें एक्सेस कर सकते हैं, आपकी अन्य Drive फ़ाइलें नहीं।</string>
+    <string name="dialog_drive_backup_permission_body">Google आपसे MineHost को Drive में फ़ाइलें बनाने की अनुमति मांगेगा। हम केवल अपनी बनाई फ़ाइलें एक्सेस कर सकते हैं, आपकी अन्य Drive फ़ाइलें नहीं।</string>
     <string name="dialog_drive_backup_permission_label">अनुमति आवश्यक</string>
     <string name="dialog_drive_backup_subtitle">आपका पूरा सर्वर (वर्ल्ड, प्लेयर, सेटिंग्स और ऐड-ऑन) आपके Google Drive में ZIP के रूप में सेव होता है, जिसे किसी भी फ़ोन पर रीस्टोर किया जा सकता है।</string>
     <string name="dialog_drive_backup_title">Google Drive बैकअप</string>
@@ -1147,8 +1147,8 @@
     <string name="dialog_world_import_subtitle">वर्तमान दुनिया को ZIP फ़ाइल से बदलता है। मौजूदा दुनिया का डेटा मिटा दिया जाएगा।</string>
     <string name="dialog_world_import_warning_body">आयात से पहले Overworld, Nether और End का डेटा स्थायी रूप से हटा दिया जाएगा। यदि जरूरी हो तो पहले बैकअप लें।</string>
     <string name="dialog_world_import_warning_label">अपरिवर्तनीय क्रिया</string>
-    <string name="dialog_world_import_zip_body">Anvil-MC बैकअप में Overworld, Nether और End ZIP के अंदर अलग-अलग फ़ोल्डर में होते हैं। एकल-दुनिया ZIP (रूट में फ़ाइलें) भी समर्थित हैं।</string>
-    <string name="dialog_world_import_zip_body_bedrock">Anvil-MC बैकअप हर डाइमेंशन को ZIP के अंदर एक फ़ोल्डर के रूप में रखते हैं। एकल Bedrock वर्ल्ड (.mcworld या ZIP) भी काम करता है।</string>
+    <string name="dialog_world_import_zip_body">MineHost बैकअप में Overworld, Nether और End ZIP के अंदर अलग-अलग फ़ोल्डर में होते हैं। एकल-दुनिया ZIP (रूट में फ़ाइलें) भी समर्थित हैं।</string>
+    <string name="dialog_world_import_zip_body_bedrock">MineHost बैकअप हर डाइमेंशन को ZIP के अंदर एक फ़ोल्डर के रूप में रखते हैं। एकल Bedrock वर्ल्ड (.mcworld या ZIP) भी काम करता है।</string>
     <string name="dialog_world_import_zip_label">ZIP फॉर्मेट</string>
     <string name="drive_backup_auth_failed">Google Drive एक्सेस अस्वीकृत</string>
     <string name="drive_backup_authorizing">Google Drive से कनेक्ट हो रहा है…</string>
@@ -1216,7 +1216,7 @@
     <string name="faq_cd_expand">विस्तार करें</string>
     <string name="faq_discord_body">टीम और कम्युनिटी से सहायता के लिए हमारे Discord से जुड़ें।</string>
     <string name="faq_join_discord">Discord से जुड़ें</string>
-    <string name="faq_q_1">Anvil-MC क्या चला सकता है?</string>
+    <string name="faq_q_1">MineHost क्या चला सकता है?</string>
     <string name="faq_q_10">\"क्रैक्ड खिलाड़ियों को ब्लॉक करें\" क्या करता है?</string>
     <string name="faq_q_2">कौन से Minecraft वर्शन सपोर्टेड हैं?</string>
     <string name="faq_q_3">मेरे दोस्त कैसे जुड़ें?</string>
@@ -1245,13 +1245,13 @@
     <string name="feedback_device_info_title">Device info शामिल करें</string>
     <string name="feedback_error_network">नहीं भेजा जा सका। Connection check करें और फिर से try करें।</string>
     <string name="feedback_error_rate_limited">आज आपने बहुत feedback भेजा है। बाद में try करें।</string>
-    <string name="feedback_hint_idea">Anvil-MC को आपके लिए बेहतर क्या बनाएगा?</string>
+    <string name="feedback_hint_idea">MineHost को आपके लिए बेहतर क्या बनाएगा?</string>
     <string name="feedback_hint_other">आप क्या कहना चाहते हैं?</string>
     <string name="feedback_hint_problem">क्या हुआ, और आप क्या expect कर रहे थे?</string>
     <string name="feedback_prompt_accept">Feedback दें</string>
     <string name="feedback_prompt_later">अभी नहीं</string>
-    <string name="feedback_prompt_message">आप कुछ समय से Anvil-MC use कर रहे हैं। हमें क्या add या fix करना चाहिए?</string>
-    <string name="feedback_prompt_title">Anvil-MC को बेहतर बनाने में मदद करें</string>
+    <string name="feedback_prompt_message">आप कुछ समय से MineHost use कर रहे हैं। हमें क्या add या fix करना चाहिए?</string>
+    <string name="feedback_prompt_title">MineHost को बेहतर बनाने में मदद करें</string>
     <string name="feedback_row_subtitle">Ideas, problems, कुछ भी</string>
     <string name="feedback_row_title">Feedback भेजें</string>
     <string name="feedback_send">भेजें</string>
@@ -1373,7 +1373,7 @@
     <string name="files_move_here">यहां ले जाएं</string>
     <string name="files_move_no_subfolders">यहां कोई फ़ोल्डर नहीं</string>
     <string name="files_move_title">%1$s को कहां ले जाएं…</string>
-    <string name="files_name_reserved">यह नाम Anvil-MC खुद इस्तेमाल करता है</string>
+    <string name="files_name_reserved">यह नाम MineHost खुद इस्तेमाल करता है</string>
     <string name="files_new_file_title">नई फ़ाइल</string>
     <string name="files_new_folder_title">नया फ़ोल्डर</string>
     <string name="files_none_added">कोई फ़ाइल नहीं जोड़ी गई</string>
@@ -1427,17 +1427,17 @@
     <string name="fingerprint_not_recognized">पहचान नहीं हो पाई</string>
     <string name="first_join_chunks">यह पहली बार शुरुआत है. दुनिया के chunks पहली बार लोड हो रहे हैं। कुछ lag हो सकता है, जो बिल्कुल सामान्य है। खेलने से पहले कुछ मिनट प्रतीक्षा करने की सलाह दी जाती है।</string>
     <string name="first_join_dialog_close">चलो शुरू करें!</string>
-    <string name="first_join_dialog_external_title">Anvil-MC: स्वागत</string>
+    <string name="first_join_dialog_external_title">MineHost: स्वागत</string>
     <string name="first_join_dialog_intro">आपका सर्वर आपके फ़ोन पर चल रहा है</string>
     <string name="first_join_dialog_tip_address">आपका पब्लिक डोमेन खत्म होने से पहले हम आपको याद दिलाएंगे। इसे ऐप में बढ़ाएं।</string>
     <string name="first_join_dialog_tip_loading">दुनिया अभी लोड हो रही है। पहले कुछ मिनट थोड़ा लैग हो सकता है।</string>
     <string name="first_join_dialog_tip_stats">गेम में फ़ोन स्टैट्स चाहिए? ऐप में किसी खिलाड़ी पर टैप करो और %1$s चालू करो।</string>
-    <string name="first_join_dialog_title">Anvil-MC में आपका स्वागत है!</string>
+    <string name="first_join_dialog_title">MineHost में आपका स्वागत है!</string>
     <string name="first_join_expiry">डोमेन समाप्त होने से पहले हम आपको गेम में सूचित करेंगे। आप ऐप के भीतर एक नया प्राप्त कर सकते हैं।</string>
-    <string name="first_join_premium">क्या आप एक स्थायी पता चाहते हैं जिसे आपके दोस्त हमेशा उपयोग कर सकें? Anvil-MC ऐप में Premium बनें।</string>
+    <string name="first_join_premium">क्या आप एक स्थायी पता चाहते हैं जिसे आपके दोस्त हमेशा उपयोग कर सकें? MineHost ऐप में Premium बनें।</string>
     <string name="first_join_server_live">आपके पास 2 घंटे का मुफ़्त पब्लिक डोमेन है, जिसे 5 घंटे तक बढ़ा सकते हैं. दोस्त अभी कनेक्ट हो सकते हैं।</string>
-    <string name="first_join_welcome">आपके नए Anvil-MC सर्वर पर आपका स्वागत है!</string>
-    <string name="first_join_welcome_fun">आपके नए Anvil-MC सर्वर पर आपका स्वागत है, मज़े करें!</string>
+    <string name="first_join_welcome">आपके नए MineHost सर्वर पर आपका स्वागत है!</string>
+    <string name="first_join_welcome_fun">आपके नए MineHost सर्वर पर आपका स्वागत है, मज़े करें!</string>
     <string name="first_join_welcome_tips">नीचे पहली बार सेटअप के टिप्स देखें।</string>
     <string name="force_stop_confirm">अभी रोकें</string>
     <string name="force_stop_keep_starting">शुरू होने दें</string>
@@ -1474,7 +1474,7 @@
     <string name="hint_password_signup">कम से कम 8 अक्षर</string>
     <string name="icon_content_description">डायलॉग का आइकॉन</string>
     <string name="invite_eyebrow">मेरे Minecraft सर्वर पर आओ</string>
-    <string name="invite_footer">Anvil-MC के साथ फ़ोन पर होस्ट किया गया</string>
+    <string name="invite_footer">MineHost के साथ फ़ोन पर होस्ट किया गया</string>
     <string name="invite_port">पोर्ट %1$s</string>
     <string name="invite_preview_cd">न्योते की इमेज। शेयर करने के लिए टैप करें।</string>
     <string name="invite_qr_hint">Bedrock: सर्वर जोड़ने के लिए स्कैन करें</string>
@@ -1486,7 +1486,7 @@
     <string name="join_notif_channel_desc">जब कोई ऐसे सर्वर से जुड़े जिसमें यह चालू है</string>
     <string name="join_notif_desc">ऐप बंद होने पर सूचना पाएं</string>
     <string name="join_notif_first_time">%1$s पहली बार जुड़े</string>
-    <string name="join_notif_permission_denied">Anvil-MC की सूचनाएं बंद हैं, इसलिए यह बंद रहेगा</string>
+    <string name="join_notif_permission_denied">MineHost की सूचनाएं बंद हैं, इसलिए यह बंद रहेगा</string>
     <string name="join_notif_section">सूचनाएं</string>
     <string name="join_notif_title">कोई जुड़ता है</string>
     <string name="join_request_allow">अनुमति दें</string>
@@ -1558,7 +1558,7 @@
     <string name="manage_sub_ends_on">%1$s को खत्म होगा</string>
     <string name="manage_sub_help">मदद लें</string>
     <string name="manage_sub_help_desc">Discord पर हमसे कुछ भी पूछें</string>
-    <string name="manage_sub_plan_generic">Anvil-MC Premium</string>
+    <string name="manage_sub_plan_generic">MineHost Premium</string>
     <string name="manage_sub_plan_monthly">Premium · Monthly</string>
     <string name="manage_sub_plan_yearly">Premium · Yearly</string>
     <string name="manage_sub_renews_on">%1$s को renew होगा</string>
@@ -1607,7 +1607,7 @@
     <string name="missing_deps_got_it">ठीक है</string>
     <string name="missing_deps_install">%d इंस्टॉल करें और शुरू करें</string>
     <string name="missing_deps_not_checked">अपने आप नहीं मिला, फ़ाइल खुद जोड़ें</string>
-    <string name="missing_deps_not_on_modrinth">इनमें से कुछ Modrinth पर नहीं हैं, इसलिए Anvil-MC उन्हें नहीं जोड़ सकता। उन्हें Mods और Plugins में खुद जोड़ें, या उन्हें चाहने वाले मॉड हटा दें।</string>
+    <string name="missing_deps_not_on_modrinth">इनमें से कुछ Modrinth पर नहीं हैं, इसलिए MineHost उन्हें नहीं जोड़ सकता। उन्हें Mods और Plugins में खुद जोड़ें, या उन्हें चाहने वाले मॉड हटा दें।</string>
     <string name="missing_deps_pack_incomplete">इसे ऐसे मॉड चाहिए जो इसके बनाने वाले ने शामिल नहीं किए, और वे Modrinth पर नहीं हैं, इसलिए सर्वर शुरू नहीं हो सकता। कोई और मॉडपैक आज़माएं, या बनाने वाले को बताएं।</string>
     <string name="missing_deps_pack_incomplete_title">यह मॉडपैक अधूरा है</string>
     <string name="missing_deps_required_by">%s के लिए ज़रूरी</string>
@@ -1773,7 +1773,7 @@
     <string name="onboarding_plan_monthly">MONTHLY</string>
     <string name="onboarding_plan_yearly">YEARLY</string>
     <string name="onboarding_premium_cancel">उससे पहले cancel करो और कुछ मत चुकाओ।</string>
-    <string name="onboarding_premium_eyebrow">Anvil-MC PREMIUM</string>
+    <string name="onboarding_premium_eyebrow">MineHost PREMIUM</string>
     <string name="onboarding_premium_local_free">अपने Wi-Fi पर hosting हमेशा मुफ़्त है।</string>
     <string name="onboarding_preview_cd">चलते सर्वर का प्रीव्यू</string>
     <string name="onboarding_processing">Processing…</string>
@@ -1861,7 +1861,7 @@ join करें, 24/7"</string>
     <string name="pc_transfer_remember">इस कंप्यूटर को याद रखें</string>
     <string name="pc_transfer_remember_hint">अगली बार यह बिना पूछे जुड़ जाएगा। आप इसे Profile में हटा सकते हैं।</string>
     <string name="pc_transfer_remove">हटाएं</string>
-    <string name="pc_transfer_request_text">Anvil-MC डैशबोर्ड से। तभी अनुमति दें जब आप अभी इसे इस्तेमाल कर रहे हों।</string>
+    <string name="pc_transfer_request_text">MineHost डैशबोर्ड से। तभी अनुमति दें जब आप अभी इसे इस्तेमाल कर रहे हों।</string>
     <string name="pc_transfer_request_title">%1$s को %2$s की फ़ाइलें खोलने दें?</string>
     <string name="pc_transfer_sheet_heading">PC पर ट्रांसफ़र</string>
     <string name="pc_transfer_sheet_message">%1$s आपके Wi-Fi से %2$s की फ़ाइलें खोलना चाहता है। तभी अनुमति दें जब आप अभी डैशबोर्ड इस्तेमाल कर रहे हों।</string>
@@ -1909,7 +1909,7 @@ join करें, 24/7"</string>
     <string name="phone_transfer_error_busy">पहले सर्वर बंद करें और किसी भी बैकअप या कॉपी के पूरा होने तक रुकें।</string>
     <string name="phone_transfer_error_disabled">फ़ोन के बीच सर्वर ट्रांसफ़र अभी उपलब्ध नहीं है। बाद में कोशिश करें।</string>
     <string name="phone_transfer_error_disconnected">दूसरे फ़ोन से कनेक्शन टूट गया। फ़ोन पास रखकर फिर कोशिश करें।</string>
-    <string name="phone_transfer_error_location_off">दूसरा फ़ोन ढूँढने के लिए लोकेशन चालू करें। Android पास के डिवाइस खोजने की अनुमति तभी देता है जब यह चालू हो। Anvil-MC कभी नहीं पढ़ता कि आप कहाँ हैं।</string>
+    <string name="phone_transfer_error_location_off">दूसरा फ़ोन ढूँढने के लिए लोकेशन चालू करें। Android पास के डिवाइस खोजने की अनुमति तभी देता है जब यह चालू हो। MineHost कभी नहीं पढ़ता कि आप कहाँ हैं।</string>
     <string name="phone_transfer_error_nearby_location">पास के फ़ोन नहीं खोजे जा सके। Bluetooth, Wi-Fi और लोकेशन चालू करके फिर कोशिश करें।</string>
     <string name="phone_transfer_error_peer_cancelled">दूसरे फ़ोन ने ट्रांसफ़र रोक दिया।</string>
     <string name="phone_transfer_error_peer_space">दूसरे फ़ोन को %1$s खाली जगह चाहिए।</string>
@@ -1918,7 +1918,7 @@ join करें, 24/7"</string>
     <string name="phone_transfer_error_send">सर्वर भेजा नहीं जा सका। फिर कोशिश करें।</string>
     <string name="phone_transfer_error_space">इस फ़ोन को %1$s खाली जगह चाहिए।</string>
     <string name="phone_transfer_error_timeout">Android ने ट्रांसफ़र रोक दिया। ऐप खोलकर फिर कोशिश करें।</string>
-    <string name="phone_transfer_error_update">दोनों फ़ोन पर Anvil-MC अपडेट करके फिर कोशिश करें।</string>
+    <string name="phone_transfer_error_update">दोनों फ़ोन पर MineHost अपडेट करके फिर कोशिश करें।</string>
     <string name="phone_transfer_failed_title">ट्रांसफ़र रुक गया</string>
     <string name="phone_transfer_found_title">%1$s मिला</string>
     <string name="phone_transfer_getting_ready">तैयारी हो रही है…</string>
@@ -1935,8 +1935,8 @@ join करें, 24/7"</string>
     <string name="phone_transfer_peers_header">पास के फ़ोन</string>
     <string name="phone_transfer_percent">%1$d%%</string>
     <string name="phone_transfer_permission_allow">अनुमति दें</string>
-    <string name="phone_transfer_permission_body">दूसरा फ़ोन ढूँढने के लिए Anvil-MC को यह अनुमति चाहिए। सर्वर सीधे एक फ़ोन से दूसरे फ़ोन पर जाता है।</string>
-    <string name="phone_transfer_permission_location">Android इसे लोकेशन के रूप में दिखाता है: Nearby को Bluetooth से फ़ोन ढूँढने के लिए इसकी ज़रूरत है। Anvil-MC कभी नहीं पढ़ता कि आप कहाँ हैं।</string>
+    <string name="phone_transfer_permission_body">दूसरा फ़ोन ढूँढने के लिए MineHost को यह अनुमति चाहिए। सर्वर सीधे एक फ़ोन से दूसरे फ़ोन पर जाता है।</string>
+    <string name="phone_transfer_permission_location">Android इसे लोकेशन के रूप में दिखाता है: Nearby को Bluetooth से फ़ोन ढूँढने के लिए इसकी ज़रूरत है। MineHost कभी नहीं पढ़ता कि आप कहाँ हैं।</string>
     <string name="phone_transfer_permission_settings">सेटिंग खोलें</string>
     <string name="phone_transfer_permission_title">पास के डिवाइस की अनुमति दें</string>
     <string name="phone_transfer_progress_bytes">%2$s में से %1$s</string>
@@ -1961,8 +1961,8 @@ join करें, 24/7"</string>
     <string name="phone_transfer_step_choose">फिर चुनें</string>
     <string name="phone_transfer_step_menu">सर्वर का मेन्यू खोलें</string>
     <string name="phone_transfer_step_plus">+ बटन दबाएँ</string>
-    <string name="phone_transfer_steps_new">दूसरे फ़ोन पर, Anvil-MC में:</string>
-    <string name="phone_transfer_steps_old">पुराने फ़ोन पर, Anvil-MC में:</string>
+    <string name="phone_transfer_steps_new">दूसरे फ़ोन पर, MineHost में:</string>
+    <string name="phone_transfer_steps_old">पुराने फ़ोन पर, MineHost में:</string>
     <string name="phone_transfer_still_missing">अभी भी नहीं हैं: %1$s। इन्हें सर्वर की सेटिंग में जोड़ें।</string>
     <string name="phone_transfer_stop_body_receive">सर्वर दूसरे फ़ोन पर रहेगा। आप कभी भी फिर कोशिश कर सकते हैं।</string>
     <string name="phone_transfer_stop_body_send">कुछ नहीं खोएगा: सर्वर इसी फ़ोन पर रहेगा।</string>
@@ -2095,7 +2095,7 @@ join करें, 24/7"</string>
     <string name="privacy_settings_title">गोपनीयता सेटिंग्स</string>
     <string name="process_killed_fix_label">समाधान</string>
     <string name="process_killed_got_it">समझ गया</string>
-    <string name="process_killed_heat_fix_body">"• भारी गेमप्ले के दौरान Anvil-MC को स्क्रीन पर खुला रखें। फ़ोन दिख रहे ऐप को शायद ही रोकता है।
+    <string name="process_killed_heat_fix_body">"• भारी गेमप्ले के दौरान MineHost को स्क्रीन पर खुला रखें। फ़ोन दिख रहे ऐप को शायद ही रोकता है।
 • व्यू डिस्टेंस कम करें ताकि एक साथ कम chunks लोड हों।
 • फ़ोन से कवर हटाएं और उसे ठंडी जगह रखें।"</string>
     <string name="process_killed_heat_issue_body">नए chunks लोड करना, जैसे उड़ते या घूमते समय, प्रोसेसर को पूरी तरह व्यस्त रखता है। फ़ोन गर्म होने पर वह बैकग्राउंड में व्यस्त ऐप्स रोक देता है, उन्हें भी जिन्हें खुलकर चलने की अनुमति है।</string>
@@ -2126,11 +2126,11 @@ join करें, 24/7"</string>
     <string name="profile_create_free_account">Free Account बनाएं</string>
     <string name="profile_custom_subdomain">Custom Subdomain</string>
     <string name="profile_delete_account">अकाउंट डिलीट करें</string>
-    <string name="profile_discord_join_warning">Link करने से पहले Anvil-MC Discord join करें, वरना role अपने आप नहीं मिलेगा।</string>
+    <string name="profile_discord_join_warning">Link करने से पहले MineHost Discord join करें, वरना role अपने आप नहीं मिलेगा।</string>
     <string name="profile_discord_link_desc">Premium role पाने के लिए Discord account link करें।</string>
     <string name="profile_discord_link_error">Discord link URL नहीं मिली</string>
-    <string name="profile_discord_linked_desc">Premium role use करने के लिए Anvil-MC Discord join करें। अगर पहले link किया था, तो Sync tap करें।</string>
-    <string name="profile_discord_not_in_server">Anvil-MC Discord में नहीं हैं। पहले join करें, फिर Sync tap करें।</string>
+    <string name="profile_discord_linked_desc">Premium role use करने के लिए MineHost Discord join करें। अगर पहले link किया था, तो Sync tap करें।</string>
+    <string name="profile_discord_not_in_server">MineHost Discord में नहीं हैं। पहले join करें, फिर Sync tap करें।</string>
     <string name="profile_discord_not_linked_error">Discord account link नहीं है। Rank Claim button से link करें।</string>
     <string name="profile_discord_not_supporter">Active subscription नहीं मिला। Discord role के लिए Premium लें।</string>
     <string name="profile_discord_role">Discord Role</string>
@@ -2387,7 +2387,7 @@ join करें, 24/7"</string>
     <string name="referral_lifetime_title">लाइफ़टाइम Premium अनलॉक</string>
     <string name="referral_progress_count">%1$d / %2$d</string>
     <string name="referral_progress_label">लाइफ़टाइम PREMIUM प्रगति</string>
-    <string name="referral_share_text">मेरे कोड %2$s से Anvil-MC Premium के %1$d दिन मुफ़्त पाएं: %3$s</string>
+    <string name="referral_share_text">मेरे कोड %2$s से MineHost Premium के %1$d दिन मुफ़्त पाएं: %3$s</string>
     <string name="referral_sheet_subtitle">आपके कोड से Premium लेने वाले हर दोस्त को 1 महीना मुफ़्त, और आपको भी।</string>
     <string name="referral_sheet_title">दोस्तों को बुलाएं</string>
     <string name="referral_show_qr">QR कोड दिखाएं</string>
@@ -2405,7 +2405,7 @@ join करें, 24/7"</string>
     <string name="retention_offer_decline">नहीं, cancel करें</string>
     <string name="retention_offer_done">हो गया</string>
     <string name="retention_offer_subtitle">सिर्फ़ आपके लिए एक बार का ऑफ़र। सभी Premium features कम कीमत में।</string>
-    <string name="retention_offer_success_body">Anvil-MC के साथ बने रहने के लिए धन्यवाद। आपके सभी Premium features चालू रहेंगे।</string>
+    <string name="retention_offer_success_body">MineHost के साथ बने रहने के लिए धन्यवाद। आपके सभी Premium features चालू रहेंगे।</string>
     <string name="retention_offer_success_title">आप Premium के साथ बने हुए हैं</string>
     <string name="s1">इमेज सेव करें</string>
     <string name="s2">विज्ञापन को तस्वीर गैलरी में इमेज सेव करने का अनुमति देना चाहते हैं?</string>
@@ -2431,13 +2431,13 @@ join करें, 24/7"</string>
     <string name="scheduled_action_set_weather">मौसम सेट करें</string>
     <string name="scheduled_action_set_weather_desc">गेम के अंदर मौसम बदलता है।</string>
     <string name="scheduled_clear_items_warning">ज़मीन पर पड़े आइटम 30 सेकंड में हटा दिए जाएँगे!</string>
-    <string name="scheduled_console_backup_done">[Anvil] शेड्यूल बैकअप पैक हुआ, Google Drive पर अपलोड हो रहा है</string>
-    <string name="scheduled_console_backup_failed">[Anvil] शेड्यूल बैकअप विफल, वर्ल्ड सेविंग फिर चालू है</string>
-    <string name="scheduled_console_backup_no_drive">[Anvil] शेड्यूल बैकअप छोड़ा गया: Google Drive जुड़ा नहीं है</string>
-    <string name="scheduled_console_backup_unchanged">[Anvil] शेड्यूल बैकअप छोड़ा गया: पिछले से कुछ नहीं बदला</string>
-    <string name="scheduled_console_backup_zipping">[Anvil] शेड्यूल बैकअप: फ़ाइलें पैक हो रही हैं…</string>
-    <string name="scheduled_console_restarting">[Anvil] शेड्यूल किया रीस्टार्ट चल रहा है...</string>
-    <string name="scheduled_console_running">[Anvil] शेड्यूल किया टास्क: %1$s</string>
+    <string name="scheduled_console_backup_done">[MineHost] शेड्यूल बैकअप पैक हुआ, Google Drive पर अपलोड हो रहा है</string>
+    <string name="scheduled_console_backup_failed">[MineHost] शेड्यूल बैकअप विफल, वर्ल्ड सेविंग फिर चालू है</string>
+    <string name="scheduled_console_backup_no_drive">[MineHost] शेड्यूल बैकअप छोड़ा गया: Google Drive जुड़ा नहीं है</string>
+    <string name="scheduled_console_backup_unchanged">[MineHost] शेड्यूल बैकअप छोड़ा गया: पिछले से कुछ नहीं बदला</string>
+    <string name="scheduled_console_backup_zipping">[MineHost] शेड्यूल बैकअप: फ़ाइलें पैक हो रही हैं…</string>
+    <string name="scheduled_console_restarting">[MineHost] शेड्यूल किया रीस्टार्ट चल रहा है...</string>
+    <string name="scheduled_console_running">[MineHost] शेड्यूल किया टास्क: %1$s</string>
     <string name="scheduled_daily_label">रोज़ %1$s बजे</string>
     <string name="scheduled_every_label">हर %1$s</string>
     <string name="scheduled_minutes">%1$d मिनट</string>
@@ -2597,7 +2597,7 @@ join करें, 24/7"</string>
     <string name="servers_video_title">देखो यह कैसे चलता है</string>
     <string name="setup_busy_delete">पहले सेटअप रोकें, फिर सर्वर हटाएँ।</string>
     <string name="setup_count">%2$d में से %1$d</string>
-    <string name="setup_failed_text">कारण देखने के लिए Anvil-MC खोलें।</string>
+    <string name="setup_failed_text">कारण देखने के लिए MineHost खोलें।</string>
     <string name="setup_failed_title">सर्वर सेटअप पूरा नहीं हुआ</string>
     <string name="setup_failed_toast">सर्वर सेटअप पूरा नहीं हुआ। कारण देखने के लिए %1$s खोलें।</string>
     <string name="setup_minutes_left">लगभग %1$d मिनट बाकी</string>
@@ -2612,17 +2612,17 @@ join करें, 24/7"</string>
     <string name="setup_perm_notifications_hint">दिखाता है कि server background में चल रहा है।</string>
     <string name="setup_perm_step1_desc">आपने अपना पहला Minecraft Server बना लिया! शुरू करने से पहले, हमें कुछ permissions चाहिए ताकि सब कुछ सही से चले।</string>
     <string name="setup_perm_step1_title">आपका पहला Server!</string>
-    <string name="setup_perm_step2_desc">Anvil-MC एक notification दिखाता है जब आपका server चल रहा हो। इससे app बंद करने पर भी server background में चलता रहता है।</string>
+    <string name="setup_perm_step2_desc">MineHost एक notification दिखाता है जब आपका server चल रहा हो। इससे app बंद करने पर भी server background में चलता रहता है।</string>
     <string name="setup_perm_step2_title">Notifications Allow करें</string>
     <string name="setup_perm_step2_warning">इस permission के बिना, server चलने पर notification नहीं दिखेगा और app छोड़ने पर Android उसे बंद कर सकता है।</string>
-    <string name="setup_perm_step3_desc">Android battery बचाने के लिए background apps को बंद कर देता है। Minecraft Server को लगातार चलना जरूरी है, इसलिए Anvil-MC को इससे बाहर रखना होगा।</string>
+    <string name="setup_perm_step3_desc">Android battery बचाने के लिए background apps को बंद कर देता है। Minecraft Server को लगातार चलना जरूरी है, इसलिए MineHost को इससे बाहर रखना होगा।</string>
     <string name="setup_perm_step3_title">Battery Optimization बंद करें</string>
     <string name="setup_perm_step3_warning">इसके बिना, Android कुछ देर बाद server को बंद कर सकता है। यह server के अचानक बंद होने की सबसे आम वजह है।</string>
     <string name="setup_perm_step4_desc">आपके डिवाइस पर VPN सक्रिय है। VPN सर्वर कनेक्शन और टनलिंग सेवा को बाधित कर सकता है।</string>
     <string name="setup_perm_step4_title">VPN मिला</string>
     <string name="setup_perm_step4_warning">सर्वर चलते समय VPN बंद रखें। VPN चालू रहने से ping दोगुना हो जाता है और tunneling सेवा बाधित होती है।</string>
     <string name="setup_perm_vpn_hint">VPN सर्वर होस्टिंग और टनलिंग में बाधा डाल सकता है।</string>
-    <string name="setup_ready_text">इसे शुरू करने के लिए Anvil-MC खोलें।</string>
+    <string name="setup_ready_text">इसे शुरू करने के लिए MineHost खोलें।</string>
     <string name="setup_ready_title">आपका सर्वर तैयार है</string>
     <string name="setup_ready_toast">सेटअप पूरा। सर्वर शुरू करने के लिए %1$s खोलें।</string>
     <string name="setup_speed">%1$s/से</string>
@@ -2719,7 +2719,7 @@ join करें, 24/7"</string>
     <string name="startup_failure_open_plugins_folder">Plugins फ़ोल्डर खोलें</string>
     <string name="startup_failure_subtitle">सर्वर स्टार्टअप के दौरान अप्रत्याशित रूप से बंद हो गया। लॉग के आधार पर संभावित कारण।</string>
     <string name="startup_failure_title">सर्वर शुरू नहीं हो सका</string>
-    <string name="startup_failure_upgrade_plus">Anvil-MC Premium</string>
+    <string name="startup_failure_upgrade_plus">MineHost Premium</string>
     <string name="startup_failure_upgrade_unlimited">प्रतिदिन 10 AI विश्लेषण · प्राथमिकता मॉडल</string>
     <string name="startup_first_start">पहली बार में ज़्यादा समय लगता है</string>
     <string name="startup_fix_applied">सेटिंग बदल गई। सर्वर फिर से शुरू करें।</string>
@@ -2793,7 +2793,7 @@ join करें, 24/7"</string>
     <string name="storage_section_cleanup">सफ़ाई</string>
     <string name="storage_section_servers">सर्वर</string>
     <string name="storage_server_busy">चालू या व्यस्त है, इसलिए यहां कुछ साफ़ नहीं होगा</string>
-    <string name="storage_summary">Anvil-MC %1$s इस्तेमाल करता है · फ़ोन में %2$s खाली</string>
+    <string name="storage_summary">MineHost %1$s इस्तेमाल करता है · फ़ोन में %2$s खाली</string>
     <string name="storage_title">स्टोरेज</string>
     <string name="subscription_billed_monthly">मासिक। कभी भी cancel करें।</string>
     <string name="subscription_billed_yearly">वार्षिक। कभी भी cancel करें।</string>
@@ -2807,7 +2807,7 @@ join करें, 24/7"</string>
     <string name="subscription_feature_ddos">DDoS Protection</string>
     <string name="subscription_feature_ddos_desc">आपका server attack में भी online रहता है।</string>
     <string name="subscription_feature_discord">Discord Premium Role</string>
-    <string name="subscription_feature_discord_desc">Anvil-MC Discord server में exclusive role और perks।</string>
+    <string name="subscription_feature_discord_desc">MineHost Discord server में exclusive role और perks।</string>
     <string name="subscription_feature_java">पुराने Java Versions</string>
     <string name="subscription_feature_java_desc">Java 17 LTS और पुराने runtimes, हमारे द्वारा maintained और secured।</string>
     <string name="subscription_feature_no_ads">कोई Ads नहीं</string>
@@ -2816,7 +2816,7 @@ join करें, 24/7"</string>
     <string name="subscription_feature_priority_desc">असीमित priority IP sessions, नए domain के लिए restart नहीं।</string>
     <string name="subscription_feature_subdomain_desc">अपना खुद का server.anvil-mc.app address दोस्तों के साथ share करें।</string>
     <string name="subscription_feature_themes">Premium Themes</string>
-    <string name="subscription_feature_themes_desc">Exclusive app themes unlock करें और Anvil-MC को अपना बनाएं।</string>
+    <string name="subscription_feature_themes_desc">Exclusive app themes unlock करें और MineHost को अपना बनाएं।</string>
     <string name="subscription_globe_icon_desc">Globe</string>
     <string name="subscription_google_play_unavailable">Google Play उपलब्ध नहीं</string>
     <string name="subscription_google_play_unavailable_detail">इस device पर Google Play नहीं है। Subscribe करने के लिए Google Play वाला device use करें।</string>
@@ -3037,7 +3037,7 @@ join करें, 24/7"</string>
     <string name="web_dash_plan_trial_body">उसके बाद console, stats और players के लिए Premium चाहिए।</string>
     <string name="web_dash_plan_trial_title">Free trial: %1$s बचे हैं</string>
     <string name="web_dash_send_link">Link मेरे computer पर भेजें</string>
-    <string name="web_dash_share_text">Anvil-MC dashboard: %1$s</string>
+    <string name="web_dash_share_text">MineHost dashboard: %1$s</string>
     <string name="web_dash_sheet_subtitle">किसी भी browser से अपना server manage करें, computer पर या दूसरे phone पर।</string>
     <string name="web_dash_signin_email">अपने email से sign in करें: %1$s</string>
     <string name="web_dash_signin_google">Google से sign in करें: %1$s</string>
@@ -3135,7 +3135,7 @@ join करें, 24/7"</string>
     <string name="world_map_home">बेस</string>
     <string name="world_map_home_guessed">अनुमान: जहाँ खिलाड़ी सबसे ज़्यादा रहते हैं</string>
     <string name="world_map_icons_desc">संसाधन पैक</string>
-    <string name="world_map_icons_prompt">इस सर्वर के मार्करों के लिए आइकन जोड़ता है, जो Anvil-MC में सेट किए गए हैं। इनके बिना रंगीन चौकोर दिखेंगे।</string>
+    <string name="world_map_icons_prompt">इस सर्वर के मार्करों के लिए आइकन जोड़ता है, जो MineHost में सेट किए गए हैं। इनके बिना रंगीन चौकोर दिखेंगे।</string>
     <string name="world_map_icons_restart">अगले स्टार्ट से</string>
     <string name="world_map_in_game">मार्कर दिखाएं</string>
     <string name="world_map_in_game_desc">XP बार की जगह सभी को दिखते हैं।</string>
@@ -3205,7 +3205,7 @@ join करें, 24/7"</string>
     <string name="world_map_weather_failed">मौसम नहीं बदला जा सका</string>
     <string name="wrapped_banner_cta">देखें</string>
     <string name="wrapped_banner_sub">आपके सर्वर का साल आँकड़ों में</string>
-    <string name="wrapped_channel_name">Anvil-MC Recap</string>
+    <string name="wrapped_channel_name">MineHost Recap</string>
     <string name="wrapped_close">बंद करें</string>
     <string name="wrapped_fact_advancements">उपलब्धियाँ मिलीं</string>
     <string name="wrapped_fact_bred">जानवर पाले</string>
@@ -3224,7 +3224,7 @@ join करें, 24/7"</string>
 ब्लॉक दर ब्लॉक।"</string>
     <string name="wrapped_kicker_danger">राक्षस और हादसे</string>
     <string name="wrapped_kicker_facts">क्या आप जानते हैं</string>
-    <string name="wrapped_kicker_intro">Anvil-MC Recap</string>
+    <string name="wrapped_kicker_intro">MineHost Recap</string>
     <string name="wrapped_kicker_mined">खोदे गए ब्लॉक</string>
     <string name="wrapped_kicker_moments">बड़े पल</string>
     <string name="wrapped_kicker_mvp">साल का खिलाड़ी</string>
@@ -3280,7 +3280,7 @@ join करें, 24/7"</string>
     <string name="wrapped_share">शेयर करें</string>
     <string name="wrapped_share_failed">तस्वीर शेयर नहीं हो सकी</string>
     <string name="wrapped_share_slide">यह पेज शेयर करें</string>
-    <string name="wrapped_share_text">Anvil-MC पर मेरा %1$d। अपने फ़ोन पर अपना Minecraft सर्वर होस्ट करें: anvil-mc.com</string>
+    <string name="wrapped_share_text">MineHost पर मेरा %1$d। अपने फ़ोन पर अपना Minecraft सर्वर होस्ट करें: anvil-mc.com</string>
     <string name="wrapped_share_title">अपना Recap शेयर करें</string>
     <string name="wrapped_sheet_body">खेले गए घंटे, साल का खिलाड़ी, ऊपर से आपकी दुनिया और भी बहुत कुछ। आपके सर्वर से, सीधे आपके फ़ोन पर बना।</string>
     <string name="wrapped_sheet_cta">मेरा Recap देखें</string>
@@ -3293,7 +3293,7 @@ join करें, 24/7"</string>
     <string name="wrapped_style_crafter_line">जिसकी रेसिपी है, वह आप बना चुके हैं।</string>
     <string name="wrapped_style_digger">गहरा खोदने वाला</string>
     <string name="wrapped_style_digger_line">पहले खोदो, सवाल बाद में।</string>
-    <string name="wrapped_style_foot">Anvil-MC पर आपके सर्वर के साल के आधार पर</string>
+    <string name="wrapped_style_foot">MineHost पर आपके सर्वर के साल के आधार पर</string>
     <string name="wrapped_style_hunter">राक्षस शिकारी</string>
     <string name="wrapped_style_hunter_line">रात में आने वाला कुछ भी सुरक्षित नहीं।</string>
     <string name="wrapped_style_lead">"इस साल

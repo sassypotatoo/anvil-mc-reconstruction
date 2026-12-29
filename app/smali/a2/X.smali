@@ -119,7 +119,7 @@
     :try_start_1
     iget-object v5, v2, La2/Y;->a:Landroid/content/Context;
 
-    iget-object v6, v2, La2/Y;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v2, La2/Y;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v7, v2, La2/Y;->b:La2/j;
 
@@ -141,7 +141,7 @@
 
     const/4 v9, 0x0
 
-    invoke-direct/range {v4 .. v9}, La2/B0;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;La2/j;LB1/c;Lc7/f;)V
+    invoke-direct/range {v4 .. v9}, La2/B0;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;La2/j;LB1/c;Lc7/f;)V
 
     invoke-static {p1, v4, p0}, Lv7/B;->D(Lc7/k;Ll7/p;Lc7/f;)Ljava/lang/Object;
 

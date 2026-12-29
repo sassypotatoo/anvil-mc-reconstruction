@@ -30,7 +30,7 @@
     return-void
 .end method
 
-.method public static a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/io/File;
+.method public static a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/io/File;
     .locals 4
 
     new-instance v0, Ljava/io/File;
@@ -39,7 +39,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
@@ -237,16 +237,16 @@
     throw v0
 .end method
 
-.method public static c(Lcom/armmc/app/ui/servers/ServerData;)Z
+.method public static c(Lcom/minehost/app/ui/servers/ServerData;)Z
     .locals 1
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v0
 
     if-nez v0, :cond_1
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object p0
 

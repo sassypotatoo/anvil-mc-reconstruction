@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;I)V
     .locals 0
 
     iput p2, p0, LX1/j;->a:I
 
-    iput-object p1, p0, LX1/j;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iput-object p1, p0, LX1/j;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,19 +34,19 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object v4, p0, LX1/j;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v4, p0, LX1/j;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->p0:LX1/o;
+    iget-object p1, v4, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->p0:LX1/o;
 
     sget-object v0, LX1/o;->d:LX1/o;
 
     if-ne p1, v0, :cond_1
 
-    iget-object v7, v4, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->s0:LX1/p;
+    iget-object v7, v4, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->s0:LX1/p;
 
     if-eqz v7, :cond_1
 
-    iget-object v6, v4, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
+    iget-object v6, v4, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
 
     invoke-virtual {v4}, Landroidx/fragment/app/u;->o()Landroid/view/LayoutInflater;
 
@@ -72,7 +72,7 @@
 
     invoke-virtual {v5, p1}, Lu4/d;->setContentView(Landroid/view/View;)V
 
-    iput-object v5, v4, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->w0:Lu4/d;
+    iput-object v5, v4, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->w0:Lu4/d;
 
     new-instance v0, LP1/K;
 
@@ -152,7 +152,7 @@
 
     invoke-static {v0, v8}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v8, v4, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->r0:Ljava/util/LinkedHashMap;
+    iget-object v8, v4, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->r0:Ljava/util/LinkedHashMap;
 
     invoke-virtual {v8, v7}, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -226,21 +226,21 @@
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LX1/j;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object p1, p0, LX1/j;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->e0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->e0()V
 
     return-void
 
     :pswitch_1
-    iget-object p1, p0, LX1/j;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object p1, p0, LX1/j;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->e0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->e0()V
 
     return-void
 
     :pswitch_2
-    iget-object p1, p0, LX1/j;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object p1, p0, LX1/j;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -314,9 +314,9 @@
     return-void
 
     :pswitch_3
-    iget-object p1, p0, LX1/j;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object p1, p0, LX1/j;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->e0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->e0()V
 
     return-void
 

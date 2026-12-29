@@ -47,7 +47,7 @@
     return-void
 
     :pswitch_0
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {p1}, Ln/N0;->toggle()V
 

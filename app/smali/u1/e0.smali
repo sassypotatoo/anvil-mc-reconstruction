@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/JarServerService;
+.field public final synthetic b:Lcom/minehost/app/JarServerService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/JarServerService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/JarServerService;I)V
     .locals 0
 
     iput p2, p0, Lu1/e0;->a:I
 
-    iput-object p1, p0, Lu1/e0;->b:Lcom/armmc/app/JarServerService;
+    iput-object p1, p0, Lu1/e0;->b:Lcom/minehost/app/JarServerService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,7 +34,7 @@
 
     packed-switch v0, :pswitch_data_0
 
-    iget-object v0, p0, Lu1/e0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v0, p0, Lu1/e0;->b:Lcom/minehost/app/JarServerService;
 
     check-cast p1, Ljava/lang/Integer;
 
@@ -42,7 +42,7 @@
 
     move-result p1
 
-    iget-object v0, v0, Lcom/armmc/app/JarServerService;->m0:Lj2/C;
+    iget-object v0, v0, Lcom/minehost/app/JarServerService;->m0:Lj2/C;
 
     if-eqz v0, :cond_3
 
@@ -89,19 +89,19 @@
     return-object p1
 
     :pswitch_0
-    iget-object v0, p0, Lu1/e0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v0, p0, Lu1/e0;->b:Lcom/minehost/app/JarServerService;
 
     check-cast p1, LH1/m;
 
-    sget-object v1, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v1, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     const-string v1, "state"
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iput-object p1, v0, Lcom/armmc/app/JarServerService;->o0:LH1/m;
+    iput-object p1, v0, Lcom/minehost/app/JarServerService;->o0:LH1/m;
 
-    invoke-virtual {v0}, Lcom/armmc/app/JarServerService;->t()V
+    invoke-virtual {v0}, Lcom/minehost/app/JarServerService;->t()V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

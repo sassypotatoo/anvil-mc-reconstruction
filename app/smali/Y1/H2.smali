@@ -322,14 +322,14 @@
     return-void
 .end method
 
-.method public static d(Lcom/armmc/app/ui/servers/ServerData;)LY1/G2;
+.method public static d(Lcom/minehost/app/ui/servers/ServerData;)LY1/G2;
     .locals 2
 
     const-string v0, "server"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p0}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p0}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -375,7 +375,7 @@
 
     if-eqz v0, :cond_3
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p0
 

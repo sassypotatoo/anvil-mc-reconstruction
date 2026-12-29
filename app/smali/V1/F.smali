@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic b:LV1/f;
 
@@ -17,10 +17,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LV1/F;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p1, p0, LV1/F;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p2, p0, LV1/F;->b:LV1/f;
 
@@ -46,13 +46,13 @@
 
     iget-object v2, p0, LV1/F;->b:LV1/f;
 
-    iget-object v1, p0, LV1/F;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LV1/F;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v4, p0, LV1/F;->d:Landroid/content/Context;
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, LV1/F;-><init>(Lcom/armmc/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
+    invoke-direct/range {v0 .. v5}, LV1/F;-><init>(Lcom/minehost/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
 
     return-object v0
 .end method
@@ -88,7 +88,7 @@
 
     iget-object p1, p0, LV1/F;->d:Landroid/content/Context;
 
-    iget-object v0, p0, LV1/F;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LV1/F;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 v1, 0x0
 
@@ -102,7 +102,7 @@
 
     if-eqz v2, :cond_1
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -137,7 +137,7 @@
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 

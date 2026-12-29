@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 .field public final synthetic c:I
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;ILc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;ILc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lu1/J0;->b:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/J0;->b:Lcom/minehost/app/MainActivity;
 
     iput p2, p0, Lu1/J0;->c:I
 
@@ -36,11 +36,11 @@
 
     new-instance p1, Lu1/J0;
 
-    iget-object v0, p0, Lu1/J0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lu1/J0;->b:Lcom/minehost/app/MainActivity;
 
     iget v1, p0, Lu1/J0;->c:I
 
-    invoke-direct {p1, v0, v1, p2}, Lu1/J0;-><init>(Lcom/armmc/app/MainActivity;ILc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, Lu1/J0;-><init>(Lcom/minehost/app/MainActivity;ILc7/f;)V
 
     return-object p1
 .end method
@@ -110,9 +110,9 @@
 
     :cond_2
     :goto_0
-    iget-object p1, p0, Lu1/J0;->b:Lcom/armmc/app/MainActivity;
+    iget-object p1, p0, Lu1/J0;->b:Lcom/minehost/app/MainActivity;
 
-    iget-boolean v0, p1, Lcom/armmc/app/MainActivity;->k0:Z
+    iget-boolean v0, p1, Lcom/minehost/app/MainActivity;->k0:Z
 
     sget-object v1, LX6/r;->a:LX6/r;
 
@@ -121,14 +121,14 @@
     goto :goto_1
 
     :cond_3
-    iget-object v0, p1, Lcom/armmc/app/MainActivity;->p0:Ld2/e;
+    iget-object v0, p1, Lcom/minehost/app/MainActivity;->p0:Ld2/e;
 
     if-eqz v0, :cond_4
 
     goto :goto_1
 
     :cond_4
-    iget-object v0, p1, Lcom/armmc/app/MainActivity;->P:Lx1/O;
+    iget-object v0, p1, Lcom/minehost/app/MainActivity;->P:Lx1/O;
 
     const/4 v2, 0x0
 
@@ -157,13 +157,13 @@
 
     if-ne v0, v3, :cond_9
 
-    iget-object v0, p1, Lcom/armmc/app/MainActivity;->T:Lf2/h;
+    iget-object v0, p1, Lcom/minehost/app/MainActivity;->T:Lf2/h;
 
     const-string v4, "tutorialController"
 
     if-eqz v0, :cond_8
 
-    invoke-virtual {p1}, Lcom/armmc/app/MainActivity;->A()Z
+    invoke-virtual {p1}, Lcom/minehost/app/MainActivity;->A()Z
 
     move-result v5
 
@@ -179,7 +179,7 @@
 
     if-ne v3, v0, :cond_7
 
-    iget-object p1, p1, Lcom/armmc/app/MainActivity;->T:Lf2/h;
+    iget-object p1, p1, Lcom/minehost/app/MainActivity;->T:Lf2/h;
 
     if-eqz p1, :cond_6
 

@@ -697,7 +697,7 @@
 
 
 # virtual methods
-.method public final e(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;ZLe7/c;)Ljava/lang/Object;
+.method public final e(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;ZLe7/c;)Ljava/lang/Object;
     .locals 14
 
     move-object/from16 v0, p6
@@ -817,7 +817,7 @@
 
     move/from16 v6, p5
 
-    invoke-direct/range {v5 .. v13}, LY1/M2;-><init>(ZLcom/armmc/app/ui/servers/ServerData;Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/internal/u;ILjava/lang/String;Lc7/f;)V
+    invoke-direct/range {v5 .. v13}, LY1/M2;-><init>(ZLcom/minehost/app/ui/servers/ServerData;Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/internal/u;ILjava/lang/String;Lc7/f;)V
 
     iput-object v10, v1, LY1/K2;->a:Lkotlin/jvm/internal/u;
 

@@ -4,16 +4,16 @@
 
 
 # instance fields
-.field public final d:Lcom/armmc/app/ui/servers/WhitelistEntry;
+.field public final d:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/WhitelistEntry;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/WhitelistEntry;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/a1;->d:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iput-object p1, p0, Lu1/a1;->d:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     return-void
 .end method
@@ -41,9 +41,9 @@
     :cond_1
     check-cast p1, Lu1/a1;
 
-    iget-object v1, p0, Lu1/a1;->d:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iget-object v1, p0, Lu1/a1;->d:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    iget-object p1, p1, Lu1/a1;->d:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iget-object p1, p1, Lu1/a1;->d:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     invoke-static {v1, p1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -60,9 +60,9 @@
 .method public final hashCode()I
     .locals 1
 
-    iget-object v0, p0, Lu1/a1;->d:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iget-object v0, p0, Lu1/a1;->d:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/WhitelistEntry;->hashCode()I
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/WhitelistEntry;->hashCode()I
 
     move-result v0
 
@@ -78,7 +78,7 @@
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iget-object v1, p0, Lu1/a1;->d:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iget-object v1, p0, Lu1/a1;->d:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

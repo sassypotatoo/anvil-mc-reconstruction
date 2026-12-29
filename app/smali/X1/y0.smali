@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
     .locals 0
 
     iput p2, p0, LX1/y0;->a:I
 
-    iput-object p1, p0, LX1/y0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p1, p0, LX1/y0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,9 +36,9 @@
 
     check-cast p1, Ljava/lang/String;
 
-    iget-object p2, p0, LX1/y0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object p2, p0, LX1/y0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    iget-object p2, p2, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object p2, p2, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     invoke-static {p2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -198,9 +198,9 @@
     :pswitch_0
     check-cast p1, Lg2/n;
 
-    iget-object p2, p0, LX1/y0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object p2, p0, LX1/y0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    iget-object p2, p2, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object p2, p2, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     invoke-static {p2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -217,9 +217,9 @@
     # must not reset the profile's premium state (q0) back to false.
     const/4 p1, 0x1
 
-    iget-object p2, p0, LX1/y0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object p2, p0, LX1/y0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    invoke-virtual {p2, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->x0(Z)V
+    invoke-virtual {p2, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->x0(Z)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

@@ -20,7 +20,7 @@
 
 .field public static h:Z
 
-.field public static i:Lcom/armmc/app/ui/servers/ServerData;
+.field public static i:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public static j:Landroid/content/Context;
 
@@ -903,9 +903,9 @@
 
     move-result-object v7
 
-    check-cast v7, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    check-cast v7, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object v7
 
@@ -1064,7 +1064,7 @@
 
     sget-object v0, LY1/u1;->j:Landroid/content/Context;
 
-    sget-object v1, LY1/u1;->i:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v1, LY1/u1;->i:Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 v2, 0x0
 
@@ -1142,7 +1142,7 @@
 
     invoke-static {p0, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -1154,11 +1154,11 @@
 
     new-instance v1, Landroid/content/Intent;
 
-    const-class v4, Lcom/armmc/app/JarServerService;
+    const-class v4, Lcom/minehost/app/JarServerService;
 
     invoke-direct {v1, v0, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v4, "com.armmc.app.JAR_ACTION_EXECUTE_COMMAND"
+    const-string v4, "com.minehost.app.JAR_ACTION_EXECUTE_COMMAND"
 
     invoke-virtual {v1, v4}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -1169,11 +1169,11 @@
     :cond_1
     new-instance v1, Landroid/content/Intent;
 
-    const-class v4, Lcom/armmc/app/PumpkinService;
+    const-class v4, Lcom/minehost/app/PumpkinService;
 
     invoke-direct {v1, v0, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v4, "com.armmc.app.ACTION_EXECUTE_COMMAND"
+    const-string v4, "com.minehost.app.ACTION_EXECUTE_COMMAND"
 
     invoke-virtual {v1, v4}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -1289,7 +1289,7 @@
     throw v0
 .end method
 
-.method public final declared-synchronized j(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public final declared-synchronized j(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 3
 
     const-string v0, "server_"
@@ -1301,7 +1301,7 @@
 
     invoke-static {p2, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
@@ -1311,7 +1311,7 @@
 
     sput-object v1, LY1/u1;->e:Ljava/lang/Integer;
 
-    sput-object p2, LY1/u1;->i:Lcom/armmc/app/ui/servers/ServerData;
+    sput-object p2, LY1/u1;->i:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -1319,7 +1319,7 @@
 
     sput-object v1, LY1/u1;->j:Landroid/content/Context;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getMaxPlayers()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getMaxPlayers()I
 
     move-result v1
 
@@ -1335,7 +1335,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p2
 
@@ -1361,9 +1361,9 @@
 
     sput-boolean p1, LY1/u1;->l:Z
 
-    sget-object p1, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object p1, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {p1}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {p1}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object p1
 
@@ -1471,7 +1471,7 @@
 
     sput-object v0, LY1/u1;->e:Ljava/lang/Integer;
 
-    sput-object v0, LY1/u1;->i:Lcom/armmc/app/ui/servers/ServerData;
+    sput-object v0, LY1/u1;->i:Lcom/minehost/app/ui/servers/ServerData;
 
     sput-object v0, LY1/u1;->j:Landroid/content/Context;
 

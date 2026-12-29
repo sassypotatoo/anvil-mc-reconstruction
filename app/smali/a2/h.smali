@@ -207,7 +207,7 @@
     :catch_11
     sput-object v0, La2/h;->b:[I
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/TunnelStatus;->values()[Lcom/armmc/app/ui/servers/TunnelStatus;
+    invoke-static {}, Lcom/minehost/app/ui/servers/TunnelStatus;->values()[Lcom/minehost/app/ui/servers/TunnelStatus;
 
     move-result-object v0
 
@@ -216,7 +216,7 @@
     new-array v0, v0, [I
 
     :try_start_12
-    sget-object v13, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v13, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v13}, Ljava/lang/Enum;->ordinal()I
 
@@ -228,7 +228,7 @@
 
     :catch_12
     :try_start_13
-    sget-object v13, Lcom/armmc/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v13, Lcom/minehost/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v13}, Ljava/lang/Enum;->ordinal()I
 
@@ -240,7 +240,7 @@
 
     :catch_13
     :try_start_14
-    sget-object v13, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v13, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v13}, Ljava/lang/Enum;->ordinal()I
 
@@ -252,7 +252,7 @@
 
     :catch_14
     :try_start_15
-    sget-object v13, Lcom/armmc/app/ui/servers/TunnelStatus;->RECONNECTING:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v13, Lcom/minehost/app/ui/servers/TunnelStatus;->RECONNECTING:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v13}, Ljava/lang/Enum;->ordinal()I
 
@@ -264,7 +264,7 @@
 
     :catch_15
     :try_start_16
-    sget-object v13, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTING:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v13, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTING:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v13}, Ljava/lang/Enum;->ordinal()I
 
@@ -276,7 +276,7 @@
 
     :catch_16
     :try_start_17
-    sget-object v13, Lcom/armmc/app/ui/servers/TunnelStatus;->WAITING_FOR_STARTUP:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v13, Lcom/minehost/app/ui/servers/TunnelStatus;->WAITING_FOR_STARTUP:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v13}, Ljava/lang/Enum;->ordinal()I
 

@@ -70,7 +70,7 @@
 
     invoke-static {p1, v1, v0}, Lw1/a;->p(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    sget p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     invoke-static {v3, v1}, LW3/f;->C(Landroid/content/Context;Ljava/lang/String;)V
 
@@ -168,7 +168,7 @@
 
     invoke-static {p1, v1, v0}, Lw1/a;->p(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    sget p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     invoke-static {v3, v1}, LW3/f;->C(Landroid/content/Context;Ljava/lang/String;)V
 

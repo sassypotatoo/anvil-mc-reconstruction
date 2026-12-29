@@ -71,7 +71,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ly1/z;Ly1/E;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ly1/z;Ly1/E;)V
     .locals 1
 
     .line 3
@@ -148,7 +148,7 @@
 
     packed-switch v11, :pswitch_data_0
 
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     move-object/from16 v16, v10
 
@@ -160,7 +160,7 @@
 
     move-object v13, v9
 
-    check-cast v13, Lcom/armmc/app/MainActivity;
+    check-cast v13, Lcom/minehost/app/MainActivity;
 
     if-eqz v1, :cond_0
 
@@ -189,7 +189,7 @@
     goto :goto_0
 
     :cond_0
-    invoke-virtual {v13}, Lcom/armmc/app/MainActivity;->y()V
+    invoke-virtual {v13}, Lcom/minehost/app/MainActivity;->y()V
 
     :goto_0
     return-object v3
@@ -238,7 +238,7 @@
     return-object v3
 
     :pswitch_1
-    sget-object v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     new-instance v14, Ljava/util/ArrayList;
 
@@ -257,7 +257,7 @@
 
     move-object v12, v9
 
-    check-cast v12, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v12, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     if-eqz v10, :cond_10
 
@@ -269,7 +269,7 @@
 
     check-cast v11, Ly1/C;
 
-    iget-object v12, v12, Lcom/armmc/app/ui/servers/CreateServerFragment;->n5:Ljava/util/ArrayList;
+    iget-object v12, v12, Lcom/minehost/app/ui/servers/CreateServerFragment;->n5:Ljava/util/ArrayList;
 
     if-eqz v12, :cond_2
 
@@ -750,7 +750,7 @@
 
     check-cast v11, Landroid/widget/ImageView;
 
-    invoke-virtual {v12, v10, v11}, Lcom/armmc/app/ui/servers/CreateServerFragment;->V0(Ljava/lang/String;Landroid/widget/ImageView;)V
+    invoke-virtual {v12, v10, v11}, Lcom/minehost/app/ui/servers/CreateServerFragment;->V0(Ljava/lang/String;Landroid/widget/ImageView;)V
 
     :goto_c
     const v3, 0x7f0a020b
@@ -793,7 +793,7 @@
 
     const v4, 0x7f040106
 
-    invoke-virtual {v12, v4}, Lcom/armmc/app/ui/servers/CreateServerFragment;->j2(I)I
+    invoke-virtual {v12, v4}, Lcom/minehost/app/ui/servers/CreateServerFragment;->j2(I)I
 
     move-result v4
 
@@ -835,7 +835,7 @@
     :cond_18
     move/from16 v10, v18
 
-    invoke-static {v2, v15, v13}, Lcom/armmc/app/ui/servers/CreateServerFragment;->T1(Lcom/google/android/material/button/MaterialButton;Ljava/util/Set;Lu4/d;)V
+    invoke-static {v2, v15, v13}, Lcom/minehost/app/ui/servers/CreateServerFragment;->T1(Lcom/google/android/material/button/MaterialButton;Ljava/util/Set;Lu4/d;)V
 
     new-instance v11, LP1/N;
 
@@ -847,7 +847,7 @@
 
     check-cast v17, Ly1/E;
 
-    invoke-direct/range {v11 .. v17}, LP1/N;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Lu4/d;Ljava/util/ArrayList;Ljava/util/Set;Ljava/lang/String;Ly1/E;)V
+    invoke-direct/range {v11 .. v17}, LP1/N;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Lu4/d;Ljava/util/ArrayList;Ljava/util/Set;Ljava/lang/String;Ly1/E;)V
 
     invoke-virtual {v2, v11}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -883,7 +883,7 @@
 
     invoke-virtual {v13, v0}, Landroid/app/Dialog;->setOnDismissListener(Landroid/content/DialogInterface$OnDismissListener;)V
 
-    iput-object v13, v12, Lcom/armmc/app/ui/servers/CreateServerFragment;->g6:Lu4/d;
+    iput-object v13, v12, Lcom/minehost/app/ui/servers/CreateServerFragment;->g6:Lu4/d;
 
     invoke-virtual {v13}, Landroid/app/Dialog;->show()V
 
@@ -897,7 +897,7 @@
     return-object v0
 
     :pswitch_2
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     check-cast v10, Landroid/widget/EditText;
 
@@ -963,7 +963,7 @@
 
     move-result v0
 
-    check-cast v5, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v5, Lcom/minehost/app/ui/files/FilesFragment;
 
     if-nez v0, :cond_20
 

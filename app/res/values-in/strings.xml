@@ -108,24 +108,24 @@
     <string name="anvil_cmd_world_saved">Penyimpanan dunia dimulai.</string>
     <string name="app_update_banner_blocked_subtitle">Pemain Bedrock baru bisa masuk setelah pembaruan</string>
     <string name="app_update_banner_blocked_title">Pembaruan untuk pemain Bedrock</string>
-    <string name="app_update_banner_held_subtitle">Pembaruan Geyser menunggu Anvil-MC baru</string>
+    <string name="app_update_banner_held_subtitle">Pembaruan Geyser menunggu MineHost baru</string>
     <string name="app_update_banner_held_title">Perbarui agar Geyser tetap terbaru</string>
-    <string name="app_update_banner_subtitle_new">Versi baru Anvil-MC</string>
+    <string name="app_update_banner_subtitle_new">Versi baru MineHost</string>
     <string name="app_update_banner_title">Pembaruan tersedia</string>
-    <string name="app_update_blocked_message">%1$s butuh Anvil-MC baru untuk Bedrock. Sampai kamu memperbarui, pemain Bedrock terbaru tidak bisa masuk. Pemain Java bisa.</string>
+    <string name="app_update_blocked_message">%1$s butuh MineHost baru untuk Bedrock. Sampai kamu memperbarui, pemain Bedrock terbaru tidak bisa masuk. Pemain Java bisa.</string>
     <string name="app_update_blocked_title">Pemain Bedrock tidak bisa masuk</string>
     <string name="app_update_downloading">Mengunduh… %1$d%%</string>
     <string name="app_update_failed">Pembaruan gagal diunduh. Periksa koneksi kamu dan coba lagi.</string>
-    <string name="app_update_held_message">Geyser baru untuk %1$s butuh Anvil-MC baru. Server memakai yang lama dulu, tapi pemain Bedrock tidak bisa masuk begitu Minecraft diperbarui.</string>
+    <string name="app_update_held_message">Geyser baru untuk %1$s butuh MineHost baru. Server memakai yang lama dulu, tapi pemain Bedrock tidak bisa masuk begitu Minecraft diperbarui.</string>
     <string name="app_update_held_title">Geyser tidak bisa diperbarui</string>
     <string name="app_update_later">Nanti</string>
-    <string name="app_update_message">Anvil-MC baru sudah siap. Server kamu tetap jalan dengan Minecraft, Geyser, dan Bedrock terbaru.</string>
+    <string name="app_update_message">MineHost baru sudah siap. Server kamu tetap jalan dengan Minecraft, Geyser, dan Bedrock terbaru.</string>
     <string name="app_update_now">Perbarui sekarang</string>
     <string name="app_update_open_browser">Unduh di browser</string>
     <string name="app_update_open_play">Buka Google Play</string>
     <string name="app_update_opening_installer">Membuka penginstal…</string>
     <string name="app_update_required_hero"><annotation type="accent">Pembaruan</annotation> diperlukan</string>
-    <string name="app_update_required_message">Versi Anvil-MC ini sudah tidak bisa dipakai dengan Minecraft dan Geyser terbaru. Perbarui agar server kamu tetap jalan.</string>
+    <string name="app_update_required_message">Versi MineHost ini sudah tidak bisa dipakai dengan Minecraft dan Geyser terbaru. Perbarui agar server kamu tetap jalan.</string>
     <string name="app_update_required_server_running">Server kamu sedang jalan. Pembaruan akan menghentikannya dulu, jadi kabari pemainmu.</string>
     <string name="app_update_stopping_server">Menghentikan server…</string>
     <string name="app_update_title">Pembaruan tersedia</string>
@@ -407,7 +407,7 @@
     <string name="cancel_reason_performance">Performa server atau bug</string>
     <string name="cancel_reason_short_term">Aku hanya butuh sebentar</string>
     <string name="cancel_reason_skip">Lewati</string>
-    <string name="cancel_reason_subtitle">Jawabanmu membantu kami memperbaiki Anvil-MC.</string>
+    <string name="cancel_reason_subtitle">Jawabanmu membantu kami memperbaiki MineHost.</string>
     <string name="cancel_reason_switched_host">Aku pindah ke host lain</string>
     <string name="cancel_reason_title">Kenapa kamu mau berhenti?</string>
     <string name="cancel_reason_too_expensive">Terlalu mahal</string>
@@ -679,7 +679,7 @@
     <string name="conn_help_c_login_check_issue">Server meminta Microsoft mengonfirmasi setiap login, dan pemeriksaan itu gagal. Ini jarang terjadi dan biasanya berhasil di percobaan berikutnya.</string>
     <string name="conn_help_c_login_check_title">Server tidak bisa memeriksa login mereka</string>
     <string name="conn_help_c_maintenance_fix">Coba lagi nanti. Teman di Wi-Fi-mu bisa pakai alamat bertanda %1$s.</string>
-    <string name="conn_help_c_maintenance_issue">Tunnel Anvil-MC sedang perawatan, jadi hanya orang di Wi-Fi-mu yang bisa masuk.</string>
+    <string name="conn_help_c_maintenance_issue">Tunnel MineHost sedang perawatan, jadi hanya orang di Wi-Fi-mu yang bisa masuk.</string>
     <string name="conn_help_c_maintenance_title">Alamat publik sedang dijeda</string>
     <string name="conn_help_c_modpack_fix">Pasang modpack yang sama di versi yang sama, misalnya lewat Modrinth App atau Prism Launcher.</string>
     <string name="conn_help_c_modpack_issue">Server ini memakai modpack, dan Minecraft biasa tidak bisa masuk.</string>
@@ -891,8 +891,8 @@
     <string name="copy_toast_msg">Link disalin ke papan klip</string>
     <string name="crash_pack_incomplete">Modpack ini butuh mod yang tidak disertakan pembuatnya dan tidak ada di Modrinth: %1$s. Coba modpack lain, atau beri tahu pembuatnya.</string>
     <string name="crash_restart_channel">Mulai ulang setelah crash</string>
-    <string name="crash_restart_console_gave_up">[Anvil] Server crash %1$d kali dalam %2$d menit, jadi tidak dimulai ulang lagi</string>
-    <string name="crash_restart_console_restarting">[Anvil] Server crash. Memulai ulang...</string>
+    <string name="crash_restart_console_gave_up">[MineHost] Server crash %1$d kali dalam %2$d menit, jadi tidak dimulai ulang lagi</string>
+    <string name="crash_restart_console_restarting">[MineHost] Server crash. Memulai ulang...</string>
     <string name="crash_restart_desc">Menyalakannya lagi jika crash saat berjalan</string>
     <string name="crash_restart_notif_gave_up">%1$s terus crash</string>
     <string name="crash_restart_notif_gave_up_text">Crash %1$d kali dalam %2$d menit, jadi dibiarkan mati. Buka aplikasi untuk melihat penyebabnya.</string>
@@ -1132,7 +1132,7 @@
     <string name="datapack_unqueue">Hapus dari antrean</string>
     <string name="default_error_msg">Error tidak diketahui</string>
     <string name="dialog_drive_backup_btn">Hubungkan &amp; Cadangkan</string>
-    <string name="dialog_drive_backup_permission_body">Google akan meminta Anda mengizinkan Anvil-MC membuat file di Drive Anda. Kami hanya mengakses file yang kami buat, bukan file Drive Anda yang lain.</string>
+    <string name="dialog_drive_backup_permission_body">Google akan meminta Anda mengizinkan MineHost membuat file di Drive Anda. Kami hanya mengakses file yang kami buat, bukan file Drive Anda yang lain.</string>
     <string name="dialog_drive_backup_permission_label">IZIN DIPERLUKAN</string>
     <string name="dialog_drive_backup_subtitle">Seluruh server kamu (dunia, pemain, pengaturan, dan add-on) disimpan sebagai ZIP di Google Drive, siap dipulihkan di HP mana pun.</string>
     <string name="dialog_drive_backup_title">Cadangan Google Drive</string>
@@ -1148,8 +1148,8 @@
     <string name="dialog_world_import_subtitle">Mengganti dunia saat ini dengan dunia dari file ZIP. Data dunia yang ada akan dihapus.</string>
     <string name="dialog_world_import_warning_body">Data Overworld, Nether, dan End akan dihapus secara permanen sebelum impor. Buat cadangan terlebih dahulu jika diperlukan.</string>
     <string name="dialog_world_import_warning_label">TIDAK DAPAT DIURUNGKAN</string>
-    <string name="dialog_world_import_zip_body">Cadangan Anvil-MC menyertakan Overworld, Nether, dan End sebagai folder terpisah dalam ZIP. ZIP dengan satu dunia (file di root) juga didukung.</string>
-    <string name="dialog_world_import_zip_body_bedrock">Cadangan Anvil-MC menyimpan tiap dimensi sebagai folder di dalam ZIP. Satu dunia Bedrock (.mcworld atau ZIP) juga bisa.</string>
+    <string name="dialog_world_import_zip_body">Cadangan MineHost menyertakan Overworld, Nether, dan End sebagai folder terpisah dalam ZIP. ZIP dengan satu dunia (file di root) juga didukung.</string>
+    <string name="dialog_world_import_zip_body_bedrock">Cadangan MineHost menyimpan tiap dimensi sebagai folder di dalam ZIP. Satu dunia Bedrock (.mcworld atau ZIP) juga bisa.</string>
     <string name="dialog_world_import_zip_label">FORMAT ZIP</string>
     <string name="drive_backup_auth_failed">Akses Google Drive ditolak</string>
     <string name="drive_backup_authorizing">Menghubungkan ke Google Drive…</string>
@@ -1217,7 +1217,7 @@
     <string name="faq_cd_expand">Perluas</string>
     <string name="faq_discord_body">Gabung Discord kami untuk dukungan dari tim dan komunitas.</string>
     <string name="faq_join_discord">Gabung Discord</string>
-    <string name="faq_q_1">Apa saja yang bisa dijalankan Anvil-MC?</string>
+    <string name="faq_q_1">Apa saja yang bisa dijalankan MineHost?</string>
     <string name="faq_q_10">Apa fungsi \"Blokir Pemain Cracked\"?</string>
     <string name="faq_q_2">Versi Minecraft mana yang didukung?</string>
     <string name="faq_q_3">Bagaimana teman bisa bergabung?</string>
@@ -1246,13 +1246,13 @@
     <string name="feedback_device_info_title">Sertakan info perangkat</string>
     <string name="feedback_error_network">Gagal mengirim. Periksa koneksi kamu lalu coba lagi.</string>
     <string name="feedback_error_rate_limited">Kamu sudah mengirim banyak masukan hari ini. Coba lagi nanti.</string>
-    <string name="feedback_hint_idea">Apa yang bikin Anvil-MC lebih baik buat kamu?</string>
+    <string name="feedback_hint_idea">Apa yang bikin MineHost lebih baik buat kamu?</string>
     <string name="feedback_hint_other">Apa yang ingin kamu sampaikan?</string>
     <string name="feedback_hint_problem">Apa yang terjadi, dan apa yang kamu harapkan?</string>
     <string name="feedback_prompt_accept">Beri masukan</string>
     <string name="feedback_prompt_later">Nanti saja</string>
-    <string name="feedback_prompt_message">Kamu sudah memakai Anvil-MC cukup lama. Apa yang sebaiknya kami tambahkan atau perbaiki?</string>
-    <string name="feedback_prompt_title">Bantu bentuk Anvil-MC</string>
+    <string name="feedback_prompt_message">Kamu sudah memakai MineHost cukup lama. Apa yang sebaiknya kami tambahkan atau perbaiki?</string>
+    <string name="feedback_prompt_title">Bantu bentuk MineHost</string>
     <string name="feedback_row_subtitle">Ide, masalah, apa saja</string>
     <string name="feedback_row_title">Kirim masukan</string>
     <string name="feedback_send">Kirim</string>
@@ -1374,7 +1374,7 @@
     <string name="files_move_here">Pindahkan ke sini</string>
     <string name="files_move_no_subfolders">Tidak ada folder di sini</string>
     <string name="files_move_title">Pindahkan %1$s ke…</string>
-    <string name="files_name_reserved">Nama ini dipakai oleh Anvil-MC</string>
+    <string name="files_name_reserved">Nama ini dipakai oleh MineHost</string>
     <string name="files_new_file_title">File baru</string>
     <string name="files_new_folder_title">Folder baru</string>
     <string name="files_none_added">Tidak ada file ditambahkan</string>
@@ -1428,17 +1428,17 @@ Dunia yang sekarang tidak dihapus. Dunia itu dipindahkan ke folder baru di file 
     <string name="fingerprint_not_recognized">Tidak dikenali</string>
     <string name="first_join_chunks">Ini adalah startup pertama. Chunk dunia sedang dimuat untuk pertama kalinya. Mungkin ada sedikit lag, yang sepenuhnya normal. Kami sarankan menunggu beberapa menit sebelum bermain.</string>
     <string name="first_join_dialog_close">Ayo mulai!</string>
-    <string name="first_join_dialog_external_title">Anvil-MC: Selamat datang</string>
+    <string name="first_join_dialog_external_title">MineHost: Selamat datang</string>
     <string name="first_join_dialog_intro">Server kamu berjalan di HP kamu</string>
     <string name="first_join_dialog_tip_address">Kami akan mengingatkanmu saat domain publikmu hampir habis. Perpanjang di aplikasi.</string>
     <string name="first_join_dialog_tip_loading">Dunia masih dimuat. Mungkin ada lag di beberapa menit pertama.</string>
     <string name="first_join_dialog_tip_stats">Mau status HP di dalam game? Di aplikasi, ketuk pemain lalu nyalakan %1$s.</string>
-    <string name="first_join_dialog_title">Selamat datang di Anvil-MC!</string>
+    <string name="first_join_dialog_title">Selamat datang di MineHost!</string>
     <string name="first_join_expiry">Kami akan memperingatkan kamu di dalam game sebelum domain kedaluwarsa. Kamu bisa mendapatkan yang baru di dalam aplikasi.</string>
-    <string name="first_join_premium">Ingin alamat permanen yang bisa selalu digunakan temanmu? Jadilah Premium di aplikasi Anvil-MC.</string>
+    <string name="first_join_premium">Ingin alamat permanen yang bisa selalu digunakan temanmu? Jadilah Premium di aplikasi MineHost.</string>
     <string name="first_join_server_live">Kamu punya domain publik gratis 2 jam, bisa diperpanjang hingga 5. Temanmu bisa terhubung sekarang.</string>
-    <string name="first_join_welcome">Selamat datang di server Anvil-MC barumu!</string>
-    <string name="first_join_welcome_fun">Selamat datang di server Anvil-MC barumu, selamat bermain!</string>
+    <string name="first_join_welcome">Selamat datang di server MineHost barumu!</string>
+    <string name="first_join_welcome_fun">Selamat datang di server MineHost barumu, selamat bermain!</string>
     <string name="first_join_welcome_tips">Tips pengaturan pertama kali di bawah ini.</string>
     <string name="force_stop_confirm">Hentikan</string>
     <string name="force_stop_keep_starting">Lanjutkan</string>
@@ -1477,7 +1477,7 @@ Dunia yang sekarang tidak dihapus. Dunia itu dipindahkan ke folder baru di file 
     <string name="hint_password_signup">Min. 8 karakter</string>
     <string name="icon_content_description">Ikon Dialog</string>
     <string name="invite_eyebrow">Gabung ke server Minecraft-ku</string>
-    <string name="invite_footer">Di-host di ponsel dengan Anvil-MC</string>
+    <string name="invite_footer">Di-host di ponsel dengan MineHost</string>
     <string name="invite_port">Port %1$s</string>
     <string name="invite_preview_cd">Gambar undangan. Ketuk untuk membagikan.</string>
     <string name="invite_qr_hint">Bedrock: pindai untuk menambahkan server</string>
@@ -1489,7 +1489,7 @@ Dunia yang sekarang tidak dihapus. Dunia itu dipindahkan ke folder baru di file 
     <string name="join_notif_channel_desc">Saat seseorang bergabung ke server yang mengaktifkan ini</string>
     <string name="join_notif_desc">Dapatkan notifikasi saat aplikasi ditutup</string>
     <string name="join_notif_first_time">%1$s bergabung untuk pertama kali</string>
-    <string name="join_notif_permission_denied">Notifikasi Anvil-MC mati, jadi ini tetap mati</string>
+    <string name="join_notif_permission_denied">Notifikasi MineHost mati, jadi ini tetap mati</string>
     <string name="join_notif_section">NOTIFIKASI</string>
     <string name="join_notif_title">Ada yang bergabung</string>
     <string name="join_request_allow">Izinkan</string>
@@ -1561,7 +1561,7 @@ Dunia yang sekarang tidak dihapus. Dunia itu dipindahkan ke folder baru di file 
     <string name="manage_sub_ends_on">Berakhir pada %1$s</string>
     <string name="manage_sub_help">Dapatkan bantuan</string>
     <string name="manage_sub_help_desc">Tanya apa saja di Discord</string>
-    <string name="manage_sub_plan_generic">Anvil-MC Premium</string>
+    <string name="manage_sub_plan_generic">MineHost Premium</string>
     <string name="manage_sub_plan_monthly">Premium · Bulanan</string>
     <string name="manage_sub_plan_yearly">Premium · Tahunan</string>
     <string name="manage_sub_renews_on">Diperpanjang pada %1$s</string>
@@ -1610,7 +1610,7 @@ Dunia yang sekarang tidak dihapus. Dunia itu dipindahkan ke folder baru di file 
     <string name="missing_deps_got_it">Oke</string>
     <string name="missing_deps_install">Pasang %d dan mulai</string>
     <string name="missing_deps_not_checked">Tidak ditemukan otomatis, tambahkan sendiri</string>
-    <string name="missing_deps_not_on_modrinth">Beberapa tidak ada di Modrinth, jadi Anvil-MC tidak bisa menambahkannya. Tambahkan sendiri di Mods &amp; Plugin, atau hapus mod yang membutuhkannya.</string>
+    <string name="missing_deps_not_on_modrinth">Beberapa tidak ada di Modrinth, jadi MineHost tidak bisa menambahkannya. Tambahkan sendiri di Mods &amp; Plugin, atau hapus mod yang membutuhkannya.</string>
     <string name="missing_deps_pack_incomplete">Modpack ini butuh mod yang tidak disertakan pembuatnya, dan mod itu tidak ada di Modrinth, jadi server tidak bisa jalan. Coba modpack lain, atau beri tahu pembuatnya.</string>
     <string name="missing_deps_pack_incomplete_title">Modpack ini tidak lengkap</string>
     <string name="missing_deps_required_by">Dibutuhkan oleh %s</string>
@@ -1776,7 +1776,7 @@ Kami akan membagikan lebih banyak informasi setelah Anda kembali online."</strin
     <string name="onboarding_plan_monthly">BULANAN</string>
     <string name="onboarding_plan_yearly">TAHUNAN</string>
     <string name="onboarding_premium_cancel">Batalkan sebelum itu dan kamu tidak bayar.</string>
-    <string name="onboarding_premium_eyebrow">Anvil-MC PREMIUM</string>
+    <string name="onboarding_premium_eyebrow">MineHost PREMIUM</string>
     <string name="onboarding_premium_local_free">Hosting di Wi-Fi sendiri selalu gratis.</string>
     <string name="onboarding_preview_cd">Pratinjau server yang berjalan</string>
     <string name="onboarding_processing">Memproses…</string>
@@ -1864,7 +1864,7 @@ bersama teman"</string>
     <string name="pc_transfer_remember">Ingat komputer ini</string>
     <string name="pc_transfer_remember_hint">Lain kali akan terhubung tanpa bertanya. Kamu bisa menghapusnya di Profil.</string>
     <string name="pc_transfer_remove">Hapus</string>
-    <string name="pc_transfer_request_text">Dari dasbor Anvil-MC. Izinkan hanya jika kamu sedang memakainya.</string>
+    <string name="pc_transfer_request_text">Dari dasbor MineHost. Izinkan hanya jika kamu sedang memakainya.</string>
     <string name="pc_transfer_request_title">Izinkan %1$s membuka file %2$s?</string>
     <string name="pc_transfer_sheet_heading">Transfer ke PC</string>
     <string name="pc_transfer_sheet_message">%1$s ingin membuka file %2$s lewat Wi-Fi kamu. Izinkan hanya jika kamu sedang memakai dasbor.</string>
@@ -1912,7 +1912,7 @@ bersama teman"</string>
     <string name="phone_transfer_error_busy">Hentikan server dulu dan tunggu sampai cadangan atau salinannya selesai.</string>
     <string name="phone_transfer_error_disabled">Memindahkan server antar HP sedang tidak tersedia. Coba lagi nanti.</string>
     <string name="phone_transfer_error_disconnected">Koneksi ke HP lainnya terputus. Dekatkan kedua HP dan coba lagi.</string>
-    <string name="phone_transfer_error_location_off">Nyalakan lokasi untuk menemukan HP lainnya. Android hanya mengizinkan pencarian di sekitar saat lokasi menyala. Anvil-MC tidak pernah membaca lokasimu.</string>
+    <string name="phone_transfer_error_location_off">Nyalakan lokasi untuk menemukan HP lainnya. Android hanya mengizinkan pencarian di sekitar saat lokasi menyala. MineHost tidak pernah membaca lokasimu.</string>
     <string name="phone_transfer_error_nearby_location">Tidak bisa mencari HP di dekatmu. Nyalakan Bluetooth, Wi-Fi, dan lokasi, lalu coba lagi.</string>
     <string name="phone_transfer_error_peer_cancelled">HP lainnya menghentikan pemindahan.</string>
     <string name="phone_transfer_error_peer_space">HP lainnya butuh ruang kosong %1$s.</string>
@@ -1921,7 +1921,7 @@ bersama teman"</string>
     <string name="phone_transfer_error_send">Server gagal dikirim. Coba lagi.</string>
     <string name="phone_transfer_error_space">HP ini butuh ruang kosong %1$s.</string>
     <string name="phone_transfer_error_timeout">Android menjeda pemindahan. Buka aplikasi dan coba lagi.</string>
-    <string name="phone_transfer_error_update">Perbarui Anvil-MC di kedua HP, lalu coba lagi.</string>
+    <string name="phone_transfer_error_update">Perbarui MineHost di kedua HP, lalu coba lagi.</string>
     <string name="phone_transfer_failed_title">Pemindahan berhenti</string>
     <string name="phone_transfer_found_title">%1$s ditemukan</string>
     <string name="phone_transfer_getting_ready">Menyiapkan…</string>
@@ -1938,8 +1938,8 @@ bersama teman"</string>
     <string name="phone_transfer_peers_header">HP di dekatmu</string>
     <string name="phone_transfer_percent">%1$d%%</string>
     <string name="phone_transfer_permission_allow">Izinkan</string>
-    <string name="phone_transfer_permission_body">Anvil-MC perlu izin ini untuk menemukan HP lainnya. Server dikirim langsung dari HP ke HP.</string>
-    <string name="phone_transfer_permission_location">Android menampilkannya sebagai izin lokasi: Nearby butuh izin ini untuk menemukan HP lewat Bluetooth. Anvil-MC tidak pernah membaca lokasimu.</string>
+    <string name="phone_transfer_permission_body">MineHost perlu izin ini untuk menemukan HP lainnya. Server dikirim langsung dari HP ke HP.</string>
+    <string name="phone_transfer_permission_location">Android menampilkannya sebagai izin lokasi: Nearby butuh izin ini untuk menemukan HP lewat Bluetooth. MineHost tidak pernah membaca lokasimu.</string>
     <string name="phone_transfer_permission_settings">Buka pengaturan</string>
     <string name="phone_transfer_permission_title">Izinkan perangkat di sekitar</string>
     <string name="phone_transfer_progress_bytes">%1$s dari %2$s</string>
@@ -1964,8 +1964,8 @@ bersama teman"</string>
     <string name="phone_transfer_step_choose">Lalu pilih</string>
     <string name="phone_transfer_step_menu">Buka menu server</string>
     <string name="phone_transfer_step_plus">Ketuk tombol +</string>
-    <string name="phone_transfer_steps_new">Di HP lainnya, di Anvil-MC:</string>
-    <string name="phone_transfer_steps_old">Di HP lamamu, di Anvil-MC:</string>
+    <string name="phone_transfer_steps_new">Di HP lainnya, di MineHost:</string>
+    <string name="phone_transfer_steps_old">Di HP lamamu, di MineHost:</string>
     <string name="phone_transfer_still_missing">Masih kurang: %1$s. Tambahkan di pengaturan server.</string>
     <string name="phone_transfer_stop_body_receive">Server tetap di HP lainnya. Kamu bisa coba lagi kapan saja.</string>
     <string name="phone_transfer_stop_body_send">Tidak ada yang hilang: server tetap di HP ini.</string>
@@ -2098,7 +2098,7 @@ bersama teman"</string>
     <string name="privacy_settings_title">Setelan privasi</string>
     <string name="process_killed_fix_label">Solusi</string>
     <string name="process_killed_got_it">Mengerti</string>
-    <string name="process_killed_heat_fix_body">"• Biarkan Anvil-MC terbuka di layar saat bermain berat. Ponsel jarang menghentikan aplikasi yang sedang kamu lihat.
+    <string name="process_killed_heat_fix_body">"• Biarkan MineHost terbuka di layar saat bermain berat. Ponsel jarang menghentikan aplikasi yang sedang kamu lihat.
 • Turunkan jarak pandang agar lebih sedikit chunk dimuat sekaligus.
 • Lepas casing ponsel dan simpan di tempat sejuk."</string>
     <string name="process_killed_heat_issue_body">Memuat chunk baru, seperti saat terbang atau menjelajah, membuat prosesor bekerja penuh. Saat ponsel panas, ponsel menghentikan aplikasi sibuk di latar belakang, bahkan yang diizinkan berjalan bebas.</string>
@@ -2129,11 +2129,11 @@ bersama teman"</string>
     <string name="profile_create_free_account">Buat akun gratis</string>
     <string name="profile_custom_subdomain">Subdomain kustom</string>
     <string name="profile_delete_account">Hapus akun</string>
-    <string name="profile_discord_join_warning">Bergabung ke Discord Anvil-MC sebelum menghubungkan, agar role-mu ditugaskan otomatis.</string>
+    <string name="profile_discord_join_warning">Bergabung ke Discord MineHost sebelum menghubungkan, agar role-mu ditugaskan otomatis.</string>
     <string name="profile_discord_link_desc">Hubungkan akun Discord-mu untuk otomatis menerima role Premium di server kami.</string>
     <string name="profile_discord_link_error">Gagal mendapatkan URL tautan Discord</string>
-    <string name="profile_discord_linked_desc">Bergabung ke Discord Anvil-MC untuk menggunakan role Premium-mu. Jika sudah dihubungkan sebelum bergabung, ketuk Sinkron.</string>
-    <string name="profile_discord_not_in_server">Kamu belum bergabung ke Discord Anvil-MC. Bergabunglah dulu, lalu ketuk Sinkron.</string>
+    <string name="profile_discord_linked_desc">Bergabung ke Discord MineHost untuk menggunakan role Premium-mu. Jika sudah dihubungkan sebelum bergabung, ketuk Sinkron.</string>
+    <string name="profile_discord_not_in_server">Kamu belum bergabung ke Discord MineHost. Bergabunglah dulu, lalu ketuk Sinkron.</string>
     <string name="profile_discord_not_linked_error">Tidak ada akun Discord yang terhubung. Gunakan tombol Klaim Rank untuk menghubungkan akunmu.</string>
     <string name="profile_discord_not_supporter">Tidak ada langganan aktif. Berlangganan Premium untuk mendapat role Discord.</string>
     <string name="profile_discord_role">Role Discord</string>
@@ -2400,7 +2400,7 @@ Atau upgrade ke Premium untuk tunnel 24/7 tanpa batas dengan alamat kustom."</st
     <string name="referral_lifetime_title">Premium seumur hidup terbuka</string>
     <string name="referral_progress_count">%1$d / %2$d</string>
     <string name="referral_progress_label">PROGRES PREMIUM SEUMUR HIDUP</string>
-    <string name="referral_share_text">Dapatkan %1$d hari Anvil-MC Premium gratis dengan kodeku %2$s: %3$s</string>
+    <string name="referral_share_text">Dapatkan %1$d hari MineHost Premium gratis dengan kodeku %2$s: %3$s</string>
     <string name="referral_sheet_subtitle">Setiap teman yang berlangganan Premium dengan kodemu dapat 1 bulan gratis, kamu juga.</string>
     <string name="referral_sheet_title">Undang teman</string>
     <string name="referral_show_qr">Tampilkan kode QR</string>
@@ -2418,7 +2418,7 @@ Atau upgrade ke Premium untuk tunnel 24/7 tanpa batas dengan alamat kustom."</st
     <string name="retention_offer_decline">Tidak, batalkan</string>
     <string name="retention_offer_done">Selesai</string>
     <string name="retention_offer_subtitle">Penawaran sekali, khusus untukmu. Semua fitur Premium lebih hemat.</string>
-    <string name="retention_offer_success_body">Terima kasih sudah tetap di Anvil-MC. Semua fitur Premium tetap aktif.</string>
+    <string name="retention_offer_success_body">Terima kasih sudah tetap di MineHost. Semua fitur Premium tetap aktif.</string>
     <string name="retention_offer_success_title">Kamu tetap Premium</string>
     <string name="s1">Simpan gambar</string>
     <string name="s2">Izinkan Iklan menyimpan gambar di Galeri foto?</string>
@@ -2444,13 +2444,13 @@ Atau upgrade ke Premium untuk tunnel 24/7 tanpa batas dengan alamat kustom."</st
     <string name="scheduled_action_set_weather">Atur cuaca</string>
     <string name="scheduled_action_set_weather_desc">Mengubah cuaca di dalam game.</string>
     <string name="scheduled_clear_items_warning">Item di tanah akan dibersihkan dalam 30 detik!</string>
-    <string name="scheduled_console_backup_done">[Anvil] Cadangan terjadwal siap, mengunggah ke Google Drive</string>
-    <string name="scheduled_console_backup_failed">[Anvil] Cadangan terjadwal gagal, penyimpanan dunia aktif lagi</string>
-    <string name="scheduled_console_backup_no_drive">[Anvil] Cadangan terjadwal dilewati: Google Drive tidak terhubung</string>
-    <string name="scheduled_console_backup_unchanged">[Anvil] Cadangan terjadwal dilewati: tidak ada perubahan sejak yang terakhir</string>
-    <string name="scheduled_console_backup_zipping">[Anvil] Cadangan terjadwal: mengemas file…</string>
-    <string name="scheduled_console_restarting">[Anvil] Restart terjadwal sedang berjalan...</string>
-    <string name="scheduled_console_running">[Anvil] Tugas terjadwal: %1$s</string>
+    <string name="scheduled_console_backup_done">[MineHost] Cadangan terjadwal siap, mengunggah ke Google Drive</string>
+    <string name="scheduled_console_backup_failed">[MineHost] Cadangan terjadwal gagal, penyimpanan dunia aktif lagi</string>
+    <string name="scheduled_console_backup_no_drive">[MineHost] Cadangan terjadwal dilewati: Google Drive tidak terhubung</string>
+    <string name="scheduled_console_backup_unchanged">[MineHost] Cadangan terjadwal dilewati: tidak ada perubahan sejak yang terakhir</string>
+    <string name="scheduled_console_backup_zipping">[MineHost] Cadangan terjadwal: mengemas file…</string>
+    <string name="scheduled_console_restarting">[MineHost] Restart terjadwal sedang berjalan...</string>
+    <string name="scheduled_console_running">[MineHost] Tugas terjadwal: %1$s</string>
     <string name="scheduled_daily_label">Setiap hari pukul %1$s</string>
     <string name="scheduled_every_label">Setiap %1$s</string>
     <string name="scheduled_minutes">%1$d mnt</string>
@@ -2610,7 +2610,7 @@ Atau upgrade ke Premium untuk tunnel 24/7 tanpa batas dengan alamat kustom."</st
     <string name="servers_video_title">Lihat cara kerjanya</string>
     <string name="setup_busy_delete">Hentikan pengaturan dulu, lalu hapus server.</string>
     <string name="setup_count">%1$d dari %2$d</string>
-    <string name="setup_failed_text">Buka Anvil-MC untuk melihat alasannya.</string>
+    <string name="setup_failed_text">Buka MineHost untuk melihat alasannya.</string>
     <string name="setup_failed_title">Pengaturan server belum selesai</string>
     <string name="setup_failed_toast">Pengaturan belum selesai. Buka %1$s untuk melihat alasannya.</string>
     <string name="setup_minutes_left">Sekitar %1$d mnt lagi</string>
@@ -2625,17 +2625,17 @@ Atau upgrade ke Premium untuk tunnel 24/7 tanpa batas dengan alamat kustom."</st
     <string name="setup_perm_notifications_hint">Tampilkan bahwa server sedang berjalan di latar belakang.</string>
     <string name="setup_perm_step1_desc">Kamu sudah mengatur server Minecraft pertamamu! Sebelum memulai, kami memerlukan beberapa izin agar semuanya berjalan lancar.</string>
     <string name="setup_perm_step1_title">Server pertamamu!</string>
-    <string name="setup_perm_step2_desc">Anvil-MC menggunakan notifikasi untuk menunjukkan bahwa servermu sedang berjalan. Ini memungkinkanmu menutup aplikasi sementara server terus berjalan di latar belakang.</string>
+    <string name="setup_perm_step2_desc">MineHost menggunakan notifikasi untuk menunjukkan bahwa servermu sedang berjalan. Ini memungkinkanmu menutup aplikasi sementara server terus berjalan di latar belakang.</string>
     <string name="setup_perm_step2_title">Izinkan notifikasi</string>
     <string name="setup_perm_step2_warning">Tanpa izin ini, kamu tidak akan melihat notifikasi dan Android mungkin menghentikan server saat kamu keluar dari aplikasi.</string>
-    <string name="setup_perm_step3_desc">Android secara otomatis mengoptimalkan baterai dengan menutup aplikasi latar belakang. Server Minecraft-mu perlu tetap berjalan, jadi kami perlu mengecualikan Anvil-MC.</string>
+    <string name="setup_perm_step3_desc">Android secara otomatis mengoptimalkan baterai dengan menutup aplikasi latar belakang. Server Minecraft-mu perlu tetap berjalan, jadi kami perlu mengecualikan MineHost.</string>
     <string name="setup_perm_step3_title">Nonaktifkan optimasi baterai</string>
     <string name="setup_perm_step3_warning">Tanpa ini, Android mungkin mematikan servermu setelah beberapa saat untuk menghemat baterai. Ini penyebab paling umum server mati mendadak.</string>
     <string name="setup_perm_step4_desc">VPN aktif di perangkatmu. VPN dapat memblokir atau mengganggu koneksi server dan layanan tunneling.</string>
     <string name="setup_perm_step4_title">VPN terdeteksi</string>
     <string name="setup_perm_step4_warning">Nonaktifkan VPN saat server berjalan. VPN aktif menggandakan ping dan mengganggu layanan tunneling.</string>
     <string name="setup_perm_vpn_hint">VPN dapat mengganggu hosting server dan tunneling.</string>
-    <string name="setup_ready_text">Buka Anvil-MC untuk memulainya.</string>
+    <string name="setup_ready_text">Buka MineHost untuk memulainya.</string>
     <string name="setup_ready_title">Server kamu sudah siap</string>
     <string name="setup_ready_toast">Pengaturan selesai. Buka %1$s untuk memulainya.</string>
     <string name="setup_speed">%1$s/dtk</string>
@@ -2732,7 +2732,7 @@ Port: %3$s"</string>
     <string name="startup_failure_open_plugins_folder">Buka folder plugins</string>
     <string name="startup_failure_subtitle">Server berhenti tiba-tiba saat startup. Kemungkinan penyebab berdasarkan log.</string>
     <string name="startup_failure_title">Server gagal dimulai</string>
-    <string name="startup_failure_upgrade_plus">Anvil-MC Premium</string>
+    <string name="startup_failure_upgrade_plus">MineHost Premium</string>
     <string name="startup_failure_upgrade_unlimited">10 analisis AI per hari · model prioritas</string>
     <string name="startup_first_start">Mulai pertama lebih lama</string>
     <string name="startup_fix_applied">Pengaturan diubah. Jalankan server lagi.</string>
@@ -2806,7 +2806,7 @@ Dunia yang sekarang tidak dihapus. Dunia itu dipindahkan ke folder baru di file 
     <string name="storage_section_cleanup">Bersihkan</string>
     <string name="storage_section_servers">Server</string>
     <string name="storage_server_busy">Sedang berjalan atau sibuk, jadi tidak dibersihkan</string>
-    <string name="storage_summary">Anvil-MC memakai %1$s · %2$s kosong di ponsel</string>
+    <string name="storage_summary">MineHost memakai %1$s · %2$s kosong di ponsel</string>
     <string name="storage_title">Penyimpanan</string>
     <string name="subscription_billed_monthly">Ditagih bulanan. Batalkan kapan saja.</string>
     <string name="subscription_billed_yearly">Ditagih tahunan. Batalkan kapan saja.</string>
@@ -2820,7 +2820,7 @@ Dunia yang sekarang tidak dihapus. Dunia itu dipindahkan ke folder baru di file 
     <string name="subscription_feature_ddos">Perlindungan DDoS</string>
     <string name="subscription_feature_ddos_desc">Server tetap online bahkan saat diserang.</string>
     <string name="subscription_feature_discord">Role Discord Premium</string>
-    <string name="subscription_feature_discord_desc">Role eksklusif dan keuntungan di server Discord Anvil-MC.</string>
+    <string name="subscription_feature_discord_desc">Role eksklusif dan keuntungan di server Discord MineHost.</string>
     <string name="subscription_feature_java">Java versi lama</string>
     <string name="subscription_feature_java_desc">Akses Java 17 LTS dan runtime lama, dijaga dan diamankan oleh kami.</string>
     <string name="subscription_feature_no_ads">Tanpa iklan</string>
@@ -2829,7 +2829,7 @@ Dunia yang sekarang tidak dihapus. Dunia itu dipindahkan ke folder baru di file 
     <string name="subscription_feature_priority_desc">Sesi IP publik prioritas tanpa batas, tanpa restart untuk domain baru.</string>
     <string name="subscription_feature_subdomain_desc">Alamat server.anvil-mc.app personalmu untuk dibagikan ke teman.</string>
     <string name="subscription_feature_themes">Tema Premium</string>
-    <string name="subscription_feature_themes_desc">Buka tema eksklusif untuk personalisasi Anvil-MC-mu.</string>
+    <string name="subscription_feature_themes_desc">Buka tema eksklusif untuk personalisasi MineHost-mu.</string>
     <string name="subscription_globe_icon_desc">Globe</string>
     <string name="subscription_google_play_unavailable">Google Play tidak tersedia di perangkat ini</string>
     <string name="subscription_google_play_unavailable_detail">Google Play tidak tersedia di perangkat ini. Gunakan perangkat dengan Google Play untuk berlangganan.</string>
@@ -3050,7 +3050,7 @@ untuk server serius"</string>
     <string name="web_dash_plan_trial_body">Setelah itu, konsol, statistik, dan pemain perlu Premium.</string>
     <string name="web_dash_plan_trial_title">Uji coba gratis: sisa %1$s</string>
     <string name="web_dash_send_link">Kirim link ke komputerku</string>
-    <string name="web_dash_share_text">Dasbor Anvil-MC: %1$s</string>
+    <string name="web_dash_share_text">Dasbor MineHost: %1$s</string>
     <string name="web_dash_sheet_subtitle">Kelola server dari browser mana pun, di komputer atau ponsel lain.</string>
     <string name="web_dash_signin_email">Masuk dengan email kamu: %1$s</string>
     <string name="web_dash_signin_google">Masuk dengan Google: %1$s</string>
@@ -3148,7 +3148,7 @@ untuk server serius"</string>
     <string name="world_map_home">Markas</string>
     <string name="world_map_home_guessed">Perkiraan: tempat pemain paling sering berada</string>
     <string name="world_map_icons_desc">Paket sumber</string>
-    <string name="world_map_icons_prompt">Menambahkan ikon untuk penanda server ini yang diatur di Anvil-MC. Tanpanya, kamu melihat kotak berwarna.</string>
+    <string name="world_map_icons_prompt">Menambahkan ikon untuk penanda server ini yang diatur di MineHost. Tanpanya, kamu melihat kotak berwarna.</string>
     <string name="world_map_icons_restart">Saat start berikutnya</string>
     <string name="world_map_in_game">Tampilkan penanda</string>
     <string name="world_map_in_game_desc">Semua orang melihatnya, menggantikan bilah XP.</string>
@@ -3218,7 +3218,7 @@ untuk server serius"</string>
     <string name="world_map_weather_failed">Cuaca tidak bisa diubah</string>
     <string name="wrapped_banner_cta">Tonton</string>
     <string name="wrapped_banner_sub">Tahun server-mu dalam angka</string>
-    <string name="wrapped_channel_name">Anvil-MC Recap</string>
+    <string name="wrapped_channel_name">MineHost Recap</string>
     <string name="wrapped_close">Tutup</string>
     <string name="wrapped_fact_advancements">kemajuan diraih</string>
     <string name="wrapped_fact_bred">hewan dikembangbiakkan</string>
@@ -3237,7 +3237,7 @@ untuk server serius"</string>
 blok demi blok."</string>
     <string name="wrapped_kicker_danger">Monster &amp; musibah</string>
     <string name="wrapped_kicker_facts">Tahukah kamu</string>
-    <string name="wrapped_kicker_intro">Anvil-MC Recap</string>
+    <string name="wrapped_kicker_intro">MineHost Recap</string>
     <string name="wrapped_kicker_mined">Blok ditambang</string>
     <string name="wrapped_kicker_moments">Momen besar</string>
     <string name="wrapped_kicker_mvp">Pemain tahun ini</string>
@@ -3293,7 +3293,7 @@ blok demi blok."</string>
     <string name="wrapped_share">Bagikan</string>
     <string name="wrapped_share_failed">Gambar tidak dapat dibagikan</string>
     <string name="wrapped_share_slide">Bagikan halaman ini</string>
-    <string name="wrapped_share_text">Tahun %1$d-ku di Anvil-MC. Host server Minecraft sendiri di ponselmu: anvil-mc.com</string>
+    <string name="wrapped_share_text">Tahun %1$d-ku di MineHost. Host server Minecraft sendiri di ponselmu: anvil-mc.com</string>
     <string name="wrapped_share_title">Bagikan Recap-mu</string>
     <string name="wrapped_sheet_body">Jam bermain, pemain tahun ini, duniamu dari atas, dan lainnya. Dibuat dari server-mu, langsung di ponselmu.</string>
     <string name="wrapped_sheet_cta">Tonton Recap-ku</string>
@@ -3306,7 +3306,7 @@ blok demi blok."</string>
     <string name="wrapped_style_crafter_line">Kalau ada resepnya, kamu sudah membuatnya.</string>
     <string name="wrapped_style_digger">Penggali Dalam</string>
     <string name="wrapped_style_digger_line">Gali dulu, tanya belakangan.</string>
-    <string name="wrapped_style_foot">Berdasarkan tahun server-mu di Anvil-MC</string>
+    <string name="wrapped_style_foot">Berdasarkan tahun server-mu di MineHost</string>
     <string name="wrapped_style_hunter">Pemburu Monster</string>
     <string name="wrapped_style_hunter_line">Tak ada yang muncul di malam hari yang aman.</string>
     <string name="wrapped_style_lead">"Tahun ini,

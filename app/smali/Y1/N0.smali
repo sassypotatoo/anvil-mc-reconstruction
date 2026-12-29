@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 0
 
     iput p1, p0, LY1/N0;->a:I
 
-    iput-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,9 +36,9 @@
 
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -52,7 +52,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_2
 
@@ -66,7 +66,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_0
 
@@ -101,9 +101,9 @@
     :pswitch_0
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -117,7 +117,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_6
 
@@ -131,7 +131,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_4
 
@@ -166,9 +166,9 @@
     :pswitch_1
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->L0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->L0:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -182,7 +182,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->L0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->L0:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_a
 
@@ -196,7 +196,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->L0:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->L0:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_8
 
@@ -231,9 +231,9 @@
     :pswitch_2
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->P0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->P0:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -247,7 +247,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->P0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->P0:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_e
 
@@ -261,7 +261,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->P0:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->P0:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_c
 
@@ -296,9 +296,9 @@
     :pswitch_3
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->O0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->O0:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -312,7 +312,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->O0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->O0:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_12
 
@@ -326,7 +326,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->O0:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->O0:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_10
 
@@ -361,9 +361,9 @@
     :pswitch_4
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->e4:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->e4:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -377,7 +377,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->e4:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->e4:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_16
 
@@ -391,7 +391,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->e4:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->e4:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_14
 
@@ -426,9 +426,9 @@
     :pswitch_5
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->B3:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->B3:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -442,7 +442,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->B3:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->B3:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_1a
 
@@ -456,7 +456,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->B3:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->B3:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_18
 
@@ -491,9 +491,9 @@
     :pswitch_6
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -507,7 +507,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_1e
 
@@ -521,7 +521,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r0:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_1c
 
@@ -556,9 +556,9 @@
     :pswitch_7
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -572,7 +572,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_22
 
@@ -586,7 +586,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->o0:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_20
 
@@ -621,9 +621,9 @@
     :pswitch_8
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r3:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r3:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -637,7 +637,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r3:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r3:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_26
 
@@ -651,7 +651,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->r3:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->r3:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_24
 
@@ -686,9 +686,9 @@
     :pswitch_9
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/N0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/N0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->W3:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->W3:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -702,7 +702,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->W3:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->W3:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_2a
 
@@ -716,7 +716,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->W3:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->W3:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_28
 

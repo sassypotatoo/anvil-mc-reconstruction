@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
 .field public final synthetic c:LX/r;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/onboarding/OnboardingFragment;LX/r;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/onboarding/OnboardingFragment;LX/r;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LW1/u;->b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    iput-object p1, p0, LW1/u;->b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     iput-object p2, p0, LW1/u;->c:LX/r;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LW1/u;
 
-    iget-object v0, p0, LW1/u;->b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    iget-object v0, p0, LW1/u;->b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     iget-object v1, p0, LW1/u;->c:LX/r;
 
-    invoke-direct {p1, v0, v1, p2}, LW1/u;-><init>(Lcom/armmc/app/ui/onboarding/OnboardingFragment;LX/r;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LW1/u;-><init>(Lcom/minehost/app/ui/onboarding/OnboardingFragment;LX/r;Lc7/f;)V
 
     return-object p1
 .end method
@@ -76,7 +76,7 @@
 
     const/4 v2, 0x1
 
-    iget-object v3, p0, LW1/u;->b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    iget-object v3, p0, LW1/u;->b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     if-eqz v1, :cond_1
 
@@ -129,7 +129,7 @@
     :goto_0
     check-cast p1, LX/s;
 
-    invoke-static {v3, p1}, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->c0(Lcom/armmc/app/ui/onboarding/OnboardingFragment;LX/s;)V
+    invoke-static {v3, p1}, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->c0(Lcom/minehost/app/ui/onboarding/OnboardingFragment;LX/s;)V
     :try_end_1
     .catch LY/e; {:try_start_1 .. :try_end_1} :catch_0
 

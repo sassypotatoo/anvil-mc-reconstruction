@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" package="com.armmc.mobile" platformBuildVersionCode="36" platformBuildVersionName="16">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" package="com.minehost.package" platformBuildVersionCode="36" platformBuildVersionName="16">
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
@@ -55,15 +55,15 @@
         </intent>
     </queries>
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
-    <permission android:name="com.armmc.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
-    <uses-permission android:name="com.armmc.mobile.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
-    <application android:allowBackup="true" android:allowNativeHeapPointerTagging="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:extractNativeLibs="true" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:largeHeap="true" android:name="com.armmc.app.ArmMCApplication" android:networkSecurityConfig="@xml/network_security_config" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.ArmMC">
+    <permission android:name="com.minehost.package.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.minehost.package.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application android:allowBackup="true" android:allowNativeHeapPointerTagging="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:extractNativeLibs="true" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:largeHeap="true" android:name="com.minehost.app.ArmMCApplication" android:networkSecurityConfig="@xml/network_security_config" android:roundIcon="@mipmap/ic_launcher_round" android:supportsRtl="true" android:theme="@style/Theme.ArmMC">
         <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-1863992921229342~7329382212"/>
-        <provider android:authorities="com.armmc.mobile.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+        <provider android:authorities="com.minehost.package.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_file_paths"/>
         </provider>
         <meta-data android:name="firebase_analytics_collection_enabled" android:value="false"/>
-        <activity android:exported="true" android:label="@string/app_name" android:name="com.armmc.app.MainActivity" android:theme="@style/Theme.ArmMC.Starting">
+        <activity android:exported="true" android:label="@string/app_name" android:name="com.minehost.app.MainActivity" android:theme="@style/Theme.ArmMC.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
@@ -82,66 +82,66 @@
                 <data android:host="anvil-mc.com" android:path="/deeplink" android:scheme="https"/>
             </intent-filter>
         </activity>
-        <activity-alias android:exported="false" android:name="com.armmc.app.widget.ServerLaunchEntry" android:targetActivity="com.armmc.app.MainActivity"/>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.armmc.app.PumpkinService" android:process=":pumpkin_server">
+        <activity-alias android:exported="false" android:name="com.minehost.app.widget.ServerLaunchEntry" android:targetActivity="com.minehost.app.MainActivity"/>
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.PumpkinService" android:process=":pumpkin_server">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Minecraft server hosting"/>
         </service>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.armmc.app.JarServerService" android:process=":jar_server">
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.JarServerService" android:process=":jar_server">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Custom JAR Minecraft server hosting"/>
         </service>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.armmc.app.ArmMrpService" android:process=":arm_mrp">
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.ArmMrpService" android:process=":arm_mrp">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Minecraft server and modpack setup tool"/>
         </service>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.armmc.app.BentoBoxSetupService">
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.BentoBoxSetupService">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="BentoBox gamemode server initialization"/>
         </service>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.armmc.app.ChunkyPregenService">
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.ChunkyPregenService">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Minecraft world chunk pre-generation"/>
         </service>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.armmc.app.BenchmarkService">
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.BenchmarkService">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Phone hardware benchmark via temporary Minecraft server"/>
         </service>
-        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.armmc.app.DashboardSocketService">
+        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.DashboardSocketService">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Dashboard connection for streaming server logs and stats to remote dashboard"/>
         </service>
-        <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.armmc.app.transfer.PcTransferService"/>
-        <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.armmc.app.transfer.phone.PhoneTransferService"/>
-        <receiver android:exported="false" android:name="com.armmc.app.transfer.PcTransferApproval$ActionReceiver"/>
-        <service android:exported="false" android:name="com.armmc.app.CdsDumpService" android:process=":cds_dump"/>
-        <service android:exported="false" android:name="com.armmc.app.ArmMCMessagingService">
+        <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.minehost.app.transfer.PcTransferService"/>
+        <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.minehost.app.transfer.phone.PhoneTransferService"/>
+        <receiver android:exported="false" android:name="com.minehost.app.transfer.PcTransferApproval$ActionReceiver"/>
+        <service android:exported="false" android:name="com.minehost.app.CdsDumpService" android:process=":cds_dump"/>
+        <service android:exported="false" android:name="com.minehost.app.ArmMCMessagingService">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT"/>
             </intent-filter>
         </service>
-        <receiver android:exported="false" android:name="com.armmc.app.billing.TrialReminder$Receiver">
+        <receiver android:exported="false" android:name="com.minehost.app.billing.TrialReminder$Receiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
-        <receiver android:exported="false" android:name="com.armmc.app.promo.PromoReminder$Receiver">
+        <receiver android:exported="false" android:name="com.minehost.app.promo.PromoReminder$Receiver">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
         <service android:directBootAware="false" android:enabled="@bool/enable_system_foreground_service_default" android:exported="false" android:foregroundServiceType="dataSync" android:name="androidx.work.impl.foreground.SystemForegroundService"/>
-        <provider android:authorities="com.armmc.mobile.files" android:exported="false" android:grantUriPermissions="true" android:name="com.armmc.app.ui.files.ShareFileProvider">
+        <provider android:authorities="com.minehost.package.files" android:exported="false" android:grantUriPermissions="true" android:name="com.minehost.app.ui.files.ShareFileProvider">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
         </provider>
-        <receiver android:exported="false" android:label="@string/widget_label" android:name="com.armmc.app.widget.ServerWidgetProvider">
+        <receiver android:exported="false" android:label="@string/widget_label" android:name="com.minehost.app.widget.ServerWidgetProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/server_widget_info"/>
         </receiver>
-        <activity android:exported="false" android:name="com.armmc.app.wrapped.ui.WrappedActivity" android:theme="@style/Theme.ArmMC.Wrapped"/>
-        <activity android:exported="true" android:name="com.armmc.app.widget.ServerWidgetConfigureActivity" android:theme="@style/Theme.ArmMC.NoActionBar">
+        <activity android:exported="false" android:name="com.minehost.app.wrapped.ui.WrappedActivity" android:theme="@style/Theme.ArmMC.Wrapped"/>
+        <activity android:exported="true" android:name="com.minehost.app.widget.ServerWidgetConfigureActivity" android:theme="@style/Theme.ArmMC.NoActionBar">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/>
             </intent-filter>
         </activity>
-        <service android:exported="true" android:icon="@drawable/ic_stat_anvil_mc" android:label="@string/tile_label" android:name="com.armmc.app.widget.ServerTileService" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+        <service android:exported="true" android:icon="@drawable/ic_stat_anvil_mc" android:label="@string/tile_label" android:name="com.minehost.app.widget.ServerTileService" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE"/>
             </intent-filter>
@@ -205,13 +205,13 @@
         <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.measurement.AppMeasurementJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
         <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:exported="false" android:name="com.google.android.gms.ads.AdActivity" android:theme="@android:style/Theme.Translucent"/>
-        <provider android:authorities="com.armmc.mobile.mobileadsinitprovider" android:exported="false" android:initOrder="100" android:name="com.google.android.gms.ads.MobileAdsInitProvider"/>
+        <provider android:authorities="com.minehost.package.mobileadsinitprovider" android:exported="false" android:initOrder="100" android:name="com.google.android.gms.ads.MobileAdsInitProvider"/>
         <service android:enabled="true" android:exported="false" android:name="com.google.android.gms.ads.AdService"/>
         <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" android:exported="false" android:name="com.google.android.gms.ads.OutOfContextTestingActivity"/>
         <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="singleTask" android:name="com.google.android.gms.ads.NotificationHandlerActivity" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <property android:name="android.adservices.AD_SERVICES_CONFIG" android:resource="@xml/gma_ad_services_config"/>
-        <provider android:authorities="com.armmc.mobile.firebaseinitprovider" android:directBootAware="true" android:exported="false" android:initOrder="100" android:name="com.google.firebase.provider.FirebaseInitProvider"/>
-        <provider android:authorities="com.armmc.mobile.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+        <provider android:authorities="com.minehost.package.firebaseinitprovider" android:directBootAware="true" android:exported="false" android:initOrder="100" android:name="com.google.firebase.provider.FirebaseInitProvider"/>
+        <provider android:authorities="com.minehost.package.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
             <meta-data android:name="androidx.work.WorkManagerInitializer" android:value="androidx.startup"/>
             <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
             <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>

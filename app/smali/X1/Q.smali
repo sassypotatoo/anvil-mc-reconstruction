@@ -113,7 +113,7 @@
 
     invoke-virtual {v11, v0}, Lu4/d;->setContentView(Landroid/view/View;)V
     const v1, 0x7f0a029e
-    invoke-static {v0, v1}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
+    invoke-static {v0, v1}, Lcom/minehost/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
 
     invoke-virtual {v11}, Lu4/d;->g()Lcom/google/android/material/bottomsheet/BottomSheetBehavior;
 
@@ -1241,9 +1241,9 @@
 
     move-object/from16 v2, p10
 
-    sget-object v3, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v3, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {v3}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v3}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v3
 

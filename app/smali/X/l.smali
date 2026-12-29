@@ -268,7 +268,7 @@
     return-void
 .end method
 
-.method public static bridge synthetic y(Lcom/armmc/app/widget/ServerTileService;Landroid/app/PendingIntent;)V
+.method public static bridge synthetic y(Lcom/minehost/app/widget/ServerTileService;Landroid/app/PendingIntent;)V
     .locals 0
 
     invoke-virtual {p0, p1}, Landroid/service/quicksettings/TileService;->startActivityAndCollapse(Landroid/app/PendingIntent;)V

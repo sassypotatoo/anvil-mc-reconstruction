@@ -58,7 +58,7 @@
     return-void
 
     :pswitch_1
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {p1}, Landroid/widget/CompoundButton;->isChecked()Z
 

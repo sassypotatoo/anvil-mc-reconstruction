@@ -17,7 +17,7 @@
 
 .field public final synthetic e:Landroid/content/Context;
 
-.field public final synthetic f:Lcom/armmc/app/backup/BackupUploadWorker;
+.field public final synthetic f:Lcom/minehost/app/backup/BackupUploadWorker;
 
 .field public final synthetic t:Lkotlin/jvm/internal/t;
 
@@ -27,7 +27,7 @@
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;Ljava/io/File;LA1/y;LA1/k;Landroid/content/Context;Lcom/armmc/app/backup/BackupUploadWorker;Lkotlin/jvm/internal/t;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
+.method public constructor <init>(Ljava/lang/String;Ljava/io/File;LA1/y;LA1/k;Landroid/content/Context;Lcom/minehost/app/backup/BackupUploadWorker;Lkotlin/jvm/internal/t;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LA1/M;->a:Ljava/lang/String;
@@ -40,7 +40,7 @@
 
     iput-object p5, p0, LA1/M;->e:Landroid/content/Context;
 
-    iput-object p6, p0, LA1/M;->f:Lcom/armmc/app/backup/BackupUploadWorker;
+    iput-object p6, p0, LA1/M;->f:Lcom/minehost/app/backup/BackupUploadWorker;
 
     iput-object p7, p0, LA1/M;->t:Lkotlin/jvm/internal/t;
 
@@ -76,13 +76,13 @@
 
     iget-object v5, p0, LA1/M;->e:Landroid/content/Context;
 
-    iget-object v6, p0, LA1/M;->f:Lcom/armmc/app/backup/BackupUploadWorker;
+    iget-object v6, p0, LA1/M;->f:Lcom/minehost/app/backup/BackupUploadWorker;
 
     iget-object v7, p0, LA1/M;->t:Lkotlin/jvm/internal/t;
 
     move-object v10, p2
 
-    invoke-direct/range {v0 .. v10}, LA1/M;-><init>(Ljava/lang/String;Ljava/io/File;LA1/y;LA1/k;Landroid/content/Context;Lcom/armmc/app/backup/BackupUploadWorker;Lkotlin/jvm/internal/t;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
+    invoke-direct/range {v0 .. v10}, LA1/M;-><init>(Ljava/lang/String;Ljava/io/File;LA1/y;LA1/k;Landroid/content/Context;Lcom/minehost/app/backup/BackupUploadWorker;Lkotlin/jvm/internal/t;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
 
     return-object v0
 .end method
@@ -351,7 +351,7 @@
 
     move-result-wide v14
 
-    iget-object v5, v1, LA1/M;->f:Lcom/armmc/app/backup/BackupUploadWorker;
+    iget-object v5, v1, LA1/M;->f:Lcom/minehost/app/backup/BackupUploadWorker;
 
     const-string v13, "Content-Range"
 
@@ -1636,7 +1636,7 @@
 
     iget v5, v4, LA1/y;->a:I
 
-    invoke-virtual {v2, v5}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v2, v5}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
@@ -1644,7 +1644,7 @@
 
     if-eqz v2, :cond_1f
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getAutoBackupKeep()Ljava/lang/Integer;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getAutoBackupKeep()Ljava/lang/Integer;
 
     move-result-object v2
 

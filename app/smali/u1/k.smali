@@ -48,13 +48,13 @@
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-static {v2}, Lu1/o;->m(Landroid/content/Context;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static {v2}, Lu1/o;->m(Landroid/content/Context;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v3
 
     if-eqz v3, :cond_0
 
-    const-string v3, "com.armmc.app.JAR_ACTION_STATS_BAR_LEAVE"
+    const-string v3, "com.minehost.app.JAR_ACTION_STATS_BAR_LEAVE"
 
     invoke-static {v2, v3, v1}, Lu1/o;->j(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
@@ -68,13 +68,13 @@
 
     invoke-static {v2, v1}, Lu1/o;->d(Landroid/content/Context;Ljava/lang/String;)V
 
-    invoke-static {v2}, Lu1/o;->m(Landroid/content/Context;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static {v2}, Lu1/o;->m(Landroid/content/Context;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v3
 
     if-eqz v3, :cond_1
 
-    const-string v3, "com.armmc.app.JAR_ACTION_STATS_BAR_JOIN"
+    const-string v3, "com.minehost.app.JAR_ACTION_STATS_BAR_JOIN"
 
     invoke-static {v2, v3, v1}, Lu1/o;->j(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 

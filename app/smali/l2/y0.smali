@@ -11,7 +11,7 @@
 
 .field public b:I
 
-.field public final synthetic c:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+.field public final synthetic c:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
 .field public final synthetic d:Ljava/lang/String;
 
@@ -19,10 +19,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Bitmap;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Bitmap;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Ll2/y0;->c:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iput-object p1, p0, Ll2/y0;->c:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iput-object p2, p0, Ll2/y0;->d:Ljava/lang/String;
 
@@ -46,9 +46,9 @@
 
     iget-object v1, p0, Ll2/y0;->e:Landroid/graphics/Bitmap;
 
-    iget-object v2, p0, Ll2/y0;->c:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v2, p0, Ll2/y0;->c:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    invoke-direct {p1, v2, v0, v1, p2}, Ll2/y0;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Bitmap;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, Ll2/y0;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Bitmap;Lc7/f;)V
 
     return-object p1
 .end method
@@ -86,7 +86,7 @@
 
     const/4 v3, 0x1
 
-    iget-object v4, p0, Ll2/y0;->c:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v4, p0, Ll2/y0;->c:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     if-eqz v1, :cond_1
 
@@ -200,7 +200,7 @@
 
     const-string v1, "android.intent.extra.TEXT"
 
-    invoke-virtual {v4}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->s()Lk2/P;
+    invoke-virtual {v4}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->s()Lk2/P;
 
     move-result-object v5
 

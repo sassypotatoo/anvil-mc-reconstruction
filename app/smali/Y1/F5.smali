@@ -11,20 +11,20 @@
 
 .field public b:I
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServersFragment;
 
-.field public final synthetic d:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic d:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic e:Ljava/io/File;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/F5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/F5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iput-object p2, p0, LY1/F5;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/F5;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, LY1/F5;->e:Ljava/io/File;
 
@@ -42,13 +42,13 @@
 
     new-instance p1, LY1/F5;
 
-    iget-object v0, p0, LY1/F5;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/F5;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v1, p0, LY1/F5;->e:Ljava/io/File;
 
-    iget-object v2, p0, LY1/F5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, p0, LY1/F5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LY1/F5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LY1/F5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Lc7/f;)V
 
     return-object p1
 .end method
@@ -96,11 +96,11 @@
 
     sget-object v13, LX6/r;->a:LX6/r;
 
-    iget-object v11, v1, LY1/F5;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v11, v1, LY1/F5;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 v14, 0x0
 
-    iget-object v8, v1, LY1/F5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v8, v1, LY1/F5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
     if-eqz v6, :cond_2
 
@@ -145,7 +145,7 @@
 
     new-instance v10, LY1/D5;
 
-    invoke-direct {v10, v11, v9, v6, v14}, LY1/D5;-><init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ly1/F;Lc7/f;)V
+    invoke-direct {v10, v11, v9, v6, v14}, LY1/D5;-><init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ly1/F;Lc7/f;)V
 
     iput-object v6, v1, LY1/F5;->a:Ly1/F;
 
@@ -183,12 +183,12 @@
 
     if-eqz v10, :cond_5
 
-    invoke-virtual {v8, v11}, Lcom/armmc/app/ui/servers/ServersFragment;->U0(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v8, v11}, Lcom/minehost/app/ui/servers/ServersFragment;->U0(Lcom/minehost/app/ui/servers/ServerData;)V
 
     return-object v13
 
     :cond_5
-    invoke-virtual {v8, v11}, Lcom/armmc/app/ui/servers/ServersFragment;->k0(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v8, v11}, Lcom/minehost/app/ui/servers/ServersFragment;->k0(Lcom/minehost/app/ui/servers/ServerData;)V
 
     sget-object v10, LI1/g;->a:Lt7/i;
 
@@ -236,7 +236,7 @@
     goto :goto_1
 
     :cond_7
-    invoke-virtual {v8, v0}, Lcom/armmc/app/ui/servers/ServersFragment;->u0(Z)V
+    invoke-virtual {v8, v0}, Lcom/minehost/app/ui/servers/ServersFragment;->u0(Z)V
 
     iget-object v5, v10, LY1/B1;->a:Ljava/lang/Object;
 
@@ -254,7 +254,7 @@
 
     if-eqz v5, :cond_8
 
-    invoke-virtual {v8, v11}, Lcom/armmc/app/ui/servers/ServersFragment;->U0(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v8, v11}, Lcom/minehost/app/ui/servers/ServersFragment;->U0(Lcom/minehost/app/ui/servers/ServerData;)V
 
     return-object v13
 
@@ -277,13 +277,13 @@
 
     new-instance v12, LY1/N4;
 
-    invoke-direct {v12, v8, v11, v2}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v12, v8, v11, v2}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     new-instance v2, LY1/N4;
 
     const/16 v0, 0x10
 
-    invoke-direct {v2, v8, v11, v0}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v2, v8, v11, v0}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-static {v5}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
@@ -1109,7 +1109,7 @@
 
     invoke-virtual {v1}, Landroid/app/Dialog;->show()V
 
-    iput-object v1, v8, Lcom/armmc/app/ui/servers/ServersFragment;->U0:Lu4/d;
+    iput-object v1, v8, Lcom/minehost/app/ui/servers/ServersFragment;->U0:Lu4/d;
 
     :goto_18
     return-object v24

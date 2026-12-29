@@ -54,17 +54,17 @@
 
     iget-object v0, p0, LE7/b;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->g5:Ly1/E;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->g5:Ly1/E;
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
 
     iget-object v1, p0, LE7/b;->c:Ljava/lang/Object;
 
     check-cast v1, Ljava/lang/String;
 
-    invoke-virtual {v0, p1, p2, p3, v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->s1(IILjava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, p1, p2, p3, v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->s1(IILjava/lang/String;Ljava/lang/String;)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

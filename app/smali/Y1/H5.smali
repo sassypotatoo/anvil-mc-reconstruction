@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:LY1/C4;
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic c:Ljava/lang/String;
 
@@ -21,12 +21,12 @@
 
 
 # direct methods
-.method public constructor <init>(LY1/C4;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;Ljava/io/File;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(LY1/C4;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;Ljava/io/File;Ljava/io/File;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LY1/H5;->a:LY1/C4;
 
-    iput-object p2, p0, LY1/H5;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/H5;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, LY1/H5;->c:Ljava/lang/String;
 
@@ -56,7 +56,7 @@
 
     iget-object v1, p0, LY1/H5;->a:LY1/C4;
 
-    iget-object v2, p0, LY1/H5;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, LY1/H5;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v3, p0, LY1/H5;->c:Ljava/lang/String;
 
@@ -64,7 +64,7 @@
 
     move-object v7, p2
 
-    invoke-direct/range {v0 .. v7}, LY1/H5;-><init>(LY1/C4;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;Ljava/io/File;Ljava/io/File;Lc7/f;)V
+    invoke-direct/range {v0 .. v7}, LY1/H5;-><init>(LY1/C4;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;Ljava/io/File;Ljava/io/File;Lc7/f;)V
 
     return-object v0
 .end method
@@ -100,15 +100,15 @@
 
     invoke-static/range {p1 .. p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object v1, v0, LY1/H5;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, v0, LY1/H5;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
     iget-object v2, v0, LY1/H5;->a:LY1/C4;
 
-    invoke-virtual {v2, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v2, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v3
 
@@ -118,7 +118,7 @@
 
     iget-object v5, v0, LY1/H5;->c:Ljava/lang/String;
 
-    sget-object v23, Lcom/armmc/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v23, Lcom/minehost/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     sget-object v20, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
 
@@ -236,11 +236,11 @@
 
     move-object/from16 v51, v20
 
-    invoke-static/range {v3 .. v63}, Lcom/armmc/app/ui/servers/ServerData;->copy$default(Lcom/armmc/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/Boolean;ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;IILjava/lang/Object;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static/range {v3 .. v63}, Lcom/minehost/app/ui/servers/ServerData;->copy$default(Lcom/minehost/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/Boolean;ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;IILjava/lang/Object;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, LY1/C4;->B(Lcom/armmc/app/ui/servers/ServerData;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v2, v1}, LY1/C4;->B(Lcom/minehost/app/ui/servers/ServerData;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v3
 
@@ -252,7 +252,7 @@
 
     move-result-object v4
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v5
 
@@ -294,7 +294,7 @@
 
     invoke-static {v1, v5}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object v5
 
@@ -302,7 +302,7 @@
 
     move-result-object v31
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getIconPath()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getIconPath()Ljava/lang/String;
 
     move-result-object v5
 
@@ -310,7 +310,7 @@
 
     move-result-object v26
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getArmMrpJarPath()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getArmMrpJarPath()Ljava/lang/String;
 
     move-result-object v5
 
@@ -432,18 +432,18 @@
 
     const/16 v57, 0x0
 
-    invoke-static/range {v3 .. v63}, Lcom/armmc/app/ui/servers/ServerData;->copy$default(Lcom/armmc/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/Boolean;ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;IILjava/lang/Object;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static/range {v3 .. v63}, Lcom/minehost/app/ui/servers/ServerData;->copy$default(Lcom/minehost/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/Boolean;ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;IILjava/lang/Object;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, LY1/C4;->B(Lcom/armmc/app/ui/servers/ServerData;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v2, v1}, LY1/C4;->B(Lcom/minehost/app/ui/servers/ServerData;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v1
 
     return-object v1
 
     :cond_0
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 

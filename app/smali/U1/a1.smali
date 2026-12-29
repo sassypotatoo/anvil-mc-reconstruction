@@ -7,14 +7,14 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/files/FilesFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/a1;->a:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/a1;->a:Lcom/minehost/app/ui/files/FilesFragment;
 
     const/4 p1, 0x2
 
@@ -30,9 +30,9 @@
 
     new-instance p1, LU1/a1;
 
-    iget-object v0, p0, LU1/a1;->a:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v0, p0, LU1/a1;->a:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-direct {p1, v0, p2}, LU1/a1;-><init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, LU1/a1;-><init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -64,11 +64,11 @@
 
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
-    iget-object p1, p0, LU1/a1;->a:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object p1, p0, LU1/a1;->a:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/files/FilesFragment;->T0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/files/FilesFragment;->T0()V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

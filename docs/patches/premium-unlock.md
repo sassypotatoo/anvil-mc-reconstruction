@@ -102,9 +102,9 @@ After:
     # must not reset the profile's premium state (q0) back to false.
     const/4 p1, 0x1
 
-    iget-object p2, p0, LX1/y0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object p2, p0, LX1/y0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    invoke-virtual {p2, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->x0(Z)V
+    invoke-virtual {p2, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->x0(Z)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

@@ -17,7 +17,7 @@
 
 .field public e:LP1/S;
 
-.field public f:Lcom/armmc/app/ui/servers/ServerData;
+.field public f:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public t:I
 
@@ -128,7 +128,7 @@
 
     if-ne v1, v4, :cond_0
 
-    iget-object v0, p0, LP1/y;->f:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LP1/y;->f:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v1, p0, LP1/y;->e:LP1/S;
 
@@ -242,7 +242,7 @@
 
     invoke-direct {v8, p1}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v8, v2}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v8, v2}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
@@ -267,7 +267,7 @@
 
     iput-object v1, p0, LP1/y;->e:LP1/S;
 
-    iput-object v2, p0, LP1/y;->f:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object v2, p0, LP1/y;->f:Lcom/minehost/app/ui/servers/ServerData;
 
     iput v4, p0, LP1/y;->t:I
 
@@ -315,7 +315,7 @@
 
     const/4 v11, 0x0
 
-    invoke-static/range {v4 .. v13}, LP1/H;->f(Landroid/content/Context;Ljava/lang/String;LP1/S;Lcom/armmc/app/ui/servers/ServerData;LP1/D0;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static/range {v4 .. v13}, LP1/H;->f(Landroid/content/Context;Ljava/lang/String;LP1/S;Lcom/minehost/app/ui/servers/ServerData;LP1/D0;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     return-object v3
 

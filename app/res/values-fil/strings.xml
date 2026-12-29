@@ -86,24 +86,24 @@
     <string name="anvil_cmd_world_saved">Sinimulan nang i-save ang mundo.</string>
     <string name="app_update_banner_blocked_subtitle">Makakapasok lang ang Bedrock players pagkatapos mag-update</string>
     <string name="app_update_banner_blocked_title">Update para sa Bedrock players</string>
-    <string name="app_update_banner_held_subtitle">Naghihintay ang Geyser updates sa bagong Anvil-MC</string>
+    <string name="app_update_banner_held_subtitle">Naghihintay ang Geyser updates sa bagong MineHost</string>
     <string name="app_update_banner_held_title">Mag-update para laging bago ang Geyser</string>
-    <string name="app_update_banner_subtitle_new">Bagong version ng Anvil-MC</string>
+    <string name="app_update_banner_subtitle_new">Bagong version ng MineHost</string>
     <string name="app_update_banner_title">May update</string>
-    <string name="app_update_blocked_message">"Kailangan ng %1$s ang bagong Anvil-MC para sa Bedrock. Hangga't hindi ka nag-a-update, hindi makakapasok ang players na nasa pinakabagong Bedrock. Puwede ang Java players."</string>
+    <string name="app_update_blocked_message">"Kailangan ng %1$s ang bagong MineHost para sa Bedrock. Hangga't hindi ka nag-a-update, hindi makakapasok ang players na nasa pinakabagong Bedrock. Puwede ang Java players."</string>
     <string name="app_update_blocked_title">Hindi makapasok ang Bedrock players</string>
     <string name="app_update_downloading">Nagda-download… %1$d%%</string>
     <string name="app_update_failed">Hindi ma-download ang update. Tingnan ang connection mo at subukan ulit.</string>
-    <string name="app_update_held_message">Kailangan ng bagong Geyser para sa %1$s ang bagong Anvil-MC. Gagamitin muna ng server ang luma, pero hindi na makakapasok ang Bedrock players kapag nag-update ang Minecraft.</string>
+    <string name="app_update_held_message">Kailangan ng bagong Geyser para sa %1$s ang bagong MineHost. Gagamitin muna ng server ang luma, pero hindi na makakapasok ang Bedrock players kapag nag-update ang Minecraft.</string>
     <string name="app_update_held_title">Hindi ma-update ang Geyser</string>
     <string name="app_update_later">Mamaya</string>
-    <string name="app_update_message">Handa na ang bagong Anvil-MC. Tuloy-tuloy ang servers mo sa pinakabagong Minecraft, Geyser at Bedrock.</string>
+    <string name="app_update_message">Handa na ang bagong MineHost. Tuloy-tuloy ang servers mo sa pinakabagong Minecraft, Geyser at Bedrock.</string>
     <string name="app_update_now">I-update ngayon</string>
     <string name="app_update_open_browser">I-download sa browser</string>
     <string name="app_update_open_play">Buksan ang Google Play</string>
     <string name="app_update_opening_installer">Binubuksan ang installer…</string>
     <string name="app_update_required_hero">Kailangan ng <annotation type="accent">update</annotation></string>
-    <string name="app_update_required_message">Hindi na gumagana ang version na ito ng Anvil-MC sa pinakabagong Minecraft at Geyser. Mag-update para tuloy-tuloy ang servers mo.</string>
+    <string name="app_update_required_message">Hindi na gumagana ang version na ito ng MineHost sa pinakabagong Minecraft at Geyser. Mag-update para tuloy-tuloy ang servers mo.</string>
     <string name="app_update_required_server_running">Tumatakbo ang server mo. Ihihinto muna ito bago mag-update, kaya sabihan ang players mo.</string>
     <string name="app_update_stopping_server">Hinihinto ang server…</string>
     <string name="app_update_title">May update</string>
@@ -373,7 +373,7 @@
     <string name="cancel_reason_performance">Performance ng server o bugs</string>
     <string name="cancel_reason_short_term">Saglit ko lang kailangan</string>
     <string name="cancel_reason_skip">Laktawan</string>
-    <string name="cancel_reason_subtitle">Makakatulong ang sagot mo para mapaganda ang Anvil-MC.</string>
+    <string name="cancel_reason_subtitle">Makakatulong ang sagot mo para mapaganda ang MineHost.</string>
     <string name="cancel_reason_switched_host">Lumipat ako sa ibang host</string>
     <string name="cancel_reason_title">Bakit ka aalis?</string>
     <string name="cancel_reason_too_expensive">Masyadong mahal</string>
@@ -623,7 +623,7 @@
     <string name="conn_help_c_login_check_issue">Ipinapa-confirm ng server sa Microsoft ang bawat login, at pumalya ang check na iyon. Bihira ito at kadalasang gumagana sa susunod na subok.</string>
     <string name="conn_help_c_login_check_title">Hindi ma-check ng server ang login nila</string>
     <string name="conn_help_c_maintenance_fix">Subukan ulit mamaya. Magagamit ng mga kaibigan sa Wi-Fi mo ang address na may %1$s.</string>
-    <string name="conn_help_c_maintenance_issue">Naka-maintenance ang mga tunnel ng Anvil-MC, kaya ang nasa Wi-Fi mo lang ang makakasali.</string>
+    <string name="conn_help_c_maintenance_issue">Naka-maintenance ang mga tunnel ng MineHost, kaya ang nasa Wi-Fi mo lang ang makakasali.</string>
     <string name="conn_help_c_maintenance_title">Naka-pause ang mga public address</string>
     <string name="conn_help_c_modpack_fix">I-install ang parehong modpack sa parehong bersyon, halimbawa gamit ang Modrinth App o Prism Launcher.</string>
     <string name="conn_help_c_modpack_issue">Gumagamit ng modpack ang server na ito, at hindi makakasali ang ordinaryong Minecraft.</string>
@@ -834,8 +834,8 @@
     <string name="conn_help_who_wifi_desc">Ibang device sa parehong network</string>
     <string name="crash_pack_incomplete">Kailangan nito ng mga mod na hindi isinama ng gumawa nito at wala sa Modrinth: %1$s. Sumubok ng ibang modpack, o sabihan ang gumawa nito.</string>
     <string name="crash_restart_channel">Mga restart pagkatapos mag-crash</string>
-    <string name="crash_restart_console_gave_up">[Anvil] Nag-crash ang server nang %1$d beses sa %2$d min, kaya hindi na ito ire-restart</string>
-    <string name="crash_restart_console_restarting">[Anvil] Nag-crash ang server. Nire-restart...</string>
+    <string name="crash_restart_console_gave_up">[MineHost] Nag-crash ang server nang %1$d beses sa %2$d min, kaya hindi na ito ire-restart</string>
+    <string name="crash_restart_console_restarting">[MineHost] Nag-crash ang server. Nire-restart...</string>
     <string name="crash_restart_desc">Bubuksan ulit kapag nag-crash habang tumatakbo</string>
     <string name="crash_restart_notif_gave_up">Paulit-ulit na nagka-crash ang %1$s</string>
     <string name="crash_restart_notif_gave_up_text">Nag-crash ito nang %1$d beses sa %2$d minuto, kaya iniwan itong patay. Buksan ang app para makita kung bakit.</string>
@@ -1074,7 +1074,7 @@
     <string name="datapack_queued_toast">Idadagdag ang %s sa susunod na start</string>
     <string name="datapack_unqueue">Alisin sa queue</string>
     <string name="dialog_drive_backup_btn">Ikonekta at I-backup</string>
-    <string name="dialog_drive_backup_permission_body">Hihilingin ng Google na payagan mo ang Anvil-MC na gumawa ng mga file sa iyong Drive. Ina-access lang namin ang mga file na aming ginawa, hindi ang iyong iba pang Drive files.</string>
+    <string name="dialog_drive_backup_permission_body">Hihilingin ng Google na payagan mo ang MineHost na gumawa ng mga file sa iyong Drive. Ina-access lang namin ang mga file na aming ginawa, hindi ang iyong iba pang Drive files.</string>
     <string name="dialog_drive_backup_permission_label">KAILANGAN NG PAHINTULOT</string>
     <string name="dialog_drive_backup_subtitle">Ang buong server mo (world, mga player, settings at add-on) ay sine-save bilang ZIP sa iyong Google Drive, handang i-restore sa kahit anong phone.</string>
     <string name="dialog_drive_backup_title">Google Drive backup</string>
@@ -1090,8 +1090,8 @@
     <string name="dialog_world_import_subtitle">Pinapalitan ang kasalukuyang mundo ng isa mula sa isang ZIP file. Mabubura ang kasalukuyang data ng mundo.</string>
     <string name="dialog_world_import_warning_body">Ang data ng Overworld, Nether, at End ay permanenteng mabubura bago mag-import. Mag-backup muna kung kinakailangan.</string>
     <string name="dialog_world_import_warning_label">HINDI MAIBABALIK NA AKSYON</string>
-    <string name="dialog_world_import_zip_body">Kasama sa mga backup ng Anvil-MC ang Overworld, Nether, at End bilang magkakahiwalay na folder sa loob ng ZIP. Sinusuportahan din ang mga ZIP na may iisang mundo (mga file sa root).</string>
-    <string name="dialog_world_import_zip_body_bedrock">Sa mga backup ng Anvil-MC, bawat dimensyon ay isang folder sa loob ng ZIP. Gumagana rin ang iisang Bedrock world (.mcworld o ZIP).</string>
+    <string name="dialog_world_import_zip_body">Kasama sa mga backup ng MineHost ang Overworld, Nether, at End bilang magkakahiwalay na folder sa loob ng ZIP. Sinusuportahan din ang mga ZIP na may iisang mundo (mga file sa root).</string>
+    <string name="dialog_world_import_zip_body_bedrock">Sa mga backup ng MineHost, bawat dimensyon ay isang folder sa loob ng ZIP. Gumagana rin ang iisang Bedrock world (.mcworld o ZIP).</string>
     <string name="dialog_world_import_zip_label">FORMAT NG ZIP</string>
     <string name="drive_backup_auth_failed">Tinanggihan ang access sa Google Drive</string>
     <string name="drive_backup_authorizing">Kumokonekta sa Google Drive…</string>
@@ -1153,7 +1153,7 @@
     <string name="faq_cd_expand">Palawakin</string>
     <string name="faq_discord_body">Sumali sa Discord namin para sa suporta mula sa team at komunidad.</string>
     <string name="faq_join_discord">Sumali sa Discord</string>
-    <string name="faq_q_1">Ano ang kayang patakbuhin ng Anvil-MC?</string>
+    <string name="faq_q_1">Ano ang kayang patakbuhin ng MineHost?</string>
     <string name="faq_q_10">Ano ang ginagawa ng \"I-block ang mga Cracked Player\"?</string>
     <string name="faq_q_2">Aling mga bersyon ng Minecraft ang suportado?</string>
     <string name="faq_q_3">Paano sasali ang mga kaibigan ko?</string>
@@ -1182,13 +1182,13 @@
     <string name="feedback_device_info_title">Isama ang device info</string>
     <string name="feedback_error_network">Hindi naipadala. Tingnan ang koneksyon mo at subukan ulit.</string>
     <string name="feedback_error_rate_limited">Marami ka nang naipadalang feedback ngayon. Subukan ulit mamaya.</string>
-    <string name="feedback_hint_idea">Ano ang magpapaganda sa Anvil-MC para sa iyo?</string>
+    <string name="feedback_hint_idea">Ano ang magpapaganda sa MineHost para sa iyo?</string>
     <string name="feedback_hint_other">Ano ang gusto mong sabihin?</string>
     <string name="feedback_hint_problem">Ano ang nangyari, at ano ang inaasahan mo?</string>
     <string name="feedback_prompt_accept">Magbigay ng feedback</string>
     <string name="feedback_prompt_later">Hindi ngayon</string>
-    <string name="feedback_prompt_message">Matagal mo nang ginagamit ang Anvil-MC. Ano ang dapat naming idagdag o ayusin?</string>
-    <string name="feedback_prompt_title">Tumulong sa paghubog ng Anvil-MC</string>
+    <string name="feedback_prompt_message">Matagal mo nang ginagamit ang MineHost. Ano ang dapat naming idagdag o ayusin?</string>
+    <string name="feedback_prompt_title">Tumulong sa paghubog ng MineHost</string>
     <string name="feedback_row_subtitle">Mga ideya, problema, kahit ano</string>
     <string name="feedback_row_title">Magpadala ng feedback</string>
     <string name="feedback_send">Ipadala</string>
@@ -1310,7 +1310,7 @@
     <string name="files_move_here">Ilipat dito</string>
     <string name="files_move_no_subfolders">Walang folder dito</string>
     <string name="files_move_title">Ilipat ang %1$s sa…</string>
-    <string name="files_name_reserved">Ginagamit ng Anvil-MC ang pangalang ito</string>
+    <string name="files_name_reserved">Ginagamit ng MineHost ang pangalang ito</string>
     <string name="files_new_file_title">Bagong file</string>
     <string name="files_new_folder_title">Bagong folder</string>
     <string name="files_none_added">Walang naidagdag na file</string>
@@ -1357,17 +1357,17 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="files_unknown_file_type">uri ng file na ito</string>
     <string name="first_join_chunks">Ito ang unang startup. Naglo-load ang mga chunk ng mundo sa unang pagkakataon. Maaaring maranasan mo ang kaunting lag, na ganap na normal. Inirerekomenda naming maghintay ng ilang minuto bago maglaro.</string>
     <string name="first_join_dialog_close">Tara na!</string>
-    <string name="first_join_dialog_external_title">Anvil-MC: Welcome</string>
+    <string name="first_join_dialog_external_title">MineHost: Welcome</string>
     <string name="first_join_dialog_intro">Tumatakbo ang server mo sa phone mo</string>
     <string name="first_join_dialog_tip_address">Ipapaalala namin kapag malapit nang mag-expire ang public domain mo. I-extend ito sa app.</string>
     <string name="first_join_dialog_tip_loading">Naglo-load pa ang mundo. Baka may lag sa unang ilang minuto.</string>
     <string name="first_join_dialog_tip_stats">Gusto mo ng phone stats sa laro? Sa app, i-tap ang player at i-on ang %1$s.</string>
-    <string name="first_join_dialog_title">Welcome sa Anvil-MC!</string>
+    <string name="first_join_dialog_title">Welcome sa MineHost!</string>
     <string name="first_join_expiry">Babalaan ka namin sa laro bago mag-expire ang iyong domain. Makakakuha ka ng bago sa loob ng app.</string>
-    <string name="first_join_premium">Gusto mo bang magkaroon ng permanenteng address para sa iyong mga kaibigan? Maging Premium sa Anvil-MC app.</string>
+    <string name="first_join_premium">Gusto mo bang magkaroon ng permanenteng address para sa iyong mga kaibigan? Maging Premium sa MineHost app.</string>
     <string name="first_join_server_live">Mayroon kang libreng pampublikong domain nang 2 oras, mapapahaba hanggang 5. Maaari nang kumonekta ang iyong mga kaibigan.</string>
-    <string name="first_join_welcome">Maligayang pagdating sa iyong bagong Anvil-MC server!</string>
-    <string name="first_join_welcome_fun">Maligayang pagdating sa iyong bagong Anvil-MC server, magsaya ka!</string>
+    <string name="first_join_welcome">Maligayang pagdating sa iyong bagong MineHost server!</string>
+    <string name="first_join_welcome_fun">Maligayang pagdating sa iyong bagong MineHost server, magsaya ka!</string>
     <string name="first_join_welcome_tips">Mga tips sa unang setup sa ibaba.</string>
     <string name="force_stop_confirm">Ihinto ngayon</string>
     <string name="force_stop_keep_starting">Ituloy</string>
@@ -1402,7 +1402,7 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="hint_password">Ilagay ang iyong password</string>
     <string name="hint_password_signup">Min. 8 karakter</string>
     <string name="invite_eyebrow">Sumali sa Minecraft server ko</string>
-    <string name="invite_footer">Naka-host sa phone gamit ang Anvil-MC</string>
+    <string name="invite_footer">Naka-host sa phone gamit ang MineHost</string>
     <string name="invite_port">Port %1$s</string>
     <string name="invite_preview_cd">Larawan ng imbitasyon. I-tap para ibahagi.</string>
     <string name="invite_qr_hint">Bedrock: i-scan para idagdag ang server</string>
@@ -1413,7 +1413,7 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="join_notif_channel_desc">Kapag may sumali sa server na naka-on ito</string>
     <string name="join_notif_desc">Makatanggap ng notification habang sarado ang app</string>
     <string name="join_notif_first_time">Unang beses sumali si %1$s</string>
-    <string name="join_notif_permission_denied">Naka-off ang notifications ng Anvil-MC, kaya mananatiling off ito</string>
+    <string name="join_notif_permission_denied">Naka-off ang notifications ng MineHost, kaya mananatiling off ito</string>
     <string name="join_notif_section">MGA NOTIFICATION</string>
     <string name="join_notif_title">May sumali</string>
     <string name="join_request_allow">Payagan</string>
@@ -1485,7 +1485,7 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="manage_sub_ends_on">Magtatapos sa %1$s</string>
     <string name="manage_sub_help">Humingi ng tulong</string>
     <string name="manage_sub_help_desc">Magtanong sa amin sa Discord</string>
-    <string name="manage_sub_plan_generic">Anvil-MC Premium</string>
+    <string name="manage_sub_plan_generic">MineHost Premium</string>
     <string name="manage_sub_plan_monthly">Premium · Buwanan</string>
     <string name="manage_sub_plan_yearly">Premium · Taunan</string>
     <string name="manage_sub_renews_on">Magre-renew sa %1$s</string>
@@ -1521,7 +1521,7 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="missing_deps_got_it">Sige</string>
     <string name="missing_deps_install">I-install ang %d at i-start</string>
     <string name="missing_deps_not_checked">Hindi awtomatikong nakita, idagdag mo mismo</string>
-    <string name="missing_deps_not_on_modrinth">Wala sa Modrinth ang ilan dito, kaya hindi sila maidadagdag ng Anvil-MC. Idagdag mo sila mismo sa Mods at Plugins, o alisin ang mga mod na nangangailangan sa kanila.</string>
+    <string name="missing_deps_not_on_modrinth">Wala sa Modrinth ang ilan dito, kaya hindi sila maidadagdag ng MineHost. Idagdag mo sila mismo sa Mods at Plugins, o alisin ang mga mod na nangangailangan sa kanila.</string>
     <string name="missing_deps_pack_incomplete">Kailangan nito ng mga mod na hindi isinama ng gumawa nito, at wala sila sa Modrinth, kaya hindi makakapagsimula ang server. Sumubok ng ibang modpack, o sabihan ang gumawa nito.</string>
     <string name="missing_deps_pack_incomplete_title">Kulang ang modpack na ito</string>
     <string name="missing_deps_required_by">Kailangan ng %s</string>
@@ -1652,7 +1652,7 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="onboarding_plan_monthly">BUWANAN</string>
     <string name="onboarding_plan_yearly">TAUNAN</string>
     <string name="onboarding_premium_cancel">Mag-cancel bago noon at wala kang babayaran.</string>
-    <string name="onboarding_premium_eyebrow">Anvil-MC PREMIUM</string>
+    <string name="onboarding_premium_eyebrow">MineHost PREMIUM</string>
     <string name="onboarding_premium_local_free">Laging libre ang pag-host sa sarili mong Wi-Fi.</string>
     <string name="onboarding_preview_cd">Preview ng tumatakbong server</string>
     <string name="onboarding_processing">Pinoproseso…</string>
@@ -1739,7 +1739,7 @@ ang mga kaibigan"</string>
     <string name="pc_transfer_remember">Tandaan ang computer na ito</string>
     <string name="pc_transfer_remember_hint">Sa susunod, kokonekta ito nang hindi nagtatanong. Puwede mo itong alisin sa Profile.</string>
     <string name="pc_transfer_remove">Alisin</string>
-    <string name="pc_transfer_request_text">Mula sa Anvil-MC dashboard. Payagan lang kung ginagamit mo ito ngayon.</string>
+    <string name="pc_transfer_request_text">Mula sa MineHost dashboard. Payagan lang kung ginagamit mo ito ngayon.</string>
     <string name="pc_transfer_request_title">Payagan ang %1$s na buksan ang files ng %2$s?</string>
     <string name="pc_transfer_sheet_heading">Transfer sa PC</string>
     <string name="pc_transfer_sheet_message">Gustong buksan ng %1$s ang files ng %2$s sa Wi-Fi mo. Payagan lang kung ginagamit mo ang dashboard ngayon.</string>
@@ -1787,7 +1787,7 @@ ang mga kaibigan"</string>
     <string name="phone_transfer_error_busy">Ihinto muna ang server at hintaying matapos ang anumang backup o kopya nito.</string>
     <string name="phone_transfer_error_disabled">Hindi pa magagamit ang paglipat ng server sa pagitan ng mga phone. Subukan ulit mamaya.</string>
     <string name="phone_transfer_error_disconnected">Naputol ang koneksyon sa kabilang phone. Ilapit ang mga phone at subukan ulit.</string>
-    <string name="phone_transfer_error_location_off">I-on ang Location para mahanap ang kabilang phone. Pinapayagan lang ng Android ang paghahanap sa malapit kapag naka-on ito. Hindi kailanman binabasa ng Anvil-MC kung nasaan ka.</string>
+    <string name="phone_transfer_error_location_off">I-on ang Location para mahanap ang kabilang phone. Pinapayagan lang ng Android ang paghahanap sa malapit kapag naka-on ito. Hindi kailanman binabasa ng MineHost kung nasaan ka.</string>
     <string name="phone_transfer_error_nearby_location">Hindi makahanap ng phone sa malapit. I-on ang Bluetooth, Wi-Fi at location, saka subukan ulit.</string>
     <string name="phone_transfer_error_peer_cancelled">Itinigil ng kabilang phone ang paglipat.</string>
     <string name="phone_transfer_error_peer_space">Kailangan ng kabilang phone ng %1$s na bakanteng espasyo.</string>
@@ -1796,7 +1796,7 @@ ang mga kaibigan"</string>
     <string name="phone_transfer_error_send">Hindi maipadala ang server. Subukan ulit.</string>
     <string name="phone_transfer_error_space">Kailangan ng phone na ito ng %1$s na bakanteng espasyo.</string>
     <string name="phone_transfer_error_timeout">Ipinause ng Android ang paglipat. Buksan ang app at subukan ulit.</string>
-    <string name="phone_transfer_error_update">I-update ang Anvil-MC sa dalawang phone, saka subukan ulit.</string>
+    <string name="phone_transfer_error_update">I-update ang MineHost sa dalawang phone, saka subukan ulit.</string>
     <string name="phone_transfer_failed_title">Huminto ang paglipat</string>
     <string name="phone_transfer_found_title">Nahanap ang %1$s</string>
     <string name="phone_transfer_getting_ready">Inihahanda…</string>
@@ -1813,8 +1813,8 @@ ang mga kaibigan"</string>
     <string name="phone_transfer_peers_header">Mga phone sa malapit</string>
     <string name="phone_transfer_percent">%1$d%%</string>
     <string name="phone_transfer_permission_allow">Payagan</string>
-    <string name="phone_transfer_permission_body">Kailangan ng Anvil-MC ang pahintulot na ito para mahanap ang kabilang phone. Direktang ipinapasa ang server mula phone papunta sa phone.</string>
-    <string name="phone_transfer_permission_location">Ipinapakita ito ng Android bilang location: kailangan ito ng Nearby para mahanap ang mga phone gamit ang Bluetooth. Hindi kailanman binabasa ng Anvil-MC kung nasaan ka.</string>
+    <string name="phone_transfer_permission_body">Kailangan ng MineHost ang pahintulot na ito para mahanap ang kabilang phone. Direktang ipinapasa ang server mula phone papunta sa phone.</string>
+    <string name="phone_transfer_permission_location">Ipinapakita ito ng Android bilang location: kailangan ito ng Nearby para mahanap ang mga phone gamit ang Bluetooth. Hindi kailanman binabasa ng MineHost kung nasaan ka.</string>
     <string name="phone_transfer_permission_settings">Buksan ang settings</string>
     <string name="phone_transfer_permission_title">Payagan ang mga kalapit na device</string>
     <string name="phone_transfer_progress_bytes">%1$s sa %2$s</string>
@@ -1839,8 +1839,8 @@ ang mga kaibigan"</string>
     <string name="phone_transfer_step_choose">Saka piliin</string>
     <string name="phone_transfer_step_menu">Buksan ang menu ng server</string>
     <string name="phone_transfer_step_plus">I-tap ang + button</string>
-    <string name="phone_transfer_steps_new">Sa kabilang phone, sa Anvil-MC:</string>
-    <string name="phone_transfer_steps_old">Sa luma mong phone, sa Anvil-MC:</string>
+    <string name="phone_transfer_steps_new">Sa kabilang phone, sa MineHost:</string>
+    <string name="phone_transfer_steps_old">Sa luma mong phone, sa MineHost:</string>
     <string name="phone_transfer_still_missing">Kulang pa: %1$s. Idagdag sa settings ng server.</string>
     <string name="phone_transfer_stop_body_receive">Mananatili ang server sa kabilang phone. Puwede kang sumubok ulit anumang oras.</string>
     <string name="phone_transfer_stop_body_send">Walang mawawala: mananatili ang server sa phone na ito.</string>
@@ -1973,7 +1973,7 @@ ang mga kaibigan"</string>
     <string name="privacy_settings_title">Privacy settings</string>
     <string name="process_killed_fix_label">Ayos</string>
     <string name="process_killed_got_it">Sige</string>
-    <string name="process_killed_heat_fix_body">"• Panatilihing bukas ang Anvil-MC sa screen habang mabigat ang laro. Bihirang pahintuin ng phone ang app na nakikita mo.
+    <string name="process_killed_heat_fix_body">"• Panatilihing bukas ang MineHost sa screen habang mabigat ang laro. Bihirang pahintuin ng phone ang app na nakikita mo.
 • Babaan ang view distance para mas kaunting chunks ang sabay na mag-load.
 • Tanggalin ang case at ilagay ang phone sa malamig na lugar."</string>
     <string name="process_killed_heat_issue_body">Ang pag-load ng bagong chunks, gaya ng paglipad o pag-explore, ay nagpapabigat nang husto sa processor. Kapag uminit ang phone, pinahihinto nito ang abalang apps sa background, kahit ang mga pinapayagang tumakbo nang malaya.</string>
@@ -2004,11 +2004,11 @@ ang mga kaibigan"</string>
     <string name="profile_create_free_account">Gumawa ng libreng account</string>
     <string name="profile_custom_subdomain">Custom subdomain</string>
     <string name="profile_delete_account">I-delete ang account</string>
-    <string name="profile_discord_join_warning">Sumali sa Anvil-MC Discord bago mag-link, kung hindi ay hindi awtomatikong matatanggap ang iyong role.</string>
+    <string name="profile_discord_join_warning">Sumali sa MineHost Discord bago mag-link, kung hindi ay hindi awtomatikong matatanggap ang iyong role.</string>
     <string name="profile_discord_link_desc">I-link ang iyong Discord account para awtomatikong matanggap ang Premium role sa aming server.</string>
     <string name="profile_discord_link_error">Hindi makuha ang Discord link URL</string>
-    <string name="profile_discord_linked_desc">Sumali sa Anvil-MC Discord para magamit ang iyong Premium role. Kung nag-link ka bago sumali, i-tap ang Sync para makuha ito.</string>
-    <string name="profile_discord_not_in_server">Wala ka sa Anvil-MC Discord server. Sumali muna, pagkatapos ay i-tap ulit ang Sync.</string>
+    <string name="profile_discord_linked_desc">Sumali sa MineHost Discord para magamit ang iyong Premium role. Kung nag-link ka bago sumali, i-tap ang Sync para makuha ito.</string>
+    <string name="profile_discord_not_in_server">Wala ka sa MineHost Discord server. Sumali muna, pagkatapos ay i-tap ulit ang Sync.</string>
     <string name="profile_discord_not_linked_error">Walang naka-link na Discord account. Gamitin ang Claim Rank button para i-link ang account muna.</string>
     <string name="profile_discord_not_supporter">Walang aktibong subscription. Mag-subscribe sa Premium para matanggap ang Discord role.</string>
     <string name="profile_discord_role">Discord role</string>
@@ -2275,7 +2275,7 @@ O mag-upgrade sa Premium para sa walang limitasyong 24/7 tunneling na may custom
     <string name="referral_lifetime_title">Naka-unlock ang Lifetime Premium</string>
     <string name="referral_progress_count">%1$d / %2$d</string>
     <string name="referral_progress_label">PROGRESO SA LIFETIME PREMIUM</string>
-    <string name="referral_share_text">Kunin ang %1$d araw ng Anvil-MC Premium nang libre gamit ang code kong %2$s: %3$s</string>
+    <string name="referral_share_text">Kunin ang %1$d araw ng MineHost Premium nang libre gamit ang code kong %2$s: %3$s</string>
     <string name="referral_sheet_subtitle">Bawat kaibigang mag-subscribe sa Premium gamit ang code mo ay may 1 buwang libre, at ikaw din.</string>
     <string name="referral_sheet_title">Mag-imbita ng kaibigan</string>
     <string name="referral_show_qr">Ipakita ang QR code</string>
@@ -2293,7 +2293,7 @@ O mag-upgrade sa Premium para sa walang limitasyong 24/7 tunneling na may custom
     <string name="retention_offer_decline">Hindi na, i-cancel</string>
     <string name="retention_offer_done">Tapos na</string>
     <string name="retention_offer_subtitle">Isang beses na alok para sa iyo lang. Lahat ng Premium features sa mas mababang presyo.</string>
-    <string name="retention_offer_success_body">Salamat sa pananatili sa Anvil-MC. Tuloy ang lahat ng Premium features mo.</string>
+    <string name="retention_offer_success_body">Salamat sa pananatili sa MineHost. Tuloy ang lahat ng Premium features mo.</string>
     <string name="retention_offer_success_title">Mananatili ka sa Premium</string>
     <string name="scheduled_action_announce">Magpadala ng announcement</string>
     <string name="scheduled_action_announce_desc">Nagpapakita ng chat message sa lahat ng online.</string>
@@ -2312,13 +2312,13 @@ O mag-upgrade sa Premium para sa walang limitasyong 24/7 tunneling na may custom
     <string name="scheduled_action_set_weather">Itakda ang panahon</string>
     <string name="scheduled_action_set_weather_desc">Binabago ang panahon sa laro.</string>
     <string name="scheduled_clear_items_warning">Aalisin ang mga item sa lupa sa loob ng 30 segundo!</string>
-    <string name="scheduled_console_backup_done">[Anvil] Handa na ang naka-iskedyul na backup, ina-upload sa Google Drive</string>
-    <string name="scheduled_console_backup_failed">[Anvil] Nabigo ang naka-iskedyul na backup, naka-on ulit ang pag-save ng world</string>
-    <string name="scheduled_console_backup_no_drive">[Anvil] Nilaktawan ang naka-iskedyul na backup: hindi nakakonekta ang Google Drive</string>
-    <string name="scheduled_console_backup_unchanged">[Anvil] Nilaktawan ang naka-iskedyul na backup: walang nagbago mula sa huli</string>
-    <string name="scheduled_console_backup_zipping">[Anvil] Naka-iskedyul na backup: iniimpake ang mga file…</string>
-    <string name="scheduled_console_restarting">[Anvil] Isinasagawa ang naka-schedule na restart...</string>
-    <string name="scheduled_console_running">[Anvil] Naka-schedule na task: %1$s</string>
+    <string name="scheduled_console_backup_done">[MineHost] Handa na ang naka-iskedyul na backup, ina-upload sa Google Drive</string>
+    <string name="scheduled_console_backup_failed">[MineHost] Nabigo ang naka-iskedyul na backup, naka-on ulit ang pag-save ng world</string>
+    <string name="scheduled_console_backup_no_drive">[MineHost] Nilaktawan ang naka-iskedyul na backup: hindi nakakonekta ang Google Drive</string>
+    <string name="scheduled_console_backup_unchanged">[MineHost] Nilaktawan ang naka-iskedyul na backup: walang nagbago mula sa huli</string>
+    <string name="scheduled_console_backup_zipping">[MineHost] Naka-iskedyul na backup: iniimpake ang mga file…</string>
+    <string name="scheduled_console_restarting">[MineHost] Isinasagawa ang naka-schedule na restart...</string>
+    <string name="scheduled_console_running">[MineHost] Naka-schedule na task: %1$s</string>
     <string name="scheduled_daily_label">Araw-araw ng %1$s</string>
     <string name="scheduled_every_label">Kada %1$s</string>
     <string name="scheduled_minutes">%1$d min</string>
@@ -2475,7 +2475,7 @@ O mag-upgrade sa Premium para sa walang limitasyong 24/7 tunneling na may custom
     <string name="servers_video_title">Panoorin kung paano</string>
     <string name="setup_busy_delete">Itigil muna ang setup, saka burahin ang server.</string>
     <string name="setup_count">%1$d sa %2$d</string>
-    <string name="setup_failed_text">Buksan ang Anvil-MC para makita kung bakit.</string>
+    <string name="setup_failed_text">Buksan ang MineHost para makita kung bakit.</string>
     <string name="setup_failed_title">Hindi natapos ang setup ng server</string>
     <string name="setup_failed_toast">Hindi natapos ang setup. Buksan ang %1$s para makita kung bakit.</string>
     <string name="setup_minutes_left">Mga %1$d min na lang</string>
@@ -2490,17 +2490,17 @@ O mag-upgrade sa Premium para sa walang limitasyong 24/7 tunneling na may custom
     <string name="setup_perm_notifications_hint">Ipaalam na tumatakbo ang iyong server sa background.</string>
     <string name="setup_perm_step1_desc">Nagawa mo na ang iyong unang Minecraft server! Bago magsimula, kailangan namin ng ilang pahintulot para masigurong maayos ang lahat.</string>
     <string name="setup_perm_step1_title">Ang iyong unang server!</string>
-    <string name="setup_perm_step2_desc">Gumagamit ang Anvil-MC ng notification para ipakita na tumatakbo ang iyong server. Pinapayagan ka nitong isara ang app habang patuloy na tumatakbo ang iyong server sa background.</string>
+    <string name="setup_perm_step2_desc">Gumagamit ang MineHost ng notification para ipakita na tumatakbo ang iyong server. Pinapayagan ka nitong isara ang app habang patuloy na tumatakbo ang iyong server sa background.</string>
     <string name="setup_perm_step2_title">Payagan ang mga notification</string>
     <string name="setup_perm_step2_warning">Nang wala ang pahintulot na ito, hindi mo makikita ang notification kapag tumatakbo ang iyong server at maaaring itigil ito ng Android kapag umalis ka sa app.</string>
-    <string name="setup_perm_step3_desc">Awtomatikong ino-optimize ng Android ang paggamit ng baterya sa pamamagitan ng pagsasara ng mga background na app. Kailangang manatiling tumatakbo ang iyong Minecraft server, kaya kailangan naming i-exempt ang Anvil-MC dito.</string>
+    <string name="setup_perm_step3_desc">Awtomatikong ino-optimize ng Android ang paggamit ng baterya sa pamamagitan ng pagsasara ng mga background na app. Kailangang manatiling tumatakbo ang iyong Minecraft server, kaya kailangan naming i-exempt ang MineHost dito.</string>
     <string name="setup_perm_step3_title">I-disable ang battery optimization</string>
     <string name="setup_perm_step3_warning">Nang wala ito, maaaring patayin ng Android ang iyong server pagkatapos ng ilang sandali para makatipid ng baterya. Ito ang pinaka-karaniwang dahilan ng hindi inaasahang pagsara ng server.</string>
     <string name="setup_perm_step4_desc">May aktibong VPN sa iyong device. Ang mga VPN ay maaaring mag-block o makagambala sa mga koneksyon ng server at sa serbisyo ng tunneling.</string>
     <string name="setup_perm_step4_title">Nadetektahan ang VPN</string>
     <string name="setup_perm_step4_warning">Panatilihing naka-disable ang iyong VPN habang tumatakbo ang server. Ang aktibong VPN ay nagdodoble ng iyong ping at nakakagambala sa serbisyo ng tunneling.</string>
     <string name="setup_perm_vpn_hint">Ang mga VPN ay maaaring makagambala sa server hosting at tunneling.</string>
-    <string name="setup_ready_text">Buksan ang Anvil-MC para simulan ito.</string>
+    <string name="setup_ready_text">Buksan ang MineHost para simulan ito.</string>
     <string name="setup_ready_title">Handa na ang server mo</string>
     <string name="setup_ready_toast">Tapos na ang setup. Buksan ang %1$s para simulan.</string>
     <string name="setup_speed">%1$s/s</string>
@@ -2596,7 +2596,7 @@ Port: %3$s"</string>
     <string name="startup_failure_open_plugins_folder">Buksan ang plugins folder</string>
     <string name="startup_failure_subtitle">Hindi inaasahang huminto ang server sa startup. Mga posibleng dahilan batay sa logs.</string>
     <string name="startup_failure_title">Hindi nagsimula ang server</string>
-    <string name="startup_failure_upgrade_plus">Anvil-MC Premium</string>
+    <string name="startup_failure_upgrade_plus">MineHost Premium</string>
     <string name="startup_failure_upgrade_unlimited">10 AI analyses bawat araw · priority models</string>
     <string name="startup_first_start">Mas matagal ang unang simula</string>
     <string name="startup_fix_applied">Nabago ang setting. Simulan ulit ang server.</string>
@@ -2669,7 +2669,7 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="storage_section_cleanup">Linisin</string>
     <string name="storage_section_servers">Mga server</string>
     <string name="storage_server_busy">Tumatakbo o abala, kaya walang lilinisin dito</string>
-    <string name="storage_summary">Gumagamit ang Anvil-MC ng %1$s · %2$s libre sa phone</string>
+    <string name="storage_summary">Gumagamit ang MineHost ng %1$s · %2$s libre sa phone</string>
     <string name="storage_title">Storage</string>
     <string name="subscription_billed_monthly">Sinisingil buwanan. Maaaring kanselahin anumang oras.</string>
     <string name="subscription_billed_yearly">Sinisingil taunan. Maaaring kanselahin anumang oras.</string>
@@ -2683,7 +2683,7 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="subscription_feature_ddos">DDoS protection</string>
     <string name="subscription_feature_ddos_desc">Nananatiling online ang iyong server kahit sa ilalim ng atake.</string>
     <string name="subscription_feature_discord">Discord Premium role</string>
-    <string name="subscription_feature_discord_desc">Eksklusibong role at mga pribilehiyo sa Anvil-MC Discord server.</string>
+    <string name="subscription_feature_discord_desc">Eksklusibong role at mga pribilehiyo sa MineHost Discord server.</string>
     <string name="subscription_feature_java">Legacy Java versions</string>
     <string name="subscription_feature_java_desc">I-access ang Java 17 LTS at mas lumang runtime, pinapanatili at pinoprotektahan ng amin.</string>
     <string name="subscription_feature_no_ads">Walang ad</string>
@@ -2692,7 +2692,7 @@ Hindi buburahin ang kasalukuyang world. Ililipat ito sa bagong folder sa files n
     <string name="subscription_feature_priority_desc">Walang limitasyong priority public IP session, hindi kailangang mag-restart para sa bagong domain.</string>
     <string name="subscription_feature_subdomain_desc">Sariling server.anvil-mc.app address para ibahagi sa mga kaibigan.</string>
     <string name="subscription_feature_themes">Premium themes</string>
-    <string name="subscription_feature_themes_desc">I-unlock ang eksklusibong tema ng app para gawing sarili ang Anvil-MC.</string>
+    <string name="subscription_feature_themes_desc">I-unlock ang eksklusibong tema ng app para gawing sarili ang MineHost.</string>
     <string name="subscription_globe_icon_desc">Globo</string>
     <string name="subscription_google_play_unavailable">Hindi available ang Google Play sa device na ito</string>
     <string name="subscription_google_play_unavailable_detail">Hindi available ang Google Play sa device na ito. Gumamit ng device na may Google Play para mag-subscribe.</string>
@@ -2912,7 +2912,7 @@ para magpatakbo ng seryosong server"</string>
     <string name="web_dash_plan_trial_body">Pagkatapos, kailangan ng Premium para sa console, stats at players.</string>
     <string name="web_dash_plan_trial_title">Libreng trial: %1$s pa</string>
     <string name="web_dash_send_link">Ipadala ang link sa computer ko</string>
-    <string name="web_dash_share_text">Anvil-MC dashboard: %1$s</string>
+    <string name="web_dash_share_text">MineHost dashboard: %1$s</string>
     <string name="web_dash_sheet_subtitle">Pamahalaan ang server mula sa kahit anong browser, sa computer o ibang phone.</string>
     <string name="web_dash_signin_email">Mag-sign in gamit ang email mo: %1$s</string>
     <string name="web_dash_signin_google">Mag-sign in gamit ang Google: %1$s</string>
@@ -3010,7 +3010,7 @@ para magpatakbo ng seryosong server"</string>
     <string name="world_map_home">Base</string>
     <string name="world_map_home_guessed">Hula: kung saan madalas ang mga player</string>
     <string name="world_map_icons_desc">Resource pack</string>
-    <string name="world_map_icons_prompt">Nagdaragdag ng mga icon para sa mga waypoint ng server na ito na itinakda sa Anvil-MC. Kung wala ang mga ito, may kulay na parisukat ang makikita mo.</string>
+    <string name="world_map_icons_prompt">Nagdaragdag ng mga icon para sa mga waypoint ng server na ito na itinakda sa MineHost. Kung wala ang mga ito, may kulay na parisukat ang makikita mo.</string>
     <string name="world_map_icons_restart">Sa susunod na start</string>
     <string name="world_map_in_game">Ipakita ang mga waypoint</string>
     <string name="world_map_in_game_desc">Nakikita ng lahat, kapalit ng XP bar.</string>
@@ -3080,7 +3080,7 @@ para magpatakbo ng seryosong server"</string>
     <string name="world_map_weather_failed">Hindi mabago ang panahon</string>
     <string name="wrapped_banner_cta">Panoorin</string>
     <string name="wrapped_banner_sub">Ang taon ng mga server mo sa numero</string>
-    <string name="wrapped_channel_name">Anvil-MC Recap</string>
+    <string name="wrapped_channel_name">MineHost Recap</string>
     <string name="wrapped_close">Isara</string>
     <string name="wrapped_fact_advancements">advancement na nakuha</string>
     <string name="wrapped_fact_bred">hayop na pinarami</string>
@@ -3099,7 +3099,7 @@ para magpatakbo ng seryosong server"</string>
 bloke por bloke."</string>
     <string name="wrapped_kicker_danger">Mga halimaw at sakuna</string>
     <string name="wrapped_kicker_facts">Alam mo ba</string>
-    <string name="wrapped_kicker_intro">Anvil-MC Recap</string>
+    <string name="wrapped_kicker_intro">MineHost Recap</string>
     <string name="wrapped_kicker_mined">Mga block na nahukay</string>
     <string name="wrapped_kicker_moments">Malalaking sandali</string>
     <string name="wrapped_kicker_mvp">Player of the year</string>
@@ -3155,7 +3155,7 @@ bloke por bloke."</string>
     <string name="wrapped_share">Ibahagi</string>
     <string name="wrapped_share_failed">Hindi maibahagi ang larawan</string>
     <string name="wrapped_share_slide">Ibahagi ang page na ito</string>
-    <string name="wrapped_share_text">Ang %1$d ko sa Anvil-MC. Mag-host ng sarili mong Minecraft server sa phone mo: anvil-mc.com</string>
+    <string name="wrapped_share_text">Ang %1$d ko sa MineHost. Mag-host ng sarili mong Minecraft server sa phone mo: anvil-mc.com</string>
     <string name="wrapped_share_title">I-share ang Recap mo</string>
     <string name="wrapped_sheet_body">Mga oras na nilaro, ang player of the year mo, ang world mo mula sa itaas at iba pa. Gawa mula sa mga server mo, mismo sa phone mo.</string>
     <string name="wrapped_sheet_cta">Panoorin ang Recap ko</string>
@@ -3168,7 +3168,7 @@ bloke por bloke."</string>
     <string name="wrapped_style_crafter_line">Kung may recipe, nagawa mo na.</string>
     <string name="wrapped_style_digger">Ang Malalim na Maghuhukay</string>
     <string name="wrapped_style_digger_line">Hukay muna, tanong mamaya.</string>
-    <string name="wrapped_style_foot">Batay sa taon ng mga server mo sa Anvil-MC</string>
+    <string name="wrapped_style_foot">Batay sa taon ng mga server mo sa MineHost</string>
     <string name="wrapped_style_hunter">Ang Mangangaso ng Halimaw</string>
     <string name="wrapped_style_hunter_line">Walang ligtas na lumilitaw sa gabi.</string>
     <string name="wrapped_style_lead">"Ngayong taon,

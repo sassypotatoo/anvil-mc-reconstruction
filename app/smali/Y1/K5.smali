@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
     .locals 0
 
     iput p2, p0, LY1/K5;->a:I
 
-    iput-object p1, p0, LY1/K5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/K5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,11 +40,11 @@
 
     invoke-static {p1, p2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object p1, p0, LY1/K5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p1, p0, LY1/K5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     const/4 p2, 0x1
 
-    iput-boolean p2, p1, Lcom/armmc/app/ui/servers/ServersFragment;->m1:Z
+    iput-boolean p2, p1, Lcom/minehost/app/ui/servers/ServersFragment;->m1:Z
 
     return-void
 
@@ -55,11 +55,11 @@
 
     invoke-static {p1, p2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object p1, p0, LY1/K5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p1, p0, LY1/K5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     const/4 p2, 0x1
 
-    iput-boolean p2, p1, Lcom/armmc/app/ui/servers/ServersFragment;->n1:Z
+    iput-boolean p2, p1, Lcom/minehost/app/ui/servers/ServersFragment;->n1:Z
 
     return-void
 
@@ -84,9 +84,9 @@
 
     invoke-static {p1, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object v0, p0, LY1/K5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v0, p0, LY1/K5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-boolean v1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->m1:Z
+    iget-boolean v1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->m1:Z
 
     if-eqz v1, :cond_0
 
@@ -114,7 +114,7 @@
     :goto_0
     const/4 p1, 0x0
 
-    iput-boolean p1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->m1:Z
+    iput-boolean p1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->m1:Z
 
     new-instance p1, Landroid/os/Handler;
 
@@ -128,7 +128,7 @@
 
     const/4 v2, 0x5
 
-    invoke-direct {v1, v0, v2}, LY1/e5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v1, v0, v2}, LY1/e5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
     const-wide/16 v2, 0xc8
 
@@ -137,9 +137,9 @@
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LY1/K5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p1, p0, LY1/K5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-boolean v0, p1, Lcom/armmc/app/ui/servers/ServersFragment;->n1:Z
+    iget-boolean v0, p1, Lcom/minehost/app/ui/servers/ServersFragment;->n1:Z
 
     const-string v1, "ServersFragment"
 
@@ -169,7 +169,7 @@
     :goto_1
     const/4 v0, 0x0
 
-    iput-boolean v0, p1, Lcom/armmc/app/ui/servers/ServersFragment;->n1:Z
+    iput-boolean v0, p1, Lcom/minehost/app/ui/servers/ServersFragment;->n1:Z
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -193,7 +193,7 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object v0, p1, Lcom/armmc/app/ui/servers/ServersFragment;->m0:Ljava/lang/Integer;
+    iget-object v0, p1, Lcom/minehost/app/ui/servers/ServersFragment;->m0:Ljava/lang/Integer;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -236,7 +236,7 @@
 
     const/4 v2, 0x4
 
-    invoke-direct {v1, p1, v2}, LY1/e5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v1, p1, v2}, LY1/e5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
     const-wide/16 v2, 0xc8
 

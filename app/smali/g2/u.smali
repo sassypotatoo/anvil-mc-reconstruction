@@ -47,7 +47,7 @@
     return-void
 
     :pswitch_0
-    sget-object p1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v1, Lcom/google/android/material/card/MaterialCardView;
 
@@ -117,11 +117,11 @@
     :pswitch_4
     check-cast v1, LD1/k;
 
-    iget-object p1, v1, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object p1, v1, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
     const/4 v0, 0x0
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/worldmap/WorldMapView;->x(Lj2/d2;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/worldmap/WorldMapView;->x(Lj2/d2;)V
 
     return-void
 
@@ -172,11 +172,11 @@
     return-void
 
     :pswitch_9
-    check-cast v1, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;
+    check-cast v1, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;
 
-    iget v0, v1, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;->M:I
+    iget v0, v1, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;->M:I
 
-    iget-object v2, v1, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;->N:Ljava/lang/Integer;
+    iget-object v2, v1, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;->N:Ljava/lang/Integer;
 
     const-string v3, "widget_servers"
 
@@ -220,7 +220,7 @@
     :goto_0
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    sget p1, Lcom/armmc/app/widget/ServerWidgetProvider;->a:I
+    sget p1, Lcom/minehost/app/widget/ServerWidgetProvider;->a:I
 
     invoke-static {v1}, Landroid/appwidget/AppWidgetManager;->getInstance(Landroid/content/Context;)Landroid/appwidget/AppWidgetManager;
 
@@ -230,7 +230,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget v0, v1, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;->M:I
+    iget v0, v1, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;->M:I
 
     invoke-static {v1, p1, v0}, Lg8/b;->H(Landroid/content/Context;Landroid/appwidget/AppWidgetManager;I)V
 
@@ -240,7 +240,7 @@
 
     const-string v0, "appWidgetId"
 
-    iget v2, v1, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;->M:I
+    iget v2, v1, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;->M:I
 
     invoke-virtual {p1, v0, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 

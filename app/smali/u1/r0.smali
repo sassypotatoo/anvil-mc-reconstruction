@@ -11,13 +11,13 @@
 
 .field public final synthetic b:Landroid/content/Context;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic d:I
 
 
 # direct methods
-.method public synthetic constructor <init>(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public synthetic constructor <init>(IJLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -26,7 +26,7 @@
 
     iput-object p4, p0, Lu1/r0;->b:Landroid/content/Context;
 
-    iput-object p5, p0, Lu1/r0;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p5, p0, Lu1/r0;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput p1, p0, Lu1/r0;->d:I
 
@@ -38,9 +38,9 @@
 .method public final invoke()Ljava/lang/Object;
     .locals 3
 
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-wide v0, p0, Lu1/r0;->a:J
 
@@ -53,13 +53,13 @@
     goto :goto_0
 
     :cond_0
-    iget-object v0, p0, Lu1/r0;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, Lu1/r0;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget v1, p0, Lu1/r0;->d:I
 
     iget-object v2, p0, Lu1/r0;->b:Landroid/content/Context;
 
-    invoke-static {v2, v0, v1}, Lu1/A1;->o(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-static {v2, v0, v1}, Lu1/A1;->o(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     :goto_0
     sget-object v0, LX6/r;->a:LX6/r;

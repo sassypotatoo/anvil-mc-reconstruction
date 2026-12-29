@@ -9,9 +9,9 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic d:Landroid/content/Context;
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/A5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/A5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iput-object p2, p0, LY1/A5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/A5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, LY1/A5;->d:Landroid/content/Context;
 
@@ -48,13 +48,13 @@
 
     iget-object v4, p0, LY1/A5;->e:Ljava/io/File;
 
-    iget-object v1, p0, LY1/A5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v1, p0, LY1/A5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v2, p0, LY1/A5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, LY1/A5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, LY1/A5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
+    invoke-direct/range {v0 .. v5}, LY1/A5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
 
     return-object v0
 .end method
@@ -92,7 +92,7 @@
 
     iget v3, v0, LY1/A5;->a:I
 
-    iget-object v4, v0, LY1/A5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, v0, LY1/A5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 v5, 0x0
 
@@ -128,7 +128,7 @@
 
     iget-object v8, v0, LY1/A5;->d:Landroid/content/Context;
 
-    invoke-direct {v6, v8, v7, v4, v5}, LY1/z5;-><init>(Landroid/content/Context;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;Lc7/f;)V
+    invoke-direct {v6, v8, v7, v4, v5}, LY1/z5;-><init>(Landroid/content/Context;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;Lc7/f;)V
 
     iput v1, v0, LY1/A5;->a:I
 
@@ -146,7 +146,7 @@
 
     check-cast v6, Ljava/util/List;
 
-    iget-object v2, v0, LY1/A5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, v0, LY1/A5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->x()Z
 
@@ -161,7 +161,7 @@
     :cond_3
     const/4 v3, 0x0
 
-    invoke-virtual {v2, v3}, Lcom/armmc/app/ui/servers/ServersFragment;->u0(Z)V
+    invoke-virtual {v2, v3}, Lcom/minehost/app/ui/servers/ServersFragment;->u0(Z)V
 
     invoke-interface {v6}, Ljava/util/List;->isEmpty()Z
 
@@ -169,12 +169,12 @@
 
     if-eqz v7, :cond_4
 
-    invoke-virtual {v2, v4}, Lcom/armmc/app/ui/servers/ServersFragment;->U0(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v2, v4}, Lcom/minehost/app/ui/servers/ServersFragment;->U0(Lcom/minehost/app/ui/servers/ServerData;)V
 
     return-object v12
 
     :cond_4
-    sget-object v13, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v13, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
     invoke-interface {v6}, Ljava/util/List;->size()I
 
@@ -200,7 +200,7 @@
 
     new-instance v8, Ljava/lang/StringBuilder;
 
-    const-string v9, "[Anvil] Switched off "
+    const-string v9, "[MineHost] Switched off "
 
     invoke-direct {v8, v9}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -216,7 +216,7 @@
 
     move-result-object v7
 
-    invoke-virtual {v13, v7}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v13, v7}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -226,7 +226,7 @@
 
     const/16 v9, 0xe
 
-    invoke-direct {v8, v2, v4, v9}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v8, v2, v4, v9}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-static {v7}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 

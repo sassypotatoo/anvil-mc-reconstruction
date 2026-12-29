@@ -17,13 +17,13 @@
 
 .field public final synthetic e:Landroid/content/Context;
 
-.field public final synthetic f:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic f:Lcom/minehost/app/ui/files/FilesFragment;
 
 .field public final synthetic t:Z
 
 
 # direct methods
-.method public constructor <init>(Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Lcom/armmc/app/ui/files/FilesFragment;ZLc7/f;)V
+.method public constructor <init>(Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Lcom/minehost/app/ui/files/FilesFragment;ZLc7/f;)V
     .locals 0
 
     iput-object p1, p0, LU1/y1;->c:Ljava/io/File;
@@ -32,7 +32,7 @@
 
     iput-object p3, p0, LU1/y1;->e:Landroid/content/Context;
 
-    iput-object p4, p0, LU1/y1;->f:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p4, p0, LU1/y1;->f:Lcom/minehost/app/ui/files/FilesFragment;
 
     iput-boolean p5, p0, LU1/y1;->t:Z
 
@@ -56,13 +56,13 @@
 
     iget-object v3, p0, LU1/y1;->e:Landroid/content/Context;
 
-    iget-object v4, p0, LU1/y1;->f:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v4, p0, LU1/y1;->f:Lcom/minehost/app/ui/files/FilesFragment;
 
     iget-boolean v5, p0, LU1/y1;->t:Z
 
     move-object v6, p2
 
-    invoke-direct/range {v0 .. v6}, LU1/y1;-><init>(Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Lcom/armmc/app/ui/files/FilesFragment;ZLc7/f;)V
+    invoke-direct/range {v0 .. v6}, LU1/y1;-><init>(Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Lcom/minehost/app/ui/files/FilesFragment;ZLc7/f;)V
 
     return-object v0
 .end method
@@ -183,9 +183,9 @@
     return-object v1
 
     :cond_3
-    iget-object p1, p0, LU1/y1;->f:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object p1, p0, LU1/y1;->f:Lcom/minehost/app/ui/files/FilesFragment;
 
-    iget-object v4, p1, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object v4, p1, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz v4, :cond_5
 
@@ -193,13 +193,13 @@
 
     if-nez v3, :cond_4
 
-    invoke-static {v0}, Lcom/armmc/app/ui/files/FilesFragment;->r0(Ljava/io/File;)Z
+    invoke-static {v0}, Lcom/minehost/app/ui/files/FilesFragment;->r0(Ljava/io/File;)Z
 
     move-result v2
 
     if-eqz v2, :cond_4
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/files/FilesFragment;->s0(Ljava/io/File;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/files/FilesFragment;->s0(Ljava/io/File;)V
 
     :cond_4
     return-object v1

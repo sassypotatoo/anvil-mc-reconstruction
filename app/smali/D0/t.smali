@@ -414,7 +414,7 @@
     :pswitch_d
     iget-object v0, p0, LD0/t;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/files/FilePreviewFragment;
+    check-cast v0, Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     return-object v0
 

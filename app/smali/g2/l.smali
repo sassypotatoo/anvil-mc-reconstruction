@@ -92,7 +92,7 @@
 
     iget-object p1, p0, Lg2/l;->b:Lg2/m;
 
-    iget-object v1, p1, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v1, p1, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     sget-object v3, Landroidx/lifecycle/o;->e:Landroidx/lifecycle/o;
 

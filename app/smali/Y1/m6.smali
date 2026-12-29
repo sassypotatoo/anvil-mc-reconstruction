@@ -1360,7 +1360,7 @@
 
     const-string v2, "Bedrock 26.60+ could not start"
 
-    const-string v3, "PowerNukkitX could not load NetherNet on this phone. Start the server again: it runs for older Bedrock versions until the next Anvil-MC update."
+    const-string v3, "PowerNukkitX could not load NetherNet on this phone. Start the server again: it runs for older Bedrock versions until the next MineHost update."
 
     invoke-direct {v0, v2, v3, v1}, LY1/C6;-><init>(Ljava/lang/String;Ljava/lang/String;LY1/B6;)V
 

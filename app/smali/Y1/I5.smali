@@ -11,7 +11,7 @@
 
 .field public synthetic b:Ljava/lang/Object;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic d:Ljava/io/File;
 
@@ -27,10 +27,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;LY1/C4;Ljava/lang/ref/WeakReference;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;LY1/C4;Ljava/lang/ref/WeakReference;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/I5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p1, p0, LY1/I5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p2, p0, LY1/I5;->d:Ljava/io/File;
 
@@ -62,7 +62,7 @@
 
     iget-object v7, p0, LY1/I5;->v:Ljava/lang/ref/WeakReference;
 
-    iget-object v1, p0, LY1/I5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LY1/I5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v2, p0, LY1/I5;->d:Ljava/io/File;
 
@@ -74,7 +74,7 @@
 
     move-object v8, p2
 
-    invoke-direct/range {v0 .. v8}, LY1/I5;-><init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;LY1/C4;Ljava/lang/ref/WeakReference;Lc7/f;)V
+    invoke-direct/range {v0 .. v8}, LY1/I5;-><init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Ljava/lang/String;LY1/C4;Ljava/lang/ref/WeakReference;Lc7/f;)V
 
     iput-object p1, v0, LY1/I5;->b:Ljava/lang/Object;
 
@@ -160,9 +160,9 @@
 
     sget-object v3, LY1/t4;->a:Ljava/lang/Integer;
 
-    iget-object v3, p0, LY1/I5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, p0, LY1/I5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -258,7 +258,7 @@
 
     iget-object v7, p0, LY1/I5;->u:LY1/C4;
 
-    iget-object v8, p0, LY1/I5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v8, p0, LY1/I5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v9, p0, LY1/I5;->t:Ljava/lang/String;
 
@@ -268,7 +268,7 @@
 
     const/4 v13, 0x0
 
-    invoke-direct/range {v6 .. v13}, LY1/H5;-><init>(LY1/C4;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;Ljava/io/File;Ljava/io/File;Lc7/f;)V
+    invoke-direct/range {v6 .. v13}, LY1/H5;-><init>(LY1/C4;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;Ljava/io/File;Ljava/io/File;Lc7/f;)V
 
     iput-object v11, p0, LY1/I5;->b:Ljava/lang/Object;
 
@@ -289,7 +289,7 @@
 
     :goto_0
     :try_start_3
-    check-cast p1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast p1, Lcom/minehost/app/ui/servers/ServerData;
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 

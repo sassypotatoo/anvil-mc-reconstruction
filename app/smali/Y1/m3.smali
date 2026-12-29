@@ -30,7 +30,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Landroid/widget/TextView;Lcom/armmc/app/ui/servers/QuickSetupFragment;)V
+.method public synthetic constructor <init>(Landroid/widget/TextView;Lcom/minehost/app/ui/servers/QuickSetupFragment;)V
     .locals 1
 
     .line 2
@@ -70,13 +70,13 @@
 
     packed-switch v7, :pswitch_data_0
 
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v6, Lu4/d;
 
     invoke-virtual {v6}, Lh/v;->dismiss()V
 
-    check-cast v5, Lcom/armmc/app/MainActivity;
+    check-cast v5, Lcom/minehost/app/MainActivity;
 
     invoke-static {v5}, Lcom/bumptech/glide/d;->n(Landroid/app/Activity;)LD0/I;
 
@@ -125,9 +125,9 @@
     :pswitch_1
     check-cast v6, LD1/k;
 
-    iget-object v1, v6, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v1, v6, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v1}, Lcom/armmc/app/worldmap/WorldMapView;->getOnGoTo()Ll7/l;
+    invoke-virtual {v1}, Lcom/minehost/app/worldmap/WorldMapView;->getOnGoTo()Ll7/l;
 
     move-result-object v1
 
@@ -146,11 +146,11 @@
 
     check-cast v5, Ljava/lang/String;
 
-    sget-object v1, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v1, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     iget-object v1, v6, Lq1/g;->b:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v1, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -225,13 +225,13 @@
     return-void
 
     :pswitch_4
-    check-cast v6, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;
+    check-cast v6, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;
 
     check-cast v5, Ljava/lang/Integer;
 
-    iput-object v5, v6, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;->N:Ljava/lang/Integer;
+    iput-object v5, v6, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;->N:Ljava/lang/Integer;
 
-    invoke-virtual {v6}, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;->s()V
+    invoke-virtual {v6}, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;->s()V
 
     return-void
 
@@ -249,7 +249,7 @@
     return-void
 
     :pswitch_6
-    sget v1, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->U:I
+    sget v1, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->U:I
 
     check-cast v6, Lf2/h;
 
@@ -263,7 +263,7 @@
 
     invoke-virtual {v6}, Lf2/h;->g()V
 
-    check-cast v5, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+    check-cast v5, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
     invoke-virtual {v5}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -578,7 +578,7 @@
     return-void
 
     :pswitch_9
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v6, Landroid/view/View;
 
@@ -913,9 +913,9 @@
     check-cast v1, LY1/e2;
 
     :goto_9
-    check-cast v6, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v6, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-static {v2, v6, v1}, LY1/P1;->r0(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;LY1/e2;)V
+    invoke-static {v2, v6, v1}, LY1/P1;->r0(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;LY1/e2;)V
 
     return-void
 
@@ -1033,11 +1033,11 @@
     goto :goto_b
 
     :cond_1d
-    sget-object v7, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v7, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getWEATHER_PRESETS$cp()Ljava/util/List;
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getWEATHER_PRESETS$cp()Ljava/util/List;
 
     move-result-object v7
 
@@ -1066,11 +1066,11 @@
     throw v4
 
     :cond_1f
-    sget-object v7, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v7, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getTIME_PRESETS$cp()Ljava/util/List;
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getTIME_PRESETS$cp()Ljava/util/List;
 
     move-result-object v7
 
@@ -1169,11 +1169,11 @@
     move v7, v2
 
     :goto_c
-    iget-object v9, v6, LY1/V3;->d:Lcom/armmc/app/ui/servers/ScheduledTask;
+    iget-object v9, v6, LY1/V3;->d:Lcom/minehost/app/ui/servers/ScheduledTask;
 
     if-eqz v9, :cond_25
 
-    invoke-virtual {v9}, Lcom/armmc/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
+    invoke-virtual {v9}, Lcom/minehost/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
 
     move-result-object v10
 
@@ -1204,11 +1204,11 @@
     goto :goto_e
 
     :cond_27
-    sget-object v13, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v13, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v13}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getEVERY_MINUTE_OPTIONS$cp()[I
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getEVERY_MINUTE_OPTIONS$cp()[I
 
     move-result-object v13
 
@@ -1375,13 +1375,13 @@
     goto :goto_13
 
     :goto_14
-    new-instance v8, Lcom/armmc/app/ui/servers/ScheduledTask;
+    new-instance v8, Lcom/minehost/app/ui/servers/ScheduledTask;
 
-    invoke-direct/range {v8 .. v17}, Lcom/armmc/app/ui/servers/ScheduledTask;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ZZZLjava/lang/String;)V
+    invoke-direct/range {v8 .. v17}, Lcom/minehost/app/ui/servers/ScheduledTask;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ZZZLjava/lang/String;)V
 
     iget-object v1, v6, LY1/V3;->c:LY1/r4;
 
-    invoke-virtual {v8, v1}, Lcom/armmc/app/ui/servers/ScheduledTask;->isValid(LY1/r4;)Z
+    invoke-virtual {v8, v1}, Lcom/minehost/app/ui/servers/ScheduledTask;->isValid(LY1/r4;)Z
 
     move-result v1
 
@@ -1446,24 +1446,24 @@
     throw v4
 
     :pswitch_11
-    check-cast v6, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v6, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     check-cast v5, LY1/D3;
 
-    invoke-virtual {v6, v5}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->k1(LY1/D3;)V
+    invoke-virtual {v6, v5}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->k1(LY1/D3;)V
 
     return-void
 
     :pswitch_12
-    check-cast v6, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v6, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object v1, v6, Lcom/armmc/app/ui/servers/QuickSetupFragment;->J2:Ljava/util/ArrayList;
+    iget-object v1, v6, Lcom/minehost/app/ui/servers/QuickSetupFragment;->J2:Ljava/util/ArrayList;
 
-    check-cast v5, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    check-cast v5, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     invoke-virtual {v1, v5}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->N1()V
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->N1()V
 
     return-void
 
@@ -1478,9 +1478,9 @@
 
     move-result-object v1
 
-    check-cast v6, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v6, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object v2, v6, Lcom/armmc/app/ui/servers/QuickSetupFragment;->u0:Landroid/widget/EditText;
+    iget-object v2, v6, Lcom/minehost/app/ui/servers/QuickSetupFragment;->u0:Landroid/widget/EditText;
 
     const-string v3, "serverNameInput"
 
@@ -1488,7 +1488,7 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v1, v6, Lcom/armmc/app/ui/servers/QuickSetupFragment;->u0:Landroid/widget/EditText;
+    iget-object v1, v6, Lcom/minehost/app/ui/servers/QuickSetupFragment;->u0:Landroid/widget/EditText;
 
     if-eqz v1, :cond_39
 
@@ -1521,7 +1521,7 @@
 
     move-result-object v1
 
-    check-cast v6, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v6, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-static {v6, v1}, Lg8/b;->y(Landroidx/fragment/app/u;Ljava/lang/String;)V
 

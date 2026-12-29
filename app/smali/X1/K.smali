@@ -520,9 +520,9 @@
 
     move-object v10, v9
 
-    check-cast v10, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v10, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v10
 
@@ -573,13 +573,13 @@
 
     move-result-object v10
 
-    check-cast v10, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v10, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
 
     move-result-object v15
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
 
     move-result-object v10
 

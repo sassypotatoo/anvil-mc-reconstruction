@@ -148,14 +148,14 @@
     return-void
 .end method
 
-.method public static A(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+.method public static A(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
     .locals 1
 
     invoke-static {p0}, LY1/q4;->B(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getPort()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getPort()Ljava/lang/String;
 
     move-result-object p1
 
@@ -524,7 +524,7 @@
 
     iput-object v0, p0, LY1/m4;->B0:LY1/c0;
 
-    iget-object v1, p0, LY1/m4;->z0:Lcom/armmc/app/ui/servers/SetupIconStack;
+    iget-object v1, p0, LY1/m4;->z0:Lcom/minehost/app/ui/servers/SetupIconStack;
 
     invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
 
@@ -539,7 +539,7 @@
     :cond_1
     invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/SetupIconStack;->b()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/SetupIconStack;->b()V
 
     iput-object v0, p0, LY1/m4;->A0:LY1/o4;
 
@@ -606,10 +606,10 @@
     return-void
 .end method
 
-.method public static E(Landroid/content/Context;Landroid/widget/ImageView;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public static E(Landroid/content/Context;Landroid/widget/ImageView;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 7
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getIconPath()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getIconPath()Ljava/lang/String;
 
     move-result-object v0
 
@@ -621,7 +621,7 @@
 
     move-result-object v2
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -772,17 +772,17 @@
     :goto_5
     sget-object v0, LY1/x4;->a:Landroid/util/LruCache;
 
-    invoke-static {p2}, LY1/x4;->h(Lcom/armmc/app/ui/servers/ServerData;)I
+    invoke-static {p2}, LY1/x4;->h(Lcom/minehost/app/ui/servers/ServerData;)I
 
     move-result v2
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v3
 
     sget-object v0, LY1/a1;->a:[I
 
-    invoke-static {p2}, LY1/a1;->g(Lcom/armmc/app/ui/servers/ServerData;)LY1/Z0;
+    invoke-static {p2}, LY1/a1;->g(Lcom/minehost/app/ui/servers/ServerData;)LY1/Z0;
 
     move-result-object v6
 
@@ -1604,12 +1604,12 @@
     :goto_0
     if-ne p1, v0, :cond_1
 
-    iget-object p0, p0, LY1/m4;->P:Lcom/armmc/app/ui/components/BlockTrackView;
+    iget-object p0, p0, LY1/m4;->P:Lcom/minehost/app/ui/components/BlockTrackView;
 
     goto :goto_1
 
     :cond_1
-    iget-object p0, p0, LY1/m4;->Q:Lcom/armmc/app/ui/components/BlockTrackView;
+    iget-object p0, p0, LY1/m4;->Q:Lcom/minehost/app/ui/components/BlockTrackView;
 
     :goto_1
     invoke-virtual {v1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
@@ -1816,7 +1816,7 @@
 
     const/high16 v3, 0x3f800000    # 1.0f
 
-    iget-object v4, p0, LY1/m4;->z0:Lcom/armmc/app/ui/servers/SetupIconStack;
+    iget-object v4, p0, LY1/m4;->z0:Lcom/minehost/app/ui/servers/SetupIconStack;
 
     if-nez v1, :cond_0
 
@@ -2546,13 +2546,13 @@
 
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v3, p0, LY1/m4;->v0:Lcom/armmc/app/ui/components/SegmentedProgressView;
+    iget-object v3, p0, LY1/m4;->v0:Lcom/minehost/app/ui/components/SegmentedProgressView;
 
-    invoke-virtual {v3, v2}, Lcom/armmc/app/ui/components/SegmentedProgressView;->setStalled(Z)V
+    invoke-virtual {v3, v2}, Lcom/minehost/app/ui/components/SegmentedProgressView;->setStalled(Z)V
 
     const/16 v2, 0x64
 
-    invoke-virtual {v3, v2, p1}, Lcom/armmc/app/ui/components/SegmentedProgressView;->a(IZ)V
+    invoke-virtual {v3, v2, p1}, Lcom/minehost/app/ui/components/SegmentedProgressView;->a(IZ)V
 
     iget-object p1, p0, LY1/m4;->x0:Landroid/view/View;
 
@@ -3423,9 +3423,9 @@
 
     check-cast v2, LY1/A4;
 
-    iget-object v2, v2, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, v2, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -3496,7 +3496,7 @@
     return-void
 .end method
 
-.method public final T(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public final T(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 5
 
     iget-object v0, p0, LY1/q4;->n:LY1/Y4;
@@ -3648,9 +3648,9 @@
 
     check-cast v4, LY1/A4;
 
-    iget-object v4, v4, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, v4, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
@@ -3893,9 +3893,9 @@
 
     check-cast v5, LY1/A4;
 
-    iget-object v6, v5, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v5, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v7
 
@@ -3912,7 +3912,7 @@
 
     iget v11, v4, LY1/m4;->Q0:I
 
-    iget-object v14, v4, LY1/m4;->o0:Lcom/armmc/app/ui/components/BlockTrackView;
+    iget-object v14, v4, LY1/m4;->o0:Lcom/minehost/app/ui/components/BlockTrackView;
 
     iget-object v1, v4, LP0/k0;->a:Landroid/view/View;
 
@@ -3940,7 +3940,7 @@
     :cond_2
     move-object/from16 v17, v14
 
-    invoke-virtual/range {v17 .. v17}, Lcom/armmc/app/ui/components/BlockTrackView;->g()J
+    invoke-virtual/range {v17 .. v17}, Lcom/minehost/app/ui/components/BlockTrackView;->g()J
 
     move-result-wide v13
 
@@ -3973,7 +3973,7 @@
 
     invoke-static {v11, v13}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v13, v5, LY1/W3;->e:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v13, v5, LY1/W3;->e:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     const-string v14, "tunnelStatus"
 
@@ -4047,7 +4047,7 @@
 
     move/from16 v41, v15
 
-    invoke-direct/range {v24 .. v46}, LY1/W3;-><init>(Ljava/lang/String;Ljava/lang/String;ZILcom/armmc/app/ui/servers/TunnelStatus;Ljava/lang/String;IJJJJIIIZZZLjava/lang/String;)V
+    invoke-direct/range {v24 .. v46}, LY1/W3;-><init>(Ljava/lang/String;Ljava/lang/String;ZILcom/minehost/app/ui/servers/TunnelStatus;Ljava/lang/String;IJJJJIIIZZZLjava/lang/String;)V
 
     move-object/from16 v4, v21
 
@@ -4088,7 +4088,7 @@
 
     invoke-virtual {v3, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -4106,7 +4106,7 @@
 
     iget v2, v4, LY1/m4;->Q0:I
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -4194,7 +4194,7 @@
     :cond_9
     iput v9, v4, LY1/m4;->P0:I
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -4281,7 +4281,7 @@
 
     move-object/from16 v15, v17
 
-    iput-wide v13, v15, Lcom/armmc/app/ui/components/BlockTrackView;->y:J
+    iput-wide v13, v15, Lcom/minehost/app/ui/components/BlockTrackView;->y:J
 
     invoke-virtual {v15}, Landroid/view/View;->invalidate()V
 
@@ -4311,13 +4311,13 @@
     invoke-virtual {v13}, LY1/B;->b()V
 
     :cond_f
-    iget-object v13, v4, LY1/m4;->P:Lcom/armmc/app/ui/components/BlockTrackView;
+    iget-object v13, v4, LY1/m4;->P:Lcom/minehost/app/ui/components/BlockTrackView;
 
     const/16 v14, 0x8
 
     invoke-virtual {v13, v14}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v13, v4, LY1/m4;->Q:Lcom/armmc/app/ui/components/BlockTrackView;
+    iget-object v13, v4, LY1/m4;->Q:Lcom/minehost/app/ui/components/BlockTrackView;
 
     invoke-virtual {v13, v14}, Landroid/view/View;->setVisibility(I)V
 
@@ -4383,7 +4383,7 @@
 
     iget v11, v4, LY1/m4;->q1:I
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v13
 
@@ -4454,7 +4454,7 @@
 
     sget-object v2, Lj2/Q1;->a:Lj2/Q1;
 
-    invoke-static {v6}, Lj2/Q1;->G(Lcom/armmc/app/ui/servers/ServerData;)Z
+    invoke-static {v6}, Lj2/Q1;->G(Lcom/minehost/app/ui/servers/ServerData;)Z
 
     move-result v2
 
@@ -4492,7 +4492,7 @@
 
     const/4 v14, 0x0
 
-    invoke-direct {v2, v0, v6, v14}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v2, v0, v6, v14}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v15, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -4608,7 +4608,7 @@
 
     invoke-virtual {v2, v13}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
@@ -4616,7 +4616,7 @@
 
     invoke-static {v4, v1, v2}, LY1/q4;->S(LY1/m4;II)V
 
-    invoke-virtual {v0, v4, v6, v13}, LY1/q4;->m(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-virtual {v0, v4, v6, v13}, LY1/q4;->m(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     invoke-virtual/range {v17 .. v17}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -4624,7 +4624,7 @@
 
     invoke-static {v1, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v1, v15, v6}, LY1/q4;->E(Landroid/content/Context;Landroid/widget/ImageView;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-static {v1, v15, v6}, LY1/q4;->E(Landroid/content/Context;Landroid/widget/ImageView;Lcom/minehost/app/ui/servers/ServerData;)V
 
     const/4 v11, 0x0
 
@@ -4632,7 +4632,7 @@
 
     new-instance v1, LY1/a4;
 
-    invoke-direct {v1, v0, v6, v2}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v1, v0, v6, v2}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v8, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -4640,7 +4640,7 @@
 
     const/4 v2, 0x4
 
-    invoke-direct {v1, v0, v6, v2}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v1, v0, v6, v2}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v14, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -4649,7 +4649,7 @@
     :cond_15
     if-eqz v21, :cond_26
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getSleepingSince()Ljava/lang/Long;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getSleepingSince()Ljava/lang/Long;
 
     move-result-object v2
 
@@ -4761,7 +4761,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-static {v6}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v6}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v2
 
@@ -4779,15 +4779,15 @@
     const/4 v2, 0x0
 
     :goto_f
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelStatus()Lcom/armmc/app/ui/servers/TunnelStatus;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelStatus()Lcom/minehost/app/ui/servers/TunnelStatus;
 
     move-result-object v3
 
-    sget-object v5, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v5, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-ne v3, v5, :cond_1b
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
 
     move-result-object v3
 
@@ -4811,7 +4811,7 @@
     const/4 v7, 0x0
 
     :goto_11
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getBedrockTunnelAddress()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getBedrockTunnelAddress()Ljava/lang/String;
 
     move-result-object v3
 
@@ -4829,7 +4829,7 @@
 
     if-eqz p2, :cond_1f
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
 
     move-result-object v1
 
@@ -4945,13 +4945,13 @@
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-static {v1, v6}, LY1/q4;->A(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {v1, v6}, LY1/q4;->A(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {v8, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v0, v4, v6}, LY1/q4;->p(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-virtual {v0, v4, v6}, LY1/q4;->p(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -4996,7 +4996,7 @@
 
     move-object/from16 v32, v17
 
-    invoke-virtual/range {v0 .. v5}, LY1/q4;->s(Landroid/widget/ImageButton;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
+    invoke-virtual/range {v0 .. v5}, LY1/q4;->s(Landroid/widget/ImageButton;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
 
     if-nez p2, :cond_21
 
@@ -5018,13 +5018,13 @@
 
     move-object/from16 v3, v49
 
-    invoke-virtual/range {v0 .. v5}, LY1/q4;->s(Landroid/widget/ImageButton;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
+    invoke-virtual/range {v0 .. v5}, LY1/q4;->s(Landroid/widget/ImageButton;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
 
     move-object v4, v2
 
     const/4 v2, 0x1
 
-    invoke-virtual {v0, v6, v4, v2}, LY1/q4;->o(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-virtual {v0, v6, v4, v2}, LY1/q4;->o(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     invoke-virtual {v7}, Landroid/view/View;->getVisibility()I
 
@@ -5074,7 +5074,7 @@
     invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
 
     :goto_19
-    invoke-virtual {v0, v6, v4, v10}, LY1/q4;->m(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-virtual {v0, v6, v4, v10}, LY1/q4;->m(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     invoke-static {v6}, LY1/q4;->D(LY1/m4;)V
 
@@ -5140,7 +5140,7 @@
 
     const/4 v3, 0x5
 
-    invoke-direct {v2, v0, v4, v3}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v2, v0, v4, v3}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5148,7 +5148,7 @@
 
     const/4 v11, 0x6
 
-    invoke-direct {v1, v0, v4, v11}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v1, v0, v4, v11}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v12, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5197,7 +5197,7 @@
 
     const/4 v2, 0x7
 
-    invoke-direct {v1, v0, v4, v2}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v1, v0, v4, v2}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v13, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5205,7 +5205,7 @@
 
     const/16 v3, 0x8
 
-    invoke-direct {v1, v0, v4, v3}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v1, v0, v4, v3}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v12, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5216,7 +5216,7 @@
 
     invoke-static {v1, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v1, v15, v4}, LY1/q4;->E(Landroid/content/Context;Landroid/widget/ImageView;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-static {v1, v15, v4}, LY1/q4;->E(Landroid/content/Context;Landroid/widget/ImageView;Lcom/minehost/app/ui/servers/ServerData;)V
 
     new-instance v1, LU1/A0;
 
@@ -5232,7 +5232,7 @@
 
     const/16 v2, 0x9
 
-    invoke-direct {v1, v0, v4, v2}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v1, v0, v4, v2}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v14, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -5249,7 +5249,7 @@
 
     if-eqz v24, :cond_72
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
 
     move-result-object v8
 
@@ -5502,7 +5502,7 @@
 
     invoke-virtual {v2, v13}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -5540,9 +5540,9 @@
 
     invoke-static/range {v16 .. v23}, LY1/q4;->V(LY1/m4;JJJI)V
 
-    sget-object v0, Lcom/armmc/app/ui/servers/TunnelStatus;->WAITING_FOR_STARTUP:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v0, Lcom/minehost/app/ui/servers/TunnelStatus;->WAITING_FOR_STARTUP:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    iget-object v1, v7, LY1/W3;->e:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v1, v7, LY1/W3;->e:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-ne v1, v0, :cond_2c
 
@@ -5575,11 +5575,11 @@
     invoke-static {v6, v14}, LY1/q4;->K(LY1/m4;Ljava/lang/Double;)V
 
     :cond_2d
-    sget-object v2, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTING:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v2, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTING:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-eq v1, v2, :cond_2f
 
-    sget-object v2, Lcom/armmc/app/ui/servers/TunnelStatus;->RECONNECTING:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v2, Lcom/minehost/app/ui/servers/TunnelStatus;->RECONNECTING:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-ne v1, v2, :cond_2e
 
@@ -5612,7 +5612,7 @@
     goto :goto_24
 
     :goto_25
-    invoke-virtual {v14, v6, v4, v2}, LY1/q4;->m(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-virtual {v14, v6, v4, v2}, LY1/q4;->m(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     if-nez v12, :cond_31
 
@@ -5624,7 +5624,7 @@
     invoke-virtual {v11, v2}, Landroid/view/View;->setVisibility(I)V
 
     :cond_32
-    invoke-static {v4}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v4}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v2
 
@@ -5658,15 +5658,15 @@
 
     const/16 v2, 0xf
 
-    invoke-direct {v0, v14, v4, v2}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v0, v14, v4, v2}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v11, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v4}, LY1/H2;->d(Lcom/armmc/app/ui/servers/ServerData;)LY1/G2;
+    invoke-static {v4}, LY1/H2;->d(Lcom/minehost/app/ui/servers/ServerData;)LY1/G2;
 
     move-result-object v0
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getMaxPlayers()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getMaxPlayers()I
 
     move-result v2
 
@@ -5772,7 +5772,7 @@
 
     if-eqz v2, :cond_38
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v8
 
@@ -5782,12 +5782,12 @@
 
     const/4 v11, 0x0
 
-    invoke-virtual {v0, v6, v4, v2, v11}, LD1/p;->c(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;LH1/m;Z)V
+    invoke-virtual {v0, v6, v4, v2, v11}, LD1/p;->c(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;LH1/m;Z)V
 
     goto :goto_29
 
     :cond_38
-    invoke-virtual {v0, v6, v4}, LD1/p;->j(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v0, v6, v4}, LD1/p;->j(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
 
     goto :goto_29
 
@@ -5796,7 +5796,7 @@
 
     invoke-virtual {v11, v2}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-static {v4}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v4}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -5810,7 +5810,7 @@
 
     :cond_3a
     :goto_29
-    invoke-static {v4}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v4}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -5877,7 +5877,7 @@
 
     invoke-static {v2, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v2, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {v2, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -5893,7 +5893,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v14, v6, v4}, LY1/q4;->p(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-virtual {v14, v6, v4}, LY1/q4;->p(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -5926,7 +5926,7 @@
     goto :goto_2d
 
     :cond_3e
-    invoke-virtual {v14, v6, v4}, LY1/q4;->n(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v14, v6, v4}, LY1/q4;->n(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
 
     goto :goto_2e
 
@@ -6012,7 +6012,7 @@
 
     invoke-static {v2, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v2, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {v2, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6028,13 +6028,13 @@
 
     move-result-object v1
 
-    sget-object v2, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v2, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-boolean v2, Lu1/A1;->t:Z
 
     if-eqz v2, :cond_40
 
-    invoke-virtual {v14, v6, v4}, LY1/q4;->n(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v14, v6, v4}, LY1/q4;->n(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
 
     goto :goto_31
 
@@ -6046,7 +6046,7 @@
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
     :goto_31
-    invoke-virtual {v14, v6, v4}, LY1/q4;->p(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-virtual {v14, v6, v4}, LY1/q4;->p(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -6123,7 +6123,7 @@
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setBackgroundResource(I)V
 
-    invoke-static {v4}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v4}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -6141,7 +6141,7 @@
 
     invoke-static {v1, v8}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -6188,7 +6188,7 @@
 
     invoke-static {v5, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v5, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {v5, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v5
 
@@ -6328,7 +6328,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v0}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     :cond_48
     const/4 v0, 0x0
@@ -6394,7 +6394,7 @@
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setBackgroundResource(I)V
 
-    invoke-static {v4}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v4}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -6412,7 +6412,7 @@
 
     invoke-static {v1, v8}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -6459,7 +6459,7 @@
 
     invoke-static {v5, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v5, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {v5, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v5
 
@@ -6599,7 +6599,7 @@
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v0}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     :cond_50
     const/4 v0, 0x0
@@ -6672,7 +6672,7 @@
 
     iget-object v0, v6, LY1/m4;->A:Lcom/google/android/material/button/MaterialButton;
 
-    invoke-virtual {v14, v4}, LY1/q4;->u(Lcom/armmc/app/ui/servers/ServerData;)Z
+    invoke-virtual {v14, v4}, LY1/q4;->u(Lcom/minehost/app/ui/servers/ServerData;)Z
 
     move-result v1
 
@@ -6694,13 +6694,13 @@
     const/4 v2, 0x0
 
     :goto_43
-    invoke-virtual {v14, v6, v4, v0, v2}, LY1/q4;->t(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;LH1/m;Z)V
+    invoke-virtual {v14, v6, v4, v0, v2}, LY1/q4;->t(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;LH1/m;Z)V
 
     const/4 v11, 0x0
 
     iput v11, v6, LY1/m4;->x1:I
 
-    invoke-static {v4}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v4}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -6789,7 +6789,7 @@
 
     invoke-virtual {v0, v10}, Landroid/view/View;->setBackgroundResource(I)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
 
     move-result-object v0
 
@@ -6801,16 +6801,16 @@
 
     invoke-static {v0, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v0, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {v0, v4}, LY1/q4;->A(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v0
 
     :cond_57
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getBedrockTunnelAddress()Ljava/lang/String;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getBedrockTunnelAddress()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-static {v4}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v4}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v3
 
@@ -6886,7 +6886,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v1}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     :cond_5b
     move-object v2, v0
@@ -7001,7 +7001,7 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v1}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     :goto_4b
     move-object v2, v0
@@ -7056,7 +7056,7 @@
 
     const/4 v14, 0x2
 
-    invoke-virtual/range {v0 .. v5}, LY1/q4;->s(Landroid/widget/ImageButton;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
+    invoke-virtual/range {v0 .. v5}, LY1/q4;->s(Landroid/widget/ImageButton;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
 
     iget-object v1, v6, LY1/m4;->S:Landroid/widget/ImageButton;
 
@@ -7068,7 +7068,7 @@
 
     move v5, v15
 
-    invoke-virtual/range {v0 .. v5}, LY1/q4;->s(Landroid/widget/ImageButton;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
+    invoke-virtual/range {v0 .. v5}, LY1/q4;->s(Landroid/widget/ImageButton;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
 
     iget-wide v3, v0, LY1/q4;->q:J
 
@@ -7080,15 +7080,15 @@
 
     if-lez v1, :cond_60
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelStatus()Lcom/armmc/app/ui/servers/TunnelStatus;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelStatus()Lcom/minehost/app/ui/servers/TunnelStatus;
 
     move-result-object v1
 
-    sget-object v3, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v3, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-ne v1, v3, :cond_60
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
 
     move-result-object v1
 
@@ -7103,7 +7103,7 @@
     goto :goto_4e
 
     :cond_5f
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v1
 
@@ -7243,7 +7243,7 @@
 
     invoke-virtual {v4, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v4}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v4}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     goto :goto_55
 
@@ -7265,7 +7265,7 @@
     const/4 v1, 0x0
 
     :goto_56
-    invoke-virtual {v0, v6, v2, v1}, LY1/q4;->o(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-virtual {v0, v6, v2, v1}, LY1/q4;->o(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     iget-object v1, v6, LY1/m4;->J:Landroid/view/View;
 
@@ -7523,7 +7523,7 @@
 
     const/4 v11, 0x0
 
-    invoke-virtual {v0, v6, v2, v11}, LY1/q4;->m(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-virtual {v0, v6, v2, v11}, LY1/q4;->m(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     iget-object v1, v6, LY1/m4;->u:Landroid/widget/TextView;
 
@@ -7589,7 +7589,7 @@
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v0, v6, v2}, LY1/q4;->q(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v0, v6, v2}, LY1/q4;->q(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
 
     :cond_73
     :goto_5b
@@ -7601,7 +7601,7 @@
 
     iget-object v3, v6, LY1/m4;->y:Landroid/widget/ImageView;
 
-    invoke-static {v1, v3, v2}, LY1/q4;->E(Landroid/content/Context;Landroid/widget/ImageView;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-static {v1, v3, v2}, LY1/q4;->E(Landroid/content/Context;Landroid/widget/ImageView;Lcom/minehost/app/ui/servers/ServerData;)V
 
     iget-object v1, v6, LY1/m4;->A:Lcom/google/android/material/button/MaterialButton;
 
@@ -7609,7 +7609,7 @@
 
     const/4 v15, 0x1
 
-    invoke-direct {v3, v0, v2, v15}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v3, v0, v2, v15}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -7641,7 +7641,7 @@
 
     new-instance v3, LY1/a4;
 
-    invoke-direct {v3, v0, v2, v14}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v3, v0, v2, v14}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -7786,9 +7786,9 @@
 
     check-cast v6, LY1/A4;
 
-    iget-object v6, v6, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v6, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getMaxPlayers()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getMaxPlayers()I
 
     move-result v6
 
@@ -7813,7 +7813,7 @@
 
     check-cast v6, LY1/A4;
 
-    iget-object v6, v6, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v6, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     check-cast v5, LY1/h4;
 
@@ -7831,7 +7831,7 @@
 
     if-nez v7, :cond_5
 
-    invoke-virtual {v0, v4, v6, v10, v3}, LY1/q4;->t(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;LH1/m;Z)V
+    invoke-virtual {v0, v4, v6, v10, v3}, LY1/q4;->t(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;LH1/m;Z)V
 
     :cond_5
     iget-object v7, v0, LY1/q4;->C:LD1/p;
@@ -7844,7 +7844,7 @@
 
     if-eqz v10, :cond_6
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v8
 
@@ -7859,13 +7859,13 @@
     goto/16 :goto_9
 
     :cond_7
-    invoke-virtual {v7, v4, v6, v10, v3}, LD1/p;->c(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;LH1/m;Z)V
+    invoke-virtual {v7, v4, v6, v10, v3}, LD1/p;->c(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;LH1/m;Z)V
 
     iget-object v5, v5, LY1/h4;->a:LH1/m;
 
     if-eqz v5, :cond_6
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -8116,7 +8116,7 @@
 
     check-cast v2, LY1/A4;
 
-    iget-object v2, v2, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, v2, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {v9}, Landroid/view/View;->getVisibility()I
 
@@ -8137,9 +8137,9 @@
 
     const/4 v15, 0x1
 
-    invoke-virtual {v0, v4, v2, v3, v15}, LY1/q4;->t(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;LH1/m;Z)V
+    invoke-virtual {v0, v4, v2, v3, v15}, LY1/q4;->t(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;LH1/m;Z)V
 
-    invoke-virtual {v0, v2}, LY1/q4;->u(Lcom/armmc/app/ui/servers/ServerData;)Z
+    invoke-virtual {v0, v2}, LY1/q4;->u(Lcom/minehost/app/ui/servers/ServerData;)Z
 
     move-result v2
 
@@ -8473,7 +8473,7 @@
     return-void
 .end method
 
-.method public final m(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;Z)V
+.method public final m(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;Z)V
     .locals 4
 
     const/4 v0, 0x0
@@ -8548,7 +8548,7 @@
 
     const/16 v0, 0xb
 
-    invoke-direct {p3, p0, p2, v0}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {p3, p0, p2, v0}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v3, p3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -8557,7 +8557,7 @@
     return-void
 .end method
 
-.method public final n(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public final n(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 3
 
     const/4 v0, 0x0
@@ -8582,14 +8582,14 @@
 
     const/16 v0, 0xc
 
-    invoke-direct {p1, p0, p2, v0}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {p1, p0, p2, v0}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v1, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     return-void
 .end method
 
-.method public final o(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;Z)V
+.method public final o(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;Z)V
     .locals 4
 
     const/4 v0, 0x0
@@ -8671,7 +8671,7 @@
 
     const/16 p3, 0xa
 
-    invoke-direct {p1, p0, p2, p3}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {p1, p0, p2, p3}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     goto :goto_2
 
@@ -8681,12 +8681,12 @@
     :goto_2
     invoke-virtual {v3, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v3}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v3}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     return-void
 .end method
 
-.method public final p(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+.method public final p(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
     .locals 4
 
     iget-object v0, p1, LP0/k0;->a:Landroid/view/View;
@@ -8697,7 +8697,7 @@
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-static {p2}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p2}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -8709,7 +8709,7 @@
 
     if-eq v1, v2, :cond_0
 
-    invoke-static {p2}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p2}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -8725,7 +8725,7 @@
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p2
 
@@ -8785,7 +8785,7 @@
     return-object p1
 .end method
 
-.method public final q(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public final q(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 18
 
     move-object/from16 v0, p0
@@ -8800,7 +8800,7 @@
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -8911,7 +8911,7 @@
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -8967,7 +8967,7 @@
 
     sget-object v3, LY1/g7;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -9059,7 +9059,7 @@
 
     invoke-virtual {v6, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -9067,7 +9067,7 @@
 
     invoke-direct {v6, v1, v3, v0, v2}, LY1/d4;-><init>(LY1/m4;ILY1/q4;Landroid/content/Context;)V
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -9096,7 +9096,7 @@
 
     move-object/from16 v16, v6
 
-    invoke-direct/range {v11 .. v16}, LY1/e7;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;JLY1/d4;)V
+    invoke-direct/range {v11 .. v16}, LY1/e7;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;JLY1/d4;)V
 
     sget-object v3, LY1/g7;->c:Ljava/util/concurrent/ExecutorService;
 
@@ -9831,7 +9831,7 @@
     return-void
 .end method
 
-.method public final s(Landroid/widget/ImageButton;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
+.method public final s(Landroid/widget/ImageButton;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
     .locals 7
 
     if-eqz p3, :cond_1
@@ -9861,7 +9861,7 @@
 
     move v6, p5
 
-    invoke-direct/range {v1 .. v6}, LY1/c4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
+    invoke-direct/range {v1 .. v6}, LY1/c4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZZ)V
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -9880,7 +9880,7 @@
     return-void
 .end method
 
-.method public final t(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;LH1/m;Z)V
+.method public final t(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;LH1/m;Z)V
     .locals 28
 
     move-object/from16 v2, p0
@@ -9909,7 +9909,7 @@
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v8}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v8}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v7
 
@@ -9933,7 +9933,7 @@
 
     if-eqz v7, :cond_1
 
-    invoke-virtual {v8}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v8}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v14
 
@@ -9957,7 +9957,7 @@
 
     iget-object v13, v1, LY1/m4;->C0:Landroid/view/View;
 
-    iget-object v4, v1, LY1/m4;->v0:Lcom/armmc/app/ui/components/SegmentedProgressView;
+    iget-object v4, v1, LY1/m4;->v0:Lcom/minehost/app/ui/components/SegmentedProgressView;
 
     const/16 v18, 0x2
 
@@ -9999,7 +9999,7 @@
     move-result-object v6
 
     :goto_2
-    invoke-virtual {v4, v6}, Lcom/armmc/app/ui/components/SegmentedProgressView;->setBands(Ljava/util/List;)V
+    invoke-virtual {v4, v6}, Lcom/minehost/app/ui/components/SegmentedProgressView;->setBands(Ljava/util/List;)V
 
     iget-boolean v7, v14, Lc2/g;->j:Z
 
@@ -10007,7 +10007,7 @@
 
     iput-boolean v10, v1, LY1/m4;->H0:Z
 
-    invoke-virtual {v4, v7}, Lcom/armmc/app/ui/components/SegmentedProgressView;->setStalled(Z)V
+    invoke-virtual {v4, v7}, Lcom/minehost/app/ui/components/SegmentedProgressView;->setStalled(Z)V
 
     move/from16 v21, v10
 
@@ -10045,7 +10045,7 @@
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-static {v0, v8, v14}, Lcom/bumptech/glide/c;->J(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Lc2/g;)Ljava/lang/String;
+    invoke-static {v0, v8, v14}, Lcom/bumptech/glide/c;->J(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Lc2/g;)Ljava/lang/String;
 
     move-result-object v10
 
@@ -10326,7 +10326,7 @@
     add-int v5, v25, v5
 
     :goto_d
-    invoke-virtual {v4, v5, v3}, Lcom/armmc/app/ui/components/SegmentedProgressView;->a(IZ)V
+    invoke-virtual {v4, v5, v3}, Lcom/minehost/app/ui/components/SegmentedProgressView;->a(IZ)V
 
     iget-object v13, v14, Lc2/g;->o:Ljava/lang/String;
 
@@ -10380,7 +10380,7 @@
 
     if-eqz v0, :cond_14
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v8
 
@@ -10410,7 +10410,7 @@
     :goto_11
     new-instance v0, LY1/o4;
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v8
 
@@ -10518,9 +10518,9 @@
     const/4 v4, 0x0
 
     :goto_16
-    iget-object v9, v1, LY1/m4;->z0:Lcom/armmc/app/ui/servers/SetupIconStack;
+    iget-object v9, v1, LY1/m4;->z0:Lcom/minehost/app/ui/servers/SetupIconStack;
 
-    invoke-virtual {v9, v2, v13, v4}, Lcom/armmc/app/ui/servers/SetupIconStack;->a(ILjava/util/ArrayList;Z)V
+    invoke-virtual {v9, v2, v13, v4}, Lcom/minehost/app/ui/servers/SetupIconStack;->a(ILjava/util/ArrayList;Z)V
 
     iget-wide v12, v0, LY1/o4;->d:J
 
@@ -10734,7 +10734,7 @@
 
     move-object/from16 v8, p2
 
-    invoke-direct {v5, v2, v8, v7}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v5, v2, v8, v7}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -10784,7 +10784,7 @@
 
     const/16 v3, 0xe
 
-    invoke-direct {v13, v2, v8, v3}, LY1/a4;-><init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v13, v2, v8, v3}, LY1/a4;-><init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     goto :goto_24
 
@@ -10920,7 +10920,7 @@
     move-result-object v7
 
     :goto_2a
-    invoke-virtual {v4, v7}, Lcom/armmc/app/ui/components/SegmentedProgressView;->setBands(Ljava/util/List;)V
+    invoke-virtual {v4, v7}, Lcom/minehost/app/ui/components/SegmentedProgressView;->setBands(Ljava/util/List;)V
 
     iget-object v10, v1, LY1/m4;->w1:Ljava/io/File;
 
@@ -10942,7 +10942,7 @@
     const/4 v10, 0x0
 
     :goto_2b
-    invoke-virtual {v4, v10}, Lcom/armmc/app/ui/components/SegmentedProgressView;->setStalled(Z)V
+    invoke-virtual {v4, v10}, Lcom/minehost/app/ui/components/SegmentedProgressView;->setStalled(Z)V
 
     if-eqz v0, :cond_37
 
@@ -11013,7 +11013,7 @@
 
     invoke-static {v6}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v8}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v8}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v8
 
@@ -11197,7 +11197,7 @@
     add-int/2addr v10, v5
 
     :goto_36
-    invoke-virtual {v4, v10, v3}, Lcom/armmc/app/ui/components/SegmentedProgressView;->a(IZ)V
+    invoke-virtual {v4, v10, v3}, Lcom/minehost/app/ui/components/SegmentedProgressView;->a(IZ)V
 
     :cond_49
     invoke-static {v1}, LY1/q4;->C(LY1/m4;)V
@@ -11332,10 +11332,10 @@
     return-void
 .end method
 
-.method public final u(Lcom/armmc/app/ui/servers/ServerData;)Z
+.method public final u(Lcom/minehost/app/ui/servers/ServerData;)Z
     .locals 3
 
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -11351,7 +11351,7 @@
 
     if-eqz v0, :cond_1
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 

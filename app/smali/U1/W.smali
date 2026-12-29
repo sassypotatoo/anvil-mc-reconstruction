@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:Ljava/lang/String;
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
 .field public final synthetic c:Ljava/io/File;
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/io/File;Ljava/lang/String;Lkotlin/jvm/internal/r;Lc7/f;)V
+.method public constructor <init>(Ljava/lang/String;Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/io/File;Ljava/lang/String;Lkotlin/jvm/internal/r;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LU1/W;->a:Ljava/lang/String;
 
-    iput-object p2, p0, LU1/W;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iput-object p2, p0, LU1/W;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iput-object p3, p0, LU1/W;->c:Ljava/io/File;
 
@@ -52,13 +52,13 @@
 
     iget-object v1, p0, LU1/W;->a:Ljava/lang/String;
 
-    iget-object v2, p0, LU1/W;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v2, p0, LU1/W;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iget-object v3, p0, LU1/W;->c:Ljava/io/File;
 
     move-object v6, p2
 
-    invoke-direct/range {v0 .. v6}, LU1/W;-><init>(Ljava/lang/String;Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/io/File;Ljava/lang/String;Lkotlin/jvm/internal/r;Lc7/f;)V
+    invoke-direct/range {v0 .. v6}, LU1/W;-><init>(Ljava/lang/String;Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/io/File;Ljava/lang/String;Lkotlin/jvm/internal/r;Lc7/f;)V
 
     return-object v0
 .end method
@@ -97,7 +97,7 @@
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
     :try_start_0
-    sget-object p1, Lcom/armmc/app/ui/files/FilePreviewFragment;->F0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilePreviewFragment;->F0:Ljava/util/Set;
 
     invoke-interface {p1, v0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -107,14 +107,14 @@
 
     iget-object v2, p0, LU1/W;->c:Ljava/io/File;
 
-    iget-object v3, p0, LU1/W;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v3, p0, LU1/W;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     if-eqz p1, :cond_0
 
     :try_start_1
     iget-object p1, p0, LU1/W;->d:Ljava/lang/String;
 
-    invoke-static {v3, v2, p1}, Lcom/armmc/app/ui/files/FilePreviewFragment;->d0(Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, v2, p1}, Lcom/minehost/app/ui/files/FilePreviewFragment;->d0(Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/io/File;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
@@ -181,7 +181,7 @@
 
     if-eqz v0, :cond_2
 
-    invoke-static {v3, p1}, Lcom/armmc/app/ui/files/FilePreviewFragment;->c0(Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3, p1}, Lcom/minehost/app/ui/files/FilePreviewFragment;->c0(Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
     :try_end_1

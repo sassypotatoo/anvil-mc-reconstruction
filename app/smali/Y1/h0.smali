@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic b:Lcom/google/android/material/button/MaterialButton;
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Lcom/google/android/material/button/MaterialButton;Lu4/d;ILjava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Lcom/google/android/material/button/MaterialButton;Lu4/d;ILjava/lang/String;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/h0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/h0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/h0;->b:Lcom/google/android/material/button/MaterialButton;
 
@@ -44,9 +44,9 @@
 
     check-cast p1, Ljava/lang/String;
 
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    iget-object v0, p0, LY1/h0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v0, p0, LY1/h0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -59,7 +59,7 @@
     :cond_0
     iget-object v1, p0, LY1/h0;->b:Lcom/google/android/material/button/MaterialButton;
 
-    invoke-static {v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->N0(Lcom/google/android/material/button/MaterialButton;)V
+    invoke-static {v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->N0(Lcom/google/android/material/button/MaterialButton;)V
 
     if-nez p1, :cond_1
 
@@ -72,7 +72,7 @@
     const/4 v2, 0x0
 
     :goto_0
-    invoke-static {v0, v1, p1, v2}, LA5/m;->t(Lcom/armmc/app/ui/servers/CreateServerFragment;ILandroid/content/Context;I)V
+    invoke-static {v0, v1, p1, v2}, LA5/m;->t(Lcom/minehost/app/ui/servers/CreateServerFragment;ILandroid/content/Context;I)V
 
     goto :goto_1
 

@@ -1449,7 +1449,7 @@
 
     if-eqz v2, :cond_2
 
-    sget-object p1, Lcom/armmc/app/ui/servers/WhitelistEntry;->Companion:LY1/M6;
+    sget-object p1, Lcom/minehost/app/ui/servers/WhitelistEntry;->Companion:LY1/M6;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1459,11 +1459,11 @@
 
     new-instance v1, Lu1/a1;
 
-    new-instance v3, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    new-instance v3, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    invoke-direct {v3, v2, p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v3, v2, p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-direct {v1, v3}, Lu1/a1;-><init>(Lcom/armmc/app/ui/servers/WhitelistEntry;)V
+    invoke-direct {v1, v3}, Lu1/a1;-><init>(Lcom/minehost/app/ui/servers/WhitelistEntry;)V
 
     return-object v1
 

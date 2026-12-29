@@ -718,7 +718,7 @@
     return-wide v7
 .end method
 
-.method public static F(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public static F(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 5
 
     const-string v0, "context"
@@ -733,7 +733,7 @@
 
     if-eqz v0, :cond_5
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v0
 
@@ -742,7 +742,7 @@
     goto/16 :goto_2
 
     :cond_0
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -750,7 +750,7 @@
 
     move-result v0
 
-    invoke-static {p1}, LY1/P1;->W(Lcom/armmc/app/ui/servers/ServerData;)LY1/f3;
+    invoke-static {p1}, LY1/P1;->W(Lcom/minehost/app/ui/servers/ServerData;)LY1/f3;
 
     move-result-object p1
 
@@ -833,11 +833,11 @@
 
     new-instance v0, Landroid/content/Intent;
 
-    const-class v3, Lcom/armmc/app/JarServerService;
+    const-class v3, Lcom/minehost/app/JarServerService;
 
     invoke-direct {v0, p0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v3, "com.armmc.app.JAR_ACTION_LIVE_ADDRESS"
+    const-string v3, "com.minehost.app.JAR_ACTION_LIVE_ADDRESS"
 
     invoke-virtual {v0, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -854,11 +854,11 @@
     :cond_4
     new-instance v0, Landroid/content/Intent;
 
-    const-class v3, Lcom/armmc/app/PumpkinService;
+    const-class v3, Lcom/minehost/app/PumpkinService;
 
     invoke-direct {v0, p0, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v3, "com.armmc.app.PUMPKIN_ACTION_LIVE_ADDRESS"
+    const-string v3, "com.minehost.app.PUMPKIN_ACTION_LIVE_ADDRESS"
 
     invoke-virtual {v0, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -2066,7 +2066,7 @@
     return-void
 .end method
 
-.method public static e(Lcom/armmc/app/wrapped/ui/WrappedActivity;Lk2/P;ILl7/l;Z)Landroid/widget/FrameLayout;
+.method public static e(Lcom/minehost/app/wrapped/ui/WrappedActivity;Lk2/P;ILl7/l;Z)Landroid/widget/FrameLayout;
     .locals 36
 
     move-object/from16 v1, p0
@@ -2255,7 +2255,7 @@
 
     const/16 v16, -0x1
 
-    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -2343,7 +2343,7 @@
 
     move/from16 v7, v24
 
-    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -2789,7 +2789,7 @@
 
     const/high16 v8, 0x40a00000    # 5.0f
 
-    invoke-direct {v7, v1, v8}, Ll2/t;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;F)V
+    invoke-direct {v7, v1, v8}, Ll2/t;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;F)V
 
     iget-object v8, v0, Lk2/i0;->a:Ljava/lang/String;
 
@@ -2877,7 +2877,7 @@
 
     const/high16 v3, 0x41300000    # 11.0f
 
-    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object v4
 
@@ -2901,7 +2901,7 @@
 
     const v6, -0x435c28f6    # -0.02f
 
-    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -2959,7 +2959,7 @@
 
     const/high16 v5, 0x41700000    # 15.0f
 
-    invoke-static {v1, v2, v5, v4, v3}, La/a;->h(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFII)Landroid/widget/TextView;
+    invoke-static {v1, v2, v5, v4, v3}, La/a;->h(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFII)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -3492,7 +3492,7 @@
 
     move-object/from16 v13, v32
 
-    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -3510,7 +3510,7 @@
 
     const/16 v6, 0x30
 
-    invoke-static {v1, v2, v3, v5, v6}, La/a;->h(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFII)Landroid/widget/TextView;
+    invoke-static {v1, v2, v3, v5, v6}, La/a;->h(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFII)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -3718,7 +3718,7 @@
 
     move/from16 v3, v28
 
-    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -3740,7 +3740,7 @@
 
     const v6, -0x435c28f6    # -0.02f
 
-    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -3842,7 +3842,7 @@
 
     const v4, -0x941a70
 
-    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v1 .. v6}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -3870,7 +3870,7 @@
 
     const/16 v6, 0x30
 
-    invoke-static {v1, v2, v4, v3, v6}, La/a;->h(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFII)Landroid/widget/TextView;
+    invoke-static {v1, v2, v4, v3, v6}, La/a;->h(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFII)Landroid/widget/TextView;
 
     move-result-object v3
 
@@ -3971,7 +3971,7 @@
     return-object p2
 .end method
 
-.method public static final g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+.method public static final g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
     .locals 1
 
     new-instance v0, Landroid/widget/TextView;
@@ -4046,7 +4046,7 @@
     return-object v0
 .end method
 
-.method public static synthetic h(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFII)Landroid/widget/TextView;
+.method public static synthetic h(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFII)Landroid/widget/TextView;
     .locals 6
 
     and-int/lit8 p4, p4, 0x10
@@ -4076,7 +4076,7 @@
 
     move v3, p3
 
-    invoke-static/range {v0 .. v5}, La/a;->g(Lcom/armmc/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
+    invoke-static/range {v0 .. v5}, La/a;->g(Lcom/minehost/app/wrapped/ui/WrappedActivity;FFIZF)Landroid/widget/TextView;
 
     move-result-object p0
 

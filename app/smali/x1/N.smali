@@ -147,9 +147,9 @@
 
     iget-object v9, v8, Lh/B;->b:Ljava/lang/Object;
 
-    check-cast v9, Lcom/armmc/app/MainActivity;
+    check-cast v9, Lcom/minehost/app/MainActivity;
 
-    iget-boolean v10, v9, Lcom/armmc/app/MainActivity;->k0:Z
+    iget-boolean v10, v9, Lcom/minehost/app/MainActivity;->k0:Z
 
     if-eqz v10, :cond_16
 
@@ -157,7 +157,7 @@
 
     if-nez v6, :cond_16
 
-    iget-object v6, v9, Lcom/armmc/app/MainActivity;->T:Lf2/h;
+    iget-object v6, v9, Lcom/minehost/app/MainActivity;->T:Lf2/h;
 
     if-eqz v6, :cond_6
 
@@ -192,7 +192,7 @@
     :cond_8
     iget-object v6, v0, Lx1/N;->b:Lx1/O;
 
-    iget-object v6, v6, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v6, v6, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v6}, Landroid/app/Activity;->hasWindowFocus()Z
 
@@ -228,7 +228,7 @@
 
     iput-boolean v5, v6, Lx1/O;->p:Z
 
-    iget-object v8, v6, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v8, v6, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     new-instance v9, Lx1/D;
 

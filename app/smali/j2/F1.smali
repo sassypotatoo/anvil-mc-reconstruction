@@ -52,7 +52,7 @@
 
     iget-object v1, p0, Lj2/F1;->a:Lj2/D1;
 
-    iget-object v2, v1, Lj2/D1;->a:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+    iget-object v2, v1, Lj2/D1;->a:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
     iget-object v3, v1, Lj2/D1;->b:LJ6/c;
 
@@ -108,14 +108,14 @@
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    iget-boolean v3, v2, Lcom/armmc/app/worldmap/WorldMapLoaderView;->b:Z
+    iget-boolean v3, v2, Lcom/minehost/app/worldmap/WorldMapLoaderView;->b:Z
 
     if-nez v3, :cond_0
 
     goto :goto_0
 
     :cond_0
-    iget-object v3, v2, Lcom/armmc/app/worldmap/WorldMapLoaderView;->a:Ljava/util/concurrent/ConcurrentLinkedQueue;
+    iget-object v3, v2, Lcom/minehost/app/worldmap/WorldMapLoaderView;->a:Ljava/util/concurrent/ConcurrentLinkedQueue;
 
     new-instance v8, Lj2/k1;
 

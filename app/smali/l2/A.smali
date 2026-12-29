@@ -30,7 +30,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Landroid/graphics/Bitmap;LX6/g;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Landroid/graphics/Bitmap;LX6/g;)V
     .locals 1
 
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V

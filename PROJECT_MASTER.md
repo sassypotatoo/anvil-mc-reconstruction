@@ -1,4 +1,4 @@
-# Anvil MC Reconstruction — Project Master
+# MineHost Reconstruction (from Anvil MC 2.4.2) — Project Master
 
 ## 1. Objective
 
@@ -17,8 +17,16 @@ Anvil MC APK (`com.armmc.mobile` v2.4.2, versionCode 142, reference
   No fake auth, fake backend, fake results or fake success messages.
 - **All Android compilation, testing and APK builds performed exclusively in
   GitHub Actions** (see `GITHUB_WORKFLOW.md`). Never built locally.
-- Independent repository: `sassypotatoo/anvil-mc-reconstruction` (separate
-  from MineHost; this project never touches MineHost).
+- **MineHost identity migration** — the reconstructed app ships as
+  **MineHost**: application ID `com.minehost.package`, launcher label
+  `MineHost`, app class namespace `com.minehost.app.*`, and all user-facing
+  Anvil MC branding (app label, UI text, console prefixes, icons, logo
+  vectors/rasters, asset metadata) replaced with MineHost. Engines,
+  functionality and architecture are unchanged; original backend/service
+  domains (`anvil-mc.com`) and internal technical identifiers are preserved
+  (see `3.1).
+- Independent repository: `sassypotatoo/anvil-mc-reconstruction`; only this
+  repository is modified.
 - Permanent root documents: this file, `CURRENT_STATE.md` and
   `GITHUB_WORKFLOW.md`.
 
@@ -39,10 +47,11 @@ Repo layout:
 
 ```
 app/                      apktool-decoded stock 2.4.2 project (patched in place)
-  AndroidManifest.xml     package com.armmc.mobile, versionName 2.4.2 / 142,
-                          minSdk 26, targetSdk 36
+  AndroidManifest.xml     package com.minehost.package, label MineHost,
+                          versionName 2.4.2 / 142, minSdk 26, targetSdk 36
   apktool.yml             apktool 3.0.3 decode metadata
-  smali/ smali_classes2/  17,778 Smali files (classes.dex + classes2.dex)
+  smali/ smali_classes2/  17,778 Smali files (classes.dex + classes2.dex);
+                          app classes under com/minehost/
   res/ assets/ lib/ unknown/ original/
 reference/stock-2.4.2/    pristine copies of every patched stock file
 docs/RE/                  reverse-engineering findings for 2.4.2
@@ -62,9 +71,10 @@ expansion so it is never packaged into the APK).
 
 ## 3. Architecture (verified against 2.4.2)
 
-- **UI**: single Activity (`com.armmc.app.MainActivity`, application
-  `com.armmc.app.ArmMCApplication`), Views + Fragments with Jetpack
-  Navigation (25 destinations).
+- **UI**: single Activity (`com.minehost.app.MainActivity`, application
+  `com.minehost.app.ArmMCApplication` — class names kept, namespace migrated
+  from `com.armmc.*`), Views + Fragments with Jetpack Navigation
+  (25 destinations).
 - **Embedded JVM**: `libjrelauncher.so` (`nativeLaunchJvm`) runs bundled JRE
   17/21/25 (assets/java/jre{17,21,25}/universal.tar.xz + per-arch bin
   archives) in-process to host the Java Minecraft server engines.
@@ -91,14 +101,76 @@ expansion so it is never packaged into the APK).
 
 See `docs/RE/anvil-mc-2.4.2-reverse-engineering.md` for evidence.
 
+### 3.1 MineHost identity migration
+
+The app identity was migrated from Anvil MC to MineHost in a single documented
+pass, keeping engines, functionality and architecture intact:
+
+- **Application ID / package**: `com.armmc.mobile` → `com.minehost.package`
+  (manifest `package`; authorities `com.minehost.package.{fileprovider,files,
+  mobileadsinitprovider,firebaseinitprovider,androidx-startup}`; permission
+  `com.minehost.package.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`).
+- **App classes**: all `com.armmc.*` Smali classes (97 app files) moved from
+  `app/smali/com/armmc/` to `app/smali/com/minehost/`; descriptors
+  `Lcom/armmc/…` → `Lcom/minehost/…`; internal `com.armmc.` string literals
+  (intent actions/extras, reflection signatures, Kotlin cast messages) →
+  `com.minehost.`; custom view/nav class names in `res/` XML updated. Stock
+  snapshots in `reference/stock-2.4.2/` keep the original `com/armmc` paths
+  and class names. `tools/verify-patches.sh` maps the moved files back to
+  their stock snapshots.
+- **User-facing branding**: app label, launcher label, titles, menus, dialogs,
+  notifications, settings, onboarding, console/log prefix `[MineHost]`, MOTD,
+  chat prefixes, clipboard label, WebAuthn display name, bug-report header,
+  update messages, all localized string tables, asset text (`NOTICE.txt`,
+  licenses, `credit.txt`, JRE `release` metadata) and datapack/waypoint-icon
+  descriptions now read MineHost.
+- **Visual assets rebuilt as MineHost** using the app's bundled Space Grotesk
+  Bold font: `drawable/logo.png`, `drawable/logo_transparent.png`, all
+  density `mipmap-*/ic_launcher*.webp`, the vector wordmark
+  `drawable/logo_text.xml` ("MineHost") and the Quick Settings / card icon
+  `drawable/ic_stat_anvil_mc.xml` (white rounded square with a two-line
+  "mine"/"host" cut-out; original resource name kept).
+- **Build outputs**: `dist/minehost-2.4.2-reconstruction.apk`, artifact
+  `minehost-2.4.2-reconstruction-apk`, `apktool.yml` `apkFileName:
+  minehost_2.4.2.apk`.
+- **Verification**: `tools/verify-patches.sh` asserts the new manifest package,
+  absence of `com.armmc` in manifest/res/smali, `app_name` = MineHost, no
+  legacy Anvil-MC branding strings, and the new smoke-test / runtime-check
+  package targets. `tools/runtime-check.py` asserts the installed package is
+  `com.minehost.package` versionName 2.4.2, the main toolbar title reads
+  "MineHost", and no captured UI text contains legacy Anvil-MC branding.
+- **Intentionally kept technical identifiers** (not user-facing branding;
+  changing them would break backend/engine/asset compatibility): backend and
+  service domains `anvil-mc.com`, `api.anvil-mc.com`, `dashboard.anvil-mc.com`,
+  `download.anvil-mc.com`, `wss://api.anvil-mc.com/device`,
+  `{eu,sg,br,us}.anvil-mc.com`, `.anvil-mc.app` subdomain suffix,
+  `support@anvil-mc.com`, deep-link `https://anvil-mc.com/subscribe`, WebAuthn
+  RP id `anvil-mc.com`, User-Agent strings, update filenames
+  `anvil-mc_update.apk(.part)`, `anvil-pc-transfer:` scheme, server
+  datapack/command/namespace identifiers (`/anvil`, `/anvil-mc`, `anvil:*`,
+  `AnvilWelcome.zip`, `AnvilCommandHandler`, `AnvilStatsBar`,
+  `supportsAnvilCommands`, `AnvilMC:ChunkyPregen`, `anvilmc` waypoint
+  namespace), preference/channel names (`armmc_prefs`, `armmc:*`), keyword
+  filters, resource *names* (`anvil_cmd_*`, `ic_stat_anvil_mc`), Geyser plugin
+  classes `com/armmc/geyser/*`, and `reference/stock-2.4.2/`.
+- **Runtime risk under the new package**: `com.minehost.app.security.Armor`
+  (`libarmor.so`) may bind unsealing of `arm-mrp.jar.enc` to the package name
+  and/or signing certificate; the CI smoke test exercises server start to
+  confirm whether unsealing still works under `com.minehost.package`
+  (see `CURRENT_STATE.md`).
+
 ## 4. 1:1 Fidelity
 
 - Resources, layouts, drawables, xml, assets, native libraries, manifest and
   `unknown/` metadata are the stock 2.4.2 files, unchanged except where a
-  documented patch requires otherwise.
-- Not changed: package name, versionName/versionCode, app label, navigation,
+  documented patch requires otherwise. The MineHost identity migration (`3.1)
+  is the one broad, systematic change: package/namespace, user-facing brand
+  strings, and brand image/vector assets.
+- Not changed: versionName/versionCode (2.4.2 / 142), navigation,
   themes/screens, advertising configuration, analytics, engine binaries and
-  launchers.
+  launchers. The package name is now `com.minehost.package`, the app label is
+  `MineHost`, and app classes live under `com.minehost.*` (`3.1); technical
+  backend domains and identifiers are unchanged.
 - The APK is rebuilt by apktool 3.0.3 + aapt2 (build-tools 36.0.0), zipaligned
   and signed with the repository's non-production key
   (`signing/anvil-reconstruction.p12`, alias `anvil`, password
@@ -160,8 +232,8 @@ Full diffs: `docs/patches/premium-unlock.md`.
   assets, themes, settings, map viewer, widget/tile, benchmark execution.
 
 ### Backend- or Google-auth-dependent (policy: visible but grayed out/disabled)
-These require Anvil MC's hosted service and/or a Google account bound to the
-original Play signing certificate. They are **never** faked; the original UI
+These require the original hosted service (`api.anvil-mc.com`) and/or a
+Google account bound to the original Play signing certificate. They are **never** faked; the original UI
 and navigation stay in place. Per the project requirement they are to be
 shown grayed out and disabled. Status is tracked per feature in
 `CURRENT_STATE.md` (Phase 2).
@@ -182,13 +254,13 @@ shown grayed out and disabled. Status is tracked per feature in
   installs the signed APK, launches MainActivity and drives onboarding,
   Profile gates, the premium theme dialog (locks hidden, Dracula applied),
   the setup-type screen, the full Quick Setup wizard, the first-run setup
-  sheet, server creation and real engine start on-device (see
-  `CURRENT_STATE.md`, run `52437430509`, commit `31f8751e`, tag
-  `recovery/20261229-31f8751e`: `JarServerService` process running Paper
-  26.4.1 under `jre25` via `arm-mrp.jar`, server card "Online (local)").
-  Runtime verification of the Logs/Console screen is the next step;
-  remaining gated screens (other than Profile, onboarding, Web Console) are
-  statically verified only.
+  sheet, server creation, real engine start and the Logs/Console screen on
+  device (pre-migration green runs `52443420766` / `52445403020`: Paper
+  26.4.1 under `jre25` via `arm-mrp.jar`, live console command round-trip,
+  Web Console gate; see `CURRENT_STATE.md`). The MineHost identity migration
+  must still pass build + install + launch + runtime smoke test under
+  `com.minehost.package`; remaining gated screens (other than Profile,
+  onboarding, Web Console) are statically verified only.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.
@@ -207,7 +279,7 @@ UI-only success states exist or will be added.
 - Never commit: the reference APK, `logs/`, `dist/`, raw `libpumpkin.so`,
   tokens or credentials (the signing keystore password is the documented
   non-production one in `GITHUB_WORKFLOW.md`).
-- Do not touch the MineHost repository.
+- Only modify this repository; do not push to unrelated repositories.
 - Keep `CURRENT_STATE.md` updated after every push (commit hash, CI run
   result, known problems, next task).
 - Report honestly: distinguish implemented / partially implemented / tested /

@@ -291,7 +291,7 @@
 
     new-instance v0, Landroid/content/Intent;
 
-    const-class v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    const-class v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -8171,7 +8171,7 @@
 
     move-result-object v3
 
-    instance-of v4, v3, Lcom/armmc/app/ui/components/LineRevealTextView;
+    instance-of v4, v3, Lcom/minehost/app/ui/components/LineRevealTextView;
 
     if-nez v4, :cond_5
 
@@ -8194,7 +8194,7 @@
     return-object p0
 .end method
 
-.method public static u(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Lc2/c;)Ljava/util/ArrayList;
+.method public static u(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Lc2/c;)Ljava/util/ArrayList;
     .locals 5
 
     const-string v0, "server"
@@ -8209,7 +8209,7 @@
 
     invoke-virtual {v0, v1}, LZ6/c;->add(Ljava/lang/Object;)Z
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getGamemodeType()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getGamemodeType()Ljava/lang/String;
 
     move-result-object v1
 
@@ -8228,7 +8228,7 @@
     invoke-virtual {v0, v1}, LZ6/c;->add(Ljava/lang/Object;)Z
 
     :cond_0
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getPregenEnabled()Ljava/lang/Boolean;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getPregenEnabled()Ljava/lang/Boolean;
 
     move-result-object p0
 
@@ -8519,13 +8519,13 @@
     move-result-object v0
 
     :cond_0
-    instance-of v1, v0, Lcom/armmc/app/ui/components/LineRevealTextView;
+    instance-of v1, v0, Lcom/minehost/app/ui/components/LineRevealTextView;
 
     const/4 v2, 0x0
 
     if-eqz v1, :cond_1
 
-    check-cast v0, Lcom/armmc/app/ui/components/LineRevealTextView;
+    check-cast v0, Lcom/minehost/app/ui/components/LineRevealTextView;
 
     goto :goto_0
 
@@ -8535,16 +8535,16 @@
     :goto_0
     if-eqz v0, :cond_3
 
-    iget-object v1, v0, Lcom/armmc/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
+    iget-object v1, v0, Lcom/minehost/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
 
     if-eqz v1, :cond_2
 
     invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
 
     :cond_2
-    iput-object v2, v0, Lcom/armmc/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
+    iput-object v2, v0, Lcom/minehost/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
 
-    iput-object v2, v0, Lcom/armmc/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
+    iput-object v2, v0, Lcom/minehost/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 

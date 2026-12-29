@@ -72,7 +72,7 @@
 
     iget-wide v2, p0, LA5/u;->c:J
 
-    invoke-static {v1, v0, v2, v3}, Lcom/armmc/app/LogManager;->f(Ljava/io/File;Ljava/util/List;J)V
+    invoke-static {v1, v0, v2, v3}, Lcom/minehost/app/LogManager;->f(Ljava/io/File;Ljava/util/List;J)V
 
     return-void
 

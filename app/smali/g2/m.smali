@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field public final a:Lcom/armmc/app/MainActivity;
+.field public final a:Lcom/minehost/app/MainActivity;
 
 .field public final b:Lu1/p0;
 
@@ -24,12 +24,12 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Lu1/p0;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Lu1/p0;)V
     .locals 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     iput-object p2, p0, Lg2/m;->b:Lu1/p0;
 
@@ -173,11 +173,11 @@
 
     new-instance v2, LY1/C4;
 
-    iget-object v5, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v5, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-direct {v2, v5}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v2, p2}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v2, p2}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
@@ -190,7 +190,7 @@
 
     move-result-object v5
 
-    invoke-static {v2}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v2}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v2
 
@@ -220,11 +220,11 @@
     :try_start_0
     new-instance p1, Landroid/content/Intent;
 
-    const-class v7, Lcom/armmc/app/JarServerService;
+    const-class v7, Lcom/minehost/app/JarServerService;
 
     invoke-direct {p1, v5, v7}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v7, "com.armmc.app.JAR_ACTION_STOP_SERVER"
+    const-string v7, "com.minehost.app.JAR_ACTION_STOP_SERVER"
 
     invoke-virtual {p1, v7}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -240,11 +240,11 @@
     :cond_6
     new-instance p1, Landroid/content/Intent;
 
-    const-class v7, Lcom/armmc/app/PumpkinService;
+    const-class v7, Lcom/minehost/app/PumpkinService;
 
     invoke-direct {p1, v5, v7}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v7, "com.armmc.app.ACTION_STOP_SERVER"
+    const-string v7, "com.minehost.app.ACTION_STOP_SERVER"
 
     invoke-virtual {p1, v7}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -430,7 +430,7 @@
     return-object p1
 
     :cond_4
-    iget-object v1, v0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v1, v0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->isFinishing()Z
 
@@ -440,7 +440,7 @@
 
     if-nez v1, :cond_c
 
-    iget-object v1, v0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v1, v0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v1}, Landroid/app/Activity;->isDestroyed()Z
 
@@ -791,7 +791,7 @@
 
     if-eqz v4, :cond_b
 
-    iget-object p1, v0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object p1, v0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->isFinishing()Z
 
@@ -799,7 +799,7 @@
 
     if-nez p1, :cond_b
 
-    iget-object p1, v0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object p1, v0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->isDestroyed()Z
 
@@ -848,7 +848,7 @@
     return-void
 
     :try_start_0
-    iget-object v0, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     iget-object v1, p0, Lg2/m;->c:LA5/n;
 
@@ -963,7 +963,7 @@
 
     new-instance v0, LY1/C4;
 
-    iget-object v1, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-direct {v0, v1}, LY1/C4;-><init>(Landroid/content/Context;)V
 
@@ -996,9 +996,9 @@
 
     move-result-object v3
 
-    check-cast v3, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v3, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -1043,7 +1043,7 @@
 .method public final f(Ljava/lang/String;)Z
     .locals 4
 
-    iget-object v0, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     const-string v1, "activity"
 
@@ -1128,7 +1128,7 @@
 
     new-instance v0, LY1/C4;
 
-    iget-object v1, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-direct {v0, v1}, LY1/C4;-><init>(Landroid/content/Context;)V
 
@@ -1140,7 +1140,7 @@
 
     move-result p2
 
-    invoke-virtual {v0, p2}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v0, p2}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object p2
 
@@ -1168,11 +1168,11 @@
 
     move-object v3, v0
 
-    check-cast v3, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v3, Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v4, Lg2/y;->a:Ljava/util/concurrent/atomic/AtomicLong;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -1190,12 +1190,12 @@
     :goto_0
     move-object p2, v0
 
-    check-cast p2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast p2, Lcom/minehost/app/ui/servers/ServerData;
 
     :cond_3
     if-eqz p2, :cond_6
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object p2
 
@@ -1512,7 +1512,7 @@
 
     if-eqz p2, :cond_7
 
-    iget-object p2, v4, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object p2, v4, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {p2}, Landroid/app/Activity;->isFinishing()Z
 
@@ -1520,7 +1520,7 @@
 
     if-nez p2, :cond_7
 
-    iget-object p2, v4, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object p2, v4, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {p2}, Landroid/app/Activity;->isDestroyed()Z
 
@@ -1629,7 +1629,7 @@
     :cond_0
     new-instance v0, LY1/C4;
 
-    iget-object v2, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v2, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-direct {v0, v2}, LY1/C4;-><init>(Landroid/content/Context;)V
 
@@ -1654,15 +1654,15 @@
 
     move-object v3, v2
 
-    check-cast v3, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v3, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v4
 
     if-eqz v4, :cond_1
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
 
     move-result-object v4
 
@@ -1674,7 +1674,7 @@
 
     if-nez v4, :cond_1
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v3
 
@@ -1690,11 +1690,11 @@
     move-object v2, v1
 
     :goto_0
-    check-cast v2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v2, Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v2, :cond_3
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -1741,7 +1741,7 @@
     goto/16 :goto_7
 
     :cond_0
-    iget-object v5, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v5, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v5}, Landroid/app/Activity;->isFinishing()Z
 
@@ -1798,7 +1798,7 @@
 
     invoke-direct {v9, p0, v1}, Lg2/a;-><init>(Lg2/m;I)V
 
-    invoke-direct/range {v4 .. v9}, Lq1/j;-><init>(Lcom/armmc/app/MainActivity;Ljava/lang/String;ZLB1/c;Lg2/a;)V
+    invoke-direct/range {v4 .. v9}, Lq1/j;-><init>(Lcom/minehost/app/MainActivity;Ljava/lang/String;ZLB1/c;Lg2/a;)V
 
     iput-object v4, p0, Lg2/m;->e:Lq1/j;
 
@@ -2168,7 +2168,7 @@
 
     invoke-direct {v10, v3, v0, v11}, LI1/i;-><init>(ILjava/lang/Object;Ljava/lang/Object;)V
 
-    iget-object v11, v0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v11, v0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     new-instance v12, Lu4/d;
 
@@ -2536,7 +2536,7 @@
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    iget-object v0, p0, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     if-nez v3, :cond_1
 

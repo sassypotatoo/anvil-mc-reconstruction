@@ -9,14 +9,14 @@
 # instance fields
 .field public synthetic a:Ljava/lang/Object;
 
-.field public final synthetic b:Lcom/armmc/app/transfer/PcTransferService;
+.field public final synthetic b:Lcom/minehost/app/transfer/PcTransferService;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/transfer/PcTransferService;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/transfer/PcTransferService;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LP1/g;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iput-object p1, p0, LP1/g;->b:Lcom/minehost/app/transfer/PcTransferService;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance v0, LP1/g;
 
-    iget-object v1, p0, LP1/g;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iget-object v1, p0, LP1/g;->b:Lcom/minehost/app/transfer/PcTransferService;
 
-    invoke-direct {v0, v1, p2}, LP1/g;-><init>(Lcom/armmc/app/transfer/PcTransferService;Lc7/f;)V
+    invoke-direct {v0, v1, p2}, LP1/g;-><init>(Lcom/minehost/app/transfer/PcTransferService;Lc7/f;)V
 
     iput-object p1, v0, LP1/g;->a:Ljava/lang/Object;
 
@@ -74,9 +74,9 @@
 
     if-eqz p1, :cond_0
 
-    iget-object v0, p0, LP1/g;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iget-object v0, p0, LP1/g;->b:Lcom/minehost/app/transfer/PcTransferService;
 
-    iget-boolean v1, v0, Lcom/armmc/app/transfer/PcTransferService;->e:Z
+    iget-boolean v1, v0, Lcom/minehost/app/transfer/PcTransferService;->e:Z
 
     if-eqz v1, :cond_0
 
@@ -88,7 +88,7 @@
 
     check-cast v1, Landroid/app/NotificationManager;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/transfer/PcTransferService;->a(LP1/l;)Landroid/app/Notification;
+    invoke-virtual {v0, p1}, Lcom/minehost/app/transfer/PcTransferService;->a(LP1/l;)Landroid/app/Notification;
 
     move-result-object p1
 

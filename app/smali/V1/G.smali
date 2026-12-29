@@ -9,9 +9,9 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/logs/LogsFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic d:LV1/f;
 
@@ -21,12 +21,12 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/logs/LogsFragment;Lcom/armmc/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/logs/LogsFragment;Lcom/minehost/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LV1/G;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iput-object p1, p0, LV1/G;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iput-object p2, p0, LV1/G;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LV1/G;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, LV1/G;->d:LV1/f;
 
@@ -52,15 +52,15 @@
 
     iget-object v3, p0, LV1/G;->d:LV1/f;
 
-    iget-object v1, p0, LV1/G;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, p0, LV1/G;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iget-object v2, p0, LV1/G;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, LV1/G;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v5, p0, LV1/G;->f:Landroid/content/Context;
 
     move-object v6, p2
 
-    invoke-direct/range {v0 .. v6}, LV1/G;-><init>(Lcom/armmc/app/ui/logs/LogsFragment;Lcom/armmc/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
+    invoke-direct/range {v0 .. v6}, LV1/G;-><init>(Lcom/minehost/app/ui/logs/LogsFragment;Lcom/minehost/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
 
     return-object v0
 .end method
@@ -98,7 +98,7 @@
 
     const/4 v3, 0x1
 
-    iget-object v4, p0, LV1/G;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v4, p0, LV1/G;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     if-eqz v1, :cond_1
 
@@ -137,7 +137,7 @@
 
     new-instance v5, LV1/F;
 
-    iget-object v6, p0, LV1/G;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, p0, LV1/G;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v7, p0, LV1/G;->d:LV1/f;
 
@@ -147,7 +147,7 @@
 
     const/4 v10, 0x0
 
-    invoke-direct/range {v5 .. v10}, LV1/F;-><init>(Lcom/armmc/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
+    invoke-direct/range {v5 .. v10}, LV1/F;-><init>(Lcom/minehost/app/ui/servers/ServerData;LV1/f;LY6/F;Landroid/content/Context;Lc7/f;)V
 
     iput v3, p0, LV1/G;->a:I
 
@@ -163,19 +163,19 @@
     :goto_0
     check-cast p1, LV1/g;
 
-    iput-object p1, v4, Lcom/armmc/app/ui/logs/LogsFragment;->E0:LV1/g;
+    iput-object p1, v4, Lcom/minehost/app/ui/logs/LogsFragment;->E0:LV1/g;
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
     move-result-wide v0
 
-    iput-wide v0, v4, Lcom/armmc/app/ui/logs/LogsFragment;->F0:J
+    iput-wide v0, v4, Lcom/minehost/app/ui/logs/LogsFragment;->F0:J
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    iput-boolean v2, v4, Lcom/armmc/app/ui/logs/LogsFragment;->G0:Z
+    iput-boolean v2, v4, Lcom/minehost/app/ui/logs/LogsFragment;->G0:Z
 
-    iget-object p1, v4, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object p1, v4, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     if-eqz p1, :cond_4
 
@@ -196,7 +196,7 @@
     goto :goto_1
 
     :cond_3
-    invoke-virtual {v4}, Lcom/armmc/app/ui/logs/LogsFragment;->q0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/logs/LogsFragment;->q0()V
 
     :cond_4
     :goto_1
@@ -205,7 +205,7 @@
     return-object p1
 
     :goto_2
-    iput-boolean v2, v4, Lcom/armmc/app/ui/logs/LogsFragment;->G0:Z
+    iput-boolean v2, v4, Lcom/minehost/app/ui/logs/LogsFragment;->G0:Z
 
     throw p1
 .end method

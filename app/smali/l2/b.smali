@@ -21,7 +21,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ll2/Z;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ll2/Z;)V
     .locals 4
 
     const/4 v0, 0x0

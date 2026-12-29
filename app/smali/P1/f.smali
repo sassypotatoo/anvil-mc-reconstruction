@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/transfer/PcTransferService;
+.field public final synthetic b:Lcom/minehost/app/transfer/PcTransferService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/transfer/PcTransferService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/transfer/PcTransferService;I)V
     .locals 0
 
     iput p2, p0, LP1/f;->a:I
 
-    iput-object p1, p0, LP1/f;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iput-object p1, p0, LP1/f;->b:Lcom/minehost/app/transfer/PcTransferService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -38,20 +38,20 @@
 
     packed-switch v2, :pswitch_data_0
 
-    sget-object v2, Lcom/armmc/app/transfer/PcTransferService;->f:Lcom/armmc/app/transfer/PcTransferService;
+    sget-object v2, Lcom/minehost/app/transfer/PcTransferService;->f:Lcom/minehost/app/transfer/PcTransferService;
 
-    iget-object v2, p0, LP1/f;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iget-object v2, p0, LP1/f;->b:Lcom/minehost/app/transfer/PcTransferService;
 
     invoke-virtual {v2, v1}, Landroid/app/Service;->stopForeground(I)V
 
-    iput-boolean v0, v2, Lcom/armmc/app/transfer/PcTransferService;->e:Z
+    iput-boolean v0, v2, Lcom/minehost/app/transfer/PcTransferService;->e:Z
 
     invoke-virtual {v2}, Landroid/app/Service;->stopSelf()V
 
     return-void
 
     :pswitch_0
-    sget-object v2, Lcom/armmc/app/transfer/PcTransferService;->f:Lcom/armmc/app/transfer/PcTransferService;
+    sget-object v2, Lcom/minehost/app/transfer/PcTransferService;->f:Lcom/minehost/app/transfer/PcTransferService;
 
     sget-object v2, LP1/H;->a:LP1/H;
 
@@ -62,11 +62,11 @@
     goto :goto_0
 
     :cond_0
-    iget-object v2, p0, LP1/f;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iget-object v2, p0, LP1/f;->b:Lcom/minehost/app/transfer/PcTransferService;
 
     invoke-virtual {v2, v1}, Landroid/app/Service;->stopForeground(I)V
 
-    iput-boolean v0, v2, Lcom/armmc/app/transfer/PcTransferService;->e:Z
+    iput-boolean v0, v2, Lcom/minehost/app/transfer/PcTransferService;->e:Z
 
     invoke-virtual {v2}, Landroid/app/Service;->stopSelf()V
 

@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic b:Ljava/io/File;
 
@@ -15,10 +15,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ly1/F;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ly1/F;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/D5;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p1, p0, LY1/D5;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p2, p0, LY1/D5;->b:Ljava/io/File;
 
@@ -42,9 +42,9 @@
 
     iget-object v1, p0, LY1/D5;->c:Ly1/F;
 
-    iget-object v2, p0, LY1/D5;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, LY1/D5;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LY1/D5;-><init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ly1/F;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LY1/D5;-><init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ly1/F;Lc7/f;)V
 
     return-object p1
 .end method
@@ -82,7 +82,7 @@
 
     sget-object v1, LY1/D1;->a:Ljava/lang/Object;
 
-    iget-object v1, v0, LY1/D5;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, v0, LY1/D5;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     const-string v2, "serverData"
 
@@ -106,7 +106,7 @@
 
     sget-object v5, LY1/y4;->c:LY1/l;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
 
     move-result-object v6
 
@@ -125,7 +125,7 @@
     goto/16 :goto_12
 
     :cond_0
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
 
     move-result-object v5
 
@@ -155,7 +155,7 @@
     goto :goto_2
 
     :cond_2
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object v5
 
@@ -769,11 +769,11 @@
     :cond_19
     new-instance v9, LY1/A1;
 
-    invoke-virtual/range {v16 .. v16}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual/range {v16 .. v16}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-virtual/range {v16 .. v16}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual/range {v16 .. v16}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object v1
 
@@ -797,7 +797,7 @@
     const/4 v1, 0x0
 
     :goto_13
-    invoke-virtual/range {v16 .. v16}, Lcom/armmc/app/ui/servers/ServerData;->getVersion()Ljava/lang/String;
+    invoke-virtual/range {v16 .. v16}, Lcom/minehost/app/ui/servers/ServerData;->getVersion()Ljava/lang/String;
 
     move-result-object v3
 

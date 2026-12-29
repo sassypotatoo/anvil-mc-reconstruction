@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/worldmap/WorldMapView;
+.field public final synthetic a:Lcom/minehost/app/worldmap/WorldMapView;
 
 .field public final synthetic b:F
 
@@ -23,12 +23,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapView;FFDDDD)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapView;FFDDDD)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj2/U1;->a:Lcom/armmc/app/worldmap/WorldMapView;
+    iput-object p1, p0, Lj2/U1;->a:Lcom/minehost/app/worldmap/WorldMapView;
 
     iput p2, p0, Lj2/U1;->b:F
 
@@ -50,7 +50,7 @@
 .method public final onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .locals 8
 
-    sget v0, Lcom/armmc/app/worldmap/WorldMapView;->Y0:I
+    sget v0, Lcom/minehost/app/worldmap/WorldMapView;->Y0:I
 
     const-string v0, "it"
 
@@ -74,9 +74,9 @@
 
     move-result v0
 
-    iget-object v1, p0, Lj2/U1;->a:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v1, p0, Lj2/U1;->a:Lcom/minehost/app/worldmap/WorldMapView;
 
-    iput v0, v1, Lcom/armmc/app/worldmap/WorldMapView;->O:F
+    iput v0, v1, Lcom/minehost/app/worldmap/WorldMapView;->O:F
 
     iget-wide v2, p0, Lj2/U1;->e:D
 
@@ -90,7 +90,7 @@
 
     add-double/2addr v2, v4
 
-    iput-wide v2, v1, Lcom/armmc/app/worldmap/WorldMapView;->P:D
+    iput-wide v2, v1, Lcom/minehost/app/worldmap/WorldMapView;->P:D
 
     iget-wide v2, p0, Lj2/U1;->g:D
 
@@ -102,9 +102,9 @@
 
     add-double/2addr v2, v4
 
-    iput-wide v2, v1, Lcom/armmc/app/worldmap/WorldMapView;->Q:D
+    iput-wide v2, v1, Lcom/minehost/app/worldmap/WorldMapView;->Q:D
 
-    invoke-virtual {v1}, Lcom/armmc/app/worldmap/WorldMapView;->e()V
+    invoke-virtual {v1}, Lcom/minehost/app/worldmap/WorldMapView;->e()V
 
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V
 

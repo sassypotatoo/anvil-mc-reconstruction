@@ -40,7 +40,7 @@
 
     packed-switch v2, :pswitch_data_0
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -49,7 +49,7 @@
     return-object v0
 
     :pswitch_0
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 

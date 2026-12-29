@@ -45,7 +45,7 @@
     return-void
 
     :pswitch_0
-    sget-object v2, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v1, Lcom/google/android/material/card/MaterialCardView;
 
@@ -72,7 +72,7 @@
     return-void
 
     :pswitch_1
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v1, Lq1/g;
 
@@ -85,7 +85,7 @@
     return-void
 
     :pswitch_2
-    sget-object v2, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v1, Landroid/widget/ImageView;
 

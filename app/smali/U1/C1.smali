@@ -121,13 +121,13 @@
 
     move-result-object v3
 
-    check-cast v3, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v3, Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v4, LU1/U1;->u:Lt7/i;
 
     iget-object v4, v0, LU1/C1;->c:Landroid/content/Context;
 
-    invoke-static {v4, v3}, Lcom/bumptech/glide/d;->H(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)LU1/o;
+    invoke-static {v4, v3}, Lcom/bumptech/glide/d;->H(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)LU1/o;
 
     move-result-object v3
 

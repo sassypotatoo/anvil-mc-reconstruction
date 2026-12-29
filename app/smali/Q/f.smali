@@ -20,7 +20,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;)V
     .locals 1
 
     .line 3
@@ -77,7 +77,7 @@
 
     iget-object v1, p0, LQ/f;->b:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/MainActivity;
+    check-cast v1, Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
@@ -164,9 +164,9 @@
 
     iget-object v0, p0, LQ/f;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    invoke-direct {p1, v0}, Lq1/g;-><init>(Lcom/armmc/app/MainActivity;)V
+    invoke-direct {p1, v0}, Lq1/g;-><init>(Lcom/minehost/app/MainActivity;)V
 
     iget-object v1, p0, LQ/f;->c:Ljava/lang/Object;
 
@@ -331,7 +331,7 @@
 
     iget-object p2, p0, LQ/f;->b:Ljava/lang/Object;
 
-    check-cast p2, Lcom/armmc/app/MainActivity;
+    check-cast p2, Lcom/minehost/app/MainActivity;
 
     invoke-virtual {p2, p1}, Lh/f;->setTheme(I)V
 

@@ -11,18 +11,18 @@
 
 .field public final synthetic b:LY1/q4;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
-.method public synthetic constructor <init>(LY1/q4;Lcom/armmc/app/ui/servers/ServerData;I)V
+.method public synthetic constructor <init>(LY1/q4;Lcom/minehost/app/ui/servers/ServerData;I)V
     .locals 0
 
     iput p3, p0, LY1/a4;->a:I
 
     iput-object p1, p0, LY1/a4;->b:LY1/q4;
 
-    iput-object p2, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,7 +42,7 @@
 
     iget-object p1, p1, LY1/q4;->j:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -55,7 +55,7 @@
 
     if-eqz p1, :cond_0
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -69,7 +69,7 @@
 
     if-eqz p1, :cond_1
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -81,7 +81,7 @@
 
     iget-object p1, p1, LY1/q4;->h:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -92,7 +92,7 @@
 
     iget-object p1, p1, LY1/q4;->o:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -103,7 +103,7 @@
 
     iget-object p1, p1, LY1/q4;->o:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -114,7 +114,7 @@
 
     iget-object p1, p1, LY1/q4;->f:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -125,7 +125,7 @@
 
     iget-object p1, p1, LY1/q4;->d:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -136,7 +136,7 @@
 
     iget-object p1, p1, LY1/q4;->i:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -147,7 +147,7 @@
 
     iget-object p1, p1, LY1/q4;->i:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -158,7 +158,7 @@
 
     iget-object p1, p1, LY1/q4;->d:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -169,7 +169,7 @@
 
     iget-object p1, p1, LY1/q4;->f:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -180,7 +180,7 @@
 
     iget-object p1, p1, LY1/q4;->e:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -191,7 +191,7 @@
 
     iget-object p1, p1, LY1/q4;->f:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -202,7 +202,7 @@
 
     iget-object p1, p1, LY1/q4;->d:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -213,7 +213,7 @@
 
     iget-object p1, p1, LY1/q4;->k:LY1/Y4;
 
-    iget-object v0, p0, LY1/a4;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LY1/a4;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 

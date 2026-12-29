@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
 .field public final synthetic c:Ljava/lang/String;
 
@@ -17,10 +17,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lc7/f;Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ls5/o;)V
+.method public constructor <init>(Lc7/f;Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ls5/o;)V
     .locals 0
 
-    iput-object p2, p0, LX1/f;->b:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iput-object p2, p0, LX1/f;->b:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
     iput-object p3, p0, LX1/f;->c:Ljava/lang/String;
 
@@ -44,9 +44,9 @@
 
     iget-object v1, p0, LX1/f;->d:Ls5/o;
 
-    iget-object v2, p0, LX1/f;->b:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object v2, p0, LX1/f;->b:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    invoke-direct {p1, p2, v2, v0, v1}, LX1/f;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ls5/o;)V
+    invoke-direct {p1, p2, v2, v0, v1}, LX1/f;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ls5/o;)V
 
     return-object p1
 .end method
@@ -92,7 +92,7 @@
 
     const-string v7, "getString(...)"
 
-    iget-object v8, p0, LX1/f;->b:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object v8, p0, LX1/f;->b:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
     if-eqz v1, :cond_2
 
@@ -162,7 +162,7 @@
 
     invoke-static {p1, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v8, p1}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
+    invoke-static {v8, p1}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
 
     return-object v2
 
@@ -173,7 +173,7 @@
 
     new-instance v9, LX1/e;
 
-    invoke-direct {v9, v8, p1, v6, v3}, LX1/e;-><init>(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
+    invoke-direct {v9, v8, p1, v6, v3}, LX1/e;-><init>(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
 
     iput v4, p0, LX1/f;->a:I
 
@@ -190,7 +190,7 @@
     :goto_2
     check-cast p1, Ly1/S;
 
-    iget-object v0, v8, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object v0, v8, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     invoke-static {v6, v0}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -217,9 +217,9 @@
 
     invoke-static {p1, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v8, p1}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->d0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
+    invoke-static {v8, p1}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->d0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
 
-    iput-boolean v5, v8, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->r0:Z
+    iput-boolean v5, v8, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->r0:Z
 
     goto :goto_3
 
@@ -237,21 +237,21 @@
     invoke-static {p1, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_8
-    invoke-static {v8, p1}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
+    invoke-static {v8, p1}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
 
     const/4 p1, 0x0
 
-    iput-boolean p1, v8, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->r0:Z
+    iput-boolean p1, v8, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->r0:Z
 
     :goto_3
-    invoke-static {v8}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->h0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;)V
+    invoke-static {v8}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->h0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;)V
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
 
     return-object v2
 
     :catch_0
-    iget-object p1, v8, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object p1, v8, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     invoke-static {v6, p1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -267,7 +267,7 @@
 
     invoke-static {p1, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v8, p1}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
+    invoke-static {v8, p1}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
 
     :cond_9
     :goto_4

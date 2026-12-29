@@ -211,7 +211,7 @@
     :cond_5
     iput-boolean v6, v7, Lx1/O;->l:Z
 
-    iget-object p1, v7, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object p1, v7, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     invoke-static {p1}, Landroidx/lifecycle/V;->f(Landroidx/lifecycle/u;)Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
 

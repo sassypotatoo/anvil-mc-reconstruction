@@ -4,28 +4,28 @@
     <action android:id="@id/action_global_backups" app:destination="@id/nav_backups" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     <action android:id="@id/action_global_phone_transfer" app:destination="@id/nav_phone_transfer" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     <action android:id="@id/action_global_world_map" app:destination="@id/nav_world_map" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
-    <fragment android:label="Welcome" android:name="com.armmc.app.ui.onboarding.OnboardingFragment" android:id="@id/nav_onboarding">
+    <fragment android:label="Welcome" android:name="com.minehost.app.ui.onboarding.OnboardingFragment" android:id="@id/nav_onboarding">
         <action android:id="@id/action_onboarding_to_servers" app:destination="@id/nav_servers" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popUpTo="@id/nav_onboarding" app:popUpToInclusive="true" />
         <action android:id="@id/action_onboarding_to_signUp" app:destination="@id/nav_sign_up" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_onboarding_to_login" app:destination="@id/nav_login" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_onboarding_to_linkAccount" app:destination="@id/nav_link_account" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popUpTo="@id/nav_onboarding" app:popUpToInclusive="true" />
     </fragment>
-    <fragment android:label="Sign Up" android:name="com.armmc.app.ui.onboarding.SignUpFragment" android:id="@id/nav_sign_up">
+    <fragment android:label="Sign Up" android:name="com.minehost.app.ui.onboarding.SignUpFragment" android:id="@id/nav_sign_up">
         <argument android:name="isLinking" android:defaultValue="false" app:argType="boolean" />
         <action android:id="@id/action_signUp_to_servers" app:destination="@id/nav_servers" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popUpTo="@id/nav_onboarding" app:popUpToInclusive="true" />
         <action android:id="@id/action_signUp_to_login" app:destination="@id/nav_login" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="Link Account" android:name="com.armmc.app.ui.onboarding.LinkAccountFragment" android:id="@id/nav_link_account">
+    <fragment android:label="Link Account" android:name="com.minehost.app.ui.onboarding.LinkAccountFragment" android:id="@id/nav_link_account">
         <argument android:name="isPostPurchase" android:defaultValue="false" app:argType="boolean" />
         <argument android:name="isTrial" android:defaultValue="false" app:argType="boolean" />
         <action android:id="@id/action_link_account_to_sign_up" app:destination="@id/nav_sign_up" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_link_account_to_servers" app:destination="@id/nav_servers" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popUpTo="@id/nav_link_account" app:popUpToInclusive="true" />
     </fragment>
-    <fragment android:label="Login" android:name="com.armmc.app.ui.onboarding.LoginFragment" android:id="@id/nav_login">
+    <fragment android:label="Login" android:name="com.minehost.app.ui.onboarding.LoginFragment" android:id="@id/nav_login">
         <action android:id="@id/action_login_to_servers" app:destination="@id/nav_servers" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popUpTo="@id/nav_onboarding" app:popUpToInclusive="true" />
         <action android:id="@id/action_login_to_signUp" app:destination="@id/nav_sign_up" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="@string/menu_servers" android:name="com.armmc.app.ui.servers.ServersFragment" android:id="@id/nav_servers">
+    <fragment android:label="@string/menu_servers" android:name="com.minehost.app.ui.servers.ServersFragment" android:id="@id/nav_servers">
         <action android:id="@id/action_servers_to_setup_type" app:destination="@id/nav_setup_type" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_servers_to_restore_backup" app:destination="@id/nav_restore_backup" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_servers_to_create_server" app:destination="@id/nav_create_server" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
@@ -34,54 +34,54 @@
         <action android:id="@id/action_servers_to_files" app:destination="@id/nav_files" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_servers_to_map" app:destination="@id/nav_map" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="@string/world_map_title" android:name="com.armmc.app.worldmap.WorldMapFragment" android:id="@id/nav_world_map">
+    <fragment android:label="@string/world_map_title" android:name="com.minehost.app.worldmap.WorldMapFragment" android:id="@id/nav_world_map">
         <argument android:name="serverId" android:defaultValue="-1" app:argType="integer" />
         <action android:id="@id/action_world_map_to_create_server" app:destination="@id/nav_create_server" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="@string/map_viewer_title" android:name="com.armmc.app.ui.servers.MapViewerFragment" android:id="@id/nav_map">
+    <fragment android:label="@string/map_viewer_title" android:name="com.minehost.app.ui.servers.MapViewerFragment" android:id="@id/nav_map">
         <argument android:name="serverId" android:defaultValue="-1" app:argType="integer" />
         <argument android:name="serverName" android:defaultValue="@null" app:argType="string" app:nullable="true" />
     </fragment>
-    <fragment android:label="Create Server" android:name="com.armmc.app.ui.servers.SetupTypeFragment" android:id="@id/nav_setup_type">
+    <fragment android:label="Create Server" android:name="com.minehost.app.ui.servers.SetupTypeFragment" android:id="@id/nav_setup_type">
         <action android:id="@id/action_setup_type_to_quick_setup" app:destination="@id/nav_quick_setup" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_setup_type_to_create_server" app:destination="@id/nav_create_server" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_setup_type_to_gamemode_selection" app:destination="@id/nav_gamemode_selection" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_setup_type_to_restore_backup" app:destination="@id/nav_restore_backup" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_setup_type_to_benchmark_intro" app:destination="@id/nav_benchmark_intro" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="@string/benchmark_title" android:name="com.armmc.app.ui.servers.BenchmarkIntroFragment" android:id="@id/nav_benchmark_intro">
+    <fragment android:label="@string/benchmark_title" android:name="com.minehost.app.ui.servers.BenchmarkIntroFragment" android:id="@id/nav_benchmark_intro">
         <action android:id="@id/action_benchmark_intro_to_progress" app:destination="@id/nav_benchmark_progress" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popUpTo="@id/nav_setup_type" app:popUpToInclusive="true" />
         <action android:id="@id/action_benchmark_intro_to_result" app:destination="@id/nav_benchmark_result" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" />
     </fragment>
-    <fragment android:label="@string/benchmark_title" android:name="com.armmc.app.ui.servers.BenchmarkProgressFragment" android:id="@id/nav_benchmark_progress">
+    <fragment android:label="@string/benchmark_title" android:name="com.minehost.app.ui.servers.BenchmarkProgressFragment" android:id="@id/nav_benchmark_progress">
         <action android:id="@id/action_benchmark_progress_to_result" app:destination="@id/nav_benchmark_result" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popUpTo="@id/nav_benchmark_progress" app:popUpToInclusive="true" />
     </fragment>
-    <fragment android:label="@string/benchmark_results_title" android:name="com.armmc.app.ui.servers.BenchmarkResultFragment" android:id="@id/nav_benchmark_result" />
-    <fragment android:label="Create Server" android:name="com.armmc.app.ui.servers.GamemodeSelectionFragment" android:id="@id/nav_gamemode_selection">
+    <fragment android:label="@string/benchmark_results_title" android:name="com.minehost.app.ui.servers.BenchmarkResultFragment" android:id="@id/nav_benchmark_result" />
+    <fragment android:label="Create Server" android:name="com.minehost.app.ui.servers.GamemodeSelectionFragment" android:id="@id/nav_gamemode_selection">
         <action android:id="@id/action_gamemode_selection_to_quick_setup" app:destination="@id/nav_quick_setup" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="@string/setup_type_quick_title" android:name="com.armmc.app.ui.servers.QuickSetupFragment" android:id="@id/nav_quick_setup">
+    <fragment android:label="@string/setup_type_quick_title" android:name="com.minehost.app.ui.servers.QuickSetupFragment" android:id="@id/nav_quick_setup">
         <argument android:name="isModpackMode" android:defaultValue="false" app:argType="boolean" />
         <argument android:name="isGamemodeMode" android:defaultValue="false" app:argType="boolean" />
         <argument android:name="gamemodeType" android:defaultValue="" app:argType="string" />
         <action android:id="@id/action_quick_setup_to_subscription" app:destination="@id/nav_subscription" app:enterAnim="@anim/paywall_enter" app:popEnterAnim="@anim/paywall_pop_enter" />
         <action android:id="@id/action_quick_setup_to_claim_subdomain" app:destination="@id/nav_claim_subdomain" app:enterAnim="@anim/paywall_enter" app:popEnterAnim="@anim/paywall_pop_enter" />
     </fragment>
-    <fragment android:label="New Server" android:name="com.armmc.app.ui.servers.CreateServerFragment" android:id="@id/nav_create_server">
+    <fragment android:label="New Server" android:name="com.minehost.app.ui.servers.CreateServerFragment" android:id="@id/nav_create_server">
         <argument android:name="serverId" android:defaultValue="-1" app:argType="integer" />
         <action android:id="@id/action_create_server_to_subscription" app:destination="@id/nav_subscription" app:enterAnim="@anim/paywall_enter" app:popEnterAnim="@anim/paywall_pop_enter" />
         <action android:id="@id/action_create_server_to_claim_subdomain" app:destination="@id/nav_claim_subdomain" app:enterAnim="@anim/paywall_enter" app:popEnterAnim="@anim/paywall_pop_enter" />
     </fragment>
-    <fragment android:label="@string/menu_logs" android:name="com.armmc.app.ui.logs.LogsFragment" android:id="@id/nav_logs" />
-    <fragment android:label="@string/menu_files" android:name="com.armmc.app.ui.files.FilesFragment" android:id="@id/nav_files">
+    <fragment android:label="@string/menu_logs" android:name="com.minehost.app.ui.logs.LogsFragment" android:id="@id/nav_logs" />
+    <fragment android:label="@string/menu_files" android:name="com.minehost.app.ui.files.FilesFragment" android:id="@id/nav_files">
         <argument android:name="initialPath" android:defaultValue="@null" app:argType="string" app:nullable="true" />
         <argument android:name="initialServerName" android:defaultValue="@null" app:argType="string" app:nullable="true" />
         <action android:id="@id/action_files_to_preview" app:destination="@id/nav_file_preview" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="File Preview" android:name="com.armmc.app.ui.files.FilePreviewFragment" android:id="@id/nav_file_preview">
+    <fragment android:label="File Preview" android:name="com.minehost.app.ui.files.FilePreviewFragment" android:id="@id/nav_file_preview">
         <argument android:name="filePath" app:argType="string" />
     </fragment>
-    <fragment android:label="@string/menu_profile" android:name="com.armmc.app.ui.profile.ProfileFragment" android:id="@id/nav_profile">
+    <fragment android:label="@string/menu_profile" android:name="com.minehost.app.ui.profile.ProfileFragment" android:id="@id/nav_profile">
         <action android:id="@id/action_profile_to_subscription" app:destination="@id/nav_subscription" app:enterAnim="@anim/paywall_enter" app:popEnterAnim="@anim/paywall_pop_enter" />
         <action android:id="@id/action_profile_to_claim_subdomain" app:destination="@id/nav_claim_subdomain" app:enterAnim="@anim/paywall_enter" app:popEnterAnim="@anim/paywall_pop_enter" />
         <action android:id="@id/action_profile_to_change_subdomain" app:destination="@id/nav_change_subdomain" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
@@ -90,28 +90,28 @@
         <action android:id="@id/action_profile_to_licenses" app:destination="@id/nav_licenses" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
         <action android:id="@id/action_profile_to_link_account" app:destination="@id/nav_link_account" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="Premium" android:name="com.armmc.app.ui.profile.SubscriptionFragment" android:id="@id/nav_subscription">
+    <fragment android:label="Premium" android:name="com.minehost.app.ui.profile.SubscriptionFragment" android:id="@id/nav_subscription">
         <argument android:name="source" android:defaultValue="" app:argType="string" />
         <deepLink android:id="@id/deepLink_subscription" app:uri="https://anvil-mc.com/subscribe" />
         <action android:id="@id/action_to_linkAccount" app:destination="@id/nav_link_account" app:enterAnim="@anim/slide_in_right" app:exitAnim="@anim/slide_out_left" app:popEnterAnim="@anim/slide_in_left" app:popExitAnim="@anim/slide_out_right" />
     </fragment>
-    <fragment android:label="Claim Address" android:name="com.armmc.app.ui.profile.ClaimAddressFragment" android:id="@id/nav_claim_subdomain">
+    <fragment android:label="Claim Address" android:name="com.minehost.app.ui.profile.ClaimAddressFragment" android:id="@id/nav_claim_subdomain">
         <argument android:name="isTrial" android:defaultValue="false" app:argType="boolean" />
         <argument android:name="showConfetti" android:defaultValue="false" app:argType="boolean" />
     </fragment>
-    <fragment android:label="Change Subdomain" android:name="com.armmc.app.ui.profile.ChangeSubdomainFragment" android:id="@id/nav_change_subdomain">
+    <fragment android:label="Change Subdomain" android:name="com.minehost.app.ui.profile.ChangeSubdomainFragment" android:id="@id/nav_change_subdomain">
         <argument android:name="currentSubdomain" app:argType="string" />
         <argument android:name="currentRegion" android:defaultValue="eu-central" app:argType="string" />
     </fragment>
-    <fragment android:label="@string/setup_type_restore_title" android:name="com.armmc.app.ui.backups.BackupsFragment" android:id="@id/nav_restore_backup">
+    <fragment android:label="@string/setup_type_restore_title" android:name="com.minehost.app.ui.backups.BackupsFragment" android:id="@id/nav_restore_backup">
         <argument android:name="restoreAsNew" android:defaultValue="true" app:argType="boolean" />
     </fragment>
-    <fragment android:label="@string/backups_page_title" android:name="com.armmc.app.ui.backups.BackupsFragment" android:id="@id/nav_backups">
+    <fragment android:label="@string/backups_page_title" android:name="com.minehost.app.ui.backups.BackupsFragment" android:id="@id/nav_backups">
         <argument android:name="serverUid" android:defaultValue="@null" app:argType="string" app:nullable="true" />
     </fragment>
-    <fragment android:label="@string/phone_transfer_page_title" android:name="com.armmc.app.transfer.phone.PhoneTransferFragment" android:id="@id/nav_phone_transfer">
+    <fragment android:label="@string/phone_transfer_page_title" android:name="com.minehost.app.transfer.phone.PhoneTransferFragment" android:id="@id/nav_phone_transfer">
         <argument android:name="serverId" android:defaultValue="-1" app:argType="integer" />
     </fragment>
-    <fragment android:label="FAQ" android:name="com.armmc.app.ui.profile.FaqFragment" android:id="@id/nav_faq" />
-    <fragment android:label="Legal &amp; Licenses" android:name="com.armmc.app.ui.profile.LicensesFragment" android:id="@id/nav_licenses" />
+    <fragment android:label="FAQ" android:name="com.minehost.app.ui.profile.FaqFragment" android:id="@id/nav_faq" />
+    <fragment android:label="Legal &amp; Licenses" android:name="com.minehost.app.ui.profile.LicensesFragment" android:id="@id/nav_licenses" />
 </navigation>

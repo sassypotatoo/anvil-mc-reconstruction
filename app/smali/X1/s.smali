@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
 .field public final synthetic c:Ls5/o;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ls5/o;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ls5/o;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LX1/s;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iput-object p1, p0, LX1/s;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     iput-object p2, p0, LX1/s;->c:Ls5/o;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LX1/s;
 
-    iget-object v0, p0, LX1/s;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v0, p0, LX1/s;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     iget-object v1, p0, LX1/s;->c:Ls5/o;
 
-    invoke-direct {p1, v0, v1, p2}, LX1/s;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ls5/o;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LX1/s;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ls5/o;Lc7/f;)V
 
     return-object p1
 .end method
@@ -84,7 +84,7 @@
 
     const/4 v6, 0x1
 
-    iget-object v7, p0, LX1/s;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v7, p0, LX1/s;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     if-eqz v1, :cond_2
 
@@ -153,7 +153,7 @@
 
     new-instance v6, LX1/r;
 
-    invoke-direct {v6, v7, p1, v3}, LX1/r;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Lc7/f;)V
+    invoke-direct {v6, v7, p1, v3}, LX1/r;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Lc7/f;)V
 
     iput v5, p0, LX1/s;->a:I
 
@@ -170,7 +170,7 @@
     :goto_2
     check-cast p1, Ly1/U;
 
-    iget-object v0, v7, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
+    iget-object v0, v7, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
 
     if-eqz v0, :cond_8
 
@@ -201,22 +201,22 @@
 
     if-eqz p1, :cond_8
 
-    iget-boolean p1, v7, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->u0:Z
+    iget-boolean p1, v7, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->u0:Z
 
     if-nez p1, :cond_8
 
-    iget-boolean p1, v7, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->v0:Z
+    iget-boolean p1, v7, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->v0:Z
 
     if-nez p1, :cond_8
 
-    iget-object p1, v7, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->w0:Lu4/d;
+    iget-object p1, v7, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->w0:Lu4/d;
 
     if-eqz p1, :cond_7
 
     invoke-virtual {p1}, Lh/v;->dismiss()V
 
     :cond_7
-    invoke-virtual {v7}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->e0()V
+    invoke-virtual {v7}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->e0()V
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
 

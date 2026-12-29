@@ -133,7 +133,7 @@
 
     iput v2, p0, Lj2/a0;->o:F
 
-    iget-object v2, p1, LD1/k;->q:Lcom/armmc/app/worldmap/ChatListView;
+    iget-object v2, p1, LD1/k;->q:Lcom/minehost/app/worldmap/ChatListView;
 
     new-instance v3, Landroidx/recyclerview/widget/LinearLayoutManager;
 
@@ -233,7 +233,7 @@
 
     new-instance p2, Lj2/U;
 
-    invoke-direct {p2, v2, p0}, Lj2/U;-><init>(Lcom/armmc/app/worldmap/ChatListView;Lj2/a0;)V
+    invoke-direct {p2, v2, p0}, Lj2/U;-><init>(Lcom/minehost/app/worldmap/ChatListView;Lj2/a0;)V
 
     invoke-virtual {v1, p2}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
@@ -299,9 +299,9 @@
     :cond_0
     iget-object v0, p0, Lj2/a0;->a:LD1/k;
 
-    iget-object v1, v0, LD1/k;->q:Lcom/armmc/app/worldmap/ChatListView;
+    iget-object v1, v0, LD1/k;->q:Lcom/minehost/app/worldmap/ChatListView;
 
-    invoke-virtual {v1}, Lcom/armmc/app/worldmap/ChatListView;->getAtEnd()Z
+    invoke-virtual {v1}, Lcom/minehost/app/worldmap/ChatListView;->getAtEnd()Z
 
     move-result v1
 
@@ -386,11 +386,11 @@
     if-nez p2, :cond_4
 
     :cond_5
-    iget-object p1, v0, LD1/k;->q:Lcom/armmc/app/worldmap/ChatListView;
+    iget-object p1, v0, LD1/k;->q:Lcom/minehost/app/worldmap/ChatListView;
 
     const/4 p2, 0x1
 
-    iput-boolean p2, p1, Lcom/armmc/app/worldmap/ChatListView;->L0:Z
+    iput-boolean p2, p1, Lcom/minehost/app/worldmap/ChatListView;->L0:Z
 
     invoke-virtual {p1}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()LP0/M;
 
@@ -900,7 +900,7 @@
 
     move-result v1
 
-    iget-object v2, v0, LD1/k;->q:Lcom/armmc/app/worldmap/ChatListView;
+    iget-object v2, v0, LD1/k;->q:Lcom/minehost/app/worldmap/ChatListView;
 
     invoke-virtual {v2}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
@@ -921,7 +921,7 @@
     :cond_1
     iput v1, v2, LB/d;->Q:I
 
-    iget-object v0, v0, LD1/k;->q:Lcom/armmc/app/worldmap/ChatListView;
+    iget-object v0, v0, LD1/k;->q:Lcom/minehost/app/worldmap/ChatListView;
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 

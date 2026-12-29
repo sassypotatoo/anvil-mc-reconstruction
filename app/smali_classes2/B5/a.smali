@@ -2691,7 +2691,7 @@
 
     iget-object v0, p0, LB5/a;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -2764,7 +2764,7 @@
     iget-object p1, p1, Lt5/c;->a:Ljava/lang/String;
 
     :cond_f
-    iget-object p1, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->r0:LB1/x;
+    iget-object p1, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->r0:LB1/x;
 
     if-eqz p1, :cond_11
 
@@ -2807,7 +2807,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object p1, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz p1, :cond_12
 

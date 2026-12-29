@@ -11,7 +11,7 @@
 
 .field public b:I
 
-.field public final synthetic c:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic c:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic d:I
 
@@ -19,10 +19,10 @@
 
 
 # direct methods
-.method public constructor <init>(ILandroid/content/Context;Lc7/f;Lcom/armmc/app/worldmap/WorldMapFragment;)V
+.method public constructor <init>(ILandroid/content/Context;Lc7/f;Lcom/minehost/app/worldmap/WorldMapFragment;)V
     .locals 0
 
-    iput-object p4, p0, Lj2/C0;->c:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p4, p0, Lj2/C0;->c:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput p1, p0, Lj2/C0;->d:I
 
@@ -46,9 +46,9 @@
 
     iget-object v1, p0, Lj2/C0;->e:Landroid/content/Context;
 
-    iget-object v2, p0, Lj2/C0;->c:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v2, p0, Lj2/C0;->c:Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    invoke-direct {p1, v0, v1, p2, v2}, Lj2/C0;-><init>(ILandroid/content/Context;Lc7/f;Lcom/armmc/app/worldmap/WorldMapFragment;)V
+    invoke-direct {p1, v0, v1, p2, v2}, Lj2/C0;-><init>(ILandroid/content/Context;Lc7/f;Lcom/minehost/app/worldmap/WorldMapFragment;)V
 
     return-object p1
 .end method
@@ -94,7 +94,7 @@
 
     const/4 v7, 0x1
 
-    iget-object v8, v0, Lj2/C0;->c:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v8, v0, Lj2/C0;->c:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     if-eqz v2, :cond_3
 
@@ -136,7 +136,7 @@
     :cond_3
     invoke-static/range {p1 .. p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
 
     if-eqz v2, :cond_4
 
@@ -149,7 +149,7 @@
     goto :goto_0
 
     :cond_4
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->z0:Lv7/u0;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->z0:Lv7/u0;
 
     if-eqz v2, :cond_5
 
@@ -164,11 +164,11 @@
     :cond_5
     sget-object v2, Lj2/l0;->a:Lj2/l0;
 
-    invoke-static {v8, v5, v2}, Lcom/armmc/app/worldmap/WorldMapFragment;->c0(Lcom/armmc/app/worldmap/WorldMapFragment;ILj2/l0;)V
+    invoke-static {v8, v5, v2}, Lcom/minehost/app/worldmap/WorldMapFragment;->c0(Lcom/minehost/app/worldmap/WorldMapFragment;ILj2/l0;)V
 
     :cond_6
     :goto_0
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
 
     if-eqz v2, :cond_7
 
@@ -202,7 +202,7 @@
 
     :cond_8
     :goto_2
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
 
     if-eqz v2, :cond_9
 
@@ -215,7 +215,7 @@
     goto :goto_0
 
     :cond_9
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->z0:Lv7/u0;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->z0:Lv7/u0;
 
     if-eqz v2, :cond_a
 
@@ -228,7 +228,7 @@
     goto :goto_0
 
     :cond_a
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v2, v2, LY1/C4;->b:Ljava/lang/Object;
 
@@ -236,13 +236,13 @@
 
     check-cast v13, Lk2/h;
 
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
 
     sget-object v18, LY6/v;->a:LY6/v;
 
     if-nez v2, :cond_b
 
-    iget-boolean v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->p0:Z
+    iget-boolean v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->p0:Z
 
     if-eqz v2, :cond_6
 
@@ -272,7 +272,7 @@
     move-object v12, v2
 
     :goto_3
-    invoke-virtual {v8}, Lcom/armmc/app/worldmap/WorldMapFragment;->n0()Ljava/util/List;
+    invoke-virtual {v8}, Lcom/minehost/app/worldmap/WorldMapFragment;->n0()Ljava/util/List;
 
     move-result-object v2
 
@@ -394,7 +394,7 @@
 
     if-eqz v2, :cond_f
 
-    iget-object v11, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->x0:Ljava/util/List;
+    iget-object v11, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->x0:Ljava/util/List;
 
     invoke-virtual {v2, v11}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
@@ -402,12 +402,12 @@
 
     if-nez v11, :cond_f
 
-    iput-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->x0:Ljava/util/List;
+    iput-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->x0:Ljava/util/List;
 
-    invoke-virtual {v8}, Lcom/armmc/app/worldmap/WorldMapFragment;->z0()V
+    invoke-virtual {v8}, Lcom/minehost/app/worldmap/WorldMapFragment;->z0()V
 
     :cond_f
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v2, v2, LY1/C4;->b:Ljava/lang/Object;
 
@@ -415,7 +415,7 @@
 
     if-ne v13, v2, :cond_19
 
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
 
     if-eqz v2, :cond_10
 
@@ -428,7 +428,7 @@
     goto :goto_a
 
     :cond_10
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->z0:Lv7/u0;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->z0:Lv7/u0;
 
     if-eqz v2, :cond_11
 
@@ -441,7 +441,7 @@
     goto :goto_a
 
     :cond_11
-    iget-object v2, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->q0:Lj2/k;
+    iget-object v2, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->q0:Lj2/k;
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -529,7 +529,7 @@
     sget-object v2, Lj2/l0;->b:Lj2/l0;
 
     :goto_8
-    invoke-static {v8, v5, v2}, Lcom/armmc/app/worldmap/WorldMapFragment;->c0(Lcom/armmc/app/worldmap/WorldMapFragment;ILj2/l0;)V
+    invoke-static {v8, v5, v2}, Lcom/minehost/app/worldmap/WorldMapFragment;->c0(Lcom/minehost/app/worldmap/WorldMapFragment;ILj2/l0;)V
 
     goto :goto_a
 

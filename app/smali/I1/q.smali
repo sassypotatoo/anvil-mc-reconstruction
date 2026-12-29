@@ -1506,7 +1506,7 @@
 
     if-eqz v9, :cond_24
 
-    sget-object v9, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v9, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->k()LI1/D;
 

@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/onboarding/LinkAccountFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/onboarding/LinkAccountFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/onboarding/LinkAccountFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/onboarding/LinkAccountFragment;I)V
     .locals 0
 
     iput p2, p0, LW1/d;->a:I
 
-    iput-object p1, p0, LW1/d;->b:Lcom/armmc/app/ui/onboarding/LinkAccountFragment;
+    iput-object p1, p0, LW1/d;->b:Lcom/minehost/app/ui/onboarding/LinkAccountFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,9 +34,9 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LW1/d;->b:Lcom/armmc/app/ui/onboarding/LinkAccountFragment;
+    iget-object p1, p0, LW1/d;->b:Lcom/minehost/app/ui/onboarding/LinkAccountFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/LinkAccountFragment;->d0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/LinkAccountFragment;->d0()V
 
     return-void
 
@@ -51,7 +51,7 @@
 
     invoke-virtual {p1, v0, v1}, Landroid/os/BaseBundle;->putBoolean(Ljava/lang/String;Z)V
 
-    iget-object v0, p0, LW1/d;->b:Lcom/armmc/app/ui/onboarding/LinkAccountFragment;
+    iget-object v0, p0, LW1/d;->b:Lcom/minehost/app/ui/onboarding/LinkAccountFragment;
 
     iget-object v1, v0, Landroidx/fragment/app/u;->f:Landroid/os/Bundle;
 
@@ -99,7 +99,7 @@
     return-void
 
     :pswitch_1
-    iget-object p1, p0, LW1/d;->b:Lcom/armmc/app/ui/onboarding/LinkAccountFragment;
+    iget-object p1, p0, LW1/d;->b:Lcom/minehost/app/ui/onboarding/LinkAccountFragment;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -133,7 +133,7 @@
 
     const/4 v3, 0x0
 
-    invoke-direct {v2, p1, v0, v3}, LW1/e;-><init>(Lcom/armmc/app/ui/onboarding/LinkAccountFragment;LX/r;Lc7/f;)V
+    invoke-direct {v2, p1, v0, v3}, LW1/e;-><init>(Lcom/minehost/app/ui/onboarding/LinkAccountFragment;LX/r;Lc7/f;)V
 
     const/4 p1, 0x3
 

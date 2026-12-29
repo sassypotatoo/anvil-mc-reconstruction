@@ -21,7 +21,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(LA5/y;Lk2/h;Lcom/armmc/app/worldmap/WorldMapFragment;II)V
+.method public synthetic constructor <init>(LA5/y;Lk2/h;Lcom/minehost/app/worldmap/WorldMapFragment;II)V
     .locals 1
 
     .line 1
@@ -44,7 +44,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ArmMCApplication;Landroid/content/Intent;ILcom/armmc/app/ui/servers/ServerData;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ArmMCApplication;Landroid/content/Intent;ILcom/minehost/app/ui/servers/ServerData;I)V
     .locals 1
 
     .line 2
@@ -80,7 +80,7 @@
 
     iget-object v1, p0, Lj2/r0;->d:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/ArmMCApplication;
+    check-cast v1, Lcom/minehost/app/ArmMCApplication;
 
     iget-object v2, p0, Lj2/r0;->e:Ljava/lang/Object;
 
@@ -90,11 +90,11 @@
 
     iget-object v4, p0, Lj2/r0;->f:Ljava/lang/Object;
 
-    check-cast v4, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v4, Lcom/minehost/app/ui/servers/ServerData;
 
     iget v5, p0, Lj2/r0;->c:I
 
-    sget v6, Lcom/armmc/app/ArmMCApplication;->d:I
+    sget v6, Lcom/minehost/app/ArmMCApplication;->d:I
 
     :try_start_0
     invoke-virtual {v1, v2}, Landroid/content/Context;->startForegroundService(Landroid/content/Intent;)Landroid/content/ComponentName;
@@ -115,20 +115,20 @@
     :goto_0
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget-boolean v1, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v1, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
-    sget-boolean v1, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v1, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
     if-eqz v1, :cond_0
 
-    sget v1, Lcom/armmc/app/ChunkyPregenService;->J:I
+    sget v1, Lcom/minehost/app/ChunkyPregenService;->J:I
 
     if-ne v1, v3, :cond_0
 
     goto :goto_1
 
     :cond_0
-    sget-object v1, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v1, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -136,7 +136,7 @@
 
     sput-object v1, Lu1/A1;->u:Ljava/lang/Integer;
 
-    invoke-static {v4, v5, v0}, Lu1/A1;->r(Lcom/armmc/app/ui/servers/ServerData;IZ)V
+    invoke-static {v4, v5, v0}, Lu1/A1;->r(Lcom/minehost/app/ui/servers/ServerData;IZ)V
 
     :goto_1
     return-void
@@ -152,9 +152,9 @@
 
     iget-object v1, p0, Lj2/r0;->f:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v1, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v2, v1, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v2, v1, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v2, v2, LY1/C4;->b:Ljava/lang/Object;
 
@@ -166,7 +166,7 @@
 
     if-ne v3, v2, :cond_2
 
-    iget-object v1, v1, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v1, v1, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v1, :cond_2
 

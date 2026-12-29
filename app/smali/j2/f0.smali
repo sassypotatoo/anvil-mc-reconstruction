@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;I)V
     .locals 0
 
     iput p2, p0, Lj2/f0;->a:I
 
-    iput-object p1, p0, Lj2/f0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/f0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -32,7 +32,7 @@
 
     move-object/from16 v0, p0
 
-    iget-object v2, v0, Lj2/f0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v2, v0, Lj2/f0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const/4 v4, 0x0
 
@@ -40,7 +40,7 @@
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object v5, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v5, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -51,9 +51,9 @@
     goto/16 :goto_c
 
     :cond_0
-    iget-object v6, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
+    iget-object v6, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
 
-    iget-object v7, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v7, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     new-instance v8, LP1/o0;
 
@@ -63,9 +63,9 @@
 
     new-instance v9, Lj2/c0;
 
-    invoke-direct {v9, v2, v4}, Lj2/c0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;I)V
+    invoke-direct {v9, v2, v4}, Lj2/c0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;I)V
 
-    invoke-virtual {v2}, Lcom/armmc/app/worldmap/WorldMapFragment;->s0()Ljava/util/Set;
+    invoke-virtual {v2}, Lcom/minehost/app/worldmap/WorldMapFragment;->s0()Ljava/util/Set;
 
     move-result-object v10
 
@@ -690,7 +690,7 @@
 
     new-instance v0, Lj2/b0;
 
-    invoke-direct {v0, v2, v14}, Lj2/b0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;I)V
+    invoke-direct {v0, v2, v14}, Lj2/b0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;I)V
 
     invoke-static {v5}, Landroid/view/LayoutInflater;->from(Landroid/content/Context;)Landroid/view/LayoutInflater;
 
@@ -858,24 +858,24 @@
 
     invoke-virtual {v3, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/worldmap/WorldMapFragment;->t0(Landroid/view/View;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/worldmap/WorldMapFragment;->t0(Landroid/view/View;)V
 
     :goto_c
     return-void
 
     :pswitch_0
-    iget-object v0, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v0, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    iget-object v0, v0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v0, v0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v0}, Lcom/armmc/app/worldmap/WorldMapView;->C()V
+    invoke-virtual {v0}, Lcom/minehost/app/worldmap/WorldMapView;->C()V
 
     return-void
 
     :pswitch_1
-    sget-object v0, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-static {v2}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -886,11 +886,11 @@
     return-void
 
     :pswitch_2
-    sget-object v0, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     const/4 v9, 0x0
 
-    invoke-virtual {v2, v9}, Lcom/armmc/app/worldmap/WorldMapFragment;->w0(Z)V
+    invoke-virtual {v2, v9}, Lcom/minehost/app/worldmap/WorldMapFragment;->w0(Z)V
 
     return-void
 

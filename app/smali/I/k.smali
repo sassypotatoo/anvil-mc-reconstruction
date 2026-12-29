@@ -56,11 +56,11 @@
 
     packed-switch v1, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     iget-object v0, p0, LI/k;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -76,17 +76,17 @@
 
     if-eqz v1, :cond_0
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->E1:LY1/C4;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->E1:LY1/C4;
 
     if-eqz v1, :cond_1
 
-    invoke-virtual {v1, v3}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v1, v3}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v1
 
     if-eqz v1, :cond_0
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v4
 
@@ -109,7 +109,7 @@
     :goto_0
     if-nez v1, :cond_3
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->w0:Ljava/lang/Integer;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->w0:Ljava/lang/Integer;
 
     if-nez v1, :cond_2
 
@@ -122,19 +122,19 @@
 
     if-ne v1, v3, :cond_4
 
-    iput-object v2, v0, Lcom/armmc/app/ui/servers/ServersFragment;->w0:Ljava/lang/Integer;
+    iput-object v2, v0, Lcom/minehost/app/ui/servers/ServersFragment;->w0:Ljava/lang/Integer;
 
     goto :goto_1
 
     :cond_3
-    invoke-virtual {v0, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->U0(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->U0(Lcom/minehost/app/ui/servers/ServerData;)V
 
     :cond_4
     :goto_1
     return-void
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object v1, p0, LI/k;->c:Ljava/lang/Object;
 

@@ -2025,9 +2025,9 @@
     :cond_41
     invoke-virtual {p1}, LD6/a;->w()V
 
-    new-instance p1, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    new-instance p1, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    invoke-direct {p1, v0, v1}, Lcom/armmc/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p1, v0, v1}, Lcom/minehost/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     return-object p1
 
@@ -2275,7 +2275,7 @@
     :cond_4d
     invoke-virtual {p1}, LD6/a;->w()V
 
-    new-instance v1, Lcom/armmc/app/ui/servers/ScheduledTask;
+    new-instance v1, Lcom/minehost/app/ui/servers/ScheduledTask;
 
     if-nez v0, :cond_4e
 
@@ -2294,7 +2294,7 @@
     :cond_4e
     move-object v2, v0
 
-    invoke-direct/range {v1 .. v10}, Lcom/armmc/app/ui/servers/ScheduledTask;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ZZZLjava/lang/String;)V
+    invoke-direct/range {v1 .. v10}, Lcom/minehost/app/ui/servers/ScheduledTask;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ZZZLjava/lang/String;)V
 
     return-object v1
 
@@ -2984,7 +2984,7 @@
     return-void
 
     :pswitch_1b
-    check-cast p2, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    check-cast p2, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     const-string v0, "out"
 
@@ -3000,7 +3000,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object v0
 
@@ -3010,7 +3010,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getUuid()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getUuid()Ljava/lang/String;
 
     move-result-object p2
 
@@ -3021,7 +3021,7 @@
     return-void
 
     :pswitch_1c
-    check-cast p2, Lcom/armmc/app/ui/servers/ScheduledTask;
+    check-cast p2, Lcom/minehost/app/ui/servers/ScheduledTask;
 
     const-string v0, "out"
 
@@ -3037,7 +3037,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
 
     move-result-object v0
 
@@ -3047,7 +3047,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getAction()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getAction()Ljava/lang/String;
 
     move-result-object v0
 
@@ -3057,7 +3057,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getPayload()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getPayload()Ljava/lang/String;
 
     move-result-object v0
 
@@ -3067,7 +3067,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getEveryMinutes()Ljava/lang/Integer;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getEveryMinutes()Ljava/lang/Integer;
 
     move-result-object v0
 
@@ -3077,7 +3077,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getDailyAtMinutes()Ljava/lang/Integer;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getDailyAtMinutes()Ljava/lang/Integer;
 
     move-result-object v0
 
@@ -3087,7 +3087,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getOnlyWithPlayers()Z
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getOnlyWithPlayers()Z
 
     move-result v0
 
@@ -3097,7 +3097,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getEnabled()Z
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getEnabled()Z
 
     move-result v0
 
@@ -3107,7 +3107,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getWarn()Z
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getWarn()Z
 
     move-result v0
 
@@ -3117,7 +3117,7 @@
 
     invoke-virtual {p1, v0}, LD6/b;->x(Ljava/lang/String;)LD6/b;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ScheduledTask;->getWarnMessage()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ScheduledTask;->getWarnMessage()Ljava/lang/String;
 
     move-result-object p2
 

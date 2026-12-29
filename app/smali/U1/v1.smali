@@ -130,19 +130,19 @@
 
     invoke-direct {v1, v3}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v1, v2}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v1, v2}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v1
 
     if-eqz v1, :cond_6
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v4
 
     if-nez v4, :cond_6
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v4
 
@@ -240,7 +240,7 @@
     :try_start_2
     invoke-interface {v6}, Ljava/io/Closeable;->close()V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object v0
 

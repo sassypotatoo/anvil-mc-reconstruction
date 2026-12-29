@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ArmMrpService;
+.field public final synthetic b:Lcom/minehost/app/ArmMrpService;
 
 .field public final synthetic c:I
 
@@ -17,7 +17,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ArmMrpService;ILjava/io/File;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ArmMrpService;ILjava/io/File;)V
     .locals 1
 
     .line 1
@@ -27,7 +27,7 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/A;->b:Lcom/armmc/app/ArmMrpService;
+    iput-object p1, p0, Lu1/A;->b:Lcom/minehost/app/ArmMrpService;
 
     iput p2, p0, Lu1/A;->c:I
 
@@ -36,7 +36,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ArmMrpService;Ljava/io/File;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ArmMrpService;Ljava/io/File;I)V
     .locals 1
 
     .line 2
@@ -46,7 +46,7 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/A;->b:Lcom/armmc/app/ArmMrpService;
+    iput-object p1, p0, Lu1/A;->b:Lcom/minehost/app/ArmMrpService;
 
     iput-object p2, p0, Lu1/A;->d:Ljava/io/File;
 
@@ -72,13 +72,13 @@
 
     packed-switch v5, :pswitch_data_0
 
-    iget-object v5, v0, Lu1/A;->b:Lcom/armmc/app/ArmMrpService;
+    iget-object v5, v0, Lu1/A;->b:Lcom/minehost/app/ArmMrpService;
 
     iget v6, v0, Lu1/A;->c:I
 
     iget-object v7, v0, Lu1/A;->d:Ljava/io/File;
 
-    sget v8, Lcom/armmc/app/ArmMrpService;->N:I
+    sget v8, Lcom/minehost/app/ArmMrpService;->N:I
 
     const-wide/32 v8, 0x36ee80
 
@@ -89,7 +89,7 @@
 
     invoke-static {v4, v8}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v5, v6, v7, v3}, Lcom/armmc/app/ArmMrpService;->d(ILjava/io/File;Z)Z
+    invoke-virtual {v5, v6, v7, v3}, Lcom/minehost/app/ArmMrpService;->d(ILjava/io/File;Z)Z
 
     move-result v3
 
@@ -112,19 +112,19 @@
     return-object v1
 
     :pswitch_0
-    iget-object v5, v0, Lu1/A;->b:Lcom/armmc/app/ArmMrpService;
+    iget-object v5, v0, Lu1/A;->b:Lcom/minehost/app/ArmMrpService;
 
     iget-object v6, v0, Lu1/A;->d:Ljava/io/File;
 
     iget v7, v0, Lu1/A;->c:I
 
-    invoke-static {v6}, Lcom/armmc/app/ArmMrpService;->h(Ljava/io/File;)J
+    invoke-static {v6}, Lcom/minehost/app/ArmMrpService;->h(Ljava/io/File;)J
 
     move-result-wide v8
 
     :goto_0
     :try_start_1
-    iget-boolean v10, v5, Lcom/armmc/app/ArmMrpService;->y:Z
+    iget-boolean v10, v5, Lcom/minehost/app/ArmMrpService;->y:Z
 
     if-nez v10, :cond_9
 
@@ -132,11 +132,11 @@
 
     invoke-static {v10, v11}, Ljava/lang/Thread;->sleep(J)V
 
-    iget-boolean v12, v5, Lcom/armmc/app/ArmMrpService;->y:Z
+    iget-boolean v12, v5, Lcom/minehost/app/ArmMrpService;->y:Z
 
     if-nez v12, :cond_9
 
-    invoke-static {v6}, Lcom/armmc/app/ArmMrpService;->h(Ljava/io/File;)J
+    invoke-static {v6}, Lcom/minehost/app/ArmMrpService;->h(Ljava/io/File;)J
 
     move-result-wide v12
 
@@ -152,7 +152,7 @@
 
     move-result-wide v14
 
-    iput-wide v14, v5, Lcom/armmc/app/ArmMrpService;->z:J
+    iput-wide v14, v5, Lcom/minehost/app/ArmMrpService;->z:J
 
     :cond_1
     const-wide/16 v14, 0x0
@@ -172,13 +172,13 @@
 
     div-long/2addr v8, v10
 
-    iput-wide v8, v5, Lcom/armmc/app/ArmMrpService;->w:J
+    iput-wide v8, v5, Lcom/minehost/app/ArmMrpService;->w:J
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v8
 
-    iget-wide v10, v5, Lcom/armmc/app/ArmMrpService;->z:J
+    iget-wide v10, v5, Lcom/minehost/app/ArmMrpService;->z:J
 
     sub-long/2addr v8, v10
 
@@ -196,14 +196,14 @@
     const/4 v10, 0x0
 
     :goto_1
-    iget-boolean v11, v5, Lcom/armmc/app/ArmMrpService;->A:Z
+    iget-boolean v11, v5, Lcom/minehost/app/ArmMrpService;->A:Z
 
     if-ne v10, v11, :cond_4
 
     goto :goto_3
 
     :cond_4
-    iput-boolean v10, v5, Lcom/armmc/app/ArmMrpService;->A:Z
+    iput-boolean v10, v5, Lcom/minehost/app/ArmMrpService;->A:Z
 
     if-eqz v10, :cond_5
 
@@ -216,7 +216,7 @@
     goto :goto_2
 
     :cond_5
-    iget-object v10, v5, Lcom/armmc/app/ArmMrpService;->c:Ljava/lang/String;
+    iget-object v10, v5, Lcom/minehost/app/ArmMrpService;->c:Ljava/lang/String;
 
     if-nez v10, :cond_6
 
@@ -234,18 +234,18 @@
     :goto_2
     invoke-static {v10}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v5, v10}, Lcom/armmc/app/ArmMrpService;->f(Ljava/lang/String;)V
+    invoke-virtual {v5, v10}, Lcom/minehost/app/ArmMrpService;->f(Ljava/lang/String;)V
 
     :goto_3
-    iget-boolean v10, v5, Lcom/armmc/app/ArmMrpService;->A:Z
+    iget-boolean v10, v5, Lcom/minehost/app/ArmMrpService;->A:Z
 
     if-nez v10, :cond_7
 
-    iget-object v10, v5, Lcom/armmc/app/ArmMrpService;->c:Ljava/lang/String;
+    iget-object v10, v5, Lcom/minehost/app/ArmMrpService;->c:Ljava/lang/String;
 
     if-eqz v10, :cond_7
 
-    invoke-virtual {v5, v10}, Lcom/armmc/app/ArmMrpService;->f(Ljava/lang/String;)V
+    invoke-virtual {v5, v10}, Lcom/minehost/app/ArmMrpService;->f(Ljava/lang/String;)V
 
     :cond_7
     const-wide/32 v10, 0x493e0
@@ -296,9 +296,9 @@
 
     move-result-object v4
 
-    invoke-static {v4}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v4}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
-    invoke-virtual {v5, v7, v6, v3}, Lcom/armmc/app/ArmMrpService;->d(ILjava/io/File;Z)Z
+    invoke-virtual {v5, v7, v6, v3}, Lcom/minehost/app/ArmMrpService;->d(ILjava/io/File;Z)Z
 
     move-result v3
 
@@ -315,7 +315,7 @@
     goto :goto_4
 
     :cond_8
-    invoke-virtual {v5, v7}, Lcom/armmc/app/ArmMrpService;->g(I)V
+    invoke-virtual {v5, v7}, Lcom/minehost/app/ArmMrpService;->g(I)V
     :try_end_1
     .catch Ljava/lang/InterruptedException; {:try_start_1 .. :try_end_1} :catch_1
 

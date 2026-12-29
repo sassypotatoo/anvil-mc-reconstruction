@@ -663,9 +663,9 @@
     move-result-object v0
 
     :cond_a
-    iget-object v1, v11, Le2/d;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, v11, Le2/d;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v3
 
@@ -724,7 +724,7 @@
 
     mul-float/2addr v11, v13
 
-    invoke-static {v10, v1, v8, v11}, LY1/x4;->g(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v10, v1, v8, v11}, LY1/x4;->g(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v1
 

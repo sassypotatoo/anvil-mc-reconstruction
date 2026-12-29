@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 .field public final synthetic c:LY1/F3;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;LY1/F3;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;LY1/F3;I)V
     .locals 0
 
     iput p3, p0, LY1/p3;->a:I
 
-    iput-object p1, p0, LY1/p3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p1, p0, LY1/p3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iput-object p2, p0, LY1/p3;->c:LY1/F3;
 
@@ -38,20 +38,20 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LY1/p3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object p1, p0, LY1/p3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iget-object v0, p0, LY1/p3;->c:LY1/F3;
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->M0(LY1/F3;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->M0(LY1/F3;)V
 
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LY1/p3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object p1, p0, LY1/p3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iget-object v0, p0, LY1/p3;->c:LY1/F3;
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->M0(LY1/F3;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->M0(LY1/F3;)V
 
     return-void
 

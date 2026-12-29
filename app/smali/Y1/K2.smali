@@ -53,7 +53,7 @@
 
     move-object v6, p0
 
-    invoke-virtual/range {v0 .. v6}, LY1/N2;->e(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;ZLe7/c;)Ljava/lang/Object;
+    invoke-virtual/range {v0 .. v6}, LY1/N2;->e(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;ZLe7/c;)Ljava/lang/Object;
 
     move-result-object p1
 

@@ -168,11 +168,11 @@
 
     iget-object p1, p0, LP0/r;->c:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget v0, p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->c0:I
+    iget v0, p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->c0:I
 
-    iget-object v1, p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->b0:Ljava/lang/Object;
+    iget-object v1, p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->b0:Ljava/lang/Object;
 
     invoke-static {v1}, LY6/n;->b0(Ljava/util/List;)I
 
@@ -180,11 +180,11 @@
 
     if-ge v0, v1, :cond_2
 
-    iget v0, p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->c0:I
+    iget v0, p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->c0:I
 
     add-int/lit8 v0, v0, 0x1
 
-    invoke-static {p1, v0}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->x(Lcom/armmc/app/wrapped/ui/WrappedActivity;I)V
+    invoke-static {p1, v0}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->x(Lcom/minehost/app/wrapped/ui/WrappedActivity;I)V
 
     :cond_2
     return-void
@@ -200,11 +200,11 @@
 
     iget-object p1, p0, LP0/r;->c:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/components/LineRevealTextView;
+    check-cast p1, Lcom/minehost/app/ui/components/LineRevealTextView;
 
     const/4 v0, 0x0
 
-    iput-object v0, p1, Lcom/armmc/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
+    iput-object v0, p1, Lcom/minehost/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
 
     invoke-virtual {p1}, Landroid/view/View;->invalidate()V
 

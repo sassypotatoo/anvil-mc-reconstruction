@@ -206,7 +206,7 @@
     :try_end_2
     .catch Ljava/util/zip/ZipException; {:try_start_2 .. :try_end_2} :catch_0
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     const v0, 0x7f1405b5
 

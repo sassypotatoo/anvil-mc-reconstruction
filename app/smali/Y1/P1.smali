@@ -273,7 +273,7 @@
     return-object v7
 .end method
 
-.method public static A0(Lcom/armmc/app/ui/servers/ServerData;Ljava/util/Map;LY1/j1;Ljava/util/Map;Ljava/lang/String;)Ljava/util/List;
+.method public static A0(Lcom/minehost/app/ui/servers/ServerData;Ljava/util/Map;LY1/j1;Ljava/util/Map;Ljava/lang/String;)Ljava/util/List;
     .locals 7
 
     const-string v0, "server"
@@ -284,7 +284,7 @@
 
     invoke-static {p3, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getGameRules()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getGameRules()Ljava/lang/String;
 
     move-result-object v0
 
@@ -303,7 +303,7 @@
     return-object p0
 
     :cond_0
-    invoke-static {p0}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p0}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object p0
 
@@ -1644,7 +1644,7 @@
 
     invoke-direct {v7, v8, v0}, LX6/g;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
 
-    const-string v0, "{\n  \"pack\": {\n    \"pack_format\": 80,\n    \"supported_formats\": { \"min_inclusive\": 80, \"max_inclusive\": 9999 },\n    \"min_format\": 80,\n    \"max_format\": 9999,\n    \"description\": \"Anvil First-Join Dialog\"\n  }\n}\n"
+    const-string v0, "{\n  \"pack\": {\n    \"pack_format\": 80,\n    \"supported_formats\": { \"min_inclusive\": 80, \"max_inclusive\": 9999 },\n    \"min_format\": 80,\n    \"max_format\": 9999,\n    \"description\": \"MineHost First-Join Dialog\"\n  }\n}\n"
 
     invoke-virtual {v0, v1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
 
@@ -2358,14 +2358,14 @@
     return-object v1
 .end method
 
-.method public static L(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)Z
+.method public static L(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)Z
     .locals 2
 
     const-string v0, "server"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getGameRules()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getGameRules()Ljava/lang/String;
 
     move-result-object p0
 
@@ -3779,14 +3779,14 @@
     return-object p0
 .end method
 
-.method public static final W(Lcom/armmc/app/ui/servers/ServerData;)LY1/f3;
+.method public static final W(Lcom/minehost/app/ui/servers/ServerData;)LY1/f3;
     .locals 2
 
     const-string v0, "<this>"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p0}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p0}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -3798,13 +3798,13 @@
 
     new-instance v0, LY1/f3;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getBedrockTunnelAddress()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getBedrockTunnelAddress()Ljava/lang/String;
 
     move-result-object v1
 
     if-nez v1, :cond_0
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
 
     move-result-object v1
 
@@ -3818,11 +3818,11 @@
     :cond_1
     new-instance v0, LY1/f3;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getTunnelAddress()Ljava/lang/String;
 
     move-result-object v1
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getBedrockTunnelAddress()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getBedrockTunnelAddress()Ljava/lang/String;
 
     move-result-object p0
 
@@ -9118,9 +9118,9 @@
 
     mul-float/2addr v5, v6
 
-    iget-object v6, p1, LY1/p1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, p1, LY1/p1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-static {v0, v6, v3, v5}, LY1/x4;->g(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v0, v6, v3, v5}, LY1/x4;->g(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v3
 
@@ -9134,19 +9134,19 @@
 
     check-cast v3, Landroid/widget/TextView;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v3
 
     if-nez v3, :cond_0
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getVersion()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getVersion()Ljava/lang/String;
 
     move-result-object v3
 
@@ -9196,7 +9196,7 @@
     goto :goto_1
 
     :cond_2
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v3
 
@@ -9213,7 +9213,7 @@
 
     sget-object v4, LY1/y1;->a:Ljava/lang/Object;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getMotd()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getMotd()Ljava/lang/String;
 
     move-result-object v4
 
@@ -9264,7 +9264,7 @@
 
     if-eqz v5, :cond_5
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getMaxPlayers()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getMaxPlayers()I
 
     move-result v7
 
@@ -9434,7 +9434,7 @@
 
     :cond_d
     :try_start_0
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v0
 
@@ -15398,9 +15398,9 @@
 
     new-instance v2, Ljava/io/File;
 
-    iget-object p1, p1, LY1/p1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p1, p1, LY1/p1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
@@ -15547,7 +15547,7 @@
     return-object v0
 .end method
 
-.method public static r0(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;LY1/e2;)V
+.method public static r0(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;LY1/e2;)V
     .locals 10
 
     const-string v0, "server"
@@ -15616,7 +15616,7 @@
 
     move-object v6, p1
 
-    invoke-direct/range {v1 .. v9}, LY1/b2;-><init>(Lu4/d;Landroid/os/Handler;Lkotlin/jvm/internal/u;Landroid/view/View;Lcom/armmc/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;)V
+    invoke-direct/range {v1 .. v9}, LY1/b2;-><init>(Lu4/d;Landroid/os/Handler;Lkotlin/jvm/internal/u;Landroid/view/View;Lcom/minehost/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;)V
 
     move-object p0, v4
 
@@ -15634,7 +15634,7 @@
 
     const/4 v9, 0x1
 
-    invoke-static/range {v4 .. v9}, LY1/P1;->v0(Landroid/view/View;Lcom/armmc/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;Z)V
+    invoke-static/range {v4 .. v9}, LY1/P1;->v0(Landroid/view/View;Lcom/minehost/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;Z)V
 
     new-instance p1, LU1/H0;
 
@@ -16607,7 +16607,7 @@
     return-object v0
 .end method
 
-.method public static final v0(Landroid/view/View;Lcom/armmc/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;Z)V
+.method public static final v0(Landroid/view/View;Lcom/minehost/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;Z)V
     .locals 47
 
     const/16 v0, 0x14
@@ -16618,7 +16618,7 @@
 
     invoke-static/range {p0 .. p0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
@@ -16780,7 +16780,7 @@
     :goto_2
     sget-object v1, LH1/w;->a:LH1/w;
 
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -16897,7 +16897,7 @@
 
     move-object/from16 v2, p0
 
-    invoke-direct/range {v0 .. v6}, LY1/d2;-><init>(Lkotlin/jvm/internal/u;Landroid/view/View;Lcom/armmc/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Landroid/content/Context;I)V
+    invoke-direct/range {v0 .. v6}, LY1/d2;-><init>(Lkotlin/jvm/internal/u;Landroid/view/View;Lcom/minehost/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Landroid/content/Context;I)V
 
     new-instance v1, LY1/d2;
 
@@ -16911,7 +16911,7 @@
 
     move-object/from16 v1, p2
 
-    invoke-direct/range {v0 .. v6}, LY1/d2;-><init>(Lkotlin/jvm/internal/u;Landroid/view/View;Lcom/armmc/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Landroid/content/Context;I)V
+    invoke-direct/range {v0 .. v6}, LY1/d2;-><init>(Lkotlin/jvm/internal/u;Landroid/view/View;Lcom/minehost/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Landroid/content/Context;I)V
 
     move-object v1, v2
 
@@ -16959,7 +16959,7 @@
 
     move-object/from16 v6, p1
 
-    invoke-static {v2, v6, v3, v5}, LY1/x4;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v2, v6, v3, v5}, LY1/x4;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v3
 
@@ -16973,13 +16973,13 @@
 
     check-cast v3, Landroid/widget/TextView;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
 
     move-result-object v3
 
@@ -17192,7 +17192,7 @@
 
     move-object/from16 v25, v4
 
-    const-string v4, "null cannot be cast to non-null type com.armmc.app.ui.servers.PerformanceSheet.Range"
+    const-string v4, "null cannot be cast to non-null type com.minehost.app.ui.servers.PerformanceSheet.Range"
 
     invoke-static {v3, v4}, Lkotlin/jvm/internal/l;->c(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -17657,7 +17657,7 @@
     mul-float v8, v8, v25
 
     :goto_15
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getMaxPlayers()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getMaxPlayers()I
 
     move-result v11
 
@@ -17784,7 +17784,7 @@
 
     invoke-interface {v5, v7, v8}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-static/range {p1 .. p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static/range {p1 .. p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v7
 
@@ -18149,7 +18149,7 @@
 
     invoke-interface {v5, v7, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getMemory()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getMemory()I
 
     move-result v3
 
@@ -19142,7 +19142,7 @@
 
     move-result-object v0
 
-    check-cast v0, Lcom/armmc/app/ui/components/HistoryChartView;
+    check-cast v0, Lcom/minehost/app/ui/components/HistoryChartView;
 
     const v5, 0x7f1407e9
 
@@ -19150,7 +19150,7 @@
 
     move-result-object v5
 
-    invoke-virtual {v0, v5}, Lcom/armmc/app/ui/components/HistoryChartView;->setEmptyText(Ljava/lang/CharSequence;)V
+    invoke-virtual {v0, v5}, Lcom/minehost/app/ui/components/HistoryChartView;->setEmptyText(Ljava/lang/CharSequence;)V
 
     iget-object v10, v3, LY1/f2;->h:Ll7/l;
 
@@ -19208,11 +19208,11 @@
     goto :goto_3a
 
     :cond_4a
-    iput-object v6, v0, Lcom/armmc/app/ui/components/HistoryChartView;->b:Ljava/lang/Object;
+    iput-object v6, v0, Lcom/minehost/app/ui/components/HistoryChartView;->b:Ljava/lang/Object;
 
     move-wide/from16 v6, v37
 
-    iput-wide v6, v0, Lcom/armmc/app/ui/components/HistoryChartView;->c:J
+    iput-wide v6, v0, Lcom/minehost/app/ui/components/HistoryChartView;->c:J
 
     const-wide/16 v11, 0x1
 
@@ -19230,7 +19230,7 @@
     move-wide/from16 v13, v35
 
     :goto_3b
-    iput-wide v13, v0, Lcom/armmc/app/ui/components/HistoryChartView;->d:J
+    iput-wide v13, v0, Lcom/minehost/app/ui/components/HistoryChartView;->d:J
 
     iget v2, v3, LY1/f2;->d:F
 
@@ -19246,19 +19246,19 @@
     move v2, v7
 
     :goto_3c
-    iput v2, v0, Lcom/armmc/app/ui/components/HistoryChartView;->e:F
+    iput v2, v0, Lcom/minehost/app/ui/components/HistoryChartView;->e:F
 
     iget-wide v11, v3, LY1/f2;->e:J
 
-    iput-wide v11, v0, Lcom/armmc/app/ui/components/HistoryChartView;->f:J
+    iput-wide v11, v0, Lcom/minehost/app/ui/components/HistoryChartView;->f:J
 
-    iput-object v10, v0, Lcom/armmc/app/ui/components/HistoryChartView;->t:Ll7/l;
+    iput-object v10, v0, Lcom/minehost/app/ui/components/HistoryChartView;->t:Ll7/l;
 
-    iput-object v5, v0, Lcom/armmc/app/ui/components/HistoryChartView;->u:Ll7/l;
+    iput-object v5, v0, Lcom/minehost/app/ui/components/HistoryChartView;->u:Ll7/l;
 
     move-object/from16 v2, v29
 
-    iput-object v2, v0, Lcom/armmc/app/ui/components/HistoryChartView;->v:Ll7/l;
+    iput-object v2, v0, Lcom/minehost/app/ui/components/HistoryChartView;->v:Ll7/l;
 
     new-instance v2, Lq7/f;
 
@@ -19288,9 +19288,9 @@
 
     move-result v11
 
-    iget-object v12, v0, Lcom/armmc/app/ui/components/HistoryChartView;->C:Landroid/graphics/Paint;
+    iget-object v12, v0, Lcom/minehost/app/ui/components/HistoryChartView;->C:Landroid/graphics/Paint;
 
-    iget v13, v0, Lcom/armmc/app/ui/components/HistoryChartView;->e:F
+    iget v13, v0, Lcom/minehost/app/ui/components/HistoryChartView;->e:F
 
     sub-float v13, v13, p2
 
@@ -19327,7 +19327,7 @@
 
     move-result v14
 
-    iget v15, v0, Lcom/armmc/app/ui/components/HistoryChartView;->e:F
+    iget v15, v0, Lcom/minehost/app/ui/components/HistoryChartView;->e:F
 
     sub-float v15, v15, p2
 
@@ -19360,17 +19360,17 @@
     goto :goto_3d
 
     :cond_4d
-    iget v2, v0, Lcom/armmc/app/ui/components/HistoryChartView;->a:F
+    iget v2, v0, Lcom/minehost/app/ui/components/HistoryChartView;->a:F
 
     mul-float v2, v2, v33
 
     add-float/2addr v2, v13
 
-    iput v2, v0, Lcom/armmc/app/ui/components/HistoryChartView;->w:F
+    iput v2, v0, Lcom/minehost/app/ui/components/HistoryChartView;->w:F
 
     const/4 v2, -0x1
 
-    iput v2, v0, Lcom/armmc/app/ui/components/HistoryChartView;->M:I
+    iput v2, v0, Lcom/minehost/app/ui/components/HistoryChartView;->M:I
 
     if-eqz p5, :cond_4e
 
@@ -19413,12 +19413,12 @@
     goto :goto_3e
 
     :cond_4e
-    iput v7, v0, Lcom/armmc/app/ui/components/HistoryChartView;->L:F
+    iput v7, v0, Lcom/minehost/app/ui/components/HistoryChartView;->L:F
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
     :goto_3e
-    invoke-virtual {v0}, Lcom/armmc/app/ui/components/HistoryChartView;->getHasLine()Z
+    invoke-virtual {v0}, Lcom/minehost/app/ui/components/HistoryChartView;->getHasLine()Z
 
     move-result v2
 
@@ -19722,14 +19722,14 @@
     .end array-data
 .end method
 
-.method public static final w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+.method public static final w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
     .locals 1
 
     const-string v0, "<this>"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p0}, LY1/P1;->x(Lcom/armmc/app/ui/servers/ServerData;)LY1/y4;
+    invoke-static {p0}, LY1/P1;->x(Lcom/minehost/app/ui/servers/ServerData;)LY1/y4;
 
     move-result-object p0
 
@@ -19770,7 +19770,7 @@
     return-void
 .end method
 
-.method public static final x(Lcom/armmc/app/ui/servers/ServerData;)LY1/y4;
+.method public static final x(Lcom/minehost/app/ui/servers/ServerData;)LY1/y4;
     .locals 1
 
     const-string v0, "<this>"
@@ -19779,7 +19779,7 @@
 
     sget-object v0, LY1/y4;->c:LY1/l;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
 
     move-result-object p0
 
@@ -20253,14 +20253,14 @@
     return-object p0
 .end method
 
-.method public static y0(Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+.method public static y0(Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
     .locals 4
 
     const-string v0, "data"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getLibraryKey()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getLibraryKey()Ljava/lang/String;
 
     move-result-object v0
 
@@ -20325,7 +20325,7 @@
     :goto_1
     if-nez v0, :cond_c
 
-    invoke-static {p0}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p0}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -20333,7 +20333,7 @@
 
     if-eqz v0, :cond_a
 
-    invoke-static {p0}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p0}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -20346,7 +20346,7 @@
     goto :goto_5
 
     :cond_3
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object v0
 
@@ -20366,7 +20366,7 @@
     move-object v0, v1
 
     :goto_2
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
 
     move-result-object v2
 
@@ -20391,7 +20391,7 @@
     goto :goto_5
 
     :cond_6
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v3
 
@@ -20429,7 +20429,7 @@
     :goto_5
     if-nez v1, :cond_b
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
 
     move-result-object p0
 

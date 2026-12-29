@@ -317,7 +317,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/MainActivity;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;)V
     .locals 2
 
     const/16 v0, 0xa
@@ -337,7 +337,7 @@
     new-instance v0, LQ/h;
 
     .line 23
-    invoke-direct {v0, p1}, Lq1/e;-><init>(Lcom/armmc/app/MainActivity;)V
+    invoke-direct {v0, p1}, Lq1/e;-><init>(Lcom/minehost/app/MainActivity;)V
 
     goto :goto_0
 
@@ -345,7 +345,7 @@
     :cond_0
     new-instance v0, Lq1/e;
 
-    invoke-direct {v0, p1}, Lq1/e;-><init>(Lcom/armmc/app/MainActivity;)V
+    invoke-direct {v0, p1}, Lq1/e;-><init>(Lcom/minehost/app/MainActivity;)V
 
     .line 25
     :goto_0
@@ -841,9 +841,9 @@
 
     iget-object v0, p0, Lq1/g;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v0, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v1, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v1, v1, LY1/C4;->c:Ljava/lang/Object;
 
@@ -855,7 +855,7 @@
 
     move-result-wide v3
 
-    iget-object v5, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v5, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v5, v5, LY1/C4;->b:Ljava/lang/Object;
 
@@ -877,19 +877,19 @@
 
     move-result-object p1
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/worldmap/WorldMapFragment;->p0(Ljava/util/ArrayList;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/worldmap/WorldMapFragment;->p0(Ljava/util/ArrayList;)V
 
-    iget-object p1, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object p1, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz p1, :cond_0
 
-    iget-object p1, p1, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object p1, p1, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
     new-instance p2, Lj2/a2;
 
     invoke-direct {p2, v6, v7}, Lj2/a2;-><init>(II)V
 
-    invoke-virtual {p1, p2}, Lcom/armmc/app/worldmap/WorldMapView;->x(Lj2/d2;)V
+    invoke-virtual {p1, p2}, Lcom/minehost/app/worldmap/WorldMapView;->x(Lj2/d2;)V
 
     :cond_0
     return-void

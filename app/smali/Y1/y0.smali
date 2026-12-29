@@ -38,7 +38,7 @@
 .method public final onCheckedChanged(Landroid/widget/CompoundButton;Z)V
     .locals 1
 
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     const-string v0, "<unused var>"
 
@@ -66,7 +66,7 @@
 
     iget-object v0, p0, LY1/y0;->d:Lu4/d;
 
-    invoke-static {p2, p1, v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->T1(Lcom/google/android/material/button/MaterialButton;Ljava/util/Set;Lu4/d;)V
+    invoke-static {p2, p1, v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->T1(Lcom/google/android/material/button/MaterialButton;Ljava/util/Set;Lu4/d;)V
 
     return-void
 .end method

@@ -25,7 +25,7 @@
 
     const/4 v1, 0x1
 
-    const-string v5, "parseFabricJson(Ljava/lang/String;)Lcom/armmc/app/ui/servers/ModDependencyScanner$AddonMeta;"
+    const-string v5, "parseFabricJson(Ljava/lang/String;)Lcom/minehost/app/ui/servers/ModDependencyScanner$AddonMeta;"
 
     const/4 v6, 0x0
 
@@ -49,7 +49,7 @@
 
     const/4 v2, 0x1
 
-    const-string v6, "parseQuiltJson(Ljava/lang/String;)Lcom/armmc/app/ui/servers/ModDependencyScanner$AddonMeta;"
+    const-string v6, "parseQuiltJson(Ljava/lang/String;)Lcom/minehost/app/ui/servers/ModDependencyScanner$AddonMeta;"
 
     const/4 v7, 0x0
 
@@ -71,7 +71,7 @@
 
     const/4 v2, 0x1
 
-    const-string v6, "parseModsToml(Ljava/lang/String;)Lcom/armmc/app/ui/servers/ModDependencyScanner$AddonMeta;"
+    const-string v6, "parseModsToml(Ljava/lang/String;)Lcom/minehost/app/ui/servers/ModDependencyScanner$AddonMeta;"
 
     const/4 v7, 0x0
 
@@ -93,7 +93,7 @@
 
     const/4 v2, 0x1
 
-    const-string v6, "parseModsToml(Ljava/lang/String;)Lcom/armmc/app/ui/servers/ModDependencyScanner$AddonMeta;"
+    const-string v6, "parseModsToml(Ljava/lang/String;)Lcom/minehost/app/ui/servers/ModDependencyScanner$AddonMeta;"
 
     const/4 v7, 0x0
 

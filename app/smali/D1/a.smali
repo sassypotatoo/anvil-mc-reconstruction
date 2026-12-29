@@ -42,11 +42,11 @@
 
 .field public final s:Landroid/widget/ImageView;
 
-.field public final t:Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+.field public final t:Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
 
 # direct methods
-.method public constructor <init>(Landroid/widget/RelativeLayout;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;LD1/b;Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/ImageView;Lcom/armmc/app/ui/tutorial/TutorialOverlayView;)V
+.method public constructor <init>(Landroid/widget/RelativeLayout;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;LD1/b;Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/ImageView;Lcom/minehost/app/ui/tutorial/TutorialOverlayView;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -99,7 +99,7 @@
 
     move-object/from16 p1, p20
 
-    iput-object p1, p0, LD1/a;->t:Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+    iput-object p1, p0, LD1/a;->t:Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
     return-void
 .end method

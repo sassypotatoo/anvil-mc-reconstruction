@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic c:I
 
@@ -17,10 +17,10 @@
 
 
 # direct methods
-.method public constructor <init>(ILandroid/content/Context;Lc7/f;Lcom/armmc/app/worldmap/WorldMapFragment;)V
+.method public constructor <init>(ILandroid/content/Context;Lc7/f;Lcom/minehost/app/worldmap/WorldMapFragment;)V
     .locals 0
 
-    iput-object p4, p0, Lj2/U0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p4, p0, Lj2/U0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput p1, p0, Lj2/U0;->c:I
 
@@ -44,9 +44,9 @@
 
     iget-object v1, p0, Lj2/U0;->d:Landroid/content/Context;
 
-    iget-object v2, p0, Lj2/U0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v2, p0, Lj2/U0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    invoke-direct {p1, v0, v1, p2, v2}, Lj2/U0;-><init>(ILandroid/content/Context;Lc7/f;Lcom/armmc/app/worldmap/WorldMapFragment;)V
+    invoke-direct {p1, v0, v1, p2, v2}, Lj2/U0;-><init>(ILandroid/content/Context;Lc7/f;Lcom/minehost/app/worldmap/WorldMapFragment;)V
 
     return-object p1
 .end method
@@ -82,7 +82,7 @@
 
     iget v2, p0, Lj2/U0;->c:I
 
-    iget-object v3, p0, Lj2/U0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v3, p0, Lj2/U0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const/4 v4, 0x2
 
@@ -115,7 +115,7 @@
     :cond_2
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object p1, v3, Lcom/armmc/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
+    iget-object p1, v3, Lcom/minehost/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
 
     if-eqz p1, :cond_3
 
@@ -166,7 +166,7 @@
 
     sget-object p1, Lj2/l0;->c:Lj2/l0;
 
-    invoke-static {v3, v2, p1}, Lcom/armmc/app/worldmap/WorldMapFragment;->c0(Lcom/armmc/app/worldmap/WorldMapFragment;ILj2/l0;)V
+    invoke-static {v3, v2, p1}, Lcom/minehost/app/worldmap/WorldMapFragment;->c0(Lcom/minehost/app/worldmap/WorldMapFragment;ILj2/l0;)V
 
     :cond_5
     sget-object p1, LX6/r;->a:LX6/r;

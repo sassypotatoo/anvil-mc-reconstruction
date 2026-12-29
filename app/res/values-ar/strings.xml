@@ -108,24 +108,24 @@
     <string name="anvil_cmd_world_saved">بدأ حفظ العالم.</string>
     <string name="app_update_banner_blocked_subtitle">لاعبو Bedrock لن يدخلوا إلا بعد التحديث</string>
     <string name="app_update_banner_blocked_title">تحديث للاعبي Bedrock</string>
-    <string name="app_update_banner_held_subtitle">تحديثات Geyser تنتظر Anvil-MC الجديد</string>
+    <string name="app_update_banner_held_subtitle">تحديثات Geyser تنتظر MineHost الجديد</string>
     <string name="app_update_banner_held_title">حدّث ليبقى Geyser محدّثًا</string>
-    <string name="app_update_banner_subtitle_new">إصدار جديد من Anvil-MC</string>
+    <string name="app_update_banner_subtitle_new">إصدار جديد من MineHost</string>
     <string name="app_update_banner_title">تحديث متاح</string>
-    <string name="app_update_blocked_message">يحتاج %1$s إلى Anvil-MC الجديد من أجل Bedrock. حتى تحدّث، لا يستطيع لاعبو أحدث إصدار من Bedrock الدخول. لاعبو Java يستطيعون.</string>
+    <string name="app_update_blocked_message">يحتاج %1$s إلى MineHost الجديد من أجل Bedrock. حتى تحدّث، لا يستطيع لاعبو أحدث إصدار من Bedrock الدخول. لاعبو Java يستطيعون.</string>
     <string name="app_update_blocked_title">لاعبو Bedrock لا يستطيعون الدخول</string>
     <string name="app_update_downloading">جارٍ التنزيل… %1$d%%</string>
     <string name="app_update_failed">تعذّر تنزيل التحديث. تحقق من اتصالك وحاول مرة أخرى.</string>
-    <string name="app_update_held_message">يحتاج Geyser الجديد لـ %1$s إلى Anvil-MC الجديد. يحتفظ الخادم بالقديم حاليًا، لكن لاعبي Bedrock سيُمنعون من الدخول عند تحديث Minecraft.</string>
+    <string name="app_update_held_message">يحتاج Geyser الجديد لـ %1$s إلى MineHost الجديد. يحتفظ الخادم بالقديم حاليًا، لكن لاعبي Bedrock سيُمنعون من الدخول عند تحديث Minecraft.</string>
     <string name="app_update_held_title">لا يمكن تحديث Geyser</string>
     <string name="app_update_later">لاحقًا</string>
-    <string name="app_update_message">إصدار جديد من Anvil-MC جاهز. يُبقي خوادمك تعمل مع أحدث إصدارات Minecraft وGeyser وBedrock.</string>
+    <string name="app_update_message">إصدار جديد من MineHost جاهز. يُبقي خوادمك تعمل مع أحدث إصدارات Minecraft وGeyser وBedrock.</string>
     <string name="app_update_now">حدّث الآن</string>
     <string name="app_update_open_browser">نزّل عبر المتصفح</string>
     <string name="app_update_open_play">افتح Google Play</string>
     <string name="app_update_opening_installer">جارٍ فتح المثبّت…</string>
     <string name="app_update_required_hero"><annotation type="accent">التحديث</annotation> مطلوب</string>
-    <string name="app_update_required_message">هذا الإصدار من Anvil-MC لم يعد يعمل مع أحدث إصدارات Minecraft وGeyser. حدّث لتبقى خوادمك تعمل.</string>
+    <string name="app_update_required_message">هذا الإصدار من MineHost لم يعد يعمل مع أحدث إصدارات Minecraft وGeyser. حدّث لتبقى خوادمك تعمل.</string>
     <string name="app_update_required_server_running">خادمك يعمل الآن. سيتوقف أولًا قبل التحديث، لذا أخبر لاعبيك.</string>
     <string name="app_update_stopping_server">جارٍ إيقاف الخادم…</string>
     <string name="app_update_title">تحديث متاح</string>
@@ -407,7 +407,7 @@
     <string name="cancel_reason_performance">أداء الخادم أو أخطاء</string>
     <string name="cancel_reason_short_term">احتجته لفترة قصيرة فقط</string>
     <string name="cancel_reason_skip">تخطٍّ</string>
-    <string name="cancel_reason_subtitle">إجابتك تساعدنا على تحسين Anvil-MC.</string>
+    <string name="cancel_reason_subtitle">إجابتك تساعدنا على تحسين MineHost.</string>
     <string name="cancel_reason_switched_host">انتقلت إلى استضافة أخرى</string>
     <string name="cancel_reason_title">لماذا تغادر؟</string>
     <string name="cancel_reason_too_expensive">السعر مرتفع جدًا</string>
@@ -678,7 +678,7 @@
     <string name="conn_help_c_login_check_issue">يطلب الخادم من Microsoft تأكيد كل تسجيل دخول، وفشل هذا التحقق. هذا نادر وينجح غالبًا في المحاولة التالية.</string>
     <string name="conn_help_c_login_check_title">تعذّر على الخادم التحقق من دخولهم</string>
     <string name="conn_help_c_maintenance_fix">حاول لاحقًا. يمكن لأصدقائك على شبكتك استخدام العنوان المعلَّم %1$s.</string>
-    <string name="conn_help_c_maintenance_issue">أنفاق Anvil-MC قيد الصيانة، لذا لا يدخل إلا من على شبكة Wi-Fi الخاصة بك.</string>
+    <string name="conn_help_c_maintenance_issue">أنفاق MineHost قيد الصيانة، لذا لا يدخل إلا من على شبكة Wi-Fi الخاصة بك.</string>
     <string name="conn_help_c_maintenance_title">العناوين العامة متوقفة مؤقتًا</string>
     <string name="conn_help_c_modpack_fix">ثبّتوا نفس الحزمة بنفس الإصدار، مثلًا عبر Modrinth App أو Prism Launcher.</string>
     <string name="conn_help_c_modpack_issue">هذا الخادم يستخدم حزمة مودات، ولا يمكن لـ Minecraft العادي الدخول.</string>
@@ -890,8 +890,8 @@
     <string name="copy_toast_msg">تم نسخ الرابط إلى الحافظة.</string>
     <string name="crash_pack_incomplete">تحتاج مودات لم يضعها صانعها فيها وغير موجودة على Modrinth: %1$s. جرّب حزمة أخرى أو أخبر صانعها.</string>
     <string name="crash_restart_channel">إعادة التشغيل بعد العطل</string>
-    <string name="crash_restart_console_gave_up">[Anvil] تعطل الخادم %1$d مرات خلال %2$d دقيقة، لذا لن يُعاد تشغيله مجددًا</string>
-    <string name="crash_restart_console_restarting">[Anvil] تعطل الخادم. جارٍ إعادة تشغيله...</string>
+    <string name="crash_restart_console_gave_up">[MineHost] تعطل الخادم %1$d مرات خلال %2$d دقيقة، لذا لن يُعاد تشغيله مجددًا</string>
+    <string name="crash_restart_console_restarting">[MineHost] تعطل الخادم. جارٍ إعادة تشغيله...</string>
     <string name="crash_restart_desc">يعيد تشغيله إذا تعطل أثناء العمل</string>
     <string name="crash_restart_notif_gave_up">%1$s يتعطل باستمرار</string>
     <string name="crash_restart_notif_gave_up_text">تعطل %1$d مرات خلال %2$d دقيقة، لذا بقي متوقفًا. افتح التطبيق لمعرفة السبب.</string>
@@ -1131,7 +1131,7 @@
     <string name="datapack_unqueue">إزالة من قائمة الانتظار</string>
     <string name="default_error_msg">خطأ غير معروف</string>
     <string name="dialog_drive_backup_btn">ربط ونسخ احتياطي</string>
-    <string name="dialog_drive_backup_permission_body">سيطلب Google منك السماح لـ Anvil-MC بإنشاء ملفات في Drive الخاص بك. نصل فقط إلى الملفات التي ننشئها، لا إلى ملفاتك الأخرى.</string>
+    <string name="dialog_drive_backup_permission_body">سيطلب Google منك السماح لـ MineHost بإنشاء ملفات في Drive الخاص بك. نصل فقط إلى الملفات التي ننشئها، لا إلى ملفاتك الأخرى.</string>
     <string name="dialog_drive_backup_permission_label">إذن مطلوب</string>
     <string name="dialog_drive_backup_subtitle">يُحفظ خادمك كاملًا (العالم واللاعبون والإعدادات والإضافات) كملف ZIP في Google Drive، وجاهز للاستعادة على أي هاتف.</string>
     <string name="dialog_drive_backup_title">نسخ احتياطي على Google Drive</string>
@@ -1147,8 +1147,8 @@
     <string name="dialog_world_import_subtitle">يستبدل العالم الحالي بعالم من ملف ZIP. سيتم مسح بيانات العالم الحالية.</string>
     <string name="dialog_world_import_warning_body">سيتم حذف بيانات العالم الرئيسي والنيذر والنهاية نهائياً قبل الاستيراد. قم بالنسخ الاحتياطي أولاً إذا لزم الأمر.</string>
     <string name="dialog_world_import_warning_label">إجراء لا رجعة فيه</string>
-    <string name="dialog_world_import_zip_body">تتضمن نسخ Anvil-MC الاحتياطية العالم الرئيسي والنيذر والنهاية كمجلدات منفصلة داخل ZIP. تدعم الأداة أيضاً ملفات ZIP ذات العالم الواحد (الملفات في المجلد الجذري).</string>
-    <string name="dialog_world_import_zip_body_bedrock">تحتفظ نسخ Anvil-MC الاحتياطية بكل بُعد كمجلد داخل ملف ZIP. كما يعمل عالم Bedrock مفرد (.mcworld أو ZIP).</string>
+    <string name="dialog_world_import_zip_body">تتضمن نسخ MineHost الاحتياطية العالم الرئيسي والنيذر والنهاية كمجلدات منفصلة داخل ZIP. تدعم الأداة أيضاً ملفات ZIP ذات العالم الواحد (الملفات في المجلد الجذري).</string>
+    <string name="dialog_world_import_zip_body_bedrock">تحتفظ نسخ MineHost الاحتياطية بكل بُعد كمجلد داخل ملف ZIP. كما يعمل عالم Bedrock مفرد (.mcworld أو ZIP).</string>
     <string name="dialog_world_import_zip_label">تنسيق ZIP</string>
     <string name="drive_backup_auth_failed">تم رفض الوصول إلى Google Drive</string>
     <string name="drive_backup_authorizing">جارٍ الاتصال بـ Google Drive…</string>
@@ -1216,7 +1216,7 @@
     <string name="faq_cd_expand">توسيع</string>
     <string name="faq_discord_body">انضم إلى Discord للحصول على دعم من الفريق والمجتمع.</string>
     <string name="faq_join_discord">انضم إلى Discord</string>
-    <string name="faq_q_1">ما الذي يمكن لـ Anvil-MC تشغيله؟</string>
+    <string name="faq_q_1">ما الذي يمكن لـ MineHost تشغيله؟</string>
     <string name="faq_q_10">ما وظيفة \"حجب اللاعبين غير الأصليين\"؟</string>
     <string name="faq_q_2">ما إصدارات Minecraft المدعومة؟</string>
     <string name="faq_q_3">كيف ينضم أصدقائي؟</string>
@@ -1245,13 +1245,13 @@
     <string name="feedback_device_info_title">تضمين معلومات الجهاز</string>
     <string name="feedback_error_network">تعذر الإرسال. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="feedback_error_rate_limited">أرسلت الكثير من الملاحظات اليوم. حاول لاحقًا.</string>
-    <string name="feedback_hint_idea">ما الذي سيجعل Anvil-MC أفضل لك؟</string>
+    <string name="feedback_hint_idea">ما الذي سيجعل MineHost أفضل لك؟</string>
     <string name="feedback_hint_other">ما الذي يدور في ذهنك؟</string>
     <string name="feedback_hint_problem">ماذا حدث، وماذا كنت تتوقع؟</string>
     <string name="feedback_prompt_accept">شارك رأيك</string>
     <string name="feedback_prompt_later">ليس الآن</string>
-    <string name="feedback_prompt_message">أنت تستخدم Anvil-MC منذ فترة. ما الشيء الذي يجب أن نضيفه أو نصلحه؟</string>
-    <string name="feedback_prompt_title">ساعد في تطوير Anvil-MC</string>
+    <string name="feedback_prompt_message">أنت تستخدم MineHost منذ فترة. ما الشيء الذي يجب أن نضيفه أو نصلحه؟</string>
+    <string name="feedback_prompt_title">ساعد في تطوير MineHost</string>
     <string name="feedback_row_subtitle">أفكار، مشاكل، أي شيء</string>
     <string name="feedback_row_title">إرسال ملاحظات</string>
     <string name="feedback_send">إرسال</string>
@@ -1373,7 +1373,7 @@
     <string name="files_move_here">النقل إلى هنا</string>
     <string name="files_move_no_subfolders">لا توجد مجلدات هنا</string>
     <string name="files_move_title">نقل %1$s إلى…</string>
-    <string name="files_name_reserved">هذا الاسم يستخدمه Anvil-MC</string>
+    <string name="files_name_reserved">هذا الاسم يستخدمه MineHost</string>
     <string name="files_new_file_title">ملف جديد</string>
     <string name="files_new_folder_title">مجلد جديد</string>
     <string name="files_none_added">لم تتم إضافة أي ملفات</string>
@@ -1427,17 +1427,17 @@
     <string name="fingerprint_not_recognized">لم يتم التعرف عليها.</string>
     <string name="first_join_chunks">هذا هو أول تشغيل. يتم تحميل مناطق العالم للمرة الأولى. قد تواجه بعض التأخر وهذا طبيعي تماماً. ننصحك بالانتظار بضع دقائق قبل اللعب.</string>
     <string name="first_join_dialog_close">هيا بنا!</string>
-    <string name="first_join_dialog_external_title">Anvil-MC: ترحيب</string>
+    <string name="first_join_dialog_external_title">MineHost: ترحيب</string>
     <string name="first_join_dialog_intro">خادمك يعمل على هاتفك</string>
     <string name="first_join_dialog_tip_address">سنذكّرك عندما يقترب انتهاء نطاقك العام. يمكنك تمديده من داخل التطبيق.</string>
     <string name="first_join_dialog_tip_loading">العالم ما زال قيد التحميل. قد يحدث بعض التقطيع في الدقائق الأولى.</string>
     <string name="first_join_dialog_tip_stats">تريد إحصاءات الهاتف داخل اللعبة؟ اضغط على لاعب في التطبيق وشغّل %1$s.</string>
-    <string name="first_join_dialog_title">مرحبًا بك في Anvil-MC!</string>
+    <string name="first_join_dialog_title">مرحبًا بك في MineHost!</string>
     <string name="first_join_expiry">سنحذرك داخل اللعبة قبل انتهاء صلاحية نطاقك. يمكنك الحصول على عنوان جديد من خلال التطبيق.</string>
-    <string name="first_join_premium">تريد عنواناً دائماً يمكن لأصدقائك استخدامه دائماً؟ اشترك في Premium من تطبيق Anvil-MC.</string>
+    <string name="first_join_premium">تريد عنواناً دائماً يمكن لأصدقائك استخدامه دائماً؟ اشترك في Premium من تطبيق MineHost.</string>
     <string name="first_join_server_live">خادمك يعمل الآن! لديك نطاق عام مجاني لمدة ساعتين، قابل للتمديد حتى 5. يمكن لأصدقائك الاتصال الآن.</string>
-    <string name="first_join_welcome">مرحباً بك في خادم Anvil-MC الجديد!</string>
-    <string name="first_join_welcome_fun">مرحباً بك في خادم Anvil-MC الجديد، استمتع!</string>
+    <string name="first_join_welcome">مرحباً بك في خادم MineHost الجديد!</string>
+    <string name="first_join_welcome_fun">مرحباً بك في خادم MineHost الجديد، استمتع!</string>
     <string name="first_join_welcome_tips">نصائح الإعداد الأولي أدناه.</string>
     <string name="force_stop_confirm">إيقاف الآن</string>
     <string name="force_stop_keep_starting">متابعة التشغيل</string>
@@ -1474,7 +1474,7 @@
     <string name="hint_password_signup">8 أحرف على الأقل</string>
     <string name="icon_content_description">رمز مربع الحوار</string>
     <string name="invite_eyebrow">انضم إلى خادم Minecraft الخاص بي</string>
-    <string name="invite_footer">مستضاف على هاتف عبر Anvil-MC</string>
+    <string name="invite_footer">مستضاف على هاتف عبر MineHost</string>
     <string name="invite_port">المنفذ %1$s</string>
     <string name="invite_preview_cd">صورة الدعوة. انقر لمشاركتها.</string>
     <string name="invite_qr_hint">Bedrock: امسح الرمز لإضافة الخادم</string>
@@ -1486,7 +1486,7 @@
     <string name="join_notif_channel_desc">عند انضمام شخص إلى خادم فُعّل فيه هذا الخيار</string>
     <string name="join_notif_desc">تلقَّ إشعارًا أثناء إغلاق التطبيق</string>
     <string name="join_notif_first_time">انضم %1$s لأول مرة</string>
-    <string name="join_notif_permission_denied">الإشعارات متوقفة لتطبيق Anvil-MC، لذا يبقى هذا متوقفًا</string>
+    <string name="join_notif_permission_denied">الإشعارات متوقفة لتطبيق MineHost، لذا يبقى هذا متوقفًا</string>
     <string name="join_notif_section">الإشعارات</string>
     <string name="join_notif_title">عند انضمام لاعب</string>
     <string name="join_request_allow">سماح</string>
@@ -1558,7 +1558,7 @@
     <string name="manage_sub_ends_on">ينتهي في %1$s</string>
     <string name="manage_sub_help">الحصول على مساعدة</string>
     <string name="manage_sub_help_desc">اسألنا أي شيء على Discord</string>
-    <string name="manage_sub_plan_generic">Anvil-MC Premium</string>
+    <string name="manage_sub_plan_generic">MineHost Premium</string>
     <string name="manage_sub_plan_monthly">Premium · شهري</string>
     <string name="manage_sub_plan_yearly">Premium · سنوي</string>
     <string name="manage_sub_renews_on">يتجدد في %1$s</string>
@@ -1607,7 +1607,7 @@
     <string name="missing_deps_got_it">حسنًا</string>
     <string name="missing_deps_install">تثبيت %d والتشغيل</string>
     <string name="missing_deps_not_checked">لم يتم العثور عليها تلقائيًا، أضف الملف بنفسك</string>
-    <string name="missing_deps_not_on_modrinth">بعض هذه غير موجود على Modrinth، لذا لا يستطيع Anvil-MC إضافته. أضفه بنفسك في Mods والإضافات، أو احذف المودات التي تحتاجه.</string>
+    <string name="missing_deps_not_on_modrinth">بعض هذه غير موجود على Modrinth، لذا لا يستطيع MineHost إضافته. أضفه بنفسك في Mods والإضافات، أو احذف المودات التي تحتاجه.</string>
     <string name="missing_deps_pack_incomplete">تحتاج مودات لم يضعها صانعها فيها، وهي غير موجودة على Modrinth، لذا لا يمكن تشغيل الخادم. جرّب حزمة أخرى أو أخبر صانعها.</string>
     <string name="missing_deps_pack_incomplete_title">هذه الحزمة ناقصة</string>
     <string name="missing_deps_required_by">مطلوبة لـ %s</string>
@@ -1773,7 +1773,7 @@
     <string name="onboarding_plan_monthly">شهري</string>
     <string name="onboarding_plan_yearly">سنوي</string>
     <string name="onboarding_premium_cancel">ألغِ قبل ذلك ولن تدفع شيئًا.</string>
-    <string name="onboarding_premium_eyebrow">Anvil-MC PREMIUM</string>
+    <string name="onboarding_premium_eyebrow">MineHost PREMIUM</string>
     <string name="onboarding_premium_local_free">الاستضافة على شبكة Wi-Fi الخاصة بك مجانية دائمًا.</string>
     <string name="onboarding_preview_cd">معاينة لخادم قيد التشغيل</string>
     <string name="onboarding_processing">جارٍ المعالجة…</string>
@@ -1861,7 +1861,7 @@
     <string name="pc_transfer_remember">تذكّر هذا الحاسوب</string>
     <string name="pc_transfer_remember_hint">في المرة القادمة يتصل دون أن يسألك. يمكنك إزالته من الملف الشخصي.</string>
     <string name="pc_transfer_remove">إزالة</string>
-    <string name="pc_transfer_request_text">من لوحة تحكم Anvil-MC. اسمح فقط إن كنت تستخدمها الآن.</string>
+    <string name="pc_transfer_request_text">من لوحة تحكم MineHost. اسمح فقط إن كنت تستخدمها الآن.</string>
     <string name="pc_transfer_request_title">السماح لـ %1$s بفتح ملفات %2$s؟</string>
     <string name="pc_transfer_sheet_heading">نقل إلى الحاسوب</string>
     <string name="pc_transfer_sheet_message">يريد %1$s فتح ملفات %2$s عبر شبكة Wi-Fi لديك. اسمح فقط إن كنت تستخدم لوحة التحكم الآن.</string>
@@ -1909,7 +1909,7 @@
     <string name="phone_transfer_error_busy">أوقف الخادم أولًا وانتظر انتهاء أي نسخ احتياطي أو نسخ له.</string>
     <string name="phone_transfer_error_disabled">نقل الخوادم بين الهواتف غير متاح الآن. حاول لاحقًا.</string>
     <string name="phone_transfer_error_disconnected">انقطع الاتصال بالهاتف الآخر. أبقِ الهاتفين قريبين وحاول مجددًا.</string>
-    <string name="phone_transfer_error_location_off">شغّل الموقع للعثور على الهاتف الآخر. لا يسمح أندرويد بالبحث عن الأجهزة القريبة إلا والموقع مُشغّل. لا يقرأ Anvil-MC موقعك أبدًا.</string>
+    <string name="phone_transfer_error_location_off">شغّل الموقع للعثور على الهاتف الآخر. لا يسمح أندرويد بالبحث عن الأجهزة القريبة إلا والموقع مُشغّل. لا يقرأ MineHost موقعك أبدًا.</string>
     <string name="phone_transfer_error_nearby_location">تعذر البحث عن هواتف قريبة. شغّل البلوتوث والواي فاي والموقع ثم حاول مجددًا.</string>
     <string name="phone_transfer_error_peer_cancelled">أوقف الهاتف الآخر النقل.</string>
     <string name="phone_transfer_error_peer_space">يحتاج الهاتف الآخر إلى %1$s مساحة فارغة.</string>
@@ -1918,7 +1918,7 @@
     <string name="phone_transfer_error_send">تعذر إرسال الخادم. حاول مجددًا.</string>
     <string name="phone_transfer_error_space">يحتاج هذا الهاتف إلى %1$s مساحة فارغة.</string>
     <string name="phone_transfer_error_timeout">أوقف أندرويد النقل مؤقتًا. افتح التطبيق وحاول مجددًا.</string>
-    <string name="phone_transfer_error_update">حدّث Anvil-MC على الهاتفين ثم حاول مجددًا.</string>
+    <string name="phone_transfer_error_update">حدّث MineHost على الهاتفين ثم حاول مجددًا.</string>
     <string name="phone_transfer_failed_title">توقف النقل</string>
     <string name="phone_transfer_found_title">تم العثور على %1$s</string>
     <string name="phone_transfer_getting_ready">جارٍ التحضير…</string>
@@ -1935,8 +1935,8 @@
     <string name="phone_transfer_peers_header">هواتف قريبة</string>
     <string name="phone_transfer_percent">%1$d%%</string>
     <string name="phone_transfer_permission_allow">سماح</string>
-    <string name="phone_transfer_permission_body">يحتاج Anvil-MC هذا الإذن للعثور على الهاتف الآخر. ينتقل الخادم مباشرة من هاتف إلى هاتف.</string>
-    <string name="phone_transfer_permission_location">يعرض أندرويد هذا كإذن موقع: يحتاجه Nearby للعثور على الهواتف عبر البلوتوث. لا يقرأ Anvil-MC موقعك أبدًا.</string>
+    <string name="phone_transfer_permission_body">يحتاج MineHost هذا الإذن للعثور على الهاتف الآخر. ينتقل الخادم مباشرة من هاتف إلى هاتف.</string>
+    <string name="phone_transfer_permission_location">يعرض أندرويد هذا كإذن موقع: يحتاجه Nearby للعثور على الهواتف عبر البلوتوث. لا يقرأ MineHost موقعك أبدًا.</string>
     <string name="phone_transfer_permission_settings">فتح الإعدادات</string>
     <string name="phone_transfer_permission_title">السماح بالأجهزة القريبة</string>
     <string name="phone_transfer_progress_bytes">%1$s من %2$s</string>
@@ -1961,8 +1961,8 @@
     <string name="phone_transfer_step_choose">ثم اختر</string>
     <string name="phone_transfer_step_menu">افتح قائمة الخادم</string>
     <string name="phone_transfer_step_plus">اضغط زر +</string>
-    <string name="phone_transfer_steps_new">على الهاتف الآخر، في Anvil-MC:</string>
-    <string name="phone_transfer_steps_old">على هاتفك القديم، في Anvil-MC:</string>
+    <string name="phone_transfer_steps_new">على الهاتف الآخر، في MineHost:</string>
+    <string name="phone_transfer_steps_old">على هاتفك القديم، في MineHost:</string>
     <string name="phone_transfer_still_missing">ما زال ناقصًا: %1$s. أضفها من إعدادات الخادم.</string>
     <string name="phone_transfer_stop_body_receive">يبقى الخادم على الهاتف الآخر. يمكنك المحاولة مجددًا في أي وقت.</string>
     <string name="phone_transfer_stop_body_send">لن يضيع شيء: يبقى الخادم على هذا الهاتف.</string>
@@ -2095,7 +2095,7 @@
     <string name="privacy_settings_title">إعدادات الخصوصية</string>
     <string name="process_killed_fix_label">الحل</string>
     <string name="process_killed_got_it">فهمت</string>
-    <string name="process_killed_heat_fix_body">"• أبقِ Anvil-MC مفتوحًا على الشاشة أثناء اللعب المكثف. نادرًا ما يوقف الهاتف التطبيق الذي تراه.
+    <string name="process_killed_heat_fix_body">"• أبقِ MineHost مفتوحًا على الشاشة أثناء اللعب المكثف. نادرًا ما يوقف الهاتف التطبيق الذي تراه.
 • قلّل مسافة الرؤية لتحميل chunks أقل في وقت واحد.
 • أخرج الهاتف من الغطاء وضعه في مكان بارد."</string>
     <string name="process_killed_heat_issue_body">تحميل chunks جديدة، مثل الطيران أو الاستكشاف، يشغل المعالج بالكامل. عندما يسخن الهاتف، يوقف التطبيقات المشغولة في الخلفية، حتى المسموح لها بالعمل بحرية.</string>
@@ -2126,11 +2126,11 @@
     <string name="profile_create_free_account">إنشاء حساب مجاني</string>
     <string name="profile_custom_subdomain">نطاق فرعي مخصص</string>
     <string name="profile_delete_account">حذف الحساب</string>
-    <string name="profile_discord_join_warning">انضم إلى Discord Anvil-MC أولاً، وإلا لن تُعيَّن رتبتك تلقائياً.</string>
+    <string name="profile_discord_join_warning">انضم إلى Discord MineHost أولاً، وإلا لن تُعيَّن رتبتك تلقائياً.</string>
     <string name="profile_discord_link_desc">اربط حساب Discord للحصول على رتبة Premium تلقائياً.</string>
     <string name="profile_discord_link_error">تعذّر الحصول على رابط Discord</string>
-    <string name="profile_discord_linked_desc">انضم إلى Discord Anvil-MC لاستخدام رتبتك. إذا ربطت قبل الانضمام، اضغط مزامنة.</string>
-    <string name="profile_discord_not_in_server">لست في سيرفر Anvil-MC Discord. انضم أولاً ثم اضغط مزامنة.</string>
+    <string name="profile_discord_linked_desc">انضم إلى Discord MineHost لاستخدام رتبتك. إذا ربطت قبل الانضمام، اضغط مزامنة.</string>
+    <string name="profile_discord_not_in_server">لست في سيرفر MineHost Discord. انضم أولاً ثم اضغط مزامنة.</string>
     <string name="profile_discord_not_linked_error">لا يوجد حساب Discord مرتبط. استخدم زر المطالبة بالرتبة أولاً.</string>
     <string name="profile_discord_not_supporter">لا يوجد اشتراك نشط. اشترك في Premium للحصول على رتبة Discord.</string>
     <string name="profile_discord_role">رتبة Discord</string>
@@ -2392,7 +2392,7 @@
     <string name="referral_lifetime_title">تم فتح بريميوم مدى الحياة</string>
     <string name="referral_progress_count">%1$d / %2$d</string>
     <string name="referral_progress_label">التقدم نحو بريميوم مدى الحياة</string>
-    <string name="referral_share_text">احصل على %1$d يومًا مجانًا من Anvil-MC بريميوم برمزي %2$s: %3$s</string>
+    <string name="referral_share_text">احصل على %1$d يومًا مجانًا من MineHost بريميوم برمزي %2$s: %3$s</string>
     <string name="referral_sheet_subtitle">كل صديق يشترك في بريميوم برمزك يحصل على شهر مجاني، وأنت أيضًا.</string>
     <string name="referral_sheet_title">ادعُ أصدقاءك</string>
     <string name="referral_show_qr">إظهار رمز QR</string>
@@ -2410,7 +2410,7 @@
     <string name="retention_offer_decline">لا شكرًا، إلغاء</string>
     <string name="retention_offer_done">تم</string>
     <string name="retention_offer_subtitle">عرض لمرة واحدة خاص بك. كل ميزات Premium بسعر أقل.</string>
-    <string name="retention_offer_success_body">شكرًا لبقائك مع Anvil-MC. تبقى جميع ميزات Premium مفعّلة.</string>
+    <string name="retention_offer_success_body">شكرًا لبقائك مع MineHost. تبقى جميع ميزات Premium مفعّلة.</string>
     <string name="retention_offer_success_title">ستبقى مع Premium</string>
     <string name="s1">حفظ الصورة</string>
     <string name="s2">هل تريد السماح للإعلان بتخزين الصورة في معرض الصور؟</string>
@@ -2436,13 +2436,13 @@
     <string name="scheduled_action_set_weather">ضبط الطقس</string>
     <string name="scheduled_action_set_weather_desc">يغيّر الطقس داخل اللعبة.</string>
     <string name="scheduled_clear_items_warning">ستُزال العناصر الملقاة خلال 30 ثانية!</string>
-    <string name="scheduled_console_backup_done">[Anvil] النسخة المجدولة جاهزة، جارٍ الرفع إلى Google Drive</string>
-    <string name="scheduled_console_backup_failed">[Anvil] فشل النسخ المجدول، عاد حفظ العالم للعمل</string>
-    <string name="scheduled_console_backup_no_drive">[Anvil] تم تخطي النسخ المجدول: Google Drive غير مرتبط</string>
-    <string name="scheduled_console_backup_unchanged">[Anvil] تم تخطي النسخ المجدول: لم يتغير شيء منذ آخر نسخة</string>
-    <string name="scheduled_console_backup_zipping">[Anvil] نسخ مجدول: جارٍ تجميع الملفات…</string>
-    <string name="scheduled_console_restarting">[Anvil] جارٍ تنفيذ إعادة التشغيل المجدولة...</string>
-    <string name="scheduled_console_running">[Anvil] مهمة مجدولة: %1$s</string>
+    <string name="scheduled_console_backup_done">[MineHost] النسخة المجدولة جاهزة، جارٍ الرفع إلى Google Drive</string>
+    <string name="scheduled_console_backup_failed">[MineHost] فشل النسخ المجدول، عاد حفظ العالم للعمل</string>
+    <string name="scheduled_console_backup_no_drive">[MineHost] تم تخطي النسخ المجدول: Google Drive غير مرتبط</string>
+    <string name="scheduled_console_backup_unchanged">[MineHost] تم تخطي النسخ المجدول: لم يتغير شيء منذ آخر نسخة</string>
+    <string name="scheduled_console_backup_zipping">[MineHost] نسخ مجدول: جارٍ تجميع الملفات…</string>
+    <string name="scheduled_console_restarting">[MineHost] جارٍ تنفيذ إعادة التشغيل المجدولة...</string>
+    <string name="scheduled_console_running">[MineHost] مهمة مجدولة: %1$s</string>
     <string name="scheduled_daily_label">يومياً في %1$s</string>
     <string name="scheduled_every_label">كل %1$s</string>
     <string name="scheduled_minutes">%1$d دقيقة</string>
@@ -2602,7 +2602,7 @@
     <string name="servers_video_title">شاهد كيف يعمل</string>
     <string name="setup_busy_delete">أوقف الإعداد أولًا، ثم احذف الخادم.</string>
     <string name="setup_count">%1$d من %2$d</string>
-    <string name="setup_failed_text">افتح Anvil-MC لمعرفة السبب.</string>
+    <string name="setup_failed_text">افتح MineHost لمعرفة السبب.</string>
     <string name="setup_failed_title">لم يكتمل إعداد الخادم</string>
     <string name="setup_failed_toast">لم يكتمل إعداد الخادم. افتح %1$s لمعرفة السبب.</string>
     <string name="setup_minutes_left">تبقّى نحو %1$d د</string>
@@ -2617,17 +2617,17 @@
     <string name="setup_perm_notifications_hint">إظهار أن خادمك يعمل في الخلفية.</string>
     <string name="setup_perm_step1_desc">أنشأت أول خادم Minecraft! قبل البدء، نحتاج بعض الأذونات لضمان عمل كل شيء بسلاسة.</string>
     <string name="setup_perm_step1_title">أول خادم لك!</string>
-    <string name="setup_perm_step2_desc">يستخدم Anvil-MC إشعاراً ليُظهر أن خادمك يعمل. هذا يتيح لك إغلاق التطبيق مع استمرار الخادم في الخلفية.</string>
+    <string name="setup_perm_step2_desc">يستخدم MineHost إشعاراً ليُظهر أن خادمك يعمل. هذا يتيح لك إغلاق التطبيق مع استمرار الخادم في الخلفية.</string>
     <string name="setup_perm_step2_title">السماح بالإشعارات</string>
     <string name="setup_perm_step2_warning">بدون هذا الإذن، لن ترى إشعاراً وقد يوقف Android خادمك عند مغادرة التطبيق.</string>
-    <string name="setup_perm_step3_desc">يُحسّن Android استخدام البطارية بإيقاف تطبيقات الخلفية. خادم Minecraft يحتاج للعمل باستمرار، لذا يجب استثناء Anvil-MC.</string>
+    <string name="setup_perm_step3_desc">يُحسّن Android استخدام البطارية بإيقاف تطبيقات الخلفية. خادم Minecraft يحتاج للعمل باستمرار، لذا يجب استثناء MineHost.</string>
     <string name="setup_perm_step3_title">تعطيل تحسين البطارية</string>
     <string name="setup_perm_step3_warning">بدون هذا، قد يوقف Android خادمك لحفظ البطارية. هذا أكثر سبب شائع لإيقاف الخادم بشكل غير متوقع.</string>
     <string name="setup_perm_step4_desc">يوجد VPN نشط على جهازك. يمكن لـ VPN أن يحجب اتصالات الخادم وخدمة النفق أو يعيقها.</string>
     <string name="setup_perm_step4_title">تم اكتشاف VPN</string>
     <string name="setup_perm_step4_warning">أبقِ VPN معطلاً أثناء تشغيل الخادم. VPN نشط يضاعف زمن الاستجابة ويعطل خدمة النفق.</string>
     <string name="setup_perm_vpn_hint">يمكن لـ VPN أن يعيق استضافة الخادم والنفق.</string>
-    <string name="setup_ready_text">افتح Anvil-MC لتشغيله.</string>
+    <string name="setup_ready_text">افتح MineHost لتشغيله.</string>
     <string name="setup_ready_title">تم إعداد خادمك</string>
     <string name="setup_ready_toast">اكتمل الإعداد. افتح %1$s لتشغيل خادمك.</string>
     <string name="setup_speed">%1$s/ث</string>
@@ -2724,7 +2724,7 @@
     <string name="startup_failure_open_plugins_folder">فتح مجلد Plugins</string>
     <string name="startup_failure_subtitle">توقف الخادم بشكل غير متوقع أثناء البدء. الأسباب المحتملة بناءً على السجلات.</string>
     <string name="startup_failure_title">فشل تشغيل الخادم</string>
-    <string name="startup_failure_upgrade_plus">Anvil-MC Premium</string>
+    <string name="startup_failure_upgrade_plus">MineHost Premium</string>
     <string name="startup_failure_upgrade_unlimited">10 تحليلات AI يومياً · نماذج مميزة</string>
     <string name="startup_first_start">التشغيل الأول يستغرق وقتًا أطول</string>
     <string name="startup_fix_applied">تم تغيير الإعداد. شغّل الخادم من جديد.</string>
@@ -2798,7 +2798,7 @@
     <string name="storage_section_cleanup">تنظيف</string>
     <string name="storage_section_servers">الخوادم</string>
     <string name="storage_server_busy">قيد التشغيل أو مشغول، لذا لن يُنظَّف شيء هنا</string>
-    <string name="storage_summary">يستخدم Anvil-MC %1$s · %2$s متاحة على هذا الهاتف</string>
+    <string name="storage_summary">يستخدم MineHost %1$s · %2$s متاحة على هذا الهاتف</string>
     <string name="storage_title">التخزين</string>
     <string name="subscription_billed_monthly">يُحتسب شهرياً. يمكن الإلغاء في أي وقت.</string>
     <string name="subscription_billed_yearly">يُحتسب سنوياً. يمكن الإلغاء في أي وقت.</string>
@@ -2812,7 +2812,7 @@
     <string name="subscription_feature_ddos">حماية DDoS</string>
     <string name="subscription_feature_ddos_desc">خادمك يبقى متصلاً حتى تحت الهجمات.</string>
     <string name="subscription_feature_discord">رتبة Discord Premium</string>
-    <string name="subscription_feature_discord_desc">رتبة ومميزات حصرية في سيرفر Anvil-MC Discord.</string>
+    <string name="subscription_feature_discord_desc">رتبة ومميزات حصرية في سيرفر MineHost Discord.</string>
     <string name="subscription_feature_java">إصدارات Java القديمة</string>
     <string name="subscription_feature_java_desc">Java 17 LTS والإصدارات الأقدم، مُحدَّثة وآمنة من طرفنا.</string>
     <string name="subscription_feature_no_ads">بدون إعلانات</string>
@@ -2821,7 +2821,7 @@
     <string name="subscription_feature_priority_desc">جلسات IP غير محدودة ذات أولوية، بدون إعادة تشغيل للحصول على نطاق جديد.</string>
     <string name="subscription_feature_subdomain_desc">عنوانك الخاص server.anvil-mc.app لمشاركته مع أصدقائك.</string>
     <string name="subscription_feature_themes">ثيمات Premium</string>
-    <string name="subscription_feature_themes_desc">افتح ثيمات حصرية وخصّص Anvil-MC كما تريد.</string>
+    <string name="subscription_feature_themes_desc">افتح ثيمات حصرية وخصّص MineHost كما تريد.</string>
     <string name="subscription_globe_icon_desc">كرة أرضية</string>
     <string name="subscription_google_play_unavailable">Google Play غير متاح على هذا الجهاز</string>
     <string name="subscription_google_play_unavailable_detail">Google Play غير متاح على هذا الجهاز. يرجى استخدام جهاز يدعم Google Play للاشتراك.</string>
@@ -3042,7 +3042,7 @@
     <string name="web_dash_plan_trial_body">بعدها تحتاج وحدة التحكم والإحصائيات واللاعبون إلى Premium.</string>
     <string name="web_dash_plan_trial_title">تجربة مجانية: تبقّى %1$s</string>
     <string name="web_dash_send_link">إرسال الرابط إلى حاسوبي</string>
-    <string name="web_dash_share_text">لوحة تحكم Anvil-MC: %1$s</string>
+    <string name="web_dash_share_text">لوحة تحكم MineHost: %1$s</string>
     <string name="web_dash_sheet_subtitle">أدِر خادمك من أي متصفح، على الحاسوب أو على هاتف آخر.</string>
     <string name="web_dash_signin_email">سجّل الدخول ببريدك: %1$s</string>
     <string name="web_dash_signin_google">سجّل الدخول عبر Google: %1$s</string>
@@ -3140,7 +3140,7 @@
     <string name="world_map_home">القاعدة</string>
     <string name="world_map_home_guessed">تقدير: حيث يقضي اللاعبون معظم وقتهم</string>
     <string name="world_map_icons_desc">حزمة موارد</string>
-    <string name="world_map_icons_prompt">يضيف أيقونات لعلامات هذا الخادم المضبوطة في Anvil-MC. من دونها سترى مربعات ملونة.</string>
+    <string name="world_map_icons_prompt">يضيف أيقونات لعلامات هذا الخادم المضبوطة في MineHost. من دونها سترى مربعات ملونة.</string>
     <string name="world_map_icons_restart">من التشغيل التالي</string>
     <string name="world_map_in_game">عرض العلامات</string>
     <string name="world_map_in_game_desc">يراها الجميع بدل شريط الخبرة.</string>
@@ -3210,7 +3210,7 @@
     <string name="world_map_weather_failed">تعذّر تغيير الطقس</string>
     <string name="wrapped_banner_cta">شاهد</string>
     <string name="wrapped_banner_sub">عام خوادمك بالأرقام</string>
-    <string name="wrapped_channel_name">Anvil-MC Recap</string>
+    <string name="wrapped_channel_name">MineHost Recap</string>
     <string name="wrapped_close">إغلاق</string>
     <string name="wrapped_fact_advancements">إنجاز محقق</string>
     <string name="wrapped_fact_bred">حيوان مُربّى</string>
@@ -3229,7 +3229,7 @@
 كتلةً بعد كتلة."</string>
     <string name="wrapped_kicker_danger">وحوش ومصائب</string>
     <string name="wrapped_kicker_facts">هل تعلم</string>
-    <string name="wrapped_kicker_intro">Anvil-MC Recap</string>
+    <string name="wrapped_kicker_intro">MineHost Recap</string>
     <string name="wrapped_kicker_mined">الكتل المستخرجة</string>
     <string name="wrapped_kicker_moments">لحظات كبيرة</string>
     <string name="wrapped_kicker_mvp">لاعب العام</string>
@@ -3285,7 +3285,7 @@
     <string name="wrapped_share">مشاركة</string>
     <string name="wrapped_share_failed">تعذّرت مشاركة الصورة</string>
     <string name="wrapped_share_slide">مشاركة هذه الصفحة</string>
-    <string name="wrapped_share_text">عامي %1$d على Anvil-MC. استضف خادم Minecraft الخاص بك على هاتفك: anvil-mc.com</string>
+    <string name="wrapped_share_text">عامي %1$d على MineHost. استضف خادم Minecraft الخاص بك على هاتفك: anvil-mc.com</string>
     <string name="wrapped_share_title">شارك Recap الخاص بك</string>
     <string name="wrapped_sheet_body">ساعات اللعب، لاعب العام، عالمك من الأعلى والمزيد. مصنوع من خوادمك، على هاتفك مباشرة.</string>
     <string name="wrapped_sheet_cta">شاهد Recap الخاص بي</string>
@@ -3298,7 +3298,7 @@
     <string name="wrapped_style_crafter_line">إن كانت له وصفة، فقد صنعته.</string>
     <string name="wrapped_style_digger">الحفّار العميق</string>
     <string name="wrapped_style_digger_line">تحفر أولًا ثم تسأل لاحقًا.</string>
-    <string name="wrapped_style_foot">بناءً على عام خوادمك على Anvil-MC</string>
+    <string name="wrapped_style_foot">بناءً على عام خوادمك على MineHost</string>
     <string name="wrapped_style_hunter">صياد الوحوش</string>
     <string name="wrapped_style_hunter_line">لا شيء يظهر ليلًا في أمان.</string>
     <string name="wrapped_style_lead">"هذا العام

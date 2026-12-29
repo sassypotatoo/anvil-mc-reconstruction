@@ -32,7 +32,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/ui/onboarding/OnboardingFragment;)V
+.method public constructor <init>(Lcom/minehost/app/ui/onboarding/OnboardingFragment;)V
     .locals 1
 
     const/4 v0, 0x0
@@ -168,9 +168,9 @@
     :pswitch_0
     iget-object p3, p0, LW1/t;->b:Ljava/lang/Object;
 
-    check-cast p3, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast p3, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
-    iget-object v0, p3, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->l0:Landroid/view/View;
+    iget-object v0, p3, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->l0:Landroid/view/View;
 
     const-string v1, "header"
 
@@ -188,7 +188,7 @@
     :goto_2
     invoke-virtual {v0, p1}, Landroid/view/View;->setAlpha(F)V
 
-    iget-object p1, p3, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->l0:Landroid/view/View;
+    iget-object p1, p3, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->l0:Landroid/view/View;
 
     if-eqz p1, :cond_7
 
@@ -216,7 +216,7 @@
     :goto_3
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, p3, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object p1, p3, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz p1, :cond_5
 
@@ -227,11 +227,11 @@
     :cond_3
     iput-boolean v1, p1, LW1/B;->B:Z
 
-    iget-object p1, p1, LW1/B;->z:Lcom/armmc/app/ui/components/WorldPreviewView;
+    iget-object p1, p1, LW1/B;->z:Lcom/minehost/app/ui/components/WorldPreviewView;
 
     if-eqz p1, :cond_4
 
-    invoke-virtual {p1, v1}, Lcom/armmc/app/ui/components/WorldPreviewView;->setOnScreen(Z)V
+    invoke-virtual {p1, v1}, Lcom/minehost/app/ui/components/WorldPreviewView;->setOnScreen(Z)V
 
     :cond_4
     return-void
@@ -319,15 +319,15 @@
     :pswitch_0
     iget-object v0, p0, LW1/t;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v1, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     const/4 v2, 0x0
 
     if-eqz v1, :cond_3
 
-    iget-object v3, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
+    iget-object v3, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
 
     if-eqz v3, :cond_2
 
@@ -348,7 +348,7 @@
     :cond_1
     invoke-virtual {v1, v2, p1}, LW1/B;->k(Landroidx/recyclerview/widget/RecyclerView;I)V
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->e0(I)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->e0(I)V
 
     return-void
 

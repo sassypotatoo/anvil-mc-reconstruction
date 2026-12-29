@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 0
 
     iput p1, p0, LY1/K0;->a:I
 
-    iput-object p2, p0, LY1/K0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/K0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -94,7 +94,7 @@
 
     const-string v2, ""
 
-    iget-object v3, p0, LY1/K0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v3, p0, LY1/K0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget v4, p0, LY1/K0;->a:I
 
@@ -122,7 +122,7 @@
     move-object v2, p1
 
     :goto_1
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->Z1:Landroid/view/View;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->Z1:Landroid/view/View;
 
     if-eqz p1, :cond_5
 
@@ -142,7 +142,7 @@
     :goto_2
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->t5:Ljava/lang/String;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->t5:Ljava/lang/String;
 
     invoke-virtual {v2, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
@@ -153,19 +153,19 @@
     goto :goto_3
 
     :cond_3
-    iput-object v2, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->t5:Ljava/lang/String;
+    iput-object v2, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->t5:Ljava/lang/String;
 
     const/16 p1, 0x19
 
-    iput p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->r5:I
+    iput p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->r5:I
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->g5:Ly1/E;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->g5:Ly1/E;
 
     sget-object v0, Ly1/E;->A:Ly1/E;
 
     if-eq p1, v0, :cond_4
 
-    invoke-virtual {v3, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
+    invoke-virtual {v3, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
 
     :cond_4
     :goto_3
@@ -179,16 +179,16 @@
     throw v0
 
     :pswitch_0
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->m1()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->m1()V
 
     return-void
 
     :pswitch_1
-    iget-object v4, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->V2:LY1/r0;
+    iget-object v4, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->V2:LY1/r0;
 
-    iget-object v5, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v5, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     if-eqz v4, :cond_6
 
@@ -214,18 +214,18 @@
 
     const/4 v4, 0x3
 
-    invoke-direct {p1, v4, v3, v2}, LY1/r0;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;Ljava/lang/String;)V
+    invoke-direct {p1, v4, v3, v2}, LY1/r0;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/String;)V
 
-    iput-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->V2:LY1/r0;
+    iput-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->V2:LY1/r0;
 
     invoke-virtual {v5, p1, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     return-void
 
     :pswitch_2
-    iget-object v4, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->j5:LY1/r0;
+    iget-object v4, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->j5:LY1/r0;
 
-    iget-object v5, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v5, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     if-eqz v4, :cond_9
 
@@ -251,18 +251,18 @@
 
     const/4 v4, 0x2
 
-    invoke-direct {p1, v4, v3, v2}, LY1/r0;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;Ljava/lang/String;)V
+    invoke-direct {p1, v4, v3, v2}, LY1/r0;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/String;)V
 
-    iput-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->j5:LY1/r0;
+    iput-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->j5:LY1/r0;
 
     invoke-virtual {v5, p1, v0, v1}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     return-void
 
     :pswitch_3
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->u2()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->u2()V
 
     return-void
 

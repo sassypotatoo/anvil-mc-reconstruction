@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/MainActivity;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/MainActivity;I)V
     .locals 0
 
     iput p2, p0, LU1/B0;->a:I
 
-    iput-object p1, p0, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -50,9 +50,9 @@
 
     packed-switch v8, :pswitch_data_0
 
-    iget-object v0, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    iget-object v2, v0, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v2, v0, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     const-string v4, "binding"
 
@@ -62,7 +62,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v2, v0, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v2, v0, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v2, :cond_1
 
@@ -70,7 +70,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v0, v0, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v0, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_0
 
@@ -98,7 +98,7 @@
     throw v7
 
     :pswitch_0
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     invoke-static {}, LR1/g;->values()[LR1/g;
 
@@ -323,9 +323,9 @@
     :goto_5
     if-eqz v0, :cond_f
 
-    iget-object v2, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v2, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    iget-object v3, v2, Lcom/armmc/app/MainActivity;->R:LR1/i;
+    iget-object v3, v2, Lcom/minehost/app/MainActivity;->R:LR1/i;
 
     if-eqz v3, :cond_e
 
@@ -333,7 +333,7 @@
 
     new-instance v0, Lu1/l0;
 
-    invoke-direct {v0, v2, v4}, Lu1/l0;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v0, v2, v4}, Lu1/l0;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     invoke-virtual {v2, v0}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -353,20 +353,20 @@
     return-object v0
 
     :pswitch_1
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    iget-object v0, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->y()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->y()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_2
-    sget-object v2, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    iget-object v2, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v2, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v2}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -384,7 +384,7 @@
 
     new-instance v3, Lu1/l0;
 
-    invoke-direct {v3, v2, v0}, Lu1/l0;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v3, v2, v0}, Lu1/l0;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     invoke-virtual {v2, v3}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -394,25 +394,25 @@
     return-object v0
 
     :pswitch_3
-    iget-object v0, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    iget-object v2, v0, Lcom/armmc/app/MainActivity;->r0:Ll7/a;
+    iget-object v2, v0, Lcom/minehost/app/MainActivity;->r0:Ll7/a;
 
     if-eqz v2, :cond_11
 
     invoke-interface {v2}, Ll7/a;->invoke()Ljava/lang/Object;
 
     :cond_11
-    iput-object v7, v0, Lcom/armmc/app/MainActivity;->r0:Ll7/a;
+    iput-object v7, v0, Lcom/minehost/app/MainActivity;->r0:Ll7/a;
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_4
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    iget-object v0, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
     invoke-static {v0}, Lcom/bumptech/glide/d;->n(Landroid/app/Activity;)LD0/I;
 
@@ -440,13 +440,13 @@
     return-object v0
 
     :pswitch_5
-    iget-object v8, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v8, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    sget-object v9, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v9, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     sget-object v9, Lw1/a;->a:Lcom/google/firebase/analytics/FirebaseAnalytics;
 
-    iget-object v9, v8, Lcom/armmc/app/MainActivity;->S:LA5/n;
+    iget-object v9, v8, Lcom/minehost/app/MainActivity;->S:LA5/n;
 
     if-eqz v9, :cond_2e
 
@@ -787,7 +787,7 @@
 
     :cond_25
     :goto_14
-    iget-object v0, v8, Lcom/armmc/app/MainActivity;->O:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v0, v8, Lcom/minehost/app/MainActivity;->O:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v0, :cond_2d
 
@@ -870,7 +870,7 @@
     invoke-static {v0, v2}, Lw1/a;->s(Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_2a
-    iget-object v0, v8, Lcom/armmc/app/MainActivity;->S:LA5/n;
+    iget-object v0, v8, Lcom/minehost/app/MainActivity;->S:LA5/n;
 
     if-eqz v0, :cond_2c
 
@@ -920,15 +920,15 @@
     throw v7
 
     :pswitch_6
-    iget-object v10, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v10, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    iget-boolean v0, v10, Lcom/armmc/app/MainActivity;->s0:Z
+    iget-boolean v0, v10, Lcom/minehost/app/MainActivity;->s0:Z
 
     if-eqz v0, :cond_2f
 
     new-instance v8, LB5/d;
 
-    const-class v11, Lcom/armmc/app/MainActivity;
+    const-class v11, Lcom/minehost/app/MainActivity;
 
     const-string v12, "requestConsent"
 
@@ -942,12 +942,12 @@
 
     invoke-direct/range {v8 .. v15}, LB5/d;-><init>(ILjava/lang/Object;Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;II)V
 
-    iput-object v8, v10, Lcom/armmc/app/MainActivity;->t0:LB5/d;
+    iput-object v8, v10, Lcom/minehost/app/MainActivity;->t0:LB5/d;
 
     goto :goto_17
 
     :cond_2f
-    invoke-virtual {v10}, Lcom/armmc/app/MainActivity;->J()V
+    invoke-virtual {v10}, Lcom/minehost/app/MainActivity;->J()V
 
     :goto_17
     sget-object v0, LX6/r;->a:LX6/r;
@@ -955,19 +955,19 @@
     return-object v0
 
     :pswitch_7
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    iget-object v0, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->u()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->u()V
 
-    iget-object v2, v0, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v2, v0, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v2, :cond_30
 
     new-instance v3, Lu1/l0;
 
-    invoke-direct {v3, v0, v6}, Lu1/l0;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v3, v0, v6}, Lu1/l0;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     iget-object v0, v2, LD1/a;->a:Landroid/widget/RelativeLayout;
 
@@ -985,21 +985,21 @@
     throw v7
 
     :pswitch_8
-    iget-object v0, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    sget-object v2, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     sput-boolean v6, Lcom/bumptech/glide/d;->i:Z
 
-    iget-object v2, v0, Lcom/armmc/app/MainActivity;->P:Lx1/O;
+    iget-object v2, v0, Lcom/minehost/app/MainActivity;->P:Lx1/O;
 
     if-eqz v2, :cond_31
 
     new-instance v3, Lu1/P0;
 
-    invoke-direct {v3, v0, v7}, Lu1/P0;-><init>(Lcom/armmc/app/MainActivity;Lc7/f;)V
+    invoke-direct {v3, v0, v7}, Lu1/P0;-><init>(Lcom/minehost/app/MainActivity;Lc7/f;)V
 
-    iget-object v0, v2, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, v2, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     invoke-static {v0}, Landroidx/lifecycle/V;->f(Landroidx/lifecycle/u;)Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
 
@@ -1023,9 +1023,9 @@
     throw v7
 
     :pswitch_9
-    iget-object v0, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    iget-object v2, v0, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v2, v0, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v2, :cond_34
 
@@ -1037,11 +1037,11 @@
 
     if-nez v2, :cond_32
 
-    invoke-virtual {v0, v5}, Lcom/armmc/app/MainActivity;->I(Z)I
+    invoke-virtual {v0, v5}, Lcom/minehost/app/MainActivity;->I(Z)I
 
     move-result v2
 
-    invoke-virtual {v0, v6}, Lcom/armmc/app/MainActivity;->I(Z)I
+    invoke-virtual {v0, v6}, Lcom/minehost/app/MainActivity;->I(Z)I
 
     move-result v0
 
@@ -1050,11 +1050,11 @@
     goto :goto_18
 
     :cond_32
-    iget-boolean v2, v0, Lcom/armmc/app/MainActivity;->c0:Z
+    iget-boolean v2, v0, Lcom/minehost/app/MainActivity;->c0:Z
 
     if-eqz v2, :cond_33
 
-    iget v5, v0, Lcom/armmc/app/MainActivity;->V:I
+    iget v5, v0, Lcom/minehost/app/MainActivity;->V:I
 
     :cond_33
     :goto_18
@@ -1072,11 +1072,11 @@
     throw v7
 
     :pswitch_a
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
-    iget-object v0, v1, LU1/B0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, LU1/B0;->b:Lcom/minehost/app/MainActivity;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->G()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->G()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 

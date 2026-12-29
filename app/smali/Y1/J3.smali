@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
     .locals 0
 
     iput p1, p0, LY1/J3;->a:I
 
-    iput-object p2, p0, LY1/J3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p2, p0, LY1/J3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,9 +36,9 @@
 
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/J3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object p2, p0, LY1/J3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->I1:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->I1:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -52,7 +52,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->I1:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->I1:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_2
 
@@ -66,7 +66,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->I1:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->I1:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_0
 
@@ -101,9 +101,9 @@
     :pswitch_0
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/J3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object p2, p0, LY1/J3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->H1:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->H1:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -117,7 +117,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->H1:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->H1:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_6
 
@@ -131,7 +131,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->H1:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->H1:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_4
 
@@ -166,9 +166,9 @@
     :pswitch_1
     invoke-virtual {p1, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
 
-    iget-object p2, p0, LY1/J3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object p2, p0, LY1/J3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->G1:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->G1:Landroid/widget/Spinner;
 
     const/4 p4, 0x0
 
@@ -182,7 +182,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownWidth(I)V
 
-    iget-object p3, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->G1:Landroid/widget/Spinner;
+    iget-object p3, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->G1:Landroid/widget/Spinner;
 
     if-eqz p3, :cond_a
 
@@ -196,7 +196,7 @@
 
     invoke-virtual {p3, p6}, Landroid/widget/Spinner;->setDropDownHorizontalOffset(I)V
 
-    iget-object p2, p2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->G1:Landroid/widget/Spinner;
+    iget-object p2, p2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->G1:Landroid/widget/Spinner;
 
     if-eqz p2, :cond_8
 

@@ -8,16 +8,16 @@
 
 .field public synthetic b:Ljava/lang/Object;
 
-.field public final synthetic c:Lcom/armmc/app/backup/RestoreWorker;
+.field public final synthetic c:Lcom/minehost/app/backup/RestoreWorker;
 
 .field public d:I
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/backup/RestoreWorker;Le7/c;)V
+.method public constructor <init>(Lcom/minehost/app/backup/RestoreWorker;Le7/c;)V
     .locals 0
 
-    iput-object p1, p0, LA1/S;->c:Lcom/armmc/app/backup/RestoreWorker;
+    iput-object p1, p0, LA1/S;->c:Lcom/minehost/app/backup/RestoreWorker;
 
     invoke-direct {p0, p2}, Le7/c;-><init>(Lc7/f;)V
 
@@ -39,9 +39,9 @@
 
     iput p1, p0, LA1/S;->d:I
 
-    iget-object p1, p0, LA1/S;->c:Lcom/armmc/app/backup/RestoreWorker;
+    iget-object p1, p0, LA1/S;->c:Lcom/minehost/app/backup/RestoreWorker;
 
-    invoke-virtual {p1, p0}, Lcom/armmc/app/backup/RestoreWorker;->a(Lc7/f;)Ljava/lang/Object;
+    invoke-virtual {p1, p0}, Lcom/minehost/app/backup/RestoreWorker;->a(Lc7/f;)Ljava/lang/Object;
 
     move-result-object p1
 

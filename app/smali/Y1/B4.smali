@@ -70,7 +70,7 @@
     :pswitch_0
     check-cast p1, Landroid/widget/ImageView;
 
-    sget v0, Lcom/armmc/app/widget/ServerWidgetConfigureActivity;->O:I
+    sget v0, Lcom/minehost/app/widget/ServerWidgetConfigureActivity;->O:I
 
     const-string v0, "icon"
 
@@ -91,13 +91,13 @@
     return-object p1
 
     :pswitch_1
-    check-cast p1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast p1, Lcom/minehost/app/ui/servers/ServerData;
 
     const-string v3, "it"
 
     invoke-static {p1, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 

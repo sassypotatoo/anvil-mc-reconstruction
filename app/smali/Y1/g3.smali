@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
     .locals 0
 
     iput p1, p0, LY1/g3;->a:I
 
-    iput-object p2, p0, LY1/g3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p2, p0, LY1/g3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -38,7 +38,7 @@
 
     const/4 v3, 0x0
 
-    iget-object v4, p0, LY1/g3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v4, p0, LY1/g3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     const-string v5, "<unused var>"
 
@@ -50,7 +50,7 @@
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->b2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->b2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     const-string v5, "settingsGeyserSwitch"
 
@@ -60,7 +60,7 @@
 
     if-eqz p2, :cond_1
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->m2:LY1/I6;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->m2:LY1/I6;
 
     if-eqz p1, :cond_1
 
@@ -72,7 +72,7 @@
 
     if-ne p1, v6, :cond_1
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->b2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->b2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_0
 
@@ -98,7 +98,7 @@
 
     new-instance p2, LY1/j3;
 
-    invoke-direct {p2, v2, v4}, LY1/j3;-><init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+    invoke-direct {p2, v2, v4}, LY1/j3;-><init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
 
     const v1, 0x7f1405fc
 
@@ -112,9 +112,9 @@
     throw v3
 
     :cond_1
-    iput-boolean p2, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->h2:Z
+    iput-boolean p2, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->h2:Z
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->m2:LY1/I6;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->m2:LY1/I6;
 
     if-eqz p1, :cond_2
 
@@ -139,12 +139,12 @@
     :cond_2
     if-eqz p2, :cond_3
 
-    iget-object v0, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->k2:Ljava/lang/Object;
+    iget-object v0, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->k2:Ljava/lang/Object;
 
     :cond_3
-    iput-object v0, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->i2:Ljava/util/List;
+    iput-object v0, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->i2:Ljava/util/List;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->d2:Landroid/view/View;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->d2:Landroid/view/View;
 
     if-eqz p1, :cond_7
 
@@ -160,7 +160,7 @@
     :goto_0
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->f2:Landroid/widget/TextView;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->f2:Landroid/widget/TextView;
 
     if-eqz p1, :cond_6
 
@@ -198,22 +198,22 @@
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->s2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->s2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_c
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iput-boolean p2, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->z2:Z
+    iput-boolean p2, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->z2:Z
 
     if-eqz p2, :cond_9
 
-    iget-object v0, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->W4:Ljava/lang/Object;
+    iget-object v0, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->W4:Ljava/lang/Object;
 
     :cond_9
-    iput-object v0, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->B2:Ljava/util/List;
+    iput-object v0, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->B2:Ljava/util/List;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->u2:Landroid/view/View;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->u2:Landroid/view/View;
 
     if-eqz p1, :cond_b
 
@@ -245,13 +245,13 @@
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->s1:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->s1:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_f
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->t1:Landroid/view/View;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->t1:Landroid/view/View;
 
     if-eqz p1, :cond_e
 
@@ -262,7 +262,7 @@
     :cond_d
     invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->f0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->f0()V
 
     return-void
 
@@ -285,19 +285,19 @@
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->O1:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->O1:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_11
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->H1()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->H1()V
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->I2:Landroid/widget/TextView;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->I2:Landroid/widget/TextView;
 
     if-eqz p1, :cond_10
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->N1()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->N1()V
 
     :cond_10
     return-void
@@ -314,13 +314,13 @@
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->E2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->E2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_14
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->F2:Landroid/view/View;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->F2:Landroid/view/View;
 
     if-eqz p1, :cond_13
 
@@ -352,13 +352,13 @@
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->C2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->C2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_17
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->D2:Landroid/widget/LinearLayout;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->D2:Landroid/widget/LinearLayout;
 
     if-eqz p1, :cond_16
 
@@ -369,7 +369,7 @@
     :cond_15
     invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->H1()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->H1()V
 
     return-void
 
@@ -392,15 +392,15 @@
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->S1:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->S1:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_18
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iput-boolean p2, v4, Lcom/armmc/app/ui/servers/QuickSetupFragment;->V1:Z
+    iput-boolean p2, v4, Lcom/minehost/app/ui/servers/QuickSetupFragment;->V1:Z
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Z0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Z0()V
 
     return-void
 

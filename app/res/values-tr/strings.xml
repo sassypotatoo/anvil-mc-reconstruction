@@ -108,24 +108,24 @@
     <string name="anvil_cmd_world_saved">Dünya kaydı başlatıldı.</string>
     <string name="app_update_banner_blocked_subtitle">Bedrock oyuncuları güncellemeden sonra girebilir</string>
     <string name="app_update_banner_blocked_title">Bedrock oyuncuları için güncelle</string>
-    <string name="app_update_banner_held_subtitle">"Geyser güncellemeleri yeni Anvil-MC'yi bekliyor"</string>
+    <string name="app_update_banner_held_subtitle">"Geyser güncellemeleri yeni MineHost'yi bekliyor"</string>
     <string name="app_update_banner_held_title">"Geyser'ı güncel tutmak için güncelle"</string>
-    <string name="app_update_banner_subtitle_new">"Anvil-MC'nin yeni sürümü"</string>
+    <string name="app_update_banner_subtitle_new">"MineHost'nin yeni sürümü"</string>
     <string name="app_update_banner_title">Güncelleme mevcut</string>
-    <string name="app_update_blocked_message">"%1$s, Bedrock için yeni Anvil-MC'ye ihtiyaç duyuyor. Güncelleyene kadar en yeni Bedrock'taki oyuncular giremez. Java oyuncuları girebilir."</string>
+    <string name="app_update_blocked_message">"%1$s, Bedrock için yeni MineHost'ye ihtiyaç duyuyor. Güncelleyene kadar en yeni Bedrock'taki oyuncular giremez. Java oyuncuları girebilir."</string>
     <string name="app_update_blocked_title">Bedrock oyuncuları giremiyor</string>
     <string name="app_update_downloading">İndiriliyor… %%%1$d</string>
     <string name="app_update_failed">Güncelleme indirilemedi. Bağlantını kontrol edip tekrar dene.</string>
-    <string name="app_update_held_message">"%1$s için yeni bir Geyser, yeni Anvil-MC'yi gerektiriyor. Sunucu şimdilik eskisini tutuyor ama Minecraft güncellenince Bedrock oyuncuları giremeyecek."</string>
+    <string name="app_update_held_message">"%1$s için yeni bir Geyser, yeni MineHost'yi gerektiriyor. Sunucu şimdilik eskisini tutuyor ama Minecraft güncellenince Bedrock oyuncuları giremeyecek."</string>
     <string name="app_update_held_title">Geyser güncellenemiyor</string>
     <string name="app_update_later">Sonra</string>
-    <string name="app_update_message">Yeni Anvil-MC hazır. Sunucularının en yeni Minecraft, Geyser ve Bedrock ile çalışmasını sağlar.</string>
+    <string name="app_update_message">Yeni MineHost hazır. Sunucularının en yeni Minecraft, Geyser ve Bedrock ile çalışmasını sağlar.</string>
     <string name="app_update_now">Şimdi güncelle</string>
     <string name="app_update_open_browser">Tarayıcıda indir</string>
     <string name="app_update_open_play">"Google Play'i aç"</string>
     <string name="app_update_opening_installer">Yükleyici açılıyor…</string>
     <string name="app_update_required_hero">Güncelleme <annotation type="accent">gerekli</annotation></string>
-    <string name="app_update_required_message">"Anvil-MC'nin bu sürümü artık en yeni Minecraft ve Geyser ile çalışmıyor. Sunucularının çalışmaya devam etmesi için güncelle."</string>
+    <string name="app_update_required_message">"MineHost'nin bu sürümü artık en yeni Minecraft ve Geyser ile çalışmıyor. Sunucularının çalışmaya devam etmesi için güncelle."</string>
     <string name="app_update_required_server_running">Sunucun çalışıyor. Güncelleme önce onu durduracak, oyuncularına haber ver.</string>
     <string name="app_update_stopping_server">Sunucu durduruluyor…</string>
     <string name="app_update_title">Güncelleme mevcut</string>
@@ -407,7 +407,7 @@
     <string name="cancel_reason_performance">Sunucu performansı veya hatalar</string>
     <string name="cancel_reason_short_term">Sadece bir süreliğine lazımdı</string>
     <string name="cancel_reason_skip">Atla</string>
-    <string name="cancel_reason_subtitle">"Cevabın Anvil-MC'yi geliştirmemize yardım eder."</string>
+    <string name="cancel_reason_subtitle">"Cevabın MineHost'yi geliştirmemize yardım eder."</string>
     <string name="cancel_reason_switched_host">Başka bir hosta geçtim</string>
     <string name="cancel_reason_title">Neden ayrılıyorsun?</string>
     <string name="cancel_reason_too_expensive">Çok pahalı</string>
@@ -679,7 +679,7 @@
     <string name="conn_help_c_login_check_issue">"Sunucu her girişi Microsoft'a onaylatır ve bu kontrol başarısız oldu. Nadirdir ve genelde bir sonraki denemede çalışır."</string>
     <string name="conn_help_c_login_check_title">Sunucu girişlerini doğrulayamadı</string>
     <string name="conn_help_c_maintenance_fix">"Daha sonra tekrar dene. Wi-Fi'ındaki arkadaşlar %1$s yazan adresi kullanabilir."</string>
-    <string name="conn_help_c_maintenance_issue">"Anvil-MC tünelleri bakımda, bu yüzden yalnızca senin Wi-Fi'ındakiler girebilir."</string>
+    <string name="conn_help_c_maintenance_issue">"MineHost tünelleri bakımda, bu yüzden yalnızca senin Wi-Fi'ındakiler girebilir."</string>
     <string name="conn_help_c_maintenance_title">Genel adresler duraklatıldı</string>
     <string name="conn_help_c_modpack_fix">Aynı mod paketini aynı sürümde kurun, örneğin Modrinth App veya Prism Launcher ile.</string>
     <string name="conn_help_c_modpack_issue">Bu sunucu bir mod paketi kullanıyor ve normal Minecraft giremez.</string>
@@ -891,8 +891,8 @@
     <string name="copy_toast_msg">Bağlantı panoya kopyalandı</string>
     <string name="crash_pack_incomplete">"Yapımcısının eklemediği ve Modrinth'te olmayan modlara ihtiyaç duyuyor: %1$s. Başka bir modpaket dene veya yapımcısına haber ver."</string>
     <string name="crash_restart_channel">Çökme sonrası yeniden başlatmalar</string>
-    <string name="crash_restart_console_gave_up">[Anvil] Sunucu %2$d dk içinde %1$d kez çöktü, artık yeniden başlatılmayacak</string>
-    <string name="crash_restart_console_restarting">[Anvil] Sunucu çöktü. Yeniden başlatılıyor...</string>
+    <string name="crash_restart_console_gave_up">[MineHost] Sunucu %2$d dk içinde %1$d kez çöktü, artık yeniden başlatılmayacak</string>
+    <string name="crash_restart_console_restarting">[MineHost] Sunucu çöktü. Yeniden başlatılıyor...</string>
     <string name="crash_restart_desc">Çalışırken çökerse yeniden başlatır</string>
     <string name="crash_restart_notif_gave_up">%1$s sürekli çöküyor</string>
     <string name="crash_restart_notif_gave_up_text">%2$d dakikada %1$d kez çöktü, bu yüzden kapalı bırakıldı. Nedenini görmek için uygulamayı aç.</string>
@@ -1132,7 +1132,7 @@
     <string name="datapack_unqueue">Sıradan kaldır</string>
     <string name="default_error_msg">Bilinmeyen hata</string>
     <string name="dialog_drive_backup_btn">Bağlan ve Yedekle</string>
-    <string name="dialog_drive_backup_permission_body">"Google, Anvil-MC'nin Drive'ınızda dosya oluşturmasına izin vermenizi isteyecek. Yalnızca bizim oluşturduğumuz dosyalara erişebiliriz; diğer Drive dosyalarınıza değil."</string>
+    <string name="dialog_drive_backup_permission_body">"Google, MineHost'nin Drive'ınızda dosya oluşturmasına izin vermenizi isteyecek. Yalnızca bizim oluşturduğumuz dosyalara erişebiliriz; diğer Drive dosyalarınıza değil."</string>
     <string name="dialog_drive_backup_permission_label">İZİN GEREKLİ</string>
     <string name="dialog_drive_backup_subtitle">"Tüm sunucun (dünya, oyuncular, ayarlar ve eklentiler) Google Drive'ına ZIP olarak kaydedilir ve herhangi bir telefonda geri yüklenebilir."</string>
     <string name="dialog_drive_backup_title">Google Drive yedeği</string>
@@ -1148,8 +1148,8 @@
     <string name="dialog_world_import_subtitle">Mevcut dünyayı bir ZIP dosyasındaki dünya ile değiştirir. Mevcut dünya verileri silinecek.</string>
     <string name="dialog_world_import_warning_body">Overworld, Nether ve End verileri içe aktarmadan önce kalıcı olarak silinecek. Gerekirse önce yedek alın.</string>
     <string name="dialog_world_import_warning_label">GERİ ALINAMAZ İŞLEM</string>
-    <string name="dialog_world_import_zip_body">"Anvil-MC yedekleri Overworld, Nether ve End'i ZIP içinde ayrı klasörler olarak içerir. Tek dünyalı ZIP'ler (kök klasördeki dosyalar) da desteklenir."</string>
-    <string name="dialog_world_import_zip_body_bedrock">Anvil-MC yedekleri her boyutu ZIP içinde ayrı bir klasörde tutar. Tek bir Bedrock dünyası (.mcworld veya ZIP) da çalışır.</string>
+    <string name="dialog_world_import_zip_body">"MineHost yedekleri Overworld, Nether ve End'i ZIP içinde ayrı klasörler olarak içerir. Tek dünyalı ZIP'ler (kök klasördeki dosyalar) da desteklenir."</string>
+    <string name="dialog_world_import_zip_body_bedrock">MineHost yedekleri her boyutu ZIP içinde ayrı bir klasörde tutar. Tek bir Bedrock dünyası (.mcworld veya ZIP) da çalışır.</string>
     <string name="dialog_world_import_zip_label">ZIP FORMATI</string>
     <string name="drive_backup_auth_failed">Google Drive erişimi reddedildi</string>
     <string name="drive_backup_authorizing">"Google Drive'a bağlanılıyor…"</string>
@@ -1217,7 +1217,7 @@
     <string name="faq_cd_expand">Genişlet</string>
     <string name="faq_discord_body">Ekip ve topluluktan destek için Discord’umuza katıl.</string>
     <string name="faq_join_discord">Discord’a Katıl</string>
-    <string name="faq_q_1">Anvil-MC neleri çalıştırabilir?</string>
+    <string name="faq_q_1">MineHost neleri çalıştırabilir?</string>
     <string name="faq_q_10">\"Cracked Oyuncuları Engelle\" ne işe yarar?</string>
     <string name="faq_q_2">Hangi Minecraft sürümleri destekleniyor?</string>
     <string name="faq_q_3">Arkadaşlarım nasıl katılır?</string>
@@ -1246,13 +1246,13 @@
     <string name="feedback_device_info_title">Cihaz bilgisi ekle</string>
     <string name="feedback_error_network">Gönderilemedi. Bağlantını kontrol edip tekrar dene.</string>
     <string name="feedback_error_rate_limited">Bugün çok fazla geri bildirim gönderdin. Daha sonra tekrar dene.</string>
-    <string name="feedback_hint_idea">"Anvil-MC'yi senin için ne daha iyi yapardı?"</string>
+    <string name="feedback_hint_idea">"MineHost'yi senin için ne daha iyi yapardı?"</string>
     <string name="feedback_hint_other">Aklında ne var?</string>
     <string name="feedback_hint_problem">Ne oldu ve ne bekliyordun?</string>
     <string name="feedback_prompt_accept">Geri bildirim ver</string>
     <string name="feedback_prompt_later">Şimdi değil</string>
-    <string name="feedback_prompt_message">Bir süredir Anvil-MC kullanıyorsun. Neyi eklemeli ya da düzeltmeliyiz?</string>
-    <string name="feedback_prompt_title">"Anvil-MC'yi birlikte şekillendirelim"</string>
+    <string name="feedback_prompt_message">Bir süredir MineHost kullanıyorsun. Neyi eklemeli ya da düzeltmeliyiz?</string>
+    <string name="feedback_prompt_title">"MineHost'yi birlikte şekillendirelim"</string>
     <string name="feedback_row_subtitle">Fikirler, sorunlar, her şey</string>
     <string name="feedback_row_title">Geri bildirim gönder</string>
     <string name="feedback_send">Gönder</string>
@@ -1374,7 +1374,7 @@
     <string name="files_move_here">Buraya taşı</string>
     <string name="files_move_no_subfolders">Burada klasör yok</string>
     <string name="files_move_title">%1$s nereye taşınsın?</string>
-    <string name="files_name_reserved">Bu adı Anvil-MC kullanıyor</string>
+    <string name="files_name_reserved">Bu adı MineHost kullanıyor</string>
     <string name="files_new_file_title">Yeni dosya</string>
     <string name="files_new_folder_title">Yeni klasör</string>
     <string name="files_none_added">Hiçbir dosya eklenmedi</string>
@@ -1428,17 +1428,17 @@
     <string name="fingerprint_not_recognized">Tanınmadı</string>
     <string name="first_join_chunks">Bu ilk başlatma. Dünya chunkları ilk kez yükleniyor. Biraz gecikme yaşayabilirsin, bu tamamen normal. Oynamadan önce birkaç dakika beklemenizi öneririz.</string>
     <string name="first_join_dialog_close">Hadi başlayalım!</string>
-    <string name="first_join_dialog_external_title">Anvil-MC: Hoş geldin</string>
+    <string name="first_join_dialog_external_title">MineHost: Hoş geldin</string>
     <string name="first_join_dialog_intro">Sunucun telefonunda çalışıyor</string>
     <string name="first_join_dialog_tip_address">Herkese açık alan adının süresi dolmak üzereyken sana hatırlatacağız. Uygulamadan uzatabilirsin.</string>
     <string name="first_join_dialog_tip_loading">Dünya hâlâ yükleniyor. İlk birkaç dakika biraz lag olabilir.</string>
     <string name="first_join_dialog_tip_stats">Oyunda telefon durumunu görmek ister misin? Uygulamada bir oyuncuya dokun ve %1$s özelliğini aç.</string>
-    <string name="first_join_dialog_title">"Anvil-MC'ye hoş geldin!"</string>
+    <string name="first_join_dialog_title">"MineHost'ye hoş geldin!"</string>
     <string name="first_join_expiry">Alan adın dolmadan önce oyun içinde seni uyaracağız. Uygulama içinden yeni bir tane alabilirsin.</string>
-    <string name="first_join_premium">Arkadaşlarının her zaman kullanabileceği kalıcı bir adres ister misin? Anvil-MC uygulamasında Premium ol.</string>
+    <string name="first_join_premium">Arkadaşlarının her zaman kullanabileceği kalıcı bir adres ister misin? MineHost uygulamasında Premium ol.</string>
     <string name="first_join_server_live">2 saatlik ücretsiz bir genel alan adın var, 5 saate kadar uzatılabilir. Arkadaşların şimdi bağlanabilir.</string>
-    <string name="first_join_welcome">Yeni Anvil-MC sunucuna hoş geldin!</string>
-    <string name="first_join_welcome_fun">Yeni Anvil-MC sunucuna hoş geldin, iyi eğlenceler!</string>
+    <string name="first_join_welcome">Yeni MineHost sunucuna hoş geldin!</string>
+    <string name="first_join_welcome_fun">Yeni MineHost sunucuna hoş geldin, iyi eğlenceler!</string>
     <string name="first_join_welcome_tips">İlk kurulum ipuçları aşağıda.</string>
     <string name="force_stop_confirm">Şimdi durdur</string>
     <string name="force_stop_keep_starting">Başlamaya devam</string>
@@ -1477,7 +1477,7 @@
     <string name="hint_password_signup">En az 8 karakter</string>
     <string name="icon_content_description">İletişim kutusu simgesi</string>
     <string name="invite_eyebrow">Minecraft sunucuma katıl</string>
-    <string name="invite_footer">Anvil-MC ile bir telefonda barındırılıyor</string>
+    <string name="invite_footer">MineHost ile bir telefonda barındırılıyor</string>
     <string name="invite_port">Port %1$s</string>
     <string name="invite_preview_cd">Davet görseli. Paylaşmak için dokun.</string>
     <string name="invite_qr_hint">Bedrock: sunucuyu eklemek için tara</string>
@@ -1489,7 +1489,7 @@
     <string name="join_notif_channel_desc">Bunun açık olduğu bir sunucuya biri katıldığında</string>
     <string name="join_notif_desc">Uygulama kapalıyken bildirim al</string>
     <string name="join_notif_first_time">%1$s ilk kez katıldı</string>
-    <string name="join_notif_permission_denied">Anvil-MC bildirimleri kapalı, bu yüzden bu kapalı kalıyor</string>
+    <string name="join_notif_permission_denied">MineHost bildirimleri kapalı, bu yüzden bu kapalı kalıyor</string>
     <string name="join_notif_section">BİLDİRİMLER</string>
     <string name="join_notif_title">Biri katılınca</string>
     <string name="join_request_allow">İzin ver</string>
@@ -1561,7 +1561,7 @@
     <string name="manage_sub_ends_on">%1$s tarihinde sona erer</string>
     <string name="manage_sub_help">Yardım al</string>
     <string name="manage_sub_help_desc">"Discord'da bize her şeyi sor"</string>
-    <string name="manage_sub_plan_generic">Anvil-MC Premium</string>
+    <string name="manage_sub_plan_generic">MineHost Premium</string>
     <string name="manage_sub_plan_monthly">Premium · Aylık</string>
     <string name="manage_sub_plan_yearly">Premium · Yıllık</string>
     <string name="manage_sub_renews_on">%1$s tarihinde yenilenir</string>
@@ -1610,7 +1610,7 @@
     <string name="missing_deps_got_it">Anladım</string>
     <string name="missing_deps_install">%d tanesini kur ve başlat</string>
     <string name="missing_deps_not_checked">Otomatik bulunamadı, dosyayı kendiniz ekleyin</string>
-    <string name="missing_deps_not_on_modrinth">"Bazıları Modrinth'te yok, bu yüzden Anvil-MC bunları ekleyemez. Modlar &amp; Eklentiler bölümünden kendin ekle veya onlara ihtiyaç duyan modları kaldır."</string>
+    <string name="missing_deps_not_on_modrinth">"Bazıları Modrinth'te yok, bu yüzden MineHost bunları ekleyemez. Modlar &amp; Eklentiler bölümünden kendin ekle veya onlara ihtiyaç duyan modları kaldır."</string>
     <string name="missing_deps_pack_incomplete">"Yapımcısının eklemediği ve Modrinth'te olmayan modlara ihtiyaç duyuyor, bu yüzden sunucu başlayamaz. Başka bir modpaket dene veya yapımcısına haber ver."</string>
     <string name="missing_deps_pack_incomplete_title">Bu modpaket eksik</string>
     <string name="missing_deps_required_by">%s için gerekli</string>
@@ -1776,7 +1776,7 @@ Tekrar internete bağlandığınızda daha fazla bilgi paylaşacağız."</string
     <string name="onboarding_plan_monthly">AYLIK</string>
     <string name="onboarding_plan_yearly">YILLIK</string>
     <string name="onboarding_premium_cancel">O güne kadar iptal et, hiçbir şey ödeme.</string>
-    <string name="onboarding_premium_eyebrow">Anvil-MC PREMIUM</string>
+    <string name="onboarding_premium_eyebrow">MineHost PREMIUM</string>
     <string name="onboarding_premium_local_free">Kendi Wi-Fi ağında barındırmak hep ücretsiz.</string>
     <string name="onboarding_preview_cd">Çalışan bir sunucunun önizlemesi</string>
     <string name="onboarding_processing">İşleniyor…</string>
@@ -1864,7 +1864,7 @@ sesli sohbet"</string>
     <string name="pc_transfer_remember">Bu bilgisayarı hatırla</string>
     <string name="pc_transfer_remember_hint">"Bir dahaki sefere sormadan bağlanır. Profil'den kaldırabilirsin."</string>
     <string name="pc_transfer_remove">Kaldır</string>
-    <string name="pc_transfer_request_text">Anvil-MC panelinden. Sadece şu an sen kullanıyorsan izin ver.</string>
+    <string name="pc_transfer_request_text">MineHost panelinden. Sadece şu an sen kullanıyorsan izin ver.</string>
     <string name="pc_transfer_request_title">%1$s, %2$s dosyalarını açabilsin mi?</string>
     <string name="pc_transfer_sheet_heading">Bilgisayara aktar</string>
     <string name="pc_transfer_sheet_message">%1$s, %2$s dosyalarını Wi-Fi üzerinden açmak istiyor. Sadece şu an paneli kullanıyorsan izin ver.</string>
@@ -1912,7 +1912,7 @@ sesli sohbet"</string>
     <string name="phone_transfer_error_busy">Önce sunucuyu durdur ve yedekleme ya da kopyalama bitene kadar bekle.</string>
     <string name="phone_transfer_error_disabled">Telefonlar arası sunucu aktarımı şu an kullanılamıyor. Daha sonra tekrar dene.</string>
     <string name="phone_transfer_error_disconnected">Diğer telefonla bağlantı koptu. Telefonları yakın tutup tekrar dene.</string>
-    <string name="phone_transfer_error_location_off">Diğer telefonu bulmak için konumu aç. Android yakındaki cihaz aramasına yalnızca konum açıkken izin verir. Anvil-MC nerede olduğunu asla okumaz.</string>
+    <string name="phone_transfer_error_location_off">Diğer telefonu bulmak için konumu aç. Android yakındaki cihaz aramasına yalnızca konum açıkken izin verir. MineHost nerede olduğunu asla okumaz.</string>
     <string name="phone_transfer_error_nearby_location">Yakındaki telefonlar aranamadı. Bluetooth, Wi-Fi ve konumu açıp tekrar dene.</string>
     <string name="phone_transfer_error_peer_cancelled">Diğer telefon aktarımı durdurdu.</string>
     <string name="phone_transfer_error_peer_space">Diğer telefonda %1$s boş alan gerekiyor.</string>
@@ -1921,7 +1921,7 @@ sesli sohbet"</string>
     <string name="phone_transfer_error_send">Sunucu gönderilemedi. Tekrar dene.</string>
     <string name="phone_transfer_error_space">Bu telefonda %1$s boş alan gerekiyor.</string>
     <string name="phone_transfer_error_timeout">Android aktarımı duraklattı. Uygulamayı açıp tekrar dene.</string>
-    <string name="phone_transfer_error_update">"İki telefonda da Anvil-MC'yi güncelleyip tekrar dene."</string>
+    <string name="phone_transfer_error_update">"İki telefonda da MineHost'yi güncelleyip tekrar dene."</string>
     <string name="phone_transfer_failed_title">Aktarım durdu</string>
     <string name="phone_transfer_found_title">%1$s bulundu</string>
     <string name="phone_transfer_getting_ready">Hazırlanıyor…</string>
@@ -1938,8 +1938,8 @@ sesli sohbet"</string>
     <string name="phone_transfer_peers_header">Yakındaki telefonlar</string>
     <string name="phone_transfer_percent">%%%1$d</string>
     <string name="phone_transfer_permission_allow">İzin ver</string>
-    <string name="phone_transfer_permission_body">"Anvil-MC'nin diğer telefonu bulması için bu izin gerekiyor. Sunucu doğrudan telefondan telefona gider."</string>
-    <string name="phone_transfer_permission_location">Android bunu konum olarak gösterir: Nearby, telefonları Bluetooth ile bulmak için buna ihtiyaç duyar. Anvil-MC nerede olduğunu asla okumaz.</string>
+    <string name="phone_transfer_permission_body">"MineHost'nin diğer telefonu bulması için bu izin gerekiyor. Sunucu doğrudan telefondan telefona gider."</string>
+    <string name="phone_transfer_permission_location">Android bunu konum olarak gösterir: Nearby, telefonları Bluetooth ile bulmak için buna ihtiyaç duyar. MineHost nerede olduğunu asla okumaz.</string>
     <string name="phone_transfer_permission_settings">Ayarları aç</string>
     <string name="phone_transfer_permission_title">Yakındaki cihazlara izin ver</string>
     <string name="phone_transfer_progress_bytes">%1$s / %2$s</string>
@@ -1964,8 +1964,8 @@ sesli sohbet"</string>
     <string name="phone_transfer_step_choose">Sonra şunu seç</string>
     <string name="phone_transfer_step_menu">Sunucunun menüsünü aç</string>
     <string name="phone_transfer_step_plus">+ düğmesine dokun</string>
-    <string name="phone_transfer_steps_new">"Diğer telefonda, Anvil-MC'de:"</string>
-    <string name="phone_transfer_steps_old">"Eski telefonunda, Anvil-MC'de:"</string>
+    <string name="phone_transfer_steps_new">"Diğer telefonda, MineHost'de:"</string>
+    <string name="phone_transfer_steps_old">"Eski telefonunda, MineHost'de:"</string>
     <string name="phone_transfer_still_missing">Hâlâ eksik: %1$s. Sunucu ayarlarından ekle.</string>
     <string name="phone_transfer_stop_body_receive">Sunucu diğer telefonda kalır. İstediğin zaman tekrar deneyebilirsin.</string>
     <string name="phone_transfer_stop_body_send">Hiçbir şey kaybolmaz: sunucu bu telefonda kalır.</string>
@@ -2098,7 +2098,7 @@ sesli sohbet"</string>
     <string name="privacy_settings_title">Gizlilik ayarları</string>
     <string name="process_killed_fix_label">Çözüm</string>
     <string name="process_killed_got_it">Anladım</string>
-    <string name="process_killed_heat_fix_body">"• Yoğun oynarken Anvil-MC'yi ekranda açık tut. Telefon, baktığın uygulamayı nadiren durdurur.
+    <string name="process_killed_heat_fix_body">"• Yoğun oynarken MineHost'yi ekranda açık tut. Telefon, baktığın uygulamayı nadiren durdurur.
 • Aynı anda daha az chunk yüklensin diye görüş mesafesini düşür.
 • Telefonu kılıfından çıkar ve serin bir yerde tut."</string>
     <string name="process_killed_heat_issue_body">Uçarken veya keşfederken yeni chunk yüklemek işlemciyi tamamen meşgul eder. Telefon ısınınca, serbestçe çalışmasına izin verilenler dahil, arka planda yoğun çalışan uygulamaları durdurur.</string>
@@ -2129,11 +2129,11 @@ sesli sohbet"</string>
     <string name="profile_create_free_account">Ücretsiz hesap oluştur</string>
     <string name="profile_custom_subdomain">Özel subdomain</string>
     <string name="profile_delete_account">Hesabı sil</string>
-    <string name="profile_discord_join_warning">Bağlamadan önce Anvil-MC Discord sunucusuna katıl, aksi takdirde rolün otomatik atanmaz.</string>
+    <string name="profile_discord_join_warning">Bağlamadan önce MineHost Discord sunucusuna katıl, aksi takdirde rolün otomatik atanmaz.</string>
     <string name="profile_discord_link_desc">Discord hesabını bağla ve sunucumuzda Premium rolünü otomatik al.</string>
     <string name="profile_discord_link_error">"Discord bağlantı URL'si alınamadı"</string>
-    <string name="profile_discord_linked_desc">"Premium rolünü kullanmak için Anvil-MC Discord'a katıl. Katılmadan önce bağladıysan, almak için Senkronize et'e dokun."</string>
-    <string name="profile_discord_not_in_server">"Anvil-MC Discord sunucusunda değilsin. Önce katıl, sonra tekrar Senkronize et'e dokun."</string>
+    <string name="profile_discord_linked_desc">"Premium rolünü kullanmak için MineHost Discord'a katıl. Katılmadan önce bağladıysan, almak için Senkronize et'e dokun."</string>
+    <string name="profile_discord_not_in_server">"MineHost Discord sunucusunda değilsin. Önce katıl, sonra tekrar Senkronize et'e dokun."</string>
     <string name="profile_discord_not_linked_error">Bağlı Discord hesabı yok. Önce hesabını bağlamak için Rütbe Al düğmesini kullan.</string>
     <string name="profile_discord_not_supporter">"Aktif abonelik bulunamadı. Discord rolü almak için Premium'a abone ol."</string>
     <string name="profile_discord_role">Discord rolü</string>
@@ -2400,7 +2400,7 @@ Veya özel adresle sınırsız 7/24 tünel için Premium'a geç."</string>
     <string name="referral_lifetime_title">Ömür boyu Premium açıldı</string>
     <string name="referral_progress_count">%1$d / %2$d</string>
     <string name="referral_progress_label">ÖMÜR BOYU PREMIUM İLERLEMESİ</string>
-    <string name="referral_share_text">Kodum %2$s ile %1$d gün ücretsiz Anvil-MC Premium kazan: %3$s</string>
+    <string name="referral_share_text">Kodum %2$s ile %1$d gün ücretsiz MineHost Premium kazan: %3$s</string>
     <string name="referral_sheet_subtitle">"Kodunla Premium'a abone olan her arkadaş 1 ay ücretsiz kazanır, sen de."</string>
     <string name="referral_sheet_title">Arkadaş davet et</string>
     <string name="referral_show_qr">QR kodu göster</string>
@@ -2418,7 +2418,7 @@ Veya özel adresle sınırsız 7/24 tünel için Premium'a geç."</string>
     <string name="retention_offer_decline">Hayır teşekkürler, iptal et</string>
     <string name="retention_offer_done">Tamam</string>
     <string name="retention_offer_subtitle">Sadece sana özel, tek seferlik teklif. Tüm Premium özellikleri daha ucuza.</string>
-    <string name="retention_offer_success_body">"Anvil-MC'de kaldığın için teşekkürler. Tüm Premium özelliklerin açık kalıyor."</string>
+    <string name="retention_offer_success_body">"MineHost'de kaldığın için teşekkürler. Tüm Premium özelliklerin açık kalıyor."</string>
     <string name="retention_offer_success_title">"Premium'da kalıyorsun"</string>
     <string name="s1">Resmi kaydet</string>
     <string name="s2">Reklamın, Resim galerisine resim kaydetmesine izin verilsin mi?</string>
@@ -2444,13 +2444,13 @@ Veya özel adresle sınırsız 7/24 tünel için Premium'a geç."</string>
     <string name="scheduled_action_set_weather">Havayı ayarla</string>
     <string name="scheduled_action_set_weather_desc">Oyundaki havayı değiştirir.</string>
     <string name="scheduled_clear_items_warning">Yerdeki eşyalar 30 saniye içinde temizlenecek!</string>
-    <string name="scheduled_console_backup_done">"[Anvil] Zamanlanmış yedek paketlendi, Google Drive'a yükleniyor"</string>
-    <string name="scheduled_console_backup_failed">[Anvil] Zamanlanmış yedek başarısız, dünya kaydı yeniden açık</string>
-    <string name="scheduled_console_backup_no_drive">[Anvil] Zamanlanmış yedek atlandı: Google Drive bağlı değil</string>
-    <string name="scheduled_console_backup_unchanged">[Anvil] Zamanlanmış yedek atlandı: sonuncusundan beri değişiklik yok</string>
-    <string name="scheduled_console_backup_zipping">[Anvil] Zamanlanmış yedek: dosyalar paketleniyor…</string>
-    <string name="scheduled_console_restarting">[Anvil] Zamanlanmış yeniden başlatma sürüyor...</string>
-    <string name="scheduled_console_running">[Anvil] Zamanlanmış görev: %1$s</string>
+    <string name="scheduled_console_backup_done">"[MineHost] Zamanlanmış yedek paketlendi, Google Drive'a yükleniyor"</string>
+    <string name="scheduled_console_backup_failed">[MineHost] Zamanlanmış yedek başarısız, dünya kaydı yeniden açık</string>
+    <string name="scheduled_console_backup_no_drive">[MineHost] Zamanlanmış yedek atlandı: Google Drive bağlı değil</string>
+    <string name="scheduled_console_backup_unchanged">[MineHost] Zamanlanmış yedek atlandı: sonuncusundan beri değişiklik yok</string>
+    <string name="scheduled_console_backup_zipping">[MineHost] Zamanlanmış yedek: dosyalar paketleniyor…</string>
+    <string name="scheduled_console_restarting">[MineHost] Zamanlanmış yeniden başlatma sürüyor...</string>
+    <string name="scheduled_console_running">[MineHost] Zamanlanmış görev: %1$s</string>
     <string name="scheduled_daily_label">Her gün %1$s</string>
     <string name="scheduled_every_label">Her %1$s</string>
     <string name="scheduled_minutes">%1$d dk</string>
@@ -2610,7 +2610,7 @@ Veya özel adresle sınırsız 7/24 tünel için Premium'a geç."</string>
     <string name="servers_video_title">Nasıl çalıştığını izle</string>
     <string name="setup_busy_delete">Önce kurulumu durdur, sonra sunucuyu sil.</string>
     <string name="setup_count">%1$d / %2$d</string>
-    <string name="setup_failed_text">"Nedenini görmek için Anvil-MC'yi aç."</string>
+    <string name="setup_failed_text">"Nedenini görmek için MineHost'yi aç."</string>
     <string name="setup_failed_title">Sunucu kurulumu tamamlanmadı</string>
     <string name="setup_failed_toast">Kurulum bitmedi. Nedenini görmek için %1$s sekmesini aç.</string>
     <string name="setup_minutes_left">Yaklaşık %1$d dk kaldı</string>
@@ -2625,17 +2625,17 @@ Veya özel adresle sınırsız 7/24 tünel için Premium'a geç."</string>
     <string name="setup_perm_notifications_hint">Sunucunun arka planda çalıştığını göster.</string>
     <string name="setup_perm_step1_desc">İlk Minecraft sunucunu kurdun! Başlamadan önce her şeyin sorunsuz çalışması için birkaç izne ihtiyacımız var.</string>
     <string name="setup_perm_step1_title">İlk sunucun!</string>
-    <string name="setup_perm_step2_desc">Anvil-MC, sunucunun çalıştığını göstermek için bildirim kullanır. Bu, uygulamayı kapatırken sunucunun arka planda çalışmaya devam etmesini sağlar.</string>
+    <string name="setup_perm_step2_desc">MineHost, sunucunun çalıştığını göstermek için bildirim kullanır. Bu, uygulamayı kapatırken sunucunun arka planda çalışmaya devam etmesini sağlar.</string>
     <string name="setup_perm_step2_title">Bildirimlere izin ver</string>
     <string name="setup_perm_step2_warning">Bu izin olmadan sunucu çalışırken bildirim göremezsin ve uygulamadan çıktığında Android sunucuyu durdurabilir.</string>
-    <string name="setup_perm_step3_desc">"Android, arka plan uygulamalarını kapatarak pil kullanımını otomatik optimize eder. Minecraft sunucunun çalışmaya devam etmesi gerektiğinden Anvil-MC'yi bundan muaf tutmamız gerekiyor."</string>
+    <string name="setup_perm_step3_desc">"Android, arka plan uygulamalarını kapatarak pil kullanımını otomatik optimize eder. Minecraft sunucunun çalışmaya devam etmesi gerektiğinden MineHost'yi bundan muaf tutmamız gerekiyor."</string>
     <string name="setup_perm_step3_title">Pil optimizasyonunu kapat</string>
     <string name="setup_perm_step3_warning">Bu olmadan Android, pil tasarrufu için sunucunu bir süre sonra kapatabilir. Bu, beklenmedik sunucu kapanmalarının en yaygın nedenidir.</string>
     <string name="setup_perm_step4_desc">"Cihazında aktif VPN var. VPN'ler sunucu bağlantılarını ve tünel servisini engelleyebilir veya bozabilir."</string>
     <string name="setup_perm_step4_title">VPN tespit edildi</string>
     <string name="setup_perm_step4_warning">"Sunucu çalışırken VPN'ini kapalı tut. Aktif VPN pingi ikiye katlar ve tünel servisini bozar."</string>
     <string name="setup_perm_vpn_hint">"VPN'ler sunucu hosting ve tünellemeye müdahale edebilir."</string>
-    <string name="setup_ready_text">"Başlatmak için Anvil-MC'yi aç."</string>
+    <string name="setup_ready_text">"Başlatmak için MineHost'yi aç."</string>
     <string name="setup_ready_title">Sunucun hazır</string>
     <string name="setup_ready_toast">Kurulum tamam. Başlatmak için %1$s sekmesini aç.</string>
     <string name="setup_speed">%1$s/sn</string>
@@ -2732,7 +2732,7 @@ Port: %3$s"</string>
     <string name="startup_failure_open_plugins_folder">Plugins klasörünü aç</string>
     <string name="startup_failure_subtitle">Sunucu başlangıçta beklenmedik şekilde kapandı. Loglara dayalı olası nedenler.</string>
     <string name="startup_failure_title">Sunucu başlatılamadı</string>
-    <string name="startup_failure_upgrade_plus">Anvil-MC Premium</string>
+    <string name="startup_failure_upgrade_plus">MineHost Premium</string>
     <string name="startup_failure_upgrade_unlimited">Günde 10 AI analizi · öncelikli modeller</string>
     <string name="startup_first_start">İlk başlatma uzun sürer</string>
     <string name="startup_fix_applied">Ayar değişti. Sunucuyu yeniden başlatın.</string>
@@ -2806,7 +2806,7 @@ Port: %3$s"</string>
     <string name="storage_section_cleanup">Temizle</string>
     <string name="storage_section_servers">Sunucular</string>
     <string name="storage_server_busy">Çalışıyor veya meşgul, burada temizlik yapılmaz</string>
-    <string name="storage_summary">Anvil-MC %1$s kullanıyor · telefonda %2$s boş</string>
+    <string name="storage_summary">MineHost %1$s kullanıyor · telefonda %2$s boş</string>
     <string name="storage_title">Depolama</string>
     <string name="subscription_billed_monthly">Aylık faturalanır. İstediğin zaman iptal et.</string>
     <string name="subscription_billed_yearly">Yıllık faturalanır. İstediğin zaman iptal et.</string>
@@ -2820,7 +2820,7 @@ Port: %3$s"</string>
     <string name="subscription_feature_ddos">DDoS koruması</string>
     <string name="subscription_feature_ddos_desc">Sunucun saldırı altında bile çevrimiçi kalır.</string>
     <string name="subscription_feature_discord">Discord Premium rolü</string>
-    <string name="subscription_feature_discord_desc">Anvil-MC Discord sunucusunda özel rol ve ayrıcalıklar.</string>
+    <string name="subscription_feature_discord_desc">MineHost Discord sunucusunda özel rol ve ayrıcalıklar.</string>
     <string name="subscription_feature_java">Eski Java sürümleri</string>
     <string name="subscription_feature_java_desc">Java 17 LTS ve daha eski çalışma ortamlarına erişin, biz bakım ve güvenliğini sağlıyoruz.</string>
     <string name="subscription_feature_no_ads">Reklam yok</string>
@@ -2829,7 +2829,7 @@ Port: %3$s"</string>
     <string name="subscription_feature_priority_desc">Sınırsız öncelikli genel IP oturumları, yeni domain için yeniden başlatmaya gerek yok.</string>
     <string name="subscription_feature_subdomain_desc">Arkadaşlarınla paylaşmak için kişisel server.anvil-mc.app adresi.</string>
     <string name="subscription_feature_themes">Premium temalar</string>
-    <string name="subscription_feature_themes_desc">"Anvil-MC'yi kendine özgü kılmak için özel temaların kilidini aç."</string>
+    <string name="subscription_feature_themes_desc">"MineHost'yi kendine özgü kılmak için özel temaların kilidini aç."</string>
     <string name="subscription_globe_icon_desc">Küre</string>
     <string name="subscription_google_play_unavailable">Bu cihazda Google Play yok</string>
     <string name="subscription_google_play_unavailable_detail">"Bu cihazda Google Play mevcut değil. Abone olmak için Google Play'li bir cihaz kullan."</string>
@@ -3049,7 +3049,7 @@ Katman yok, kafa karıştırıcı sınır yok."</string>
     <string name="web_dash_plan_trial_body">Sonrasında konsol, istatistikler ve oyuncular için Premium gerekir.</string>
     <string name="web_dash_plan_trial_title">Ücretsiz deneme: %1$s kaldı</string>
     <string name="web_dash_send_link">Bağlantıyı bilgisayarıma gönder</string>
-    <string name="web_dash_share_text">Anvil-MC paneli: %1$s</string>
+    <string name="web_dash_share_text">MineHost paneli: %1$s</string>
     <string name="web_dash_sheet_subtitle">Sunucunu her tarayıcıdan yönet, bilgisayarda ya da başka bir telefonda.</string>
     <string name="web_dash_signin_email">E-postanla giriş yap: %1$s</string>
     <string name="web_dash_signin_google">Google ile giriş yap: %1$s</string>
@@ -3147,7 +3147,7 @@ Katman yok, kafa karıştırıcı sınır yok."</string>
     <string name="world_map_home">Üs</string>
     <string name="world_map_home_guessed">Tahmin: oyuncuların en çok bulunduğu yer</string>
     <string name="world_map_icons_desc">Kaynak paketi</string>
-    <string name="world_map_icons_prompt">"Bu sunucunun Anvil-MC'de ayarlanan işaretleri için simgeler ekler. Onlar olmadan renkli kareler görürsün."</string>
+    <string name="world_map_icons_prompt">"Bu sunucunun MineHost'de ayarlanan işaretleri için simgeler ekler. Onlar olmadan renkli kareler görürsün."</string>
     <string name="world_map_icons_restart">Sonraki başlatmada</string>
     <string name="world_map_in_game">İşaretleri göster</string>
     <string name="world_map_in_game_desc">Herkes XP çubuğunun yerinde görür.</string>
@@ -3217,7 +3217,7 @@ Katman yok, kafa karıştırıcı sınır yok."</string>
     <string name="world_map_weather_failed">Hava değiştirilemedi</string>
     <string name="wrapped_banner_cta">İzle</string>
     <string name="wrapped_banner_sub">Sunucularının yılı rakamlarla</string>
-    <string name="wrapped_channel_name">Anvil-MC Recap</string>
+    <string name="wrapped_channel_name">MineHost Recap</string>
     <string name="wrapped_close">Kapat</string>
     <string name="wrapped_fact_advancements">kazanılan ilerleme</string>
     <string name="wrapped_fact_bred">çiftleştirilen hayvan</string>
@@ -3236,7 +3236,7 @@ Katman yok, kafa karıştırıcı sınır yok."</string>
 blok blok."</string>
     <string name="wrapped_kicker_danger">Canavarlar ve kazalar</string>
     <string name="wrapped_kicker_facts">Biliyor muydun</string>
-    <string name="wrapped_kicker_intro">Anvil-MC Recap</string>
+    <string name="wrapped_kicker_intro">MineHost Recap</string>
     <string name="wrapped_kicker_mined">Kazılan bloklar</string>
     <string name="wrapped_kicker_moments">Büyük anlar</string>
     <string name="wrapped_kicker_mvp">Yılın oyuncusu</string>
@@ -3292,7 +3292,7 @@ blok blok."</string>
     <string name="wrapped_share">Paylaş</string>
     <string name="wrapped_share_failed">Görsel paylaşılamadı</string>
     <string name="wrapped_share_slide">Bu sayfayı paylaş</string>
-    <string name="wrapped_share_text">"Anvil-MC'de %1$d yılım. Kendi Minecraft sunucunu telefonunda çalıştır: anvil-mc.com"</string>
+    <string name="wrapped_share_text">"MineHost'de %1$d yılım. Kendi Minecraft sunucunu telefonunda çalıştır: anvil-mc.com"</string>
     <string name="wrapped_share_title">"Recap'ini paylaş"</string>
     <string name="wrapped_sheet_body">Oynanan saatler, yılın oyuncusu, dünyan yukarıdan ve daha fazlası. Sunucularından, doğrudan telefonunda hazırlandı.</string>
     <string name="wrapped_sheet_cta">"Recap'imi izle"</string>
@@ -3305,7 +3305,7 @@ blok blok."</string>
     <string name="wrapped_style_crafter_line">Tarifi varsa, sen çoktan yaptın.</string>
     <string name="wrapped_style_digger">Derin Kazıcı</string>
     <string name="wrapped_style_digger_line">Önce kazarsın, sonra soru sorarsın.</string>
-    <string name="wrapped_style_foot">"Sunucularının Anvil-MC'deki yılına göre"</string>
+    <string name="wrapped_style_foot">"Sunucularının MineHost'deki yılına göre"</string>
     <string name="wrapped_style_hunter">Canavar Avcısı</string>
     <string name="wrapped_style_hunter_line">Gece doğan hiçbir şey güvende değil.</string>
     <string name="wrapped_style_lead">"Bu yıl

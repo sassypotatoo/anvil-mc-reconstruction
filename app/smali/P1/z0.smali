@@ -11,7 +11,7 @@
 
 .field public final synthetic b:Ljava/io/File;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic d:LY1/r4;
 
@@ -21,14 +21,14 @@
 
 
 # direct methods
-.method public constructor <init>(LP1/C0;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;LY1/r4;LN6/P;Lkotlin/jvm/internal/r;Lc7/f;)V
+.method public constructor <init>(LP1/C0;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;LY1/r4;LN6/P;Lkotlin/jvm/internal/r;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LP1/z0;->a:LP1/C0;
 
     iput-object p2, p0, LP1/z0;->b:Ljava/io/File;
 
-    iput-object p3, p0, LP1/z0;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p3, p0, LP1/z0;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p4, p0, LP1/z0;->d:LY1/r4;
 
@@ -58,13 +58,13 @@
 
     iget-object v2, p0, LP1/z0;->b:Ljava/io/File;
 
-    iget-object v3, p0, LP1/z0;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, p0, LP1/z0;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v4, p0, LP1/z0;->d:LY1/r4;
 
     move-object v7, p1
 
-    invoke-direct/range {v0 .. v7}, LP1/z0;-><init>(LP1/C0;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;LY1/r4;LN6/P;Lkotlin/jvm/internal/r;Lc7/f;)V
+    invoke-direct/range {v0 .. v7}, LP1/z0;-><init>(LP1/C0;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;LY1/r4;LN6/P;Lkotlin/jvm/internal/r;Lc7/f;)V
 
     return-object v0
 .end method
@@ -197,9 +197,9 @@
 
     invoke-interface {v2}, Ljava/io/Closeable;->close()V
 
-    iget-object v0, p0, LP1/z0;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LP1/z0;->c:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object v0
 

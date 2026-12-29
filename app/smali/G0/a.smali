@@ -15,11 +15,11 @@
 
 .field public d:Landroid/animation/ObjectAnimator;
 
-.field public final e:Lcom/armmc/app/MainActivity;
+.field public final e:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Lo6/c;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Lo6/c;)V
     .locals 2
 
     invoke-virtual {p1}, Lh/f;->p()Lh/j;
@@ -44,7 +44,7 @@
 
     iput-object p2, p0, LG0/a;->b:Lo6/c;
 
-    iput-object p1, p0, LG0/a;->e:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, LG0/a;->e:Lcom/minehost/app/MainActivity;
 
     return-void
 .end method
@@ -229,7 +229,7 @@
     :goto_2
     if-eqz p3, :cond_7
 
-    iget-object v2, p0, LG0/a;->e:Lcom/armmc/app/MainActivity;
+    iget-object v2, p0, LG0/a;->e:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v2}, Lh/f;->q()Lw6/u;
 
@@ -425,7 +425,7 @@
 .method public final b(Lj/a;I)V
     .locals 3
 
-    iget-object v0, p0, LG0/a;->e:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, LG0/a;->e:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v0}, Lh/f;->q()Lw6/u;
 

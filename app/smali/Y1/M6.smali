@@ -108,15 +108,15 @@
 
     :cond_0
     :try_start_0
-    new-instance v1, Lcom/armmc/app/ui/servers/WhitelistEntry$Companion$fromJson$type$1;
+    new-instance v1, Lcom/minehost/app/ui/servers/WhitelistEntry$Companion$fromJson$type$1;
 
-    invoke-direct {v1}, Lcom/armmc/app/ui/servers/WhitelistEntry$Companion$fromJson$type$1;-><init>()V
+    invoke-direct {v1}, Lcom/minehost/app/ui/servers/WhitelistEntry$Companion$fromJson$type$1;-><init>()V
 
     invoke-virtual {v1}, Lcom/google/gson/reflect/TypeToken;->getType()Ljava/lang/reflect/Type;
 
     move-result-object v1
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/WhitelistEntry;->access$getGson$cp()Lcom/google/gson/k;
+    invoke-static {}, Lcom/minehost/app/ui/servers/WhitelistEntry;->access$getGson$cp()Lcom/google/gson/k;
 
     move-result-object v2
 
@@ -203,7 +203,7 @@
     return-object p0
 
     :cond_0
-    invoke-static {}, Lcom/armmc/app/ui/servers/WhitelistEntry;->access$getGson$cp()Lcom/google/gson/k;
+    invoke-static {}, Lcom/minehost/app/ui/servers/WhitelistEntry;->access$getGson$cp()Lcom/google/gson/k;
 
     move-result-object v0
 

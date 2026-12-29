@@ -6,16 +6,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/BentoBoxSetupService;
+.field public final synthetic b:Lcom/minehost/app/BentoBoxSetupService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/BentoBoxSetupService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/BentoBoxSetupService;I)V
     .locals 0
 
     iput p2, p0, Lu1/J;->a:I
 
-    iput-object p1, p0, Lu1/J;->b:Lcom/armmc/app/BentoBoxSetupService;
+    iput-object p1, p0, Lu1/J;->b:Lcom/minehost/app/BentoBoxSetupService;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
@@ -42,9 +42,9 @@
     move-result p1
 
     :cond_0
-    iget-object v0, p0, Lu1/J;->b:Lcom/armmc/app/BentoBoxSetupService;
+    iget-object v0, p0, Lu1/J;->b:Lcom/minehost/app/BentoBoxSetupService;
 
-    iget v0, v0, Lcom/armmc/app/BentoBoxSetupService;->b:I
+    iget v0, v0, Lcom/minehost/app/BentoBoxSetupService;->b:I
 
     if-ne p1, v0, :cond_2
 
@@ -62,22 +62,22 @@
 
     if-ne p1, p2, :cond_1
 
-    iget-object p1, p0, Lu1/J;->b:Lcom/armmc/app/BentoBoxSetupService;
+    iget-object p1, p0, Lu1/J;->b:Lcom/minehost/app/BentoBoxSetupService;
 
-    iput-boolean p2, p1, Lcom/armmc/app/BentoBoxSetupService;->x:Z
+    iput-boolean p2, p1, Lcom/minehost/app/BentoBoxSetupService;->x:Z
 
-    iget-object p1, p0, Lu1/J;->b:Lcom/armmc/app/BentoBoxSetupService;
+    iget-object p1, p0, Lu1/J;->b:Lcom/minehost/app/BentoBoxSetupService;
 
-    iget-object p1, p1, Lcom/armmc/app/BentoBoxSetupService;->v:Lu1/I;
+    iget-object p1, p1, Lcom/minehost/app/BentoBoxSetupService;->v:Lu1/I;
 
     iget-object p1, p1, Lu1/I;->a:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {p1}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
     :cond_1
-    iget-object p1, p0, Lu1/J;->b:Lcom/armmc/app/BentoBoxSetupService;
+    iget-object p1, p0, Lu1/J;->b:Lcom/minehost/app/BentoBoxSetupService;
 
-    iget-object p1, p1, Lcom/armmc/app/BentoBoxSetupService;->w:Lu1/I;
+    iget-object p1, p1, Lcom/minehost/app/BentoBoxSetupService;->w:Lu1/I;
 
     iget-object p1, p1, Lu1/I;->a:Ljava/util/concurrent/CountDownLatch;
 
@@ -97,13 +97,13 @@
 
     move-result p1
 
-    iget-object p2, p0, Lu1/J;->b:Lcom/armmc/app/BentoBoxSetupService;
+    iget-object p2, p0, Lu1/J;->b:Lcom/minehost/app/BentoBoxSetupService;
 
-    iget v0, p2, Lcom/armmc/app/BentoBoxSetupService;->b:I
+    iget v0, p2, Lcom/minehost/app/BentoBoxSetupService;->b:I
 
     if-ne p1, v0, :cond_3
 
-    iget-object p1, p2, Lcom/armmc/app/BentoBoxSetupService;->v:Lu1/I;
+    iget-object p1, p2, Lcom/minehost/app/BentoBoxSetupService;->v:Lu1/I;
 
     iget-object p1, p1, Lu1/I;->a:Ljava/util/concurrent/CountDownLatch;
 

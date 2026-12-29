@@ -234,11 +234,11 @@
 
     move-result-object v9
 
-    check-cast v9, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    check-cast v9, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     new-instance v10, LY1/t2;
 
-    invoke-virtual {v9}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {v9}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object v9
 

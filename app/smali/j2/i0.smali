@@ -9,13 +9,13 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic c:Landroid/view/View;
 
 .field public final synthetic d:Landroid/content/Context;
 
-.field public final synthetic e:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic e:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic f:Ljava/lang/String;
 
@@ -33,18 +33,18 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;I)V
     .locals 0
 
     iput p12, p0, Lj2/i0;->a:I
 
-    iput-object p1, p0, Lj2/i0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/i0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput-object p2, p0, Lj2/i0;->c:Landroid/view/View;
 
     iput-object p3, p0, Lj2/i0;->d:Landroid/content/Context;
 
-    iput-object p4, p0, Lj2/i0;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p4, p0, Lj2/i0;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p5, p0, Lj2/i0;->f:Ljava/lang/String;
 
@@ -76,7 +76,7 @@
 
     packed-switch v0, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-static {p1, p2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -94,20 +94,20 @@
 
     iget-object v11, p0, Lj2/i0;->l:Lk2/h;
 
-    iget-object v1, p0, Lj2/i0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v1, p0, Lj2/i0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v2, p0, Lj2/i0;->c:Landroid/view/View;
 
-    iget-object v4, p0, Lj2/i0;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, p0, Lj2/i0;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v7, p0, Lj2/i0;->h:Landroid/widget/CompoundButton;
 
-    invoke-static/range {v1 .. v11}, Lcom/armmc/app/worldmap/WorldMapFragment;->x0(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;)V
+    invoke-static/range {v1 .. v11}, Lcom/minehost/app/worldmap/WorldMapFragment;->x0(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;)V
 
     return-void
 
     :pswitch_0
-    sget-object v0, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-static {p1, p2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -125,15 +125,15 @@
 
     iget-object v11, p0, Lj2/i0;->l:Lk2/h;
 
-    iget-object v1, p0, Lj2/i0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v1, p0, Lj2/i0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v2, p0, Lj2/i0;->c:Landroid/view/View;
 
-    iget-object v4, p0, Lj2/i0;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, p0, Lj2/i0;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v7, p0, Lj2/i0;->h:Landroid/widget/CompoundButton;
 
-    invoke-static/range {v1 .. v11}, Lcom/armmc/app/worldmap/WorldMapFragment;->x0(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;)V
+    invoke-static/range {v1 .. v11}, Lcom/minehost/app/worldmap/WorldMapFragment;->x0(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;)V
 
     return-void
 

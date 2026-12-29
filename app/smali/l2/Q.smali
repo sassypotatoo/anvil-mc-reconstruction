@@ -16,7 +16,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/util/ArrayList;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/util/ArrayList;)V
     .locals 0
 
     invoke-direct {p0, p1}, Landroid/view/View;-><init>(Landroid/content/Context;)V

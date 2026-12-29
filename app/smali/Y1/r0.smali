@@ -9,19 +9,19 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic c:Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/CreateServerFragment;Ljava/lang/String;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/String;)V
     .locals 0
 
     .line 1
     iput p1, p0, LY1/r0;->a:I
 
-    iput-object p2, p0, LY1/r0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/r0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p3, p0, LY1/r0;->c:Ljava/lang/String;
 
@@ -30,7 +30,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Ljava/lang/String;Lcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public synthetic constructor <init>(Ljava/lang/String;Lcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 1
 
     .line 2
@@ -42,7 +42,7 @@
 
     iput-object p1, p0, LY1/r0;->c:Ljava/lang/String;
 
-    iput-object p2, p0, LY1/r0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/r0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     return-void
 .end method
@@ -56,27 +56,27 @@
 
     iget-object v1, p0, LY1/r0;->c:Ljava/lang/String;
 
-    iget-object v2, p0, LY1/r0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v2, p0, LY1/r0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget v3, p0, LY1/r0;->a:I
 
     packed-switch v3, :pswitch_data_0
 
-    iput-object v1, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->T2:Ljava/lang/String;
+    iput-object v1, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->T2:Ljava/lang/String;
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->I0(Z)V
+    invoke-virtual {v2, v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->I0(Z)V
 
     return-void
 
     :pswitch_0
-    iput-object v1, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->h5:Ljava/lang/String;
+    iput-object v1, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->h5:Ljava/lang/String;
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->J0(Z)V
+    invoke-virtual {v2, v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->J0(Z)V
 
     return-void
 
     :pswitch_1
-    iget-object v5, p0, LY1/r0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v5, p0, LY1/r0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget-object v8, p0, LY1/r0;->c:Ljava/lang/String;
 
@@ -89,13 +89,13 @@
     :try_start_0
     const-string v3, "https://meta.fabricmc.net/v2/versions/loader"
 
-    invoke-static {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->H0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->H0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
     const-string v4, "https://meta.fabricmc.net/v2/versions/installer"
 
-    invoke-static {v4}, Lcom/armmc/app/ui/servers/CreateServerFragment;->H0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4}, Lcom/minehost/app/ui/servers/CreateServerFragment;->H0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -163,7 +163,7 @@
     goto :goto_1
 
     :cond_1
-    iget-object v0, v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v0, v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v4, LC5/o;
 
@@ -186,13 +186,13 @@
     goto :goto_1
 
     :cond_3
-    iget-object v0, v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v0, v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v1, LY1/S;
 
     const/16 v2, 0x9
 
-    invoke-direct {v1, v2, v5}, LY1/S;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+    invoke-direct {v1, v2, v5}, LY1/S;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
     :try_end_0
@@ -210,13 +210,13 @@
     goto :goto_1
 
     :cond_4
-    iget-object v0, v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v0, v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v1, LY1/S;
 
     const/16 v2, 0xa
 
-    invoke-direct {v1, v2, v5}, LY1/S;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+    invoke-direct {v1, v2, v5}, LY1/S;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
@@ -224,7 +224,7 @@
     return-void
 
     :pswitch_2
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     const-string v0, "Paper API returned "
 
@@ -342,7 +342,7 @@
     goto :goto_3
 
     :cond_5
-    iget-object v3, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v3, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v4, LI1/H;
 
@@ -409,13 +409,13 @@
     goto :goto_3
 
     :cond_7
-    iget-object v0, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v0, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v1, LY1/S;
 
     const/16 v3, 0x8
 
-    invoke-direct {v1, v3, v2}, LY1/S;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+    invoke-direct {v1, v3, v2}, LY1/S;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

@@ -9,14 +9,14 @@
 # instance fields
 .field public synthetic a:Ljava/lang/Object;
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/c1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/c1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance v0, LU1/c1;
 
-    iget-object v1, p0, LU1/c1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/c1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-direct {v0, v1, p2}, LU1/c1;-><init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+    invoke-direct {v0, v1, p2}, LU1/c1;-><init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
 
     iput-object p1, v0, LU1/c1;->a:Ljava/lang/Object;
 
@@ -72,24 +72,24 @@
 
     check-cast p1, LU1/g0;
 
-    iget-object v0, p0, LU1/c1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v0, p0, LU1/c1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/files/FilesFragment;->n0:Landroid/os/Handler;
+    iget-object v1, v0, Lcom/minehost/app/ui/files/FilesFragment;->n0:Landroid/os/Handler;
 
-    iget-object v2, v0, Lcom/armmc/app/ui/files/FilesFragment;->y0:LA1/H;
+    iget-object v2, v0, Lcom/minehost/app/ui/files/FilesFragment;->y0:LA1/H;
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
     if-eqz p1, :cond_0
 
-    iget-object p1, v0, Lcom/armmc/app/ui/files/FilesFragment;->n0:Landroid/os/Handler;
+    iget-object p1, v0, Lcom/minehost/app/ui/files/FilesFragment;->n0:Landroid/os/Handler;
 
     const-wide/16 v3, 0x1f40
 
     invoke-virtual {p1, v2, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     :cond_0
-    invoke-virtual {v0}, Lcom/armmc/app/ui/files/FilesFragment;->T0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/files/FilesFragment;->T0()V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

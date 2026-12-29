@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/backups/BackupsFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/backups/BackupsFragment;
 
 .field public final synthetic b:J
 
@@ -15,18 +15,18 @@
 
 .field public final synthetic d:LS1/i;
 
-.field public final synthetic e:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic e:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic f:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/backups/BackupsFragment;JJLS1/i;Lcom/armmc/app/ui/servers/ServerData;Z)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/backups/BackupsFragment;JJLS1/i;Lcom/minehost/app/ui/servers/ServerData;Z)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LS1/f;->a:Lcom/armmc/app/ui/backups/BackupsFragment;
+    iput-object p1, p0, LS1/f;->a:Lcom/minehost/app/ui/backups/BackupsFragment;
 
     iput-wide p2, p0, LS1/f;->b:J
 
@@ -34,7 +34,7 @@
 
     iput-object p6, p0, LS1/f;->d:LS1/i;
 
-    iput-object p7, p0, LS1/f;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p7, p0, LS1/f;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-boolean p8, p0, LS1/f;->f:Z
 
@@ -46,9 +46,9 @@
 .method public final run()V
     .locals 10
 
-    iget-object v0, p0, LS1/f;->a:Lcom/armmc/app/ui/backups/BackupsFragment;
+    iget-object v0, p0, LS1/f;->a:Lcom/minehost/app/ui/backups/BackupsFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->k0:LD1/c;
+    iget-object v1, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->k0:LD1/c;
 
     if-nez v1, :cond_0
 
@@ -69,7 +69,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v3, v4}, Lcom/armmc/app/ui/backups/BackupsFragment;->f0(J)Ljava/lang/String;
+    invoke-virtual {v0, v3, v4}, Lcom/minehost/app/ui/backups/BackupsFragment;->f0(J)Ljava/lang/String;
 
     move-result-object v3
 
@@ -102,11 +102,11 @@
 
     iget-object v4, v3, LE1/m;->a:Ljava/lang/String;
 
-    iget-object v5, p0, LS1/f;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v5, p0, LS1/f;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v5, :cond_2
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v5
 
@@ -118,7 +118,7 @@
     :goto_0
     new-instance v6, LC5/q;
 
-    const-class v7, Lcom/armmc/app/backup/RestoreWorker;
+    const-class v7, Lcom/minehost/app/backup/RestoreWorker;
 
     invoke-direct {v6, v7}, LC5/q;-><init>(Ljava/lang/Class;)V
 
@@ -254,7 +254,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/backups/BackupsFragment;->g0()Z
+    invoke-virtual {v0}, Lcom/minehost/app/ui/backups/BackupsFragment;->g0()Z
 
     move-result v3
 

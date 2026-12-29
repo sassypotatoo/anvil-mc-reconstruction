@@ -213,11 +213,11 @@
 
     move-result p1
 
-    check-cast v6, Lcom/armmc/app/ui/profile/FaqFragment;
+    check-cast v6, Lcom/minehost/app/ui/profile/FaqFragment;
 
     if-nez p1, :cond_4
 
-    iget-object p1, v6, Lcom/armmc/app/ui/profile/FaqFragment;->m0:Ljava/lang/Object;
+    iget-object p1, v6, Lcom/minehost/app/ui/profile/FaqFragment;->m0:Ljava/lang/Object;
 
     invoke-static {p1}, LY6/m;->e1(Ljava/util/Collection;)Ljava/util/ArrayList;
 
@@ -226,7 +226,7 @@
     goto :goto_3
 
     :cond_4
-    iget-object p1, v6, Lcom/armmc/app/ui/profile/FaqFragment;->m0:Ljava/lang/Object;
+    iget-object p1, v6, Lcom/minehost/app/ui/profile/FaqFragment;->m0:Ljava/lang/Object;
 
     new-instance v0, Ljava/util/ArrayList;
 
@@ -279,7 +279,7 @@
     move-result-object p1
 
     :goto_3
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/FaqFragment;->l0:LX1/E;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/FaqFragment;->l0:LX1/E;
 
     if-eqz v0, :cond_8
 
@@ -318,9 +318,9 @@
 
     :cond_a
     :goto_4
-    check-cast v6, Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    check-cast v6, Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    iput-object v5, v6, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
+    iput-object v5, v6, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
 
     invoke-virtual {v5}, Ljava/lang/String;->length()I
 
@@ -338,14 +338,14 @@
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v6, p1, v0}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
+    invoke-virtual {v6, p1, v0}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
 
     goto :goto_5
 
     :cond_b
     sget-object p1, Lh2/p;->a:Ljava/util/Set;
 
-    iget-object p1, v6, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
+    iget-object p1, v6, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
 
     invoke-static {p1}, Lh2/p;->b(Ljava/lang/String;)Lh2/o;
 
@@ -368,7 +368,7 @@
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_c
-    invoke-virtual {v6, v2, p1}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
+    invoke-virtual {v6, v2, p1}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
 
     goto :goto_5
 
@@ -383,9 +383,9 @@
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v6, p1, v0}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
+    invoke-virtual {v6, p1, v0}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
 
-    iget-object p1, v6, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
+    iget-object p1, v6, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
 
     new-instance v0, LA5/l;
 
@@ -393,9 +393,9 @@
 
     invoke-direct {v0, v1, v6, p1}, LA5/l;-><init>(ILjava/lang/Object;Ljava/lang/Object;)V
 
-    iput-object v0, v6, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->o0:LA5/l;
+    iput-object v0, v6, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->o0:LA5/l;
 
-    iget-object p1, v6, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->n0:Landroid/os/Handler;
+    iget-object p1, v6, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->n0:Landroid/os/Handler;
 
     const-wide/16 v1, 0x1f4
 
@@ -435,19 +435,19 @@
 
     move-result-object p1
 
-    check-cast v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    check-cast v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    iput-object p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iput-object p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     const/4 p1, 0x0
 
-    iput-boolean p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->r0:Z
+    iput-boolean p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->r0:Z
 
-    invoke-static {v6}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->h0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;)V
+    invoke-static {v6}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->h0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;)V
 
     sget-object v9, Lh2/p;->a:Ljava/util/Set;
 
-    iget-object v9, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object v9, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     const-string v10, "subdomain"
 
@@ -634,7 +634,7 @@
 
     check-cast v2, Ljava/lang/String;
 
-    iget-object v7, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object v7, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     invoke-virtual {v7}, Ljava/lang/String;->length()I
 
@@ -644,7 +644,7 @@
 
     if-nez v7, :cond_18
 
-    iget-object p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -654,7 +654,7 @@
 
     invoke-virtual {p1, v8}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -678,16 +678,16 @@
     invoke-static {v2, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_19
-    invoke-static {v6, v2}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
+    invoke-static {v6, v2}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
 
-    iput-boolean p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->q0:Z
+    iput-boolean p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->q0:Z
 
     goto/16 :goto_8
 
     :cond_1a
     if-eqz v2, :cond_1b
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -697,7 +697,7 @@
 
     invoke-virtual {v0, v8}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -707,7 +707,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -719,7 +719,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageResource(I)V
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -739,7 +739,7 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -749,7 +749,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -767,12 +767,12 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    iput-boolean p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->q0:Z
+    iput-boolean p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->q0:Z
 
     goto/16 :goto_8
 
     :cond_1b
-    iget-object v2, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object v2, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     invoke-static {v2}, Lh2/p;->b(Ljava/lang/String;)Lh2/o;
 
@@ -793,16 +793,16 @@
     invoke-static {v2, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_1c
-    invoke-static {v6, v2}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
+    invoke-static {v6, v2}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->g0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
 
-    iput-boolean p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->q0:Z
+    iput-boolean p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->q0:Z
 
     goto :goto_8
 
     :cond_1d
-    iput-boolean v3, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->q0:Z
+    iput-boolean v3, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->q0:Z
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     iget-object v2, v6, Landroidx/fragment/app/u;->f:Landroid/os/Bundle;
 
@@ -829,7 +829,7 @@
 
     if-eqz v0, :cond_20
 
-    iget-object p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     filled-new-array {p1}, [Ljava/lang/Object;
 
@@ -843,16 +843,16 @@
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v6, p1}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->d0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
+    invoke-static {v6, p1}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->d0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;)V
 
-    iput-boolean v3, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->r0:Z
+    iput-boolean v3, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->r0:Z
 
-    invoke-static {v6}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->h0(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;)V
+    invoke-static {v6}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->h0(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;)V
 
     goto :goto_8
 
     :cond_20
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -862,7 +862,7 @@
 
     invoke-virtual {v0, v8}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -878,11 +878,11 @@
 
     invoke-direct {p1, v6, v0}, LC5/p;-><init>(Ljava/lang/Object;I)V
 
-    iput-object p1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->o0:LC5/p;
+    iput-object p1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->o0:LC5/p;
 
-    iget-object v0, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->n0:Landroid/os/Handler;
+    iget-object v0, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->n0:Landroid/os/Handler;
 
-    iget-wide v1, v6, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->p0:J
+    iget-wide v1, v6, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->p0:J
 
     invoke-virtual {v0, p1, v1, v2}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
@@ -891,11 +891,11 @@
     return-void
 
     :pswitch_6
-    sget-object p1, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
-    check-cast v6, Lcom/armmc/app/ui/files/FilePreviewFragment;
+    check-cast v6, Lcom/minehost/app/ui/files/FilePreviewFragment;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/files/FilePreviewFragment;->u0()V
+    invoke-virtual {v6}, Lcom/minehost/app/ui/files/FilePreviewFragment;->u0()V
 
     return-void
 
@@ -934,13 +934,13 @@
     :pswitch_1
     iget-object p1, p0, LU1/Z;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    check-cast p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    iget-object p2, p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->o0:LA5/l;
+    iget-object p2, p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->o0:LA5/l;
 
     if-eqz p2, :cond_0
 
-    iget-object p1, p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->n0:Landroid/os/Handler;
+    iget-object p1, p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->n0:Landroid/os/Handler;
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
@@ -950,13 +950,13 @@
     :pswitch_2
     iget-object p1, p0, LU1/Z;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    check-cast p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    iget-object p2, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->o0:LC5/p;
+    iget-object p2, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->o0:LC5/p;
 
     if-eqz p2, :cond_1
 
-    iget-object p1, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->n0:Landroid/os/Handler;
+    iget-object p1, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->n0:Landroid/os/Handler;
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
@@ -966,9 +966,9 @@
     :pswitch_3
     iget-object p2, p0, LU1/Z;->b:Ljava/lang/Object;
 
-    check-cast p2, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast p2, Lcom/minehost/app/ui/files/FilesFragment;
 
-    iget-object p2, p2, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object p2, p2, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     const/4 p3, 0x0
 

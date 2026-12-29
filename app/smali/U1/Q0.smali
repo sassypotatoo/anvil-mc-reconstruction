@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 .field public final synthetic c:Ljava/io/File;
 
@@ -19,10 +19,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;Ljava/io/File;ZLandroid/content/Context;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;Ljava/io/File;ZLandroid/content/Context;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/Q0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/Q0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     iput-object p2, p0, LU1/Q0;->c:Ljava/io/File;
 
@@ -44,7 +44,7 @@
 
     new-instance v0, LU1/Q0;
 
-    iget-object v1, p0, LU1/Q0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/Q0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     iget-object v2, p0, LU1/Q0;->c:Ljava/io/File;
 
@@ -54,7 +54,7 @@
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, LU1/Q0;-><init>(Lcom/armmc/app/ui/files/FilesFragment;Ljava/io/File;ZLandroid/content/Context;Lc7/f;)V
+    invoke-direct/range {v0 .. v5}, LU1/Q0;-><init>(Lcom/minehost/app/ui/files/FilesFragment;Ljava/io/File;ZLandroid/content/Context;Lc7/f;)V
 
     return-object v0
 .end method
@@ -138,7 +138,7 @@
     :goto_0
     check-cast p1, Ljava/io/File;
 
-    iget-object v0, p0, LU1/Q0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v0, p0, LU1/Q0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -171,7 +171,7 @@
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/files/FilesFragment;->Q0(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/files/FilesFragment;->Q0(Ljava/lang/String;)V
 
     return-object v5
 
@@ -283,7 +283,7 @@
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/files/FilesFragment;->Q0(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/files/FilesFragment;->Q0(Ljava/lang/String;)V
 
     :goto_2
     return-object v5

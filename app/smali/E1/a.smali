@@ -288,9 +288,9 @@
 
     invoke-virtual {v7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget-object v7, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v7, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    check-cast v6, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v6, Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v6}, Landroidx/fragment/app/u;->x()Z
 
@@ -298,13 +298,13 @@
 
     if-eqz v7, :cond_d
 
-    check-cast v5, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v5, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v7
 
-    invoke-virtual {v6, v7}, Lcom/armmc/app/ui/servers/ServersFragment;->n1(I)Z
+    invoke-virtual {v6, v7}, Lcom/minehost/app/ui/servers/ServersFragment;->n1(I)Z
 
     move-result v7
 
@@ -313,7 +313,7 @@
     goto/16 :goto_3
 
     :cond_7
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v7
 
@@ -321,15 +321,15 @@
 
     move-result-object v7
 
-    sget-object v8, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v8, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-interface {v8, v7}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
 
     if-eqz v3, :cond_9
 
-    iput-boolean v2, v6, Lcom/armmc/app/ui/servers/ServersFragment;->X0:Z
+    iput-boolean v2, v6, Lcom/minehost/app/ui/servers/ServersFragment;->X0:Z
 
-    iget-object v7, v6, Lcom/armmc/app/ui/servers/ServersFragment;->f1:Lq1/m;
+    iget-object v7, v6, Lcom/minehost/app/ui/servers/ServersFragment;->f1:Lq1/m;
 
     if-eqz v7, :cond_8
 
@@ -346,7 +346,7 @@
 
     new-instance v8, Landroid/content/Intent;
 
-    const-string v9, "com.armmc.app.CHUNKY_CANCEL"
+    const-string v9, "com.minehost.app.CHUNKY_CANCEL"
 
     invoke-direct {v8, v9}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -362,7 +362,7 @@
 
     const-string v9, "serverId"
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v10
 
@@ -371,7 +371,7 @@
     invoke-virtual {v7, v8}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
 
     :cond_9
-    iget-object v7, v6, Lcom/armmc/app/ui/servers/ServersFragment;->D1:LY1/q4;
+    iget-object v7, v6, Lcom/minehost/app/ui/servers/ServersFragment;->D1:LY1/q4;
 
     if-eqz v7, :cond_d
 
@@ -379,7 +379,7 @@
 
     if-eqz v7, :cond_d
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v5
 
@@ -433,7 +433,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v6, v1, v2}, Lcom/armmc/app/ui/servers/ServersFragment;->s1(Lc2/g;Z)V
+    invoke-virtual {v6, v1, v2}, Lcom/minehost/app/ui/servers/ServersFragment;->s1(Lc2/g;Z)V
 
     :cond_d
     :goto_3
@@ -564,7 +564,7 @@
 
     check-cast v7, Ljava/lang/String;
 
-    sget-object v2, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     const-string v2, "name"
 
@@ -572,7 +572,7 @@
 
     move-object v9, v6
 
-    check-cast v9, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v9, Lcom/minehost/app/ui/files/FilesFragment;
 
     invoke-virtual {v9}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -602,7 +602,7 @@
 
     const/4 v11, 0x0
 
-    invoke-direct/range {v5 .. v11}, LU1/y1;-><init>(Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Lcom/armmc/app/ui/files/FilesFragment;ZLc7/f;)V
+    invoke-direct/range {v5 .. v11}, LU1/y1;-><init>(Ljava/io/File;Ljava/lang/String;Landroid/content/Context;Lcom/minehost/app/ui/files/FilesFragment;ZLc7/f;)V
 
     const/4 v3, 0x3
 

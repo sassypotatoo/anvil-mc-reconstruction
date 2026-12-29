@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/JarServerService;
+.field public final synthetic b:Lcom/minehost/app/JarServerService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/JarServerService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/JarServerService;I)V
     .locals 0
 
     iput p2, p0, Lu1/c0;->a:I
 
-    iput-object p1, p0, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iput-object p1, p0, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,33 +52,33 @@
 
     packed-switch v13, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     new-instance v0, Lh2/n;
 
     const-string v2, "armmc:jarserver"
 
-    iget-object v3, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v3, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
     invoke-direct {v0, v3, v2}, Lh2/n;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
     return-object v0
 
     :pswitch_0
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
-    iget-object v0, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v0, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    invoke-virtual {v0}, Lcom/armmc/app/JarServerService;->s()V
+    invoke-virtual {v0}, Lcom/minehost/app/JarServerService;->s()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_1
-    iget-object v13, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v13, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -93,7 +93,7 @@
 
     const-wide/32 v18, 0xea60
 
-    iget-wide v6, v13, Lcom/armmc/app/JarServerService;->c0:J
+    iget-wide v6, v13, Lcom/minehost/app/JarServerService;->c0:J
 
     invoke-static {v14, v15, v6, v7}, Ljava/lang/Math;->max(JJ)J
 
@@ -112,22 +112,22 @@
     if-ltz v0, :cond_0
 
     :cond_1
-    iget-boolean v0, v13, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v0, v13, Lcom/minehost/app/JarServerService;->f:Z
 
     if-eqz v0, :cond_5
 
-    iget-boolean v0, v13, Lcom/armmc/app/JarServerService;->e:Z
+    iget-boolean v0, v13, Lcom/minehost/app/JarServerService;->e:Z
 
     if-nez v0, :cond_5
 
-    iget-boolean v0, v13, Lcom/armmc/app/JarServerService;->v:Z
+    iget-boolean v0, v13, Lcom/minehost/app/JarServerService;->v:Z
 
     if-eqz v0, :cond_2
 
     goto :goto_0
 
     :cond_2
-    iget-object v0, v13, Lcom/armmc/app/JarServerService;->H:LG1/c;
+    iget-object v0, v13, Lcom/minehost/app/JarServerService;->H:LG1/c;
 
     iget-boolean v0, v0, LG1/c;->j:Z
 
@@ -145,7 +145,7 @@
 
     const-string v7, "127.0.0.1"
 
-    iget v9, v13, Lcom/armmc/app/JarServerService;->X:I
+    iget v9, v13, Lcom/minehost/app/JarServerService;->X:I
 
     invoke-direct {v0, v7, v9}, Ljava/net/InetSocketAddress;-><init>(Ljava/lang/String;I)V
 
@@ -194,9 +194,9 @@
 
     const-string v0, "[JRE] The server crashed and did not exit, stopping it"
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
-    iget-object v0, v13, Lcom/armmc/app/JarServerService;->C:Lb7/a;
+    iget-object v0, v13, Lcom/minehost/app/JarServerService;->C:Lb7/a;
 
     if-nez v0, :cond_4
 
@@ -204,18 +204,18 @@
 
     const/16 v5, 0x8
 
-    invoke-direct {v0, v13, v5}, Lu1/c0;-><init>(Lcom/armmc/app/JarServerService;I)V
+    invoke-direct {v0, v13, v5}, Lu1/c0;-><init>(Lcom/minehost/app/JarServerService;I)V
 
     invoke-static {v8, v0, v4}, LD5/u0;->k0(Ljava/lang/String;Ll7/a;I)Lb7/a;
 
     move-result-object v0
 
-    iput-object v0, v13, Lcom/armmc/app/JarServerService;->C:Lb7/a;
+    iput-object v0, v13, Lcom/minehost/app/JarServerService;->C:Lb7/a;
 
     :cond_4
     const-string v0, "The server crashed"
 
-    invoke-static {v13, v3, v0, v8, v2}, Lcom/armmc/app/JarServerService;->j(Lcom/armmc/app/JarServerService;ZLjava/lang/String;Ljava/lang/String;I)V
+    invoke-static {v13, v3, v0, v8, v2}, Lcom/minehost/app/JarServerService;->j(Lcom/minehost/app/JarServerService;ZLjava/lang/String;Ljava/lang/String;I)V
 
     :cond_5
     :goto_0
@@ -224,11 +224,11 @@
     return-object v0
 
     :pswitch_2
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
-    iget-object v0, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v0, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    invoke-virtual {v0}, Lcom/armmc/app/JarServerService;->s()V
+    invoke-virtual {v0}, Lcom/minehost/app/JarServerService;->s()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
@@ -237,9 +237,9 @@
     :pswitch_3
     const-wide/32 v18, 0xea60
 
-    iget-object v0, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v0, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    sget-object v6, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v6, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -254,7 +254,7 @@
 
     move-wide v15, v9
 
-    iget-wide v9, v0, Lcom/armmc/app/JarServerService;->R:J
+    iget-wide v9, v0, Lcom/minehost/app/JarServerService;->R:J
 
     invoke-static {v6, v7, v9, v10}, Ljava/lang/Math;->max(JJ)J
 
@@ -281,15 +281,15 @@
 
     :cond_7
     :goto_2
-    iget-boolean v6, v0, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v6, v0, Lcom/minehost/app/JarServerService;->f:Z
 
     if-eqz v6, :cond_a
 
-    iget-boolean v6, v0, Lcom/armmc/app/JarServerService;->D:Z
+    iget-boolean v6, v0, Lcom/minehost/app/JarServerService;->D:Z
 
     if-nez v6, :cond_a
 
-    iget-boolean v6, v0, Lcom/armmc/app/JarServerService;->e:Z
+    iget-boolean v6, v0, Lcom/minehost/app/JarServerService;->e:Z
 
     if-eqz v6, :cond_8
 
@@ -302,9 +302,9 @@
 
     const-string v5, "[JRE] Server failed to start and did not exit, stopping it"
 
-    invoke-static {v5}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v5}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
-    iget-object v5, v0, Lcom/armmc/app/JarServerService;->C:Lb7/a;
+    iget-object v5, v0, Lcom/minehost/app/JarServerService;->C:Lb7/a;
 
     if-nez v5, :cond_9
 
@@ -312,18 +312,18 @@
 
     const/4 v6, 0x6
 
-    invoke-direct {v5, v0, v6}, Lu1/c0;-><init>(Lcom/armmc/app/JarServerService;I)V
+    invoke-direct {v5, v0, v6}, Lu1/c0;-><init>(Lcom/minehost/app/JarServerService;I)V
 
     invoke-static {v8, v5, v4}, LD5/u0;->k0(Ljava/lang/String;Ll7/a;I)Lb7/a;
 
     move-result-object v4
 
-    iput-object v4, v0, Lcom/armmc/app/JarServerService;->C:Lb7/a;
+    iput-object v4, v0, Lcom/minehost/app/JarServerService;->C:Lb7/a;
 
     :cond_9
     const-string v4, "Failed to start the minecraft server"
 
-    invoke-static {v0, v3, v4, v8, v2}, Lcom/armmc/app/JarServerService;->j(Lcom/armmc/app/JarServerService;ZLjava/lang/String;Ljava/lang/String;I)V
+    invoke-static {v0, v3, v4, v8, v2}, Lcom/minehost/app/JarServerService;->j(Lcom/minehost/app/JarServerService;ZLjava/lang/String;Ljava/lang/String;I)V
 
     :cond_a
     :goto_3
@@ -334,9 +334,9 @@
     :pswitch_4
     move-wide v15, v9
 
-    iget-object v2, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v2, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    sget-object v3, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v3, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     const-string v3, "server_launch_info.tmp"
 
@@ -345,9 +345,9 @@
     const-string v5, "r"
 
     :try_start_5
-    sget-object v6, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
+    sget-object v6, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
 
-    invoke-virtual {v6}, Lcom/armmc/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
+    invoke-virtual {v6}, Lcom/minehost/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
     :try_end_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_2
 
@@ -511,7 +511,7 @@
 
     :goto_a
     :try_start_c
-    iget-boolean v5, v2, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v5, v2, Lcom/minehost/app/JarServerService;->f:Z
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_8
 
@@ -520,7 +520,7 @@
     if-eqz v11, :cond_b
 
     :try_start_d
-    invoke-virtual {v2, v11, v6}, Lcom/armmc/app/JarServerService;->v(Ljava/io/RandomAccessFile;Ljava/io/File;)V
+    invoke-virtual {v2, v11, v6}, Lcom/minehost/app/JarServerService;->v(Ljava/io/RandomAccessFile;Ljava/io/File;)V
     :try_end_d
     .catch Ljava/lang/Exception; {:try_start_d .. :try_end_d} :catch_5
     .catchall {:try_start_d .. :try_end_d} :catchall_8
@@ -540,7 +540,7 @@
     if-eqz v12, :cond_c
 
     :try_start_e
-    invoke-virtual {v2, v12, v7, v9, v10}, Lcom/armmc/app/JarServerService;->w(Ljava/io/RandomAccessFile;Ljava/io/File;J)V
+    invoke-virtual {v2, v12, v7, v9, v10}, Lcom/minehost/app/JarServerService;->w(Ljava/io/RandomAccessFile;Ljava/io/File;J)V
     :try_end_e
     .catch Ljava/lang/Exception; {:try_start_e .. :try_end_e} :catch_6
     .catchall {:try_start_e .. :try_end_e} :catchall_8
@@ -571,7 +571,7 @@
 
     :cond_d
     :try_start_11
-    iget-boolean v5, v2, Lcom/armmc/app/JarServerService;->D:Z
+    iget-boolean v5, v2, Lcom/minehost/app/JarServerService;->D:Z
     :try_end_11
     .catchall {:try_start_11 .. :try_end_11} :catchall_8
 
@@ -583,7 +583,7 @@
     if-eqz v14, :cond_f
 
     :try_start_12
-    invoke-virtual {v2, v14}, Lcom/armmc/app/JarServerService;->k(Ljava/io/RandomAccessFile;)V
+    invoke-virtual {v2, v14}, Lcom/minehost/app/JarServerService;->k(Ljava/io/RandomAccessFile;)V
     :try_end_12
     .catch Ljava/lang/Exception; {:try_start_12 .. :try_end_12} :catch_8
     .catchall {:try_start_12 .. :try_end_12} :catchall_8
@@ -591,7 +591,7 @@
     :catch_8
     :cond_f
     :try_start_13
-    invoke-virtual {v2, v8, v0}, Lcom/armmc/app/JarServerService;->u(Ljava/io/File;Z)Z
+    invoke-virtual {v2, v8, v0}, Lcom/minehost/app/JarServerService;->u(Ljava/io/File;Z)Z
 
     move-result v0
 
@@ -814,12 +814,12 @@
     throw v0
 
     :pswitch_5
-    iget-object v0, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v0, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    sget-object v2, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v2, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     :try_start_27
-    iget-object v0, v0, Lcom/armmc/app/JarServerService;->C:Lb7/a;
+    iget-object v0, v0, Lcom/minehost/app/JarServerService;->C:Lb7/a;
 
     if-eqz v0, :cond_1a
 
@@ -846,12 +846,12 @@
     return-object v0
 
     :pswitch_6
-    iget-object v2, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v2, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    sget-object v3, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v3, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     :try_start_28
-    iget-object v3, v2, Lcom/armmc/app/JarServerService;->C:Lb7/a;
+    iget-object v3, v2, Lcom/minehost/app/JarServerService;->C:Lb7/a;
 
     if-eqz v3, :cond_1b
 
@@ -863,12 +863,12 @@
 
     :catch_1c
     :cond_1b
-    iput-boolean v0, v2, Lcom/armmc/app/JarServerService;->f:Z
+    iput-boolean v0, v2, Lcom/minehost/app/JarServerService;->f:Z
 
     :try_start_29
     new-instance v0, Landroid/content/Intent;
 
-    const-string v3, "com.armmc.app.JAR_SERVER_STOPPED"
+    const-string v3, "com.minehost.app.JAR_SERVER_STOPPED"
 
     invoke-direct {v0, v3}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -880,7 +880,7 @@
 
     const-string v3, "serverId"
 
-    iget v4, v2, Lcom/armmc/app/JarServerService;->x:I
+    iget v4, v2, Lcom/minehost/app/JarServerService;->x:I
 
     invoke-virtual {v0, v3, v4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
@@ -908,22 +908,22 @@
     return-object v0
 
     :pswitch_7
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
-    iget-object v0, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v0, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    invoke-virtual {v0}, Lcom/armmc/app/JarServerService;->s()V
+    invoke-virtual {v0}, Lcom/minehost/app/JarServerService;->s()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_8
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
-    iget-object v0, v1, Lu1/c0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v0, v1, Lu1/c0;->b:Lcom/minehost/app/JarServerService;
 
-    invoke-virtual {v0}, Lcom/armmc/app/JarServerService;->s()V
+    invoke-virtual {v0}, Lcom/minehost/app/JarServerService;->s()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 

@@ -10,7 +10,7 @@
 
 
 # instance fields
-.field public final a:Lcom/armmc/app/MainActivity;
+.field public final a:Lcom/minehost/app/MainActivity;
 
 .field public final b:Landroid/widget/LinearLayout;
 
@@ -58,12 +58,12 @@
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;LU1/B0;LU1/B0;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;LU1/B0;LU1/B0;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lv1/c;->a:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lv1/c;->a:Lcom/minehost/app/MainActivity;
 
     iput-object p2, p0, Lv1/c;->b:Landroid/widget/LinearLayout;
 

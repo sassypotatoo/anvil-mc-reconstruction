@@ -9,19 +9,19 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 .field public final synthetic c:Lu4/d;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;I)V
     .locals 0
 
     .line 1
     iput p3, p0, LX1/g0;->a:I
 
-    iput-object p1, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p1, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iput-object p2, p0, LX1/g0;->c:Lu4/d;
 
@@ -30,7 +30,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lu4/d;Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+.method public synthetic constructor <init>(Lu4/d;Lcom/minehost/app/ui/profile/ProfileFragment;I)V
     .locals 0
 
     .line 2
@@ -38,7 +38,7 @@
 
     iput-object p1, p0, LX1/g0;->c:Lu4/d;
 
-    iput-object p2, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p2, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -60,9 +60,9 @@
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v1, v0, Lcom/minehost/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     const-string v2, "auth"
 
@@ -82,7 +82,7 @@
 
     if-eqz v1, :cond_0
 
-    sget v4, Lcom/armmc/app/ArmMCMessagingService;->u:I
+    sget v4, Lcom/minehost/app/ArmMCMessagingService;->u:I
 
     invoke-static {}, Lcom/google/firebase/firestore/FirebaseFirestore;->b()Lcom/google/firebase/firestore/FirebaseFirestore;
 
@@ -144,7 +144,7 @@
 
     invoke-static {v5, p1, p1, v4, v1}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v1, v0, Lcom/minehost/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v1, :cond_2
 
@@ -223,7 +223,7 @@
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v0}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -238,77 +238,77 @@
     :pswitch_1
     sget-object p1, Lu1/t;->A:Lu1/t;
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/g0;->c:Lu4/d;
 
-    invoke-static {v0, v1, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->w0(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
+    invoke-static {v0, v1, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->w0(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
 
     return-void
 
     :pswitch_2
     sget-object p1, Lu1/t;->z:Lu1/t;
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/g0;->c:Lu4/d;
 
-    invoke-static {v0, v1, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->w0(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
+    invoke-static {v0, v1, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->w0(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
 
     return-void
 
     :pswitch_3
     sget-object p1, Lu1/t;->y:Lu1/t;
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/g0;->c:Lu4/d;
 
-    invoke-static {v0, v1, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->w0(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
+    invoke-static {v0, v1, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->w0(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
 
     return-void
 
     :pswitch_4
     sget-object p1, Lu1/t;->x:Lu1/t;
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/g0;->c:Lu4/d;
 
-    invoke-static {v0, v1, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->w0(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
+    invoke-static {v0, v1, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->w0(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
 
     return-void
 
     :pswitch_5
     sget-object p1, Lu1/t;->w:Lu1/t;
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/g0;->c:Lu4/d;
 
-    invoke-static {v0, v1, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->w0(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
+    invoke-static {v0, v1, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->w0(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
 
     return-void
 
     :pswitch_6
     sget-object p1, Lu1/t;->v:Lu1/t;
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/g0;->c:Lu4/d;
 
-    invoke-static {v0, v1, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->w0(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
+    invoke-static {v0, v1, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->w0(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
 
     return-void
 
     :pswitch_7
     sget-object p1, Lu1/t;->u:Lu1/t;
 
-    iget-object v0, p0, LX1/g0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/g0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/g0;->c:Lu4/d;
 
-    invoke-static {v0, v1, p1}, Lcom/armmc/app/ui/profile/ProfileFragment;->w0(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
+    invoke-static {v0, v1, p1}, Lcom/minehost/app/ui/profile/ProfileFragment;->w0(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;Lu1/t;)V
 
     return-void
 

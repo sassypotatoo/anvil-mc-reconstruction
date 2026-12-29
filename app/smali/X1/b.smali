@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;I)V
     .locals 0
 
     iput p2, p0, LX1/b;->a:I
 
-    iput-object p1, p0, LX1/b;->b:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iput-object p1, p0, LX1/b;->b:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,7 +34,7 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LX1/b;->b:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object p1, p0, LX1/b;->b:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -45,17 +45,17 @@
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LX1/b;->b:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object p1, p0, LX1/b;->b:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    iget-boolean v0, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->q0:Z
-
-    if-eqz v0, :cond_9
-
-    iget-boolean v0, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->r0:Z
+    iget-boolean v0, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->q0:Z
 
     if-eqz v0, :cond_9
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->j0()Ljava/lang/String;
+    iget-boolean v0, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->r0:Z
+
+    if-eqz v0, :cond_9
+
+    invoke-virtual {p1}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->j0()Ljava/lang/String;
 
     move-result-object v0
 
@@ -213,7 +213,7 @@
 
     check-cast v3, Landroid/widget/TextView;
 
-    iget-object v6, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
+    iget-object v6, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->s0:Ljava/lang/String;
 
     new-instance v7, Ljava/lang/StringBuilder;
 
@@ -279,7 +279,7 @@
 
     const/4 v3, 0x0
 
-    invoke-direct {v1, v2, p1, v3}, LX1/c;-><init>(Lu4/d;Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;I)V
+    invoke-direct {v1, v2, p1, v3}, LX1/c;-><init>(Lu4/d;Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;I)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 

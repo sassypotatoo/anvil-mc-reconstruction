@@ -11,7 +11,7 @@
 
 .field public final synthetic b:Landroid/content/Context;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic d:I
 
@@ -21,7 +21,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/Object;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IJI)V
+.method public synthetic constructor <init>(Ljava/lang/Object;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IJI)V
     .locals 0
 
     iput p7, p0, Lu1/B0;->a:I
@@ -30,7 +30,7 @@
 
     iput-object p2, p0, Lu1/B0;->b:Landroid/content/Context;
 
-    iput-object p3, p0, Lu1/B0;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p3, p0, Lu1/B0;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput p4, p0, Lu1/B0;->d:I
 
@@ -64,7 +64,7 @@
 
     iget-object v2, p0, Lu1/B0;->b:Landroid/content/Context;
 
-    iget-object v3, p0, Lu1/B0;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, p0, Lu1/B0;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v4, p0, Lu1/B0;->f:Ljava/lang/Object;
 
@@ -79,13 +79,13 @@
 
     move-object v1, v0
 
-    check-cast v1, Lcom/armmc/app/MainActivity;
+    check-cast v1, Lcom/minehost/app/MainActivity;
 
-    iget-boolean v0, v1, Lcom/armmc/app/MainActivity;->k0:Z
+    iget-boolean v0, v1, Lcom/minehost/app/MainActivity;->k0:Z
 
     iget-object v5, p0, Lu1/B0;->b:Landroid/content/Context;
 
-    iget-object v6, p0, Lu1/B0;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, p0, Lu1/B0;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget v2, p0, Lu1/B0;->d:I
 
@@ -93,7 +93,7 @@
 
     if-eqz v0, :cond_0
 
-    invoke-virtual/range {v1 .. v6}, Lcom/armmc/app/MainActivity;->Q(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual/range {v1 .. v6}, Lcom/minehost/app/MainActivity;->Q(IJLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
 
     goto :goto_0
 
@@ -110,9 +110,9 @@
 
     move-object v2, v0
 
-    invoke-direct/range {v2 .. v7}, Lu1/D0;-><init>(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-direct/range {v2 .. v7}, Lu1/D0;-><init>(IJLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
 
-    iput-object v2, v1, Lcom/armmc/app/MainActivity;->l0:Lu1/D0;
+    iput-object v2, v1, Lcom/minehost/app/MainActivity;->l0:Lu1/D0;
 
     :goto_0
     return-void

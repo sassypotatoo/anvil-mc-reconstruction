@@ -314,7 +314,7 @@
     return-object v0
 .end method
 
-.method public static c(Lcom/armmc/app/wrapped/ui/WrappedActivity;J)Ljava/lang/String;
+.method public static c(Lcom/minehost/app/wrapped/ui/WrappedActivity;J)Ljava/lang/String;
     .locals 0
 
     invoke-static {p0, p1, p2}, Landroid/text/format/Formatter;->formatShortFileSize(Landroid/content/Context;J)Ljava/lang/String;
@@ -683,7 +683,7 @@
     return-void
 .end method
 
-.method public static l(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Typeface;IFFI)F
+.method public static l(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Typeface;IFFI)F
     .locals 1
 
     and-int/lit8 p6, p6, 0x20
@@ -2350,7 +2350,7 @@
 
 
 # virtual methods
-.method public r(Lcom/armmc/app/wrapped/ui/WrappedActivity;FIZ)Landroid/widget/TextView;
+.method public r(Lcom/minehost/app/wrapped/ui/WrappedActivity;FIZ)Landroid/widget/TextView;
     .locals 6
 
     if-eqz p4, :cond_0

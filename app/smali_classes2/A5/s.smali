@@ -313,7 +313,7 @@
 
     const-string v1, "User-Agent"
 
-    const-string v3, "Anvil-MC"
+    const-string v3, "MineHost"
 
     invoke-virtual {v0, v1, v3}, Ljava/net/URLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
     :try_end_0

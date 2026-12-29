@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:Ls5/o;
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 
 # direct methods
-.method public constructor <init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+.method public constructor <init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
     .locals 0
 
     iput-object p3, p0, LX1/w0;->a:Ls5/o;
 
-    iput-object p2, p0, LX1/w0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p2, p0, LX1/w0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     const/4 p2, 0x2
 
@@ -36,9 +36,9 @@
 
     iget-object v0, p0, LX1/w0;->a:Ls5/o;
 
-    iget-object v1, p0, LX1/w0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, p0, LX1/w0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    invoke-direct {p1, p2, v1, v0}, LX1/w0;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+    invoke-direct {p1, p2, v1, v0}, LX1/w0;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
 
     return-object p1
 .end method
@@ -96,9 +96,9 @@
     goto :goto_0
 
     :cond_0
-    iget-object v0, p0, LX1/w0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/w0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    iget-object v0, v0, Lcom/armmc/app/ui/profile/ProfileFragment;->p0:Ly1/L;
+    iget-object v0, v0, Lcom/minehost/app/ui/profile/ProfileFragment;->p0:Ly1/L;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 

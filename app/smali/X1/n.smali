@@ -87,11 +87,11 @@
     return-void
 
     :pswitch_4
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    check-cast p1, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast p1, Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServersFragment;->L1()Lf2/h;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServersFragment;->L1()Lf2/h;
 
     move-result-object p1
 
@@ -115,7 +115,7 @@
     return-void
 
     :pswitch_5
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast p1, Landroid/animation/ValueAnimator;
 
@@ -133,9 +133,9 @@
     :pswitch_7
     const/4 v0, 0x0
 
-    check-cast p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    check-cast p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    iput-object v0, p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->w0:Lu4/d;
+    iput-object v0, p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->w0:Lu4/d;
 
     return-void
 

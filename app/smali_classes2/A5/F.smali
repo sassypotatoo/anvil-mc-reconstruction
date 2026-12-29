@@ -978,7 +978,7 @@
 
     iget-object p1, p0, LA5/F;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    check-cast p1, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->x()Z
 
@@ -989,7 +989,7 @@
     goto :goto_0
 
     :cond_0
-    invoke-virtual {p1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->h0()Z
+    invoke-virtual {p1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->h0()Z
 
     move-result v0
 
@@ -997,18 +997,18 @@
 
     const/4 v0, 0x0
 
-    iput-boolean v0, p1, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->G0:Z
+    iput-boolean v0, p1, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->G0:Z
 
-    invoke-virtual {p1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->u0()V
+    invoke-virtual {p1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->u0()V
 
     goto :goto_0
 
     :cond_1
     const/4 v0, 0x1
 
-    iput-boolean v0, p1, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->H0:Z
+    iput-boolean v0, p1, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->H0:Z
 
-    invoke-virtual {p1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->n0()V
+    invoke-virtual {p1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->n0()V
 
     :goto_0
     return-void
@@ -1224,9 +1224,9 @@
 
     iget-object v0, p0, LA5/F;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    check-cast v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v1, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     if-nez v1, :cond_0
 
@@ -1241,7 +1241,7 @@
 
     move-result-object v1
 
-    iget-object v2, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->l0:LX1/Z;
+    iget-object v2, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->l0:LX1/Z;
 
     const/16 v3, 0x8
 
@@ -1295,7 +1295,7 @@
 
     float-to-int v2, v2
 
-    iget-object v4, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v4, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v4}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1327,7 +1327,7 @@
 
     iput v5, v4, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    iget-object v5, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v5, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v5}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1336,7 +1336,7 @@
     invoke-virtual {v5, v4}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
     :cond_4
-    iget-object v4, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v4, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v4}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1363,7 +1363,7 @@
 
     iput v4, v6, Landroid/view/ViewGroup$MarginLayoutParams;->topMargin:I
 
-    iget-object v2, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v2, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1424,7 +1424,7 @@
     move v3, v5
 
     :goto_2
-    iget-object p2, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object p2, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {p2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1432,7 +1432,7 @@
 
     invoke-virtual {p2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p2, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object p2, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {p2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1440,7 +1440,7 @@
 
     invoke-virtual {p2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p2, v0, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object p2, v0, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {p2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1467,9 +1467,9 @@
     :sswitch_0
     iget-object p1, p0, LA5/F;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    check-cast p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    iget-object v0, p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
+    iget-object v0, p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
 
     if-eqz v0, :cond_e
 
@@ -1481,7 +1481,7 @@
 
     move-result-object v0
 
-    iget-object p1, p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->x0:LC5/h;
+    iget-object p1, p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->x0:LC5/h;
 
     if-eqz p1, :cond_d
 
@@ -1654,9 +1654,9 @@
     :cond_f
     iget-object p1, p0, LA5/F;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/logs/LogsFragment;
+    check-cast p1, Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iget-object v1, p1, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v1, p1, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1674,11 +1674,11 @@
 
     invoke-virtual {v1, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    iget-boolean v0, p1, Lcom/armmc/app/ui/logs/LogsFragment;->s0:Z
+    iget-boolean v0, p1, Lcom/minehost/app/ui/logs/LogsFragment;->s0:Z
 
     if-eqz v0, :cond_10
 
-    iget-object v0, p1, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v0, p1, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1686,9 +1686,9 @@
 
     const/4 v2, 0x2
 
-    invoke-direct {v1, p1, v2}, LV1/y;-><init>(Lcom/armmc/app/ui/logs/LogsFragment;I)V
+    invoke-direct {v1, p1, v2}, LV1/y;-><init>(Lcom/minehost/app/ui/logs/LogsFragment;I)V
 
-    iget-object p1, v0, LD1/g;->v:Lcom/armmc/app/ui/logs/ConsoleRecyclerView;
+    iget-object p1, v0, LD1/g;->v:Lcom/minehost/app/ui/logs/ConsoleRecyclerView;
 
     invoke-virtual {p1, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
@@ -1720,7 +1720,7 @@
 
     iget-object v0, p0, LA5/F;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/onboarding/LinkAccountFragment;
+    check-cast v0, Lcom/minehost/app/ui/onboarding/LinkAccountFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -1799,7 +1799,7 @@
 
     invoke-static {p1}, LB1/C;->c(Ls5/o;)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/onboarding/LinkAccountFragment;->d0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/onboarding/LinkAccountFragment;->d0()V
 
     return-void
 

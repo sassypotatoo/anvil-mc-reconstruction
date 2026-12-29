@@ -11,16 +11,16 @@
 
 .field public final synthetic b:Ls5/o;
 
-.field public final synthetic c:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 
 # direct methods
-.method public constructor <init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+.method public constructor <init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
     .locals 0
 
     iput-object p3, p0, LX1/v0;->b:Ls5/o;
 
-    iput-object p2, p0, LX1/v0;->c:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p2, p0, LX1/v0;->c:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     const/4 p2, 0x2
 
@@ -38,9 +38,9 @@
 
     iget-object v0, p0, LX1/v0;->b:Ls5/o;
 
-    iget-object v1, p0, LX1/v0;->c:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, p0, LX1/v0;->c:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    invoke-direct {p1, p2, v1, v0}, LX1/v0;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+    invoke-direct {p1, p2, v1, v0}, LX1/v0;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
 
     return-object p1
 .end method
@@ -82,7 +82,7 @@
 
     iget-object v6, v0, LX1/v0;->b:Ls5/o;
 
-    iget-object v7, v0, LX1/v0;->c:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v7, v0, LX1/v0;->c:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     if-eqz v2, :cond_1
 
@@ -161,11 +161,11 @@
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
-    iget-object v1, v7, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v1, v7, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     if-eqz v1, :cond_b
 
-    iget-boolean v1, v7, Lcom/armmc/app/ui/profile/ProfileFragment;->q0:Z
+    iget-boolean v1, v7, Lcom/minehost/app/ui/profile/ProfileFragment;->q0:Z
 
     if-eqz v1, :cond_b
 
@@ -292,7 +292,7 @@
 
     invoke-static {v4, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/profile/ProfileFragment;->p0()Landroid/content/SharedPreferences;
+    invoke-virtual {v7}, Lcom/minehost/app/ui/profile/ProfileFragment;->p0()Landroid/content/SharedPreferences;
 
     move-result-object v6
 
@@ -371,7 +371,7 @@
 
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    invoke-virtual {v7, v8}, Lcom/armmc/app/ui/profile/ProfileFragment;->q0(LX1/k0;)V
+    invoke-virtual {v7, v8}, Lcom/minehost/app/ui/profile/ProfileFragment;->q0(LX1/k0;)V
 
     return-object v3
 
@@ -383,7 +383,7 @@
     throw v1
 
     :goto_4
-    iput-boolean v1, v7, Lcom/armmc/app/ui/profile/ProfileFragment;->v0:Z
+    iput-boolean v1, v7, Lcom/minehost/app/ui/profile/ProfileFragment;->v0:Z
 
     :cond_b
     :goto_5

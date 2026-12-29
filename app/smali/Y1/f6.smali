@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/SetupTypeFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/SetupTypeFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/SetupTypeFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/SetupTypeFragment;I)V
     .locals 0
 
     iput p2, p0, LY1/f6;->a:I
 
-    iput-object p1, p0, LY1/f6;->b:Lcom/armmc/app/ui/servers/SetupTypeFragment;
+    iput-object p1, p0, LY1/f6;->b:Lcom/minehost/app/ui/servers/SetupTypeFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -38,7 +38,7 @@
 
     const v2, 0x7f0a0569
 
-    iget-object v3, p0, LY1/f6;->b:Lcom/armmc/app/ui/servers/SetupTypeFragment;
+    iget-object v3, p0, LY1/f6;->b:Lcom/minehost/app/ui/servers/SetupTypeFragment;
 
     iget v4, p0, LY1/f6;->a:I
 

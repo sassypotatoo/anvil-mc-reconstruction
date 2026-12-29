@@ -82,7 +82,7 @@
 
     iget v1, p0, LQ1/N;->b:I
 
-    invoke-virtual {v0, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v0, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
@@ -125,21 +125,21 @@
 
     move-result-object v4
 
-    check-cast v4, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v4, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v5
 
     if-eq v5, v1, :cond_2
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v5
 
     if-nez v5, :cond_a
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v4
 
@@ -302,7 +302,7 @@
 
     move-result-wide v7
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object v1
 
@@ -333,19 +333,19 @@
 
     move-result-wide v7
 
-    invoke-static/range {v2 .. v10}, LA1/v;->a(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;LA1/K;Ljava/lang/String;JJ)LA1/k;
+    invoke-static/range {v2 .. v10}, LA1/v;->a(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;LA1/K;Ljava/lang/String;JJ)LA1/k;
 
     move-result-object v1
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v6
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
 
     move-result-object v8
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v2
 

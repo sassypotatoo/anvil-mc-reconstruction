@@ -804,10 +804,10 @@
     return-object p1
 .end method
 
-.method public c(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;LH1/m;Z)V
+.method public c(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;LH1/m;Z)V
     .locals 8
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -848,7 +848,7 @@
     :cond_0
     sget-object v0, LH1/n;->a:Ljava/util/List;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -916,7 +916,7 @@
     :goto_1
     if-eqz v5, :cond_7
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p3
 
@@ -926,7 +926,7 @@
 
     invoke-virtual {v1, p3, v0}, Lq1/g;->y(II)V
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p3
 
@@ -1005,7 +1005,7 @@
 
     if-eqz p3, :cond_7
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object p3
 
@@ -1029,7 +1029,7 @@
 
     :cond_6
     :goto_2
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p4
 
@@ -1039,7 +1039,7 @@
 
     :cond_7
     :goto_3
-    invoke-virtual {p0, p1, p2}, LD1/p;->j(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {p0, p1, p2}, LD1/p;->j(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
 
     return-void
 .end method
@@ -1782,10 +1782,10 @@
     return-void
 .end method
 
-.method public j(LY1/m4;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public j(LY1/m4;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 5
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -1840,7 +1840,7 @@
     return-void
 
     :cond_1
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v3
 

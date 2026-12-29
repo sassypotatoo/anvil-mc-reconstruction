@@ -21,7 +21,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/backups/BackupsFragment;Landroid/content/Context;LS1/i;Lcom/armmc/app/ui/servers/ServerData;Z)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/backups/BackupsFragment;Landroid/content/Context;LS1/i;Lcom/minehost/app/ui/servers/ServerData;Z)V
     .locals 1
 
     .line 1
@@ -44,7 +44,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(ZLcom/armmc/app/ui/files/FilesFragment;LU1/K1;LU1/K1;LP0/V;)V
+.method public synthetic constructor <init>(ZLcom/minehost/app/ui/files/FilesFragment;LU1/K1;LU1/K1;LP0/V;)V
     .locals 1
 
     .line 2
@@ -88,9 +88,9 @@
 
     if-eqz v4, :cond_8
 
-    check-cast v3, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v3, Lcom/minehost/app/ui/files/FilesFragment;
 
-    iget-object v4, v3, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object v4, v3, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     if-nez v4, :cond_0
 
@@ -207,7 +207,7 @@
     :goto_4
     if-eqz v6, :cond_6
 
-    iget-object v1, v3, Lcom/armmc/app/ui/files/FilesFragment;->s0:Ljava/util/LinkedHashMap;
+    iget-object v1, v3, Lcom/minehost/app/ui/files/FilesFragment;->s0:Ljava/util/LinkedHashMap;
 
     invoke-interface {v1, v2}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -236,7 +236,7 @@
     goto :goto_5
 
     :cond_8
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     :cond_9
     :goto_5
@@ -249,7 +249,7 @@
 
     move-object v5, v3
 
-    check-cast v5, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v5, Lcom/minehost/app/ui/backups/BackupsFragment;
 
     invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -295,7 +295,7 @@
     :goto_6
     move-object v11, v0
 
-    check-cast v11, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v11, Lcom/minehost/app/ui/servers/ServerData;
 
     iget-boolean v12, p0, LS1/d;->b:Z
 
@@ -305,7 +305,7 @@
 
     sget-object v0, LA1/j;->a:Ljava/util/List;
 
-    invoke-virtual {v11}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v11}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -390,11 +390,11 @@
     goto :goto_9
 
     :goto_a
-    iget-object v0, v5, Lcom/armmc/app/ui/backups/BackupsFragment;->m0:Landroid/os/Handler;
+    iget-object v0, v5, Lcom/minehost/app/ui/backups/BackupsFragment;->m0:Landroid/os/Handler;
 
     new-instance v4, LS1/f;
 
-    invoke-direct/range {v4 .. v12}, LS1/f;-><init>(Lcom/armmc/app/ui/backups/BackupsFragment;JJLS1/i;Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-direct/range {v4 .. v12}, LS1/f;-><init>(Lcom/minehost/app/ui/backups/BackupsFragment;JJLS1/i;Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     invoke-virtual {v0, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic c:Lc2/f;
 
@@ -17,10 +17,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Lc2/f;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Lc2/f;Ljava/io/File;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/y5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/y5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-object p2, p0, LY1/y5;->c:Lc2/f;
 
@@ -44,9 +44,9 @@
 
     iget-object v1, p0, LY1/y5;->d:Ljava/io/File;
 
-    iget-object v2, p0, LY1/y5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v2, p0, LY1/y5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LY1/y5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lc2/f;Ljava/io/File;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LY1/y5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lc2/f;Ljava/io/File;Lc7/f;)V
 
     return-object p1
 .end method
@@ -130,15 +130,15 @@
     :goto_0
     check-cast p1, Lc2/i;
 
-    iget-object v0, p0, LY1/y5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v0, p0, LY1/y5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->L0:Lc2/f;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->L0:Lc2/f;
 
     if-ne v1, v2, :cond_3
 
     iget-wide v1, p1, Lc2/i;->b:J
 
-    iget-object v3, v0, Lcom/armmc/app/ui/servers/ServersFragment;->Z0:Lc2/i;
+    iget-object v3, v0, Lcom/minehost/app/ui/servers/ServersFragment;->Z0:Lc2/i;
 
     iget-wide v3, v3, Lc2/i;->b:J
 
@@ -150,7 +150,7 @@
 
     move-result-object p1
 
-    iput-object p1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->Z0:Lc2/i;
+    iput-object p1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->Z0:Lc2/i;
 
     :cond_3
     sget-object p1, LX6/r;->a:LX6/r;

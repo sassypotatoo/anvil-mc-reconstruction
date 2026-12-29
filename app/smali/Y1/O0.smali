@@ -6,17 +6,17 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/util/ArrayList;Lcom/armmc/app/ui/servers/CreateServerFragment;Landroid/content/Context;I)V
+.method public synthetic constructor <init>(Ljava/util/ArrayList;Lcom/minehost/app/ui/servers/CreateServerFragment;Landroid/content/Context;I)V
     .locals 0
 
     .line 1
     iput p4, p0, LY1/O0;->a:I
 
-    iput-object p2, p0, LY1/O0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/O0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     const p2, 0x7f0d0112
 
@@ -25,14 +25,14 @@
     return-void
 .end method
 
-.method public constructor <init>([Ljava/lang/String;Lcom/armmc/app/ui/servers/CreateServerFragment;Landroid/content/Context;)V
+.method public constructor <init>([Ljava/lang/String;Lcom/minehost/app/ui/servers/CreateServerFragment;Landroid/content/Context;)V
     .locals 1
 
     const/4 v0, 0x2
 
     iput v0, p0, LY1/O0;->a:I
 
-    iput-object p2, p0, LY1/O0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/O0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     const p2, 0x7f0d0112
 
@@ -55,7 +55,7 @@
 
     invoke-static {p3, p2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p2, p0, LY1/O0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/O0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {p2}, Landroidx/fragment/app/u;->o()Landroid/view/LayoutInflater;
 
@@ -90,7 +90,7 @@
 
     invoke-static {p3, p2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p2, p0, LY1/O0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/O0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {p2}, Landroidx/fragment/app/u;->o()Landroid/view/LayoutInflater;
 
@@ -125,7 +125,7 @@
 
     invoke-static {p3, p2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p2, p0, LY1/O0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/O0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {p2}, Landroidx/fragment/app/u;->o()Landroid/view/LayoutInflater;
 

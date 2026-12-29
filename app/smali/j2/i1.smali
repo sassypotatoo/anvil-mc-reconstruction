@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic c:Landroid/content/Context;
 
@@ -19,10 +19,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/content/Context;Landroid/content/Context;ILc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/content/Context;Landroid/content/Context;ILc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lj2/i1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/i1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput-object p2, p0, Lj2/i1;->c:Landroid/content/Context;
 
@@ -48,13 +48,13 @@
 
     iget v4, p0, Lj2/i1;->e:I
 
-    iget-object v1, p0, Lj2/i1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v1, p0, Lj2/i1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v2, p0, Lj2/i1;->c:Landroid/content/Context;
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, Lj2/i1;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/content/Context;Landroid/content/Context;ILc7/f;)V
+    invoke-direct/range {v0 .. v5}, Lj2/i1;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/content/Context;Landroid/content/Context;ILc7/f;)V
 
     return-object v0
 .end method
@@ -148,7 +148,7 @@
 
     move-object v12, v7
 
-    check-cast v12, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v12, Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v7, v8, LX6/g;->b:Ljava/lang/Object;
 
@@ -162,9 +162,9 @@
 
     if-eqz v12, :cond_25
 
-    iget-object v11, v0, Lj2/i1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v11, v0, Lj2/i1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v13, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v13, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-nez v13, :cond_3
 
@@ -179,7 +179,7 @@
 
     sget-object v7, Lj2/H;->a:Ljava/util/List;
 
-    iget-object v7, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v7, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v7, v7, LY1/C4;->c:Ljava/lang/Object;
 
@@ -197,7 +197,7 @@
 
     move-result-object v7
 
-    iget-object v8, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->W0:Lu4/d;
+    iget-object v8, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->W0:Lu4/d;
 
     if-eqz v8, :cond_4
 
@@ -206,7 +206,7 @@
     :cond_4
     sget-object v8, Lj2/r1;->a:Ljava/util/List;
 
-    iget-object v8, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
+    iget-object v8, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
 
     invoke-static {v13, v8}, Lj2/A1;->f(Landroid/content/Context;Lj2/P1;)Ljava/lang/String;
 
@@ -214,23 +214,23 @@
 
     invoke-static {v14}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    iget-object v15, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
+    iget-object v15, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
 
     if-eqz v15, :cond_5
 
     new-instance v15, LC5/h;
 
-    iget-boolean v1, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->H0:Z
+    iget-boolean v1, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->H0:Z
 
     new-instance v16, LO1/o;
 
-    const-class v19, Lcom/armmc/app/worldmap/WorldMapFragment;
+    const-class v19, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const-string v20, "setActivity"
 
     const/16 v17, 0x1
 
-    iget-object v2, v0, Lj2/i1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v2, v0, Lj2/i1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const-string v21, "setActivity(Z)V"
 
@@ -252,7 +252,7 @@
     move-object v15, v9
 
     :goto_1
-    iget-object v1, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v1, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v1, v1, LY1/C4;->b:Ljava/lang/Object;
 
@@ -262,23 +262,23 @@
 
     if-ne v1, v2, :cond_6
 
-    iget-object v1, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
+    iget-object v1, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
 
     if-eqz v1, :cond_6
 
     new-instance v1, LC5/h;
 
-    iget-boolean v2, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->F0:Z
+    iget-boolean v2, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->F0:Z
 
     new-instance v16, LO1/o;
 
-    const-class v19, Lcom/armmc/app/worldmap/WorldMapFragment;
+    const-class v19, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const-string v20, "setDayAndNight"
 
     const/16 v17, 0x1
 
-    iget-object v9, v0, Lj2/i1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v9, v0, Lj2/i1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const-string v21, "setDayAndNight(Z)V"
 
@@ -302,7 +302,7 @@
     const/16 v16, 0x0
 
     :goto_2
-    iget-object v1, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->L0:Lj2/a0;
+    iget-object v1, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->L0:Lj2/a0;
 
     if-eqz v1, :cond_7
 
@@ -320,13 +320,13 @@
 
     new-instance v17, LO1/o;
 
-    const-class v20, Lcom/armmc/app/worldmap/WorldMapFragment;
+    const-class v20, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const-string v21, "setChat"
 
     const/16 v18, 0x1
 
-    iget-object v9, v0, Lj2/i1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v9, v0, Lj2/i1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const-string v22, "setChat(Z)V"
 
@@ -352,7 +352,7 @@
     :goto_3
     new-instance v1, Lj2/f1;
 
-    invoke-direct {v1, v11, v12, v5}, Lj2/f1;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v1, v11, v12, v5}, Lj2/f1;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     new-instance v2, LY1/X3;
 
@@ -374,7 +374,7 @@
 
     new-instance v6, Lj2/g1;
 
-    invoke-direct {v6, v11, v10, v5}, Lj2/g1;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;II)V
+    invoke-direct {v6, v11, v10, v5}, Lj2/g1;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;II)V
 
     const v5, 0x7f08023b
 
@@ -400,7 +400,7 @@
 
     const/4 v0, 0x1
 
-    invoke-direct {v9, v11, v10, v0}, Lj2/g1;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;II)V
+    invoke-direct {v9, v11, v10, v0}, Lj2/g1;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;II)V
 
     const v0, 0x7f080206
 
@@ -444,13 +444,13 @@
 
     invoke-direct {v0, v6, v2, v3, v5}, LY1/X3;-><init>(ILjava/lang/String;Ljava/lang/String;Ll7/a;)V
 
-    iget-boolean v2, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->v0:Z
+    iget-boolean v2, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->v0:Z
 
     if-eqz v2, :cond_8
 
     new-instance v2, LC5/h;
 
-    iget-object v3, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->s0:Lj2/N;
+    iget-object v3, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->s0:Lj2/N;
 
     iget-boolean v3, v3, Lj2/N;->a:Z
 
@@ -458,7 +458,7 @@
 
     const/4 v6, 0x5
 
-    invoke-direct {v5, v11, v6}, Lj2/c0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;I)V
+    invoke-direct {v5, v11, v6}, Lj2/c0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;I)V
 
     invoke-direct {v2, v3, v5}, LC5/h;-><init>(ZLjava/lang/Object;)V
 
@@ -478,7 +478,7 @@
 
     invoke-direct {v3, v2}, Ljava/lang/Integer;-><init>(I)V
 
-    iget-object v2, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v2, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v2, v2, LY1/C4;->c:Ljava/lang/Object;
 
@@ -514,17 +514,17 @@
     const/16 v22, 0x0
 
     :goto_5
-    iget-boolean v2, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->v0:Z
+    iget-boolean v2, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->v0:Z
 
     if-eqz v2, :cond_a
 
-    iget-boolean v2, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->t0:Z
+    iget-boolean v2, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->t0:Z
 
     if-nez v2, :cond_a
 
     new-instance v2, LC5/h;
 
-    iget-object v3, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->s0:Lj2/N;
+    iget-object v3, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->s0:Lj2/N;
 
     iget-boolean v3, v3, Lj2/N;->b:Z
 
@@ -532,7 +532,7 @@
 
     const/4 v6, 0x6
 
-    invoke-direct {v5, v11, v6}, Lj2/c0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;I)V
+    invoke-direct {v5, v11, v6}, Lj2/c0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;I)V
 
     invoke-direct {v2, v3, v5}, LC5/h;-><init>(ZLjava/lang/Object;)V
 
@@ -544,11 +544,11 @@
     const/16 v23, 0x0
 
     :goto_6
-    iget-boolean v2, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->u0:Z
+    iget-boolean v2, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->u0:Z
 
     if-nez v2, :cond_b
 
-    invoke-virtual {v12}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v12}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v2
 
@@ -562,7 +562,7 @@
     const/16 v24, 0x0
 
     :goto_7
-    iget-boolean v2, v11, Lcom/armmc/app/worldmap/WorldMapFragment;->w0:Z
+    iget-boolean v2, v11, Lcom/minehost/app/worldmap/WorldMapFragment;->w0:Z
 
     const/4 v3, 0x1
 
@@ -570,7 +570,7 @@
 
     new-instance v2, Lj2/f1;
 
-    invoke-direct {v2, v11, v12, v3}, Lj2/f1;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v2, v11, v12, v3}, Lj2/f1;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     new-instance v3, Ljava/util/ArrayList;
 
@@ -624,7 +624,7 @@
 
     move-object v13, v8
 
-    invoke-direct/range {v11 .. v27}, Lj2/o1;-><init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;LC5/h;LC5/h;LC5/h;Lj2/f1;Ljava/util/List;LY1/X3;LC5/h;LX6/g;LC5/h;ZZLj2/f1;Ljava/util/ArrayList;)V
+    invoke-direct/range {v11 .. v27}, Lj2/o1;-><init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;LC5/h;LC5/h;LC5/h;Lj2/f1;Ljava/util/List;LY1/X3;LC5/h;LX6/g;LC5/h;ZZLj2/f1;Ljava/util/ArrayList;)V
 
     move-object/from16 v2, v16
 
@@ -894,7 +894,7 @@
 
     move-object/from16 v51, v8
 
-    check-cast v51, Lcom/armmc/app/worldmap/LocatorPreviewView;
+    check-cast v51, Lcom/minehost/app/worldmap/LocatorPreviewView;
 
     if-eqz v51, :cond_24
 
@@ -964,7 +964,7 @@
 
     check-cast v32, Landroidx/core/widget/NestedScrollView;
 
-    invoke-direct/range {v31 .. v56}, LD1/q;-><init>(Landroidx/core/widget/NestedScrollView;Landroid/widget/TextView;LD1/n;LD1/n;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;LD1/n;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Lcom/google/android/material/switchmaterial/SwitchMaterial;Landroid/widget/LinearLayout;Lcom/armmc/app/worldmap/LocatorPreviewView;Lcom/google/android/material/button/MaterialButton;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)V
+    invoke-direct/range {v31 .. v56}, LD1/q;-><init>(Landroidx/core/widget/NestedScrollView;Landroid/widget/TextView;LD1/n;LD1/n;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;LD1/n;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Lcom/google/android/material/switchmaterial/SwitchMaterial;Landroid/widget/LinearLayout;Lcom/minehost/app/worldmap/LocatorPreviewView;Lcom/google/android/material/button/MaterialButton;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)V
 
     move-object/from16 v59, v31
 
@@ -1026,13 +1026,13 @@
 
     mul-float v0, v0, v17
 
-    invoke-static {v13, v12, v14, v0}, LY1/x4;->g(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v13, v12, v14, v0}, LY1/x4;->g(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
     invoke-virtual {v10, v0}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    invoke-virtual {v12}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v12}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v0
 
@@ -1403,7 +1403,7 @@
 
     move-result-object v1
 
-    iget-object v2, v4, LD1/q;->o:Lcom/armmc/app/worldmap/LocatorPreviewView;
+    iget-object v2, v4, LD1/q;->o:Lcom/minehost/app/worldmap/LocatorPreviewView;
 
     iget-boolean v7, v11, Lj2/o1;->h:Z
 
@@ -1516,7 +1516,7 @@
     sget-object v3, Lj2/r1;->a:Ljava/util/List;
 
     :cond_1c
-    invoke-virtual {v2, v3}, Lcom/armmc/app/worldmap/LocatorPreviewView;->setKinds(Ljava/util/List;)V
+    invoke-virtual {v2, v3}, Lcom/minehost/app/worldmap/LocatorPreviewView;->setKinds(Ljava/util/List;)V
 
     new-instance v2, Lkotlin/jvm/internal/r;
 
@@ -1861,7 +1861,7 @@
 
     move-object/from16 v0, v19
 
-    iput-object v6, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->W0:Lu4/d;
+    iput-object v6, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->W0:Lu4/d;
 
     return-object v28
 

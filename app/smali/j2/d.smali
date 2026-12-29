@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/worldmap/LocatorPreviewView;
+.field public final synthetic a:Lcom/minehost/app/worldmap/LocatorPreviewView;
 
 .field public final synthetic b:F
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/LocatorPreviewView;FFFF)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/LocatorPreviewView;FFFF)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj2/d;->a:Lcom/armmc/app/worldmap/LocatorPreviewView;
+    iput-object p1, p0, Lj2/d;->a:Lcom/minehost/app/worldmap/LocatorPreviewView;
 
     iput p2, p0, Lj2/d;->b:F
 
@@ -42,7 +42,7 @@
 .method public final onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .locals 3
 
-    sget-object v0, Lcom/armmc/app/worldmap/LocatorPreviewView;->v:[F
+    sget-object v0, Lcom/minehost/app/worldmap/LocatorPreviewView;->v:[F
 
     const-string v0, "it"
 
@@ -66,9 +66,9 @@
 
     move-result v0
 
-    iget-object v1, p0, Lj2/d;->a:Lcom/armmc/app/worldmap/LocatorPreviewView;
+    iget-object v1, p0, Lj2/d;->a:Lcom/minehost/app/worldmap/LocatorPreviewView;
 
-    iput v0, v1, Lcom/armmc/app/worldmap/LocatorPreviewView;->f:F
+    iput v0, v1, Lcom/minehost/app/worldmap/LocatorPreviewView;->f:F
 
     iget v0, p0, Lj2/d;->e:F
 
@@ -78,7 +78,7 @@
 
     move-result p1
 
-    iput p1, v1, Lcom/armmc/app/worldmap/LocatorPreviewView;->t:F
+    iput p1, v1, Lcom/minehost/app/worldmap/LocatorPreviewView;->t:F
 
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V
 

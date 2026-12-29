@@ -288,7 +288,7 @@
 
     iget-object v3, p1, LP1/w;->a:Landroid/content/Context;
 
-    iget-object v4, p1, LP1/w;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, p1, LP1/w;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object p1, p1, LP1/w;->i:LP1/C0;
 
@@ -362,7 +362,7 @@
     :cond_a
     new-instance v5, Landroid/content/Intent;
 
-    const-class v6, Lcom/armmc/app/MainActivity;
+    const-class v6, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v5, v3, v6}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -382,7 +382,7 @@
 
     const-string v6, "pcTransferServerId"
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v7
 
@@ -402,7 +402,7 @@
 
     move-result-object p1
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 
@@ -499,17 +499,17 @@
 
     invoke-static {p1}, LP1/H;->c(Landroid/content/Context;)V
 
-    sget-object p1, Lcom/armmc/app/transfer/PcTransferService;->f:Lcom/armmc/app/transfer/PcTransferService;
+    sget-object p1, Lcom/minehost/app/transfer/PcTransferService;->f:Lcom/minehost/app/transfer/PcTransferService;
 
-    sget-object p1, Lcom/armmc/app/transfer/PcTransferService;->f:Lcom/armmc/app/transfer/PcTransferService;
+    sget-object p1, Lcom/minehost/app/transfer/PcTransferService;->f:Lcom/minehost/app/transfer/PcTransferService;
 
     if-eqz p1, :cond_c
 
-    iget-object v0, p1, Lcom/armmc/app/transfer/PcTransferService;->b:Landroid/os/Handler;
+    iget-object v0, p1, Lcom/minehost/app/transfer/PcTransferService;->b:Landroid/os/Handler;
 
     new-instance v2, LP1/f;
 
-    invoke-direct {v2, p1, v1}, LP1/f;-><init>(Lcom/armmc/app/transfer/PcTransferService;I)V
+    invoke-direct {v2, p1, v1}, LP1/f;-><init>(Lcom/minehost/app/transfer/PcTransferService;I)V
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

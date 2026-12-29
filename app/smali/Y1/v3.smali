@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 .field public final synthetic c:Ljava/util/List;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ljava/util/List;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ljava/util/List;I)V
     .locals 0
 
     iput p3, p0, LY1/v3;->a:I
 
-    iput-object p1, p0, LY1/v3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p1, p0, LY1/v3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iput-object p2, p0, LY1/v3;->c:Ljava/util/List;
 
@@ -38,7 +38,7 @@
 
     packed-switch v0, :pswitch_data_0
 
-    iget-object v0, p0, LY1/v3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/v3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -57,13 +57,13 @@
     const/4 v1, 0x0
 
     :cond_0
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->B4:Ljava/util/List;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->B4:Ljava/util/List;
 
     :cond_1
     return-void
 
     :pswitch_0
-    iget-object v0, p0, LY1/v3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/v3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -85,7 +85,7 @@
     const/4 v1, 0x0
 
     :cond_3
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->B4:Ljava/util/List;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->B4:Ljava/util/List;
 
     :goto_0
     return-void

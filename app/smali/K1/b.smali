@@ -85,7 +85,7 @@
     return v3
 
     :pswitch_2
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     if-ne p2, v0, :cond_4
 
@@ -111,7 +111,7 @@
     return v1
 
     :pswitch_4
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     if-ne p2, v0, :cond_6
 
@@ -125,13 +125,13 @@
     return v1
 
     :pswitch_5
-    sget-object p3, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p3, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     if-ne p2, p1, :cond_7
 
-    check-cast v2, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v2, Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/files/FilesFragment;->J0(Z)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/files/FilesFragment;->J0(Z)V
 
     :cond_7
     if-ne p2, p1, :cond_8
@@ -142,13 +142,13 @@
     return v1
 
     :pswitch_6
-    sget-object p3, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object p3, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
     if-ne p2, p1, :cond_9
 
-    check-cast v2, Lcom/armmc/app/ui/files/FilePreviewFragment;
+    check-cast v2, Lcom/minehost/app/ui/files/FilePreviewFragment;
 
-    invoke-virtual {v2, v3}, Lcom/armmc/app/ui/files/FilePreviewFragment;->m0(I)V
+    invoke-virtual {v2, v3}, Lcom/minehost/app/ui/files/FilePreviewFragment;->m0(I)V
 
     move v1, v3
 

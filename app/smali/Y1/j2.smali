@@ -40,7 +40,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;ZLjava/lang/Integer;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;ZLjava/lang/Integer;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 1
 
     .line 2
@@ -82,11 +82,11 @@
 
     packed-switch v6, :pswitch_data_0
 
-    sget-object v6, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v6, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    check-cast v5, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v5, Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     iget-boolean v6, v1, LY1/j2;->b:Z
 
@@ -110,7 +110,7 @@
 
     check-cast v4, Ljava/lang/Integer;
 
-    check-cast v3, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v3, Lcom/minehost/app/ui/servers/ServerData;
 
     const/16 v7, 0x1b
 

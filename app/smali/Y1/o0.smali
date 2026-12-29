@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic b:LB1/c;
 
@@ -27,12 +27,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;LB1/c;LY1/g;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Ly1/E;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;LB1/c;LY1/g;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Ly1/E;Ljava/lang/String;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/o0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/o0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/o0;->b:LB1/c;
 
@@ -60,9 +60,9 @@
 
     const/16 v0, 0x8
 
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    iget-object v1, p0, LY1/o0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v1, p0, LY1/o0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->x()Z
 

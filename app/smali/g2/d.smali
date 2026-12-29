@@ -96,7 +96,7 @@
 
     iget-object v1, p0, Lg2/d;->b:Lg2/m;
 
-    iget-object v1, v1, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v1, v1, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 

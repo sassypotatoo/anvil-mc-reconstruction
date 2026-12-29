@@ -50,7 +50,7 @@
 
 .field public final u:Landroid/widget/LinearLayout;
 
-.field public final v:Lcom/armmc/app/ui/logs/ConsoleRecyclerView;
+.field public final v:Lcom/minehost/app/ui/logs/ConsoleRecyclerView;
 
 .field public final w:Landroid/widget/EditText;
 
@@ -62,7 +62,7 @@
 
 
 # direct methods
-.method public constructor <init>(Landroidx/constraintlayout/widget/ConstraintLayout;Landroid/widget/ImageButton;Landroid/widget/LinearLayout;Landroid/widget/HorizontalScrollView;Landroid/widget/ImageButton;Landroid/widget/EditText;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/view/View;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lcom/armmc/app/ui/logs/ConsoleRecyclerView;Landroid/widget/EditText;Landroid/widget/ImageButton;Landroid/widget/TextView;Landroid/widget/ImageButton;Landroid/widget/ImageButton;Lcom/google/android/material/button/MaterialButton;)V
+.method public constructor <init>(Landroidx/constraintlayout/widget/ConstraintLayout;Landroid/widget/ImageButton;Landroid/widget/LinearLayout;Landroid/widget/HorizontalScrollView;Landroid/widget/ImageButton;Landroid/widget/EditText;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/view/View;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lcom/minehost/app/ui/logs/ConsoleRecyclerView;Landroid/widget/EditText;Landroid/widget/ImageButton;Landroid/widget/TextView;Landroid/widget/ImageButton;Landroid/widget/ImageButton;Lcom/google/android/material/button/MaterialButton;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -123,7 +123,7 @@
 
     move-object/from16 p1, p22
 
-    iput-object p1, p0, LD1/g;->v:Lcom/armmc/app/ui/logs/ConsoleRecyclerView;
+    iput-object p1, p0, LD1/g;->v:Lcom/minehost/app/ui/logs/ConsoleRecyclerView;
 
     move-object/from16 p1, p23
 

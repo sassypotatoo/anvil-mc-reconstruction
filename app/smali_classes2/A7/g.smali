@@ -3545,9 +3545,9 @@
     :pswitch_f
     iget-object v0, v1, LA7/g;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
-    iget-object v0, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->u0:LK3/e;
+    iget-object v0, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->u0:LK3/e;
 
     iget-object v2, v1, LA7/g;->b:Ljava/lang/Object;
 

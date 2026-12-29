@@ -44,7 +44,7 @@
 
     invoke-direct {v0, p0}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v0, p1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v0, p1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v1
 
@@ -53,7 +53,7 @@
     goto :goto_1
 
     :cond_1
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v2
 
@@ -62,7 +62,7 @@
     goto :goto_1
 
     :cond_2
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
 
     move-result-object v2
 
@@ -74,7 +74,7 @@
 
     if-nez v2, :cond_5
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v1
 
@@ -109,12 +109,12 @@
 
     if-eqz p2, :cond_4
 
-    const-string p2, "com.armmc.app.JAR_SERVER_STOPPED"
+    const-string p2, "com.minehost.app.JAR_SERVER_STOPPED"
 
     goto :goto_0
 
     :cond_4
-    const-string p2, "com.armmc.app.SERVER_STOPPED"
+    const-string p2, "com.minehost.app.SERVER_STOPPED"
 
     :goto_0
     new-instance v1, Landroid/content/Intent;

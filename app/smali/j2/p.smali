@@ -58,7 +58,7 @@
 
     packed-switch v6, :pswitch_data_0
 
-    sget v6, Lcom/armmc/app/worldmap/WeatherView;->y:I
+    sget v6, Lcom/minehost/app/worldmap/WeatherView;->y:I
 
     invoke-static {p1, v5, v4}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -76,9 +76,9 @@
 
     move-result v2
 
-    check-cast v1, Lcom/armmc/app/worldmap/WeatherView;
+    check-cast v1, Lcom/minehost/app/worldmap/WeatherView;
 
-    iput v2, v1, Lcom/armmc/app/worldmap/WeatherView;->a:F
+    iput v2, v1, Lcom/minehost/app/worldmap/WeatherView;->a:F
 
     iget v2, v3, Lj2/O;->c:F
 
@@ -86,14 +86,14 @@
 
     move-result p1
 
-    iput p1, v1, Lcom/armmc/app/worldmap/WeatherView;->b:F
+    iput p1, v1, Lcom/minehost/app/worldmap/WeatherView;->b:F
 
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V
 
     return-void
 
     :pswitch_0
-    sget-object v6, Lcom/armmc/app/worldmap/SkyDialView;->A:[I
+    sget-object v6, Lcom/minehost/app/worldmap/SkyDialView;->A:[I
 
     invoke-static {p1, v5, v4}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -111,9 +111,9 @@
 
     move-result v2
 
-    check-cast v1, Lcom/armmc/app/worldmap/SkyDialView;
+    check-cast v1, Lcom/minehost/app/worldmap/SkyDialView;
 
-    iput v2, v1, Lcom/armmc/app/worldmap/SkyDialView;->t:F
+    iput v2, v1, Lcom/minehost/app/worldmap/SkyDialView;->t:F
 
     iget v2, v3, Lj2/O;->c:F
 
@@ -121,7 +121,7 @@
 
     move-result p1
 
-    iput p1, v1, Lcom/armmc/app/worldmap/SkyDialView;->u:F
+    iput p1, v1, Lcom/minehost/app/worldmap/SkyDialView;->u:F
 
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V
 

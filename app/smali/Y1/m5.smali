@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic b:I
 
@@ -27,12 +27,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/m5;->a:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/m5;->a:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput p2, p0, LY1/m5;->b:I
 
@@ -66,9 +66,9 @@
 
     check-cast p1, Ljava/lang/Boolean;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    sget-object v3, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v3, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->i()Z
 
@@ -94,7 +94,7 @@
     :goto_0
     new-instance v4, LY1/T4;
 
-    iget-object v6, p0, LY1/m5;->a:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v6, p0, LY1/m5;->a:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget-object v7, p0, LY1/m5;->c:Ljava/lang/String;
 
@@ -102,23 +102,23 @@
 
     iget-object v9, p0, LY1/m5;->e:Ljava/lang/String;
 
-    invoke-direct/range {v4 .. v9}, LY1/T4;-><init>(ZLcom/armmc/app/ui/servers/ServersFragment;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct/range {v4 .. v9}, LY1/T4;-><init>(ZLcom/minehost/app/ui/servers/ServersFragment;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     const-wide/16 v7, 0x1770
 
     iget p1, p0, LY1/m5;->b:I
 
-    invoke-virtual {v6, v7, v8, p1, v4}, Lcom/armmc/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
+    invoke-virtual {v6, v7, v8, p1, v4}, Lcom/minehost/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
 
     new-instance v3, LY1/U4;
 
     iget-object v4, p0, LY1/m5;->f:Ljava/lang/String;
 
-    invoke-direct {v3, v6, v4, v1}, LY1/U4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
+    invoke-direct {v3, v6, v4, v1}, LY1/U4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
 
     const-wide/16 v7, 0x251c
 
-    invoke-virtual {v6, v7, v8, p1, v3}, Lcom/armmc/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
+    invoke-virtual {v6, v7, v8, p1, v3}, Lcom/minehost/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
 
     const-wide/16 v3, 0x34bc
 
@@ -128,9 +128,9 @@
 
     iget-object v5, p0, LY1/m5;->t:Ljava/lang/String;
 
-    invoke-direct {v1, v6, v5, v2}, LY1/U4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
+    invoke-direct {v1, v6, v5, v2}, LY1/U4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
 
-    invoke-virtual {v6, v3, v4, p1, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
+    invoke-virtual {v6, v3, v4, p1, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
 
     new-instance v1, LY1/U4;
 
@@ -138,30 +138,30 @@
 
     const/4 v3, 0x2
 
-    invoke-direct {v1, v6, v2, v3}, LY1/U4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
+    invoke-direct {v1, v6, v2, v3}, LY1/U4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
 
     const-wide/16 v2, 0x4268
 
-    invoke-virtual {v6, v2, v3, p1, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
+    invoke-virtual {v6, v2, v3, p1, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
 
     new-instance v1, LY1/U4;
 
     iget-object v2, p0, LY1/m5;->v:Ljava/lang/String;
 
-    invoke-direct {v1, v6, v2, v0}, LY1/U4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
+    invoke-direct {v1, v6, v2, v0}, LY1/U4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
 
     const-wide/16 v2, 0x55f0
 
-    invoke-virtual {v6, v2, v3, p1, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
+    invoke-virtual {v6, v2, v3, p1, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
 
     const-wide/16 v3, 0x639c
 
     :cond_1
     new-instance v1, LY1/O4;
 
-    invoke-direct {v1, v6, v0}, LY1/O4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v1, v6, v0}, LY1/O4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
-    invoke-virtual {v6, v3, v4, p1, v1}, Lcom/armmc/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
+    invoke-virtual {v6, v3, v4, p1, v1}, Lcom/minehost/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
 
     const-wide/16 v0, 0x3e8
 
@@ -171,9 +171,9 @@
 
     const/4 v1, 0x4
 
-    invoke-direct {v0, v6, v1}, LY1/O4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v0, v6, v1}, LY1/O4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
-    invoke-virtual {v6, v3, v4, p1, v0}, Lcom/armmc/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
+    invoke-virtual {v6, v3, v4, p1, v0}, Lcom/minehost/app/ui/servers/ServersFragment;->R0(JILl7/a;)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

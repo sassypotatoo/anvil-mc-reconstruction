@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
 .field public final synthetic c:Ljava/lang/String;
 
@@ -27,10 +27,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Lu4/d;Ls5/o;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;LX1/p;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Lu4/d;Ls5/o;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;LX1/p;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LX1/z;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iput-object p1, p0, LX1/z;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     iput-object p2, p0, LX1/z;->c:Ljava/lang/String;
 
@@ -64,7 +64,7 @@
 
     iget-object v8, p0, LX1/z;->v:LX1/p;
 
-    iget-object v1, p0, LX1/z;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v1, p0, LX1/z;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     iget-object v2, p0, LX1/z;->c:Ljava/lang/String;
 
@@ -78,7 +78,7 @@
 
     move-object v9, p2
 
-    invoke-direct/range {v0 .. v9}, LX1/z;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Lu4/d;Ls5/o;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;LX1/p;Lc7/f;)V
+    invoke-direct/range {v0 .. v9}, LX1/z;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Lu4/d;Ls5/o;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;LX1/p;Lc7/f;)V
 
     return-object v0
 .end method
@@ -120,7 +120,7 @@
 
     iget-object v4, v0, LX1/z;->u:Lcom/google/android/material/button/MaterialButton;
 
-    iget-object v3, v0, LX1/z;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v3, v0, LX1/z;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     const/4 v6, 0x2
 
@@ -224,7 +224,7 @@
     move-object/from16 v1, v16
 
     :try_start_3
-    invoke-static/range {v1 .. v6}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->c0(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;Lu4/d;Ljava/lang/String;)V
+    invoke-static/range {v1 .. v6}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->c0(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;Lu4/d;Ljava/lang/String;)V
     :try_end_3
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_2
 
@@ -240,7 +240,7 @@
 
     new-instance v10, LX1/y;
 
-    iget-object v11, v0, LX1/z;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v11, v0, LX1/z;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     iget-object v13, v0, LX1/z;->c:Ljava/lang/String;
 
@@ -248,7 +248,7 @@
 
     const/4 v15, 0x0
 
-    invoke-direct/range {v10 .. v15}, LX1/y;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ljava/lang/String;LX1/p;Lc7/f;)V
+    invoke-direct/range {v10 .. v15}, LX1/y;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ljava/lang/String;LX1/p;Lc7/f;)V
 
     iput v6, v0, LX1/z;->a:I
 
@@ -265,7 +265,7 @@
     :goto_2
     check-cast v3, Ly1/T;
 
-    iget-object v1, v2, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
+    iget-object v1, v2, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
 
     if-nez v1, :cond_6
 
@@ -278,9 +278,9 @@
 
     const/4 v1, 0x0
 
-    iput-boolean v1, v2, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->u0:Z
+    iput-boolean v1, v2, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->u0:Z
 
-    iget-object v1, v2, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v1, v2, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     iget-object v1, v1, Lcom/google/firebase/auth/FirebaseAuth;->f:Ls5/o;
     :try_end_4
@@ -362,7 +362,7 @@
 
     invoke-virtual {v5}, Lh/v;->dismiss()V
 
-    invoke-static {v2, v6}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->d0(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;)V
+    invoke-static {v2, v6}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->d0(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;)V
 
     return-object v7
 
@@ -399,7 +399,7 @@
     move-object/from16 v3, v16
 
     :try_start_6
-    invoke-static/range {v1 .. v6}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->c0(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;Lu4/d;Ljava/lang/String;)V
+    invoke-static/range {v1 .. v6}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->c0(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;Lu4/d;Ljava/lang/String;)V
     :try_end_6
     .catch Ljava/lang/Exception; {:try_start_6 .. :try_end_6} :catch_2
 
@@ -419,7 +419,7 @@
 
     iget-object v3, v0, LX1/z;->t:Lcom/google/android/material/button/MaterialButton;
 
-    invoke-static/range {v1 .. v6}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->c0(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;Lu4/d;Ljava/lang/String;)V
+    invoke-static/range {v1 .. v6}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->c0(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;Lu4/d;Ljava/lang/String;)V
 
     :goto_5
     return-object v7

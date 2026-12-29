@@ -11,16 +11,16 @@
 
 .field public final synthetic b:Landroid/content/Context;
 
-.field public final synthetic c:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/files/FilesFragment;
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+.method public constructor <init>(Landroid/content/Context;Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LU1/H1;->b:Landroid/content/Context;
 
-    iput-object p2, p0, LU1/H1;->c:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p2, p0, LU1/H1;->c:Lcom/minehost/app/ui/files/FilesFragment;
 
     const/4 p1, 0x2
 
@@ -38,9 +38,9 @@
 
     iget-object v0, p0, LU1/H1;->b:Landroid/content/Context;
 
-    iget-object v1, p0, LU1/H1;->c:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/H1;->c:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-direct {p1, v0, v1, p2}, LU1/H1;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LU1/H1;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -150,9 +150,9 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    iget-object p1, p0, LU1/H1;->c:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object p1, p0, LU1/H1;->c:Lcom/minehost/app/ui/files/FilesFragment;
 
-    iget-object p1, p1, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object p1, p1, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz p1, :cond_3
 

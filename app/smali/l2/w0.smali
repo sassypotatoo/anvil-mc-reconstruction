@@ -15,11 +15,11 @@
 
 .field public final synthetic d:Landroid/content/Context;
 
-.field public final synthetic e:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+.field public final synthetic e:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
 
 # direct methods
-.method public constructor <init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/armmc/app/wrapped/ui/WrappedActivity;Lc7/f;)V
+.method public constructor <init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/minehost/app/wrapped/ui/WrappedActivity;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, Ll2/w0;->b:Ljava/util/ArrayList;
@@ -28,7 +28,7 @@
 
     iput-object p3, p0, Ll2/w0;->d:Landroid/content/Context;
 
-    iput-object p4, p0, Ll2/w0;->e:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iput-object p4, p0, Ll2/w0;->e:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     const/4 p1, 0x2
 
@@ -44,7 +44,7 @@
 
     new-instance v0, Ll2/w0;
 
-    iget-object v4, p0, Ll2/w0;->e:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v4, p0, Ll2/w0;->e:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iget-object v1, p0, Ll2/w0;->b:Ljava/util/ArrayList;
 
@@ -54,7 +54,7 @@
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, Ll2/w0;-><init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/armmc/app/wrapped/ui/WrappedActivity;Lc7/f;)V
+    invoke-direct/range {v0 .. v5}, Ll2/w0;-><init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/minehost/app/wrapped/ui/WrappedActivity;Lc7/f;)V
 
     return-object v0
 .end method
@@ -116,7 +116,7 @@
 
     new-instance v3, Ll2/v0;
 
-    iget-object v7, p0, Ll2/w0;->e:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v7, p0, Ll2/w0;->e:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iget-object v4, p0, Ll2/w0;->b:Ljava/util/ArrayList;
 
@@ -126,7 +126,7 @@
 
     const/4 v8, 0x0
 
-    invoke-direct/range {v3 .. v8}, Ll2/v0;-><init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/armmc/app/wrapped/ui/WrappedActivity;Lc7/f;)V
+    invoke-direct/range {v3 .. v8}, Ll2/v0;-><init>(Ljava/util/ArrayList;LE7/j;Landroid/content/Context;Lcom/minehost/app/wrapped/ui/WrappedActivity;Lc7/f;)V
 
     iput v2, p0, Ll2/w0;->a:I
 

@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
     .locals 0
 
     iput p1, p0, LY1/H3;->a:I
 
-    iput-object p2, p0, LY1/H3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p2, p0, LY1/H3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -66,9 +66,9 @@
 
     if-lez p1, :cond_1
 
-    iget-object p1, p0, LY1/H3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object p1, p0, LY1/H3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object p1, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->u0:Landroid/widget/EditText;
+    iget-object p1, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->u0:Landroid/widget/EditText;
 
     const/4 v0, 0x0
 
@@ -90,11 +90,11 @@
     return-void
 
     :pswitch_0
-    iget-object v0, p0, LY1/H3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/H3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K4:LY1/r3;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K4:LY1/r3;
 
-    iget-object v2, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->o0:Landroid/os/Handler;
+    iget-object v2, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->o0:Landroid/os/Handler;
 
     if-eqz v1, :cond_2
 
@@ -117,13 +117,13 @@
 
     const/4 v3, 0x4
 
-    invoke-direct {v1, v0, p1, v3}, LY1/r3;-><init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ljava/lang/String;I)V
+    invoke-direct {v1, v0, p1, v3}, LY1/r3;-><init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ljava/lang/String;I)V
 
     const-wide/16 v3, 0x1f4
 
     invoke-virtual {v2, v1, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K4:LY1/r3;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K4:LY1/r3;
 
     return-void
 

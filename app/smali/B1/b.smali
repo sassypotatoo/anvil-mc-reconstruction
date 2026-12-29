@@ -41,20 +41,20 @@
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object v5, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     invoke-static {p1, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v2, Lcom/armmc/app/MainActivity;
+    check-cast v2, Lcom/minehost/app/MainActivity;
 
-    iget-boolean v3, v2, Lcom/armmc/app/MainActivity;->g0:Z
+    iget-boolean v3, v2, Lcom/minehost/app/MainActivity;->g0:Z
 
     if-nez v3, :cond_0
 
     goto/16 :goto_7
 
     :cond_0
-    invoke-virtual {v2}, Lcom/armmc/app/MainActivity;->U()V
+    invoke-virtual {v2}, Lcom/minehost/app/MainActivity;->U()V
 
     iget-object p1, p1, Lcom/google/firebase/auth/FirebaseAuth;->f:Ls5/o;
 
@@ -94,13 +94,13 @@
     move-object v3, v1
 
     :goto_1
-    iget-boolean v5, v2, Lcom/armmc/app/MainActivity;->f0:Z
+    iget-boolean v5, v2, Lcom/minehost/app/MainActivity;->f0:Z
 
     const/4 v6, 0x1
 
     if-eqz v5, :cond_3
 
-    iget-object v5, v2, Lcom/armmc/app/MainActivity;->e0:Ljava/lang/String;
+    iget-object v5, v2, Lcom/minehost/app/MainActivity;->e0:Ljava/lang/String;
 
     invoke-static {v3, v5}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -111,22 +111,22 @@
     goto :goto_3
 
     :cond_3
-    iget-object v5, v2, Lcom/armmc/app/MainActivity;->d0:LT5/f;
+    iget-object v5, v2, Lcom/minehost/app/MainActivity;->d0:LT5/f;
 
     if-eqz v5, :cond_4
 
     invoke-virtual {v5}, LT5/f;->a()V
 
     :cond_4
-    iput-object v1, v2, Lcom/armmc/app/MainActivity;->d0:LT5/f;
+    iput-object v1, v2, Lcom/minehost/app/MainActivity;->d0:LT5/f;
 
-    iput-boolean v6, v2, Lcom/armmc/app/MainActivity;->f0:Z
+    iput-boolean v6, v2, Lcom/minehost/app/MainActivity;->f0:Z
 
-    iput-object v3, v2, Lcom/armmc/app/MainActivity;->e0:Ljava/lang/String;
+    iput-object v3, v2, Lcom/minehost/app/MainActivity;->e0:Ljava/lang/String;
 
     if-nez v3, :cond_6
 
-    iget-object v3, v2, Lcom/armmc/app/MainActivity;->b0:Lv1/c;
+    iget-object v3, v2, Lcom/minehost/app/MainActivity;->b0:Lv1/c;
 
     if-eqz v3, :cond_5
 
@@ -148,7 +148,7 @@
 
     new-instance v3, Lu1/p0;
 
-    invoke-direct {v3, v2, v4}, Lu1/p0;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v3, v2, v4}, Lu1/p0;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     invoke-static {}, Lcom/google/firebase/auth/FirebaseAuth;->getInstance()Lcom/google/firebase/auth/FirebaseAuth;
 
@@ -196,7 +196,7 @@
     move-result-object v3
 
     :goto_2
-    iput-object v3, v2, Lcom/armmc/app/MainActivity;->d0:LT5/f;
+    iput-object v3, v2, Lcom/minehost/app/MainActivity;->d0:LT5/f;
 
     :goto_3
     if-eqz p1, :cond_12
@@ -267,9 +267,9 @@
 
     invoke-static {v5, v3}, Lw1/a;->s(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {v2}, Lcom/armmc/app/MainActivity;->V()V
+    invoke-virtual {v2}, Lcom/minehost/app/MainActivity;->V()V
 
-    iget-object v3, v2, Lcom/armmc/app/MainActivity;->R:LR1/i;
+    iget-object v3, v2, Lcom/minehost/app/MainActivity;->R:LR1/i;
 
     const-string v5, "tunnelRegionManager"
 
@@ -294,7 +294,7 @@
     goto :goto_6
 
     :cond_c
-    iget-object v3, v2, Lcom/armmc/app/MainActivity;->R:LR1/i;
+    iget-object v3, v2, Lcom/minehost/app/MainActivity;->R:LR1/i;
 
     if-eqz v3, :cond_f
 
@@ -306,7 +306,7 @@
 
     if-eqz v3, :cond_e
 
-    iget-object v3, v2, Lcom/armmc/app/MainActivity;->R:LR1/i;
+    iget-object v3, v2, Lcom/minehost/app/MainActivity;->R:LR1/i;
 
     if-eqz v3, :cond_d
 
@@ -318,7 +318,7 @@
 
     const/4 v5, 0x2
 
-    invoke-direct {v3, v2, v5}, Lu1/l0;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v3, v2, v5}, Lu1/l0;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     invoke-virtual {v2, v3}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -334,7 +334,7 @@
 
     const/16 v5, 0xa
 
-    invoke-direct {v3, v2, v5}, LU1/B0;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v3, v2, v5}, LU1/B0;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     const/16 v5, 0x1f
 
@@ -349,7 +349,7 @@
 
     :cond_10
     :goto_6
-    sget v3, Lcom/armmc/app/ArmMCMessagingService;->u:I
+    sget v3, Lcom/minehost/app/ArmMCMessagingService;->u:I
 
     iget-object v3, p1, Lt5/e;->b:Lt5/c;
 

@@ -42,7 +42,7 @@
 
     packed-switch v1, :pswitch_data_0
 
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 
@@ -53,7 +53,7 @@
     return-void
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 

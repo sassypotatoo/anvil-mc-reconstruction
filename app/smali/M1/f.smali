@@ -19,7 +19,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(LM1/i;Lcom/armmc/app/ui/servers/ServerData;Ljava/util/List;I)V
+.method public synthetic constructor <init>(LM1/i;Lcom/minehost/app/ui/servers/ServerData;Ljava/util/List;I)V
     .locals 1
 
     .line 1
@@ -40,7 +40,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Landroid/os/ParcelFileDescriptor;Lcom/armmc/app/ArmMrpService;ILjava/io/File;)V
+.method public synthetic constructor <init>(Landroid/os/ParcelFileDescriptor;Lcom/minehost/app/ArmMrpService;ILjava/io/File;)V
     .locals 1
 
     .line 2
@@ -533,7 +533,7 @@
 
     :cond_c
     :goto_7
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iget v0, v5, Lkotlin/jvm/internal/s;->a:I
 
@@ -558,7 +558,7 @@
 
     iget-object v0, v1, LM1/f;->d:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ArmMrpService;
+    check-cast v0, Lcom/minehost/app/ArmMrpService;
 
     iget v3, v1, LM1/f;->b:I
 
@@ -566,7 +566,7 @@
 
     check-cast v4, Ljava/io/File;
 
-    sget v5, Lcom/armmc/app/ArmMrpService;->N:I
+    sget v5, Lcom/minehost/app/ArmMrpService;->N:I
 
     const-string v5, "Output reader ended: "
 
@@ -593,7 +593,7 @@
 
     new-instance v7, LY1/B0;
 
-    invoke-direct {v7, v0, v3, v4}, LY1/B0;-><init>(Lcom/armmc/app/ArmMrpService;ILjava/io/File;)V
+    invoke-direct {v7, v0, v3, v4}, LY1/B0;-><init>(Lcom/minehost/app/ArmMrpService;ILjava/io/File;)V
 
     invoke-static {v6, v7}, Lh1/F;->y(Ljava/io/BufferedReader;Ll7/l;)V
     :try_end_6
@@ -659,7 +659,7 @@
 
     move-object v2, v0
 
-    check-cast v2, Lcom/armmc/app/ArmMrpService;
+    check-cast v2, Lcom/minehost/app/ArmMrpService;
 
     iget v5, v1, LM1/f;->b:I
 
@@ -671,7 +671,7 @@
 
     check-cast v6, Ljava/lang/String;
 
-    sget v7, Lcom/armmc/app/ArmMrpService;->N:I
+    sget v7, Lcom/minehost/app/ArmMrpService;->N:I
 
     const-string v7, "getAbsolutePath(...)"
 
@@ -725,11 +725,11 @@
 
     invoke-static {v0, v4}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v2, v5, v0}, Lcom/armmc/app/ArmMrpService;->a(ILjava/lang/String;)V
+    invoke-virtual {v2, v5, v0}, Lcom/minehost/app/ArmMrpService;->a(ILjava/lang/String;)V
 
     const/4 v4, 0x1
 
-    iput-boolean v4, v2, Lcom/armmc/app/ArmMrpService;->y:Z
+    iput-boolean v4, v2, Lcom/minehost/app/ArmMrpService;->y:Z
 
     invoke-virtual {v3, v2}, Lu1/g;->d(Landroid/content/Context;)V
 
@@ -742,9 +742,9 @@
 
     move-result-wide v0
 
-    iput-wide v0, v2, Lcom/armmc/app/ArmMrpService;->z:J
+    iput-wide v0, v2, Lcom/minehost/app/ArmMrpService;->z:J
 
-    iget-boolean v0, v2, Lcom/armmc/app/ArmMrpService;->B:Z
+    iget-boolean v0, v2, Lcom/minehost/app/ArmMrpService;->B:Z
 
     if-eqz v0, :cond_10
 
@@ -762,15 +762,15 @@
 
     move-result-object v0
 
-    iput-object v0, v2, Lcom/armmc/app/ArmMrpService;->E:Lc2/f;
+    iput-object v0, v2, Lcom/minehost/app/ArmMrpService;->E:Lc2/f;
 
-    iget-object v0, v2, Lcom/armmc/app/ArmMrpService;->D:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, v2, Lcom/minehost/app/ArmMrpService;->D:Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v0, :cond_e
 
     sget-object v1, Lc2/c;->a:Lc2/c;
 
-    invoke-static {v0, v13, v1}, LW3/f;->u(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Lc2/c;)Ljava/util/ArrayList;
+    invoke-static {v0, v13, v1}, LW3/f;->u(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Lc2/c;)Ljava/util/ArrayList;
 
     move-result-object v0
 
@@ -784,7 +784,7 @@
     const/4 v0, 0x1
 
     :goto_d
-    iget-object v1, v2, Lcom/armmc/app/ArmMrpService;->E:Lc2/f;
+    iget-object v1, v2, Lcom/minehost/app/ArmMrpService;->E:Lc2/f;
 
     invoke-virtual {v1}, Lc2/f;->a()Z
 
@@ -799,7 +799,7 @@
     const/4 v0, 0x0
 
     :cond_f
-    iput v0, v2, Lcom/armmc/app/ArmMrpService;->F:I
+    iput v0, v2, Lcom/minehost/app/ArmMrpService;->F:I
 
     :cond_10
     :try_start_a
@@ -865,7 +865,7 @@
     const/4 v0, 0x0
 
     :goto_f
-    iput-object v0, v2, Lcom/armmc/app/ArmMrpService;->x:Ljava/lang/String;
+    iput-object v0, v2, Lcom/minehost/app/ArmMrpService;->x:Ljava/lang/String;
 
     const v0, 0x7f14009b
 
@@ -877,7 +877,7 @@
 
     move-object/from16 v23, v1
 
-    iget-wide v0, v2, Lcom/armmc/app/ArmMrpService;->z:J
+    iget-wide v0, v2, Lcom/minehost/app/ArmMrpService;->z:J
 
     const/16 v31, 0x0
 
@@ -913,7 +913,7 @@
 
     new-instance v0, Lu1/A;
 
-    invoke-direct {v0, v1, v13, v2}, Lu1/A;-><init>(Lcom/armmc/app/ArmMrpService;Ljava/io/File;I)V
+    invoke-direct {v0, v1, v13, v2}, Lu1/A;-><init>(Lcom/minehost/app/ArmMrpService;Ljava/io/File;I)V
 
     const-string v3, "ArmMrpHeartbeat"
 
@@ -952,7 +952,7 @@
     :try_start_f
     sget-object v7, Lu1/C;->a:Lu1/C;
 
-    iput-object v7, v1, Lcom/armmc/app/ArmMrpService;->f:Lu1/C;
+    iput-object v7, v1, Lcom/minehost/app/ArmMrpService;->f:Lu1/C;
 
     const v7, 0x7f140afb
 
@@ -970,7 +970,7 @@
     const/4 v3, 0x0
 
     :try_start_10
-    invoke-virtual {v1, v2, v3, v7, v3}, Lcom/armmc/app/ArmMrpService;->b(IILjava/lang/String;I)V
+    invoke-virtual {v1, v2, v3, v7, v3}, Lcom/minehost/app/ArmMrpService;->b(IILjava/lang/String;I)V
 
     new-instance v3, Ljava/lang/StringBuilder;
 
@@ -986,7 +986,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     invoke-static {v1, v6}, LH/e;->o(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_10
@@ -1087,7 +1087,7 @@
     if-nez v0, :cond_16
 
     :try_start_15
-    iget-object v0, v1, Lcom/armmc/app/ArmMrpService;->M:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v0, v1, Lcom/minehost/app/ArmMrpService;->M:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v4, 0x1
 
@@ -1095,14 +1095,14 @@
 
     const-string v0, "java binary not found"
 
-    invoke-virtual {v1, v2, v0}, Lcom/armmc/app/ArmMrpService;->a(ILjava/lang/String;)V
+    invoke-virtual {v1, v2, v0}, Lcom/minehost/app/ArmMrpService;->a(ILjava/lang/String;)V
 
     invoke-virtual {v1}, Landroid/app/Service;->stopSelf()V
     :try_end_15
     .catch Ljava/lang/Exception; {:try_start_15 .. :try_end_15} :catch_7
     .catchall {:try_start_15 .. :try_end_15} :catchall_4
 
-    iput-boolean v4, v1, Lcom/armmc/app/ArmMrpService;->y:Z
+    iput-boolean v4, v1, Lcom/minehost/app/ArmMrpService;->y:Z
 
     invoke-virtual/range {v21 .. v21}, Ljava/lang/Thread;->interrupt()V
 
@@ -1161,11 +1161,11 @@
 
     :cond_16
     :try_start_17
-    sget-object v7, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
+    sget-object v7, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
 
-    invoke-virtual {v7}, Lcom/armmc/app/jre/VMLauncher;->ensureLoaded()V
+    invoke-virtual {v7}, Lcom/minehost/app/jre/VMLauncher;->ensureLoaded()V
 
-    invoke-virtual {v7}, Lcom/armmc/app/jre/VMLauncher;->nativeSetupPipes()I
+    invoke-virtual {v7}, Lcom/minehost/app/jre/VMLauncher;->nativeSetupPipes()I
 
     move-result v0
     :try_end_17
@@ -1175,7 +1175,7 @@
     if-gez v0, :cond_18
 
     :try_start_18
-    iget-object v0, v1, Lcom/armmc/app/ArmMrpService;->M:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v0, v1, Lcom/minehost/app/ArmMrpService;->M:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v4, 0x1
 
@@ -1183,14 +1183,14 @@
 
     const-string v0, "Failed to set up I/O pipes"
 
-    invoke-virtual {v1, v2, v0}, Lcom/armmc/app/ArmMrpService;->a(ILjava/lang/String;)V
+    invoke-virtual {v1, v2, v0}, Lcom/minehost/app/ArmMrpService;->a(ILjava/lang/String;)V
 
     invoke-virtual {v1}, Landroid/app/Service;->stopSelf()V
     :try_end_18
     .catch Ljava/lang/Exception; {:try_start_18 .. :try_end_18} :catch_7
     .catchall {:try_start_18 .. :try_end_18} :catchall_4
 
-    iput-boolean v4, v1, Lcom/armmc/app/ArmMrpService;->y:Z
+    iput-boolean v4, v1, Lcom/minehost/app/ArmMrpService;->y:Z
 
     invoke-virtual/range {v21 .. v21}, Ljava/lang/Thread;->interrupt()V
 
@@ -1263,7 +1263,7 @@
     :try_start_1b
     new-instance v14, LM1/f;
 
-    invoke-direct {v14, v0, v1, v2, v13}, LM1/f;-><init>(Landroid/os/ParcelFileDescriptor;Lcom/armmc/app/ArmMrpService;ILjava/io/File;)V
+    invoke-direct {v14, v0, v1, v2, v13}, LM1/f;-><init>(Landroid/os/ParcelFileDescriptor;Lcom/minehost/app/ArmMrpService;ILjava/io/File;)V
 
     const/16 v0, 0x15
 
@@ -1353,7 +1353,7 @@
 
     const-string v8, "[ARM-MRP] Starting modpack installer..."
 
-    invoke-static {v8}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v8}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     const v8, 0x7f14009b
 
@@ -1365,13 +1365,13 @@
 
     const/4 v9, 0x0
 
-    invoke-virtual {v1, v2, v9, v8, v9}, Lcom/armmc/app/ArmMrpService;->b(IILjava/lang/String;I)V
+    invoke-virtual {v1, v2, v9, v8, v9}, Lcom/minehost/app/ArmMrpService;->b(IILjava/lang/String;I)V
 
     const-string v8, "ArmMrpWatchdog"
 
     new-instance v9, Lu1/A;
 
-    invoke-direct {v9, v1, v2, v13}, Lu1/A;-><init>(Lcom/armmc/app/ArmMrpService;ILjava/io/File;)V
+    invoke-direct {v9, v1, v2, v13}, Lu1/A;-><init>(Lcom/minehost/app/ArmMrpService;ILjava/io/File;)V
 
     const/16 v10, 0x15
 
@@ -1393,7 +1393,7 @@
 
     invoke-static {v6, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v7, v0, v3, v6}, Lcom/armmc/app/jre/VMLauncher;->launchJvmOnce([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+    invoke-virtual {v7, v0, v3, v6}, Lcom/minehost/app/jre/VMLauncher;->launchJvmOnce([Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
 
     move-result v0
 
@@ -1434,7 +1434,7 @@
     :catch_c
     :goto_1e
     :try_start_1d
-    iget-object v3, v1, Lcom/armmc/app/ArmMrpService;->M:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v3, v1, Lcom/minehost/app/ArmMrpService;->M:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     const/4 v6, 0x1
 
@@ -1450,7 +1450,7 @@
     if-eqz v3, :cond_1a
 
     :try_start_1e
-    iget-object v3, v1, Lcom/armmc/app/ArmMrpService;->J:Ljava/lang/String;
+    iget-object v3, v1, Lcom/minehost/app/ArmMrpService;->J:Ljava/lang/String;
 
     if-nez v3, :cond_19
 
@@ -1471,7 +1471,7 @@
     invoke-static {v3, v4}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_19
-    invoke-virtual {v1, v2, v3}, Lcom/armmc/app/ArmMrpService;->a(ILjava/lang/String;)V
+    invoke-virtual {v1, v2, v3}, Lcom/minehost/app/ArmMrpService;->a(ILjava/lang/String;)V
     :try_end_1e
     .catch Ljava/lang/Exception; {:try_start_1e .. :try_end_1e} :catch_b
     .catchall {:try_start_1e .. :try_end_1e} :catchall_8
@@ -1479,7 +1479,7 @@
     :cond_1a
     const/4 v4, 0x1
 
-    iput-boolean v4, v1, Lcom/armmc/app/ArmMrpService;->y:Z
+    iput-boolean v4, v1, Lcom/minehost/app/ArmMrpService;->y:Z
 
     invoke-virtual/range {v21 .. v21}, Ljava/lang/Thread;->interrupt()V
 
@@ -1578,7 +1578,7 @@
 
     invoke-static {v4, v6, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    iget-object v4, v1, Lcom/armmc/app/ArmMrpService;->M:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v4, v1, Lcom/minehost/app/ArmMrpService;->M:Ljava/util/concurrent/atomic/AtomicBoolean;
     :try_end_20
     .catchall {:try_start_20 .. :try_end_20} :catchall_10
 
@@ -1615,14 +1615,14 @@
 
     :cond_1c
     :goto_27
-    invoke-virtual {v1, v2, v0}, Lcom/armmc/app/ArmMrpService;->a(ILjava/lang/String;)V
+    invoke-virtual {v1, v2, v0}, Lcom/minehost/app/ArmMrpService;->a(ILjava/lang/String;)V
     :try_end_21
     .catchall {:try_start_21 .. :try_end_21} :catchall_e
 
     :cond_1d
     const/4 v4, 0x1
 
-    iput-boolean v4, v1, Lcom/armmc/app/ArmMrpService;->y:Z
+    iput-boolean v4, v1, Lcom/minehost/app/ArmMrpService;->y:Z
 
     invoke-virtual/range {v21 .. v21}, Ljava/lang/Thread;->interrupt()V
 
@@ -1696,7 +1696,7 @@
     goto :goto_26
 
     :goto_2d
-    iput-boolean v4, v1, Lcom/armmc/app/ArmMrpService;->y:Z
+    iput-boolean v4, v1, Lcom/minehost/app/ArmMrpService;->y:Z
 
     invoke-virtual/range {v21 .. v21}, Ljava/lang/Thread;->interrupt()V
 
@@ -1769,7 +1769,7 @@
 
     iget-object v4, v1, LM1/f;->d:Ljava/lang/Object;
 
-    check-cast v4, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v4, Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v5, v1, LM1/f;->e:Ljava/lang/Object;
 

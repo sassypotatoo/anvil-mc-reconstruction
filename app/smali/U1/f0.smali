@@ -36,7 +36,7 @@
 
     iget-object v0, p0, LU1/f0;->b:Ljava/io/File;
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->c(Ljava/io/File;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->c(Ljava/io/File;)V
 
     return-void
 

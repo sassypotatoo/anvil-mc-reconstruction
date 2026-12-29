@@ -66,7 +66,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Landroid/graphics/Bitmap;LX6/g;LX6/g;Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Landroid/graphics/Bitmap;LX6/g;LX6/g;Ljava/util/ArrayList;Ljava/lang/String;Ljava/lang/String;)V
     .locals 23
 
     move-object/from16 v0, p0

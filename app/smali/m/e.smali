@@ -73,9 +73,9 @@
 
     iget-object v0, p0, Lm/e;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/DashboardSocketService;
+    check-cast v0, Lcom/minehost/app/DashboardSocketService;
 
-    iget v0, v0, Lcom/armmc/app/DashboardSocketService;->v:I
+    iget v0, v0, Lcom/minehost/app/DashboardSocketService;->v:I
 
     const/4 v1, -0x1
 
@@ -83,9 +83,9 @@
 
     iget-object v0, p0, Lm/e;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/DashboardSocketService;
+    check-cast v0, Lcom/minehost/app/DashboardSocketService;
 
-    iget-object v1, v0, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object v1, v0, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz v1, :cond_0
 
@@ -93,7 +93,7 @@
 
     const/16 v3, 0xb
 
-    invoke-direct {v2, v0, v3}, Lu1/Q;-><init>(Lcom/armmc/app/DashboardSocketService;I)V
+    invoke-direct {v2, v0, v3}, Lu1/Q;-><init>(Lcom/minehost/app/DashboardSocketService;I)V
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

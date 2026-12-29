@@ -106,9 +106,9 @@
 
     iget-object v0, p0, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->t(Ljava/lang/String;)Landroid/graphics/Bitmap;
+    invoke-virtual {v0, p1}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->t(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object p1
 

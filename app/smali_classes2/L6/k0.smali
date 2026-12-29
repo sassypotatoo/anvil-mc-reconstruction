@@ -660,9 +660,9 @@
     return v0
 
     :pswitch_b
-    check-cast p2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast p2, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p2
 
@@ -690,9 +690,9 @@
 
     move-result-object p2
 
-    check-cast p1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast p1, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
@@ -724,9 +724,9 @@
 
     iget-object v0, p0, LL6/k0;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->w1(LY1/D3;)Ljava/lang/Integer;
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->w1(LY1/D3;)Ljava/lang/Integer;
 
     move-result-object p1
 
@@ -754,7 +754,7 @@
 
     check-cast p2, LY1/D3;
 
-    invoke-virtual {v0, p2}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->w1(LY1/D3;)Ljava/lang/Integer;
+    invoke-virtual {v0, p2}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->w1(LY1/D3;)Ljava/lang/Integer;
 
     move-result-object p2
 
@@ -880,9 +880,9 @@
     return v2
 
     :pswitch_e
-    check-cast p2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast p2, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object v0
 
@@ -900,7 +900,7 @@
 
     if-eqz v0, :cond_18
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object p2
 
@@ -930,15 +930,15 @@
 
     move-result-object p2
 
-    check-cast p1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast p1, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object v0
 
     if-eqz v0, :cond_19
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object p1
 

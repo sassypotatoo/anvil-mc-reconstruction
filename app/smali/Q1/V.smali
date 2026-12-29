@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+.field public final synthetic b:Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/transfer/phone/PhoneTransferFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/transfer/phone/PhoneTransferFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LQ1/V;->b:Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    iput-object p1, p0, LQ1/V;->b:Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, LQ1/V;
 
-    iget-object v0, p0, LQ1/V;->b:Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    iget-object v0, p0, LQ1/V;->b:Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
-    invoke-direct {p1, v0, p2}, LQ1/V;-><init>(Lcom/armmc/app/transfer/phone/PhoneTransferFragment;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, LQ1/V;-><init>(Lcom/minehost/app/transfer/phone/PhoneTransferFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -98,7 +98,7 @@
 
     new-instance v1, LQ1/U;
 
-    iget-object v3, p0, LQ1/V;->b:Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    iget-object v3, p0, LQ1/V;->b:Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
     const/4 v4, 0x0
 

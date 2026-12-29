@@ -31,7 +31,7 @@
     move v2, v1
 
     :goto_0
-    iget-object v3, p0, LD1/k;->h0:Lcom/armmc/app/worldmap/WeatherView;
+    iget-object v3, p0, LD1/k;->h0:Lcom/minehost/app/worldmap/WeatherView;
 
     invoke-virtual {v3, v2}, Landroid/view/View;->setVisibility(I)V
 
@@ -45,9 +45,9 @@
     const/4 v2, 0x0
 
     :goto_1
-    iget-object v3, p0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v3, p0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v3, v2}, Lcom/armmc/app/worldmap/WorldMapView;->setHeat(Lj2/V1;)V
+    invoke-virtual {v3, v2}, Lcom/minehost/app/worldmap/WorldMapView;->setHeat(Lj2/V1;)V
 
     const/16 v2, 0x8
 
@@ -204,7 +204,7 @@
 
     if-nez p1, :cond_1
 
-    iget-object p0, p0, LD1/k;->y:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+    iget-object p0, p0, LD1/k;->y:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -216,7 +216,7 @@
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setAlpha(F)V
 
-    invoke-virtual {p0}, Lcom/armmc/app/worldmap/WorldMapLoaderView;->b()V
+    invoke-virtual {p0}, Lcom/minehost/app/worldmap/WorldMapLoaderView;->b()V
 
     invoke-virtual {p0, v1}, Landroid/view/View;->setVisibility(I)V
 
@@ -263,18 +263,18 @@
 
     move-result v0
 
-    iget-object v1, p0, LD1/k;->v:Lcom/armmc/app/worldmap/SkyDialView;
+    iget-object v1, p0, LD1/k;->v:Lcom/minehost/app/worldmap/SkyDialView;
 
     if-eqz v0, :cond_0
 
-    invoke-virtual {v1}, Lcom/armmc/app/worldmap/SkyDialView;->getWeather()Lj2/O;
+    invoke-virtual {v1}, Lcom/minehost/app/worldmap/SkyDialView;->getWeather()Lj2/O;
 
     move-result-object v0
 
     invoke-static {p0, p1, p2, v0}, Lj2/S1;->d(LD1/k;DLj2/O;)V
 
     :cond_0
-    invoke-virtual {v1, p1, p2}, Lcom/armmc/app/worldmap/SkyDialView;->setTime(D)V
+    invoke-virtual {v1, p1, p2}, Lcom/minehost/app/worldmap/SkyDialView;->setTime(D)V
 
     invoke-static {p1, p2}, Lh1/F;->R(D)Ljava/lang/String;
 
@@ -380,7 +380,7 @@
 
     move-result-object p1
 
-    invoke-virtual {v1}, Lcom/armmc/app/worldmap/SkyDialView;->getWeather()Lj2/O;
+    invoke-virtual {v1}, Lcom/minehost/app/worldmap/SkyDialView;->getWeather()Lj2/O;
 
     move-result-object v0
 
@@ -480,7 +480,7 @@
 
     invoke-static {p0, v1}, Lj2/A1;->c(LD1/k;Z)V
 
-    iget-object p0, p0, LD1/k;->y:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+    iget-object p0, p0, LD1/k;->y:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
     invoke-virtual {p0}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -490,7 +490,7 @@
 
     invoke-virtual {p0, p1}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {p0}, Lcom/armmc/app/worldmap/WorldMapLoaderView;->b()V
+    invoke-virtual {p0}, Lcom/minehost/app/worldmap/WorldMapLoaderView;->b()V
 
     return-void
 .end method
@@ -1267,11 +1267,11 @@
 
     move-result v1
 
-    iget-object v2, p0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v2, p0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
     if-nez v1, :cond_1
 
-    invoke-virtual {v2}, Lcom/armmc/app/worldmap/WorldMapView;->getHasCovers()Z
+    invoke-virtual {v2}, Lcom/minehost/app/worldmap/WorldMapView;->getHasCovers()Z
 
     move-result v1
 
@@ -1288,7 +1288,7 @@
 
     add-int/2addr v3, p1
 
-    invoke-virtual {v2, v3, v0}, Lcom/armmc/app/worldmap/WorldMapView;->G(II)V
+    invoke-virtual {v2, v3, v0}, Lcom/minehost/app/worldmap/WorldMapView;->G(II)V
 
     invoke-static {p2, v1}, Lj2/A1;->k(Landroid/content/Context;I)I
 
@@ -1296,11 +1296,11 @@
 
     add-int/2addr p2, p1
 
-    iget-object p0, p0, LD1/k;->y:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+    iget-object p0, p0, LD1/k;->y:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
-    invoke-virtual {p0, p2}, Lcom/armmc/app/worldmap/WorldMapLoaderView;->setCoverTop(I)V
+    invoke-virtual {p0, p2}, Lcom/minehost/app/worldmap/WorldMapLoaderView;->setCoverTop(I)V
 
-    invoke-virtual {p0, v0}, Lcom/armmc/app/worldmap/WorldMapLoaderView;->setCoverBottom(I)V
+    invoke-virtual {p0, v0}, Lcom/minehost/app/worldmap/WorldMapLoaderView;->setCoverBottom(I)V
 
     :cond_2
     :goto_0
@@ -1553,23 +1553,23 @@
 
     :cond_8
     :goto_5
-    iget-object v14, v0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v14, v0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
     const/4 v15, 0x1
 
-    iput-boolean v15, v14, Lcom/armmc/app/worldmap/WorldMapView;->S:Z
+    iput-boolean v15, v14, Lcom/minehost/app/worldmap/WorldMapView;->S:Z
 
     iget-object v12, v1, Lj2/P1;->h:LX6/g;
 
-    iput-object v12, v14, Lcom/armmc/app/worldmap/WorldMapView;->U:LX6/g;
+    iput-object v12, v14, Lcom/minehost/app/worldmap/WorldMapView;->U:LX6/g;
 
-    iget-object v12, v14, Lcom/armmc/app/worldmap/WorldMapView;->b:Ljava/util/HashSet;
+    iget-object v12, v14, Lcom/minehost/app/worldmap/WorldMapView;->b:Ljava/util/HashSet;
 
     invoke-virtual {v12}, Ljava/util/HashSet;->clear()V
 
     invoke-static {v9, v12}, LY6/t;->j0(Ljava/lang/Iterable;Ljava/util/Collection;)V
 
-    iget-object v12, v14, Lcom/armmc/app/worldmap/WorldMapView;->c:Ljava/util/HashSet;
+    iget-object v12, v14, Lcom/minehost/app/worldmap/WorldMapView;->c:Ljava/util/HashSet;
 
     invoke-virtual {v12}, Ljava/util/HashSet;->clear()V
 
@@ -1581,17 +1581,17 @@
 
     iget-object v4, v1, Lj2/P1;->b:LX6/g;
 
-    iput-object v4, v14, Lcom/armmc/app/worldmap/WorldMapView;->u:LX6/g;
+    iput-object v4, v14, Lcom/minehost/app/worldmap/WorldMapView;->u:LX6/g;
 
-    iput-object v10, v14, Lcom/armmc/app/worldmap/WorldMapView;->v:LX6/g;
+    iput-object v10, v14, Lcom/minehost/app/worldmap/WorldMapView;->v:LX6/g;
 
-    iput-object v8, v14, Lcom/armmc/app/worldmap/WorldMapView;->w:LX6/g;
+    iput-object v8, v14, Lcom/minehost/app/worldmap/WorldMapView;->w:LX6/g;
 
-    invoke-virtual {v14}, Lcom/armmc/app/worldmap/WorldMapView;->j()V
+    invoke-virtual {v14}, Lcom/minehost/app/worldmap/WorldMapView;->j()V
 
-    iget-boolean v4, v14, Lcom/armmc/app/worldmap/WorldMapView;->I:Z
+    iget-boolean v4, v14, Lcom/minehost/app/worldmap/WorldMapView;->I:Z
 
-    iget-object v8, v14, Lcom/armmc/app/worldmap/WorldMapView;->D:Ljava/util/LinkedHashMap;
+    iget-object v8, v14, Lcom/minehost/app/worldmap/WorldMapView;->D:Ljava/util/LinkedHashMap;
 
     if-nez v4, :cond_c
 
@@ -1798,7 +1798,7 @@
 
     :cond_e
     :goto_a
-    invoke-virtual {v14}, Lcom/armmc/app/worldmap/WorldMapView;->I()V
+    invoke-virtual {v14}, Lcom/minehost/app/worldmap/WorldMapView;->I()V
 
     invoke-virtual {v14}, Landroid/view/View;->getWidth()I
 
@@ -1806,21 +1806,21 @@
 
     if-lez v4, :cond_f
 
-    iget-boolean v4, v14, Lcom/armmc/app/worldmap/WorldMapView;->R:Z
+    iget-boolean v4, v14, Lcom/minehost/app/worldmap/WorldMapView;->R:Z
 
     if-nez v4, :cond_f
 
-    invoke-virtual {v14}, Lcom/armmc/app/worldmap/WorldMapView;->z()V
+    invoke-virtual {v14}, Lcom/minehost/app/worldmap/WorldMapView;->z()V
 
     goto :goto_b
 
     :cond_f
-    invoke-virtual {v14}, Lcom/armmc/app/worldmap/WorldMapView;->e()V
+    invoke-virtual {v14}, Lcom/minehost/app/worldmap/WorldMapView;->e()V
 
     :goto_b
-    invoke-virtual {v14}, Lcom/armmc/app/worldmap/WorldMapView;->l()V
+    invoke-virtual {v14}, Lcom/minehost/app/worldmap/WorldMapView;->l()V
 
-    invoke-virtual {v14}, Lcom/armmc/app/worldmap/WorldMapView;->d()V
+    invoke-virtual {v14}, Lcom/minehost/app/worldmap/WorldMapView;->d()V
 
     invoke-virtual {v14}, Landroid/view/View;->invalidate()V
 
@@ -2196,15 +2196,15 @@
     goto :goto_2
 
     :cond_4
-    iget-object p0, p0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object p0, p0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    iput-object p2, p0, Lcom/armmc/app/worldmap/WorldMapView;->y:Ljava/util/List;
+    iput-object p2, p0, Lcom/minehost/app/worldmap/WorldMapView;->y:Ljava/util/List;
 
-    iput-object p1, p0, Lcom/armmc/app/worldmap/WorldMapView;->v:LX6/g;
+    iput-object p1, p0, Lcom/minehost/app/worldmap/WorldMapView;->v:LX6/g;
 
-    iput-object v0, p0, Lcom/armmc/app/worldmap/WorldMapView;->x:Ljava/util/List;
+    iput-object v0, p0, Lcom/minehost/app/worldmap/WorldMapView;->x:Ljava/util/List;
 
-    iget-object p2, p0, Lcom/armmc/app/worldmap/WorldMapView;->V:Lj2/d2;
+    iget-object p2, p0, Lcom/minehost/app/worldmap/WorldMapView;->V:Lj2/d2;
 
     instance-of v1, p2, Lj2/b2;
 
@@ -2260,7 +2260,7 @@
     invoke-direct {v2, v0}, Lj2/b2;-><init>(Lj2/A;)V
 
     :cond_7
-    invoke-virtual {p0, v2}, Lcom/armmc/app/worldmap/WorldMapView;->x(Lj2/d2;)V
+    invoke-virtual {p0, v2}, Lcom/minehost/app/worldmap/WorldMapView;->x(Lj2/d2;)V
 
     goto :goto_4
 
@@ -2292,7 +2292,7 @@
     invoke-direct {v2, p2, p1}, Lj2/a2;-><init>(II)V
 
     :cond_9
-    invoke-virtual {p0, v2}, Lcom/armmc/app/worldmap/WorldMapView;->x(Lj2/d2;)V
+    invoke-virtual {p0, v2}, Lcom/minehost/app/worldmap/WorldMapView;->x(Lj2/d2;)V
 
     :cond_a
     :goto_4
@@ -2304,7 +2304,7 @@
 .method public static q(LD1/k;)V
     .locals 3
 
-    iget-object v0, p0, LD1/k;->y:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+    iget-object v0, p0, LD1/k;->y:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
     invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
 
@@ -2367,7 +2367,7 @@
 
     invoke-virtual {v0, p0}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/worldmap/WorldMapLoaderView;->b()V
+    invoke-virtual {v0}, Lcom/minehost/app/worldmap/WorldMapLoaderView;->b()V
 
     :cond_1
     return-void

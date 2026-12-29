@@ -42,7 +42,7 @@
 
     packed-switch v0, :pswitch_data_0
 
-    sget-boolean v0, Lcom/armmc/app/DashboardSocketService;->P:Z
+    sget-boolean v0, Lcom/minehost/app/DashboardSocketService;->P:Z
 
     iget-object v0, p0, LP1/u;->d:Ljava/lang/Object;
 

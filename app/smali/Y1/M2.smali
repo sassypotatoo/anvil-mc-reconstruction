@@ -13,7 +13,7 @@
 
 .field public final synthetic c:Z
 
-.field public final synthetic d:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic d:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic e:Landroid/content/Context;
 
@@ -27,12 +27,12 @@
 
 
 # direct methods
-.method public constructor <init>(ZLcom/armmc/app/ui/servers/ServerData;Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/internal/u;ILjava/lang/String;Lc7/f;)V
+.method public constructor <init>(ZLcom/minehost/app/ui/servers/ServerData;Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/internal/u;ILjava/lang/String;Lc7/f;)V
     .locals 0
 
     iput-boolean p1, p0, LY1/M2;->c:Z
 
-    iput-object p2, p0, LY1/M2;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/M2;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, LY1/M2;->e:Landroid/content/Context;
 
@@ -64,7 +64,7 @@
 
     iget-boolean v1, p0, LY1/M2;->c:Z
 
-    iget-object v2, p0, LY1/M2;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, LY1/M2;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v3, p0, LY1/M2;->e:Landroid/content/Context;
 
@@ -74,7 +74,7 @@
 
     move-object v8, p2
 
-    invoke-direct/range {v0 .. v8}, LY1/M2;-><init>(ZLcom/armmc/app/ui/servers/ServerData;Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/internal/u;ILjava/lang/String;Lc7/f;)V
+    invoke-direct/range {v0 .. v8}, LY1/M2;-><init>(ZLcom/minehost/app/ui/servers/ServerData;Landroid/content/Context;Ljava/lang/String;Lkotlin/jvm/internal/u;ILjava/lang/String;Lc7/f;)V
 
     return-object v0
 .end method
@@ -116,7 +116,7 @@
 
     const/4 v5, 0x2
 
-    iget-object v6, v0, LY1/M2;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v0, LY1/M2;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 v7, 0x0
 
@@ -157,7 +157,7 @@
 
     if-eqz v3, :cond_5
 
-    invoke-static {v6}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v6}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v3
 
@@ -165,7 +165,7 @@
 
     if-eqz v3, :cond_6
 
-    invoke-static {v6}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v6}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v3
 
@@ -188,7 +188,7 @@
 
     invoke-static {v8}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v9
 
@@ -221,7 +221,7 @@
     :cond_5
     sget-object v1, Lj2/Q1;->a:Lj2/Q1;
 
-    invoke-static {v6}, Lj2/Q1;->G(Lcom/armmc/app/ui/servers/ServerData;)Z
+    invoke-static {v6}, Lj2/Q1;->G(Lcom/minehost/app/ui/servers/ServerData;)Z
 
     move-result v1
 
@@ -250,13 +250,13 @@
 
     iget-object v11, v0, LY1/M2;->e:Landroid/content/Context;
 
-    iget-object v12, v0, LY1/M2;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v12, v0, LY1/M2;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v15, v0, LY1/M2;->v:Ljava/lang/String;
 
     const/16 v16, 0x0
 
-    invoke-direct/range {v8 .. v16}, LY1/L2;-><init>(ZLY1/T2;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Lc7/f;)V
+    invoke-direct/range {v8 .. v16}, LY1/L2;-><init>(ZLY1/T2;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Lc7/f;)V
 
     invoke-static {v1, v8}, Lv7/B;->c(Lv7/z;Ll7/p;)Lv7/F;
 

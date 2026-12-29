@@ -15,7 +15,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
     .locals 1
 
     .line 1
@@ -64,26 +64,26 @@
 
     const/16 v1, 0x9
 
-    check-cast p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     if-ne v0, v1, :cond_0
 
-    iget-boolean v1, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->T3:Z
+    iget-boolean v1, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->T3:Z
 
     if-eqz v1, :cond_0
 
     const/4 v1, 0x0
 
-    iput-boolean v1, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->T3:Z
+    iput-boolean v1, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->T3:Z
 
-    iget v1, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iget v1, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
     add-int/lit8 v1, v1, 0x1
 
-    iput v1, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iput v1, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
     :cond_0
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->y0()[I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->y0()[I
 
     move-result-object v1
 
@@ -93,17 +93,17 @@
 
     if-ltz v0, :cond_1
 
-    iget v1, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iget v1, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
     if-eq v0, v1, :cond_1
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K0(I)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K0(I)V
 
     :cond_1
     return-void
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 

@@ -15,7 +15,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/backups/BackupsFragment;Lu4/d;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/backups/BackupsFragment;Lu4/d;I)V
     .locals 0
 
     .line 1
@@ -68,7 +68,7 @@
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -103,7 +103,7 @@
     return-void
 
     :pswitch_0
-    check-cast v0, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v0, Lcom/minehost/app/ui/backups/BackupsFragment;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -123,7 +123,7 @@
     return-void
 
     :pswitch_1
-    check-cast v0, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v0, Lcom/minehost/app/ui/backups/BackupsFragment;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 

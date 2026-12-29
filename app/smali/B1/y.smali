@@ -291,7 +291,7 @@
     return-object p2
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
     iget-object v1, p2, LT/r0;->a:LT/n0;
 

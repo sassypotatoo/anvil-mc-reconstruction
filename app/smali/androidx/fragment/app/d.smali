@@ -397,13 +397,13 @@
     :pswitch_6
     iget-object v0, p0, Landroidx/fragment/app/d;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v0, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v1, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v1, :cond_3
 
-    iget-object v1, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v1, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v1, v1, LY1/C4;->b:Ljava/lang/Object;
 
@@ -421,7 +421,7 @@
 
     check-cast v2, Lj2/P1;
 
-    invoke-virtual {v0, v2, v1}, Lcom/armmc/app/worldmap/WorldMapFragment;->y0(Lj2/P1;Z)V
+    invoke-virtual {v0, v2, v1}, Lcom/minehost/app/worldmap/WorldMapFragment;->y0(Lj2/P1;Z)V
 
     :cond_3
     return-void

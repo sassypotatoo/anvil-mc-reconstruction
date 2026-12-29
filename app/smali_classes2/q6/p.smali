@@ -198,7 +198,7 @@
 
     if-eqz v5, :cond_4
 
-    sget v5, Lcom/armmc/app/CdsDumpService;->a:I
+    sget v5, Lcom/minehost/app/CdsDumpService;->a:I
 
     invoke-static {v1, v4}, LH/e;->e(Landroid/content/Context;Ljava/lang/String;)Ljava/io/File;
 
@@ -236,7 +236,7 @@
 
     new-instance v3, Landroid/content/Intent;
 
-    const-class v5, Lcom/armmc/app/CdsDumpService;
+    const-class v5, Lcom/minehost/app/CdsDumpService;
 
     invoke-direct {v3, v1, v5}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -266,7 +266,7 @@
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-static {v1}, Lu1/o;->m(Landroid/content/Context;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static {v1}, Lu1/o;->m(Landroid/content/Context;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 

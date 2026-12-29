@@ -1629,7 +1629,7 @@
     :goto_0
     if-nez p0, :cond_2
 
-    const-string p0, "Anvil-MC"
+    const-string p0, "MineHost"
 
     :cond_2
     return-object p0

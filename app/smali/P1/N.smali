@@ -23,7 +23,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/view/View;Landroid/widget/TextView;Lcom/armmc/app/MainActivity;Lu4/d;Landroid/content/Context;Landroid/widget/TextView;)V
+.method public synthetic constructor <init>(Landroid/view/View;Landroid/widget/TextView;Lcom/minehost/app/MainActivity;Lu4/d;Landroid/content/Context;Landroid/widget/TextView;)V
     .locals 1
 
     .line 1
@@ -48,7 +48,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Lu4/d;Ljava/util/ArrayList;Ljava/util/Set;Ljava/lang/String;Ly1/E;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Lu4/d;Ljava/util/ArrayList;Ljava/util/Set;Ljava/lang/String;Ly1/E;)V
     .locals 1
 
     .line 2
@@ -136,7 +136,7 @@
 
     packed-switch v4, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     iget-object v0, v1, LP1/N;->c:Ljava/lang/Object;
 
@@ -150,7 +150,7 @@
 
     move-object v2, v0
 
-    check-cast v2, Lcom/armmc/app/MainActivity;
+    check-cast v2, Lcom/minehost/app/MainActivity;
 
     const v0, 0x7f140447
 
@@ -182,7 +182,7 @@
 
     const/16 v4, 0x9
 
-    invoke-direct {v3, v2, v4}, LU1/B0;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v3, v2, v4}, LU1/B0;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     new-instance v4, LP1/j;
 
@@ -351,11 +351,11 @@
     return-void
 
     :pswitch_1
-    sget-object v4, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v4, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object v4, v1, LP1/N;->b:Ljava/lang/Object;
 
-    check-cast v4, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v4, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v4}, Landroidx/fragment/app/u;->x()Z
 
@@ -409,7 +409,7 @@
 
     if-eqz v9, :cond_8
 
-    iget-object v9, v4, Lcom/armmc/app/ui/servers/CreateServerFragment;->n5:Ljava/util/ArrayList;
+    iget-object v9, v4, Lcom/minehost/app/ui/servers/CreateServerFragment;->n5:Ljava/util/ArrayList;
 
     iget-object v11, v8, Ly1/C;->a:Ljava/lang/String;
 
@@ -541,7 +541,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    iget-object v0, v4, Lcom/armmc/app/ui/servers/CreateServerFragment;->q2:Landroid/view/View;
+    iget-object v0, v4, Lcom/minehost/app/ui/servers/CreateServerFragment;->q2:Landroid/view/View;
 
     if-eqz v0, :cond_a
 
@@ -551,9 +551,9 @@
 
     check-cast v5, Ly1/E;
 
-    invoke-direct {v3, v4, v5, v2}, LY1/t0;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ly1/E;I)V
+    invoke-direct {v3, v4, v5, v2}, LY1/t0;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ly1/E;I)V
 
-    invoke-virtual {v4, v0, v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->U0(Landroid/view/View;Ll7/a;)V
+    invoke-virtual {v4, v0, v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->U0(Landroid/view/View;Ll7/a;)V
 
     goto :goto_6
 

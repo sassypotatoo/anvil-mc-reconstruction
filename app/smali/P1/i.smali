@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/transfer/PcTransferService;
+.field public final synthetic b:Lcom/minehost/app/transfer/PcTransferService;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/transfer/PcTransferService;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/transfer/PcTransferService;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LP1/i;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iput-object p1, p0, LP1/i;->b:Lcom/minehost/app/transfer/PcTransferService;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, LP1/i;
 
-    iget-object v0, p0, LP1/i;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iget-object v0, p0, LP1/i;->b:Lcom/minehost/app/transfer/PcTransferService;
 
-    invoke-direct {p1, v0, p2}, LP1/i;-><init>(Lcom/armmc/app/transfer/PcTransferService;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, LP1/i;-><init>(Lcom/minehost/app/transfer/PcTransferService;Lc7/f;)V
 
     return-object p1
 .end method
@@ -106,9 +106,9 @@
 
     :cond_3
     :goto_1
-    iget-object p1, p0, LP1/i;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iget-object p1, p0, LP1/i;->b:Lcom/minehost/app/transfer/PcTransferService;
 
-    sget-object v1, Lcom/armmc/app/transfer/PcTransferService;->f:Lcom/armmc/app/transfer/PcTransferService;
+    sget-object v1, Lcom/minehost/app/transfer/PcTransferService;->f:Lcom/minehost/app/transfer/PcTransferService;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -136,7 +136,7 @@
 
     if-gez v1, :cond_8
 
-    iget-object v1, p1, Lcom/armmc/app/transfer/PcTransferService;->c:Landroid/net/wifi/WifiManager$WifiLock;
+    iget-object v1, p1, Lcom/minehost/app/transfer/PcTransferService;->c:Landroid/net/wifi/WifiManager$WifiLock;
 
     const/4 v3, 0x0
 
@@ -185,10 +185,10 @@
     move-object v6, v1
 
     :cond_6
-    iput-object v6, p1, Lcom/armmc/app/transfer/PcTransferService;->c:Landroid/net/wifi/WifiManager$WifiLock;
+    iput-object v6, p1, Lcom/minehost/app/transfer/PcTransferService;->c:Landroid/net/wifi/WifiManager$WifiLock;
 
     :cond_7
-    iget-object v1, p1, Lcom/armmc/app/transfer/PcTransferService;->d:Landroid/os/PowerManager$WakeLock;
+    iget-object v1, p1, Lcom/minehost/app/transfer/PcTransferService;->d:Landroid/os/PowerManager$WakeLock;
 
     if-nez v1, :cond_2
 
@@ -212,12 +212,12 @@
 
     invoke-virtual {v1}, Landroid/os/PowerManager$WakeLock;->acquire()V
 
-    iput-object v1, p1, Lcom/armmc/app/transfer/PcTransferService;->d:Landroid/os/PowerManager$WakeLock;
+    iput-object v1, p1, Lcom/minehost/app/transfer/PcTransferService;->d:Landroid/os/PowerManager$WakeLock;
 
     goto :goto_0
 
     :cond_8
-    invoke-virtual {p1}, Lcom/armmc/app/transfer/PcTransferService;->b()V
+    invoke-virtual {p1}, Lcom/minehost/app/transfer/PcTransferService;->b()V
 
     goto :goto_0
 .end method

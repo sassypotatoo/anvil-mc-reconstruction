@@ -15,11 +15,11 @@
 
 .field public final synthetic d:Z
 
-.field public final synthetic e:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic e:Lcom/minehost/app/ui/servers/ServersFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ZLandroid/widget/ViewFlipper;ZZLcom/armmc/app/ui/servers/ServersFragment;)V
+.method public synthetic constructor <init>(ZLandroid/widget/ViewFlipper;ZZLcom/minehost/app/ui/servers/ServersFragment;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -32,7 +32,7 @@
 
     iput-boolean p4, p0, LY1/h5;->d:Z
 
-    iput-object p5, p0, LY1/h5;->e:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p5, p0, LY1/h5;->e:Lcom/minehost/app/ui/servers/ServersFragment;
 
     return-void
 .end method
@@ -42,7 +42,7 @@
 .method public final onClick(Landroid/view/View;)V
     .locals 1
 
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     iget-boolean p1, p0, LY1/h5;->a:Z
 
@@ -79,9 +79,9 @@
     return-void
 
     :cond_2
-    iget-object p1, p0, LY1/h5;->e:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p1, p0, LY1/h5;->e:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServersFragment;->x0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServersFragment;->x0()V
 
     return-void
 .end method

@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic c:Ljava/lang/String;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Ljava/lang/String;I)V
     .locals 0
 
     iput p3, p0, LY1/U4;->a:I
 
-    iput-object p1, p0, LY1/U4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/U4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-object p2, p0, LY1/U4;->c:Ljava/lang/String;
 
@@ -38,19 +38,19 @@
 
     sget-object v1, LX6/r;->a:LX6/r;
 
-    const-string v2, "tellraw @a [{\"text\":\"[\",\"color\":\"dark_gray\"},{\"text\":\"Anvil-MC\",\"color\":\"green\",\"bold\":true},{\"text\":\"] \",\"color\":\"dark_gray\"},{\"text\":\""
+    const-string v2, "tellraw @a [{\"text\":\"[\",\"color\":\"dark_gray\"},{\"text\":\"MineHost\",\"color\":\"green\",\"bold\":true},{\"text\":\"] \",\"color\":\"dark_gray\"},{\"text\":\""
 
     iget-object v3, p0, LY1/U4;->c:Ljava/lang/String;
 
-    iget-object v4, p0, LY1/U4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v4, p0, LY1/U4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget v5, p0, LY1/U4;->a:I
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    invoke-static {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -68,14 +68,14 @@
 
     move-result-object v0
 
-    invoke-virtual {v4, v0}, Lcom/armmc/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
+    invoke-virtual {v4, v0}, Lcom/minehost/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
 
     return-object v1
 
     :pswitch_0
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    invoke-static {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -93,14 +93,14 @@
 
     move-result-object v0
 
-    invoke-virtual {v4, v0}, Lcom/armmc/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
+    invoke-virtual {v4, v0}, Lcom/minehost/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
 
     return-object v1
 
     :pswitch_1
-    sget-object v5, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    invoke-static {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -116,14 +116,14 @@
 
     move-result-object v0
 
-    invoke-virtual {v4, v0}, Lcom/armmc/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
+    invoke-virtual {v4, v0}, Lcom/minehost/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
 
     return-object v1
 
     :pswitch_2
-    sget-object v5, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    invoke-static {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->G0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -139,7 +139,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v4, v0}, Lcom/armmc/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
+    invoke-virtual {v4, v0}, Lcom/minehost/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
 
     return-object v1
 

@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic c:I
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;II)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;II)V
     .locals 0
 
     iput p3, p0, Lj2/g1;->a:I
 
-    iput-object p1, p0, Lj2/g1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/g1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput p2, p0, Lj2/g1;->c:I
 
@@ -42,13 +42,13 @@
 
     iget v3, p0, Lj2/g1;->c:I
 
-    iget-object v4, p0, Lj2/g1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v4, p0, Lj2/g1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget v5, p0, Lj2/g1;->a:I
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object v5, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v5, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-virtual {v4}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -75,7 +75,7 @@
 
     new-instance v7, Lj2/U0;
 
-    invoke-direct {v7, v3, v5, v2, v4}, Lj2/U0;-><init>(ILandroid/content/Context;Lc7/f;Lcom/armmc/app/worldmap/WorldMapFragment;)V
+    invoke-direct {v7, v3, v5, v2, v4}, Lj2/U0;-><init>(ILandroid/content/Context;Lc7/f;Lcom/minehost/app/worldmap/WorldMapFragment;)V
 
     invoke-static {v6, v2, v2, v7, v1}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
@@ -84,7 +84,7 @@
     return-object v0
 
     :pswitch_0
-    sget-object v5, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v5, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-virtual {v4}, Landroidx/fragment/app/u;->u()Landroidx/fragment/app/T;
 
@@ -96,7 +96,7 @@
 
     new-instance v6, Lj2/V0;
 
-    invoke-direct {v6, v4, v3, v2}, Lj2/V0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;ILc7/f;)V
+    invoke-direct {v6, v4, v3, v2}, Lj2/V0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;ILc7/f;)V
 
     invoke-static {v5, v2, v2, v6, v1}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 

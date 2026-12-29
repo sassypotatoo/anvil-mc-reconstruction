@@ -7,20 +7,20 @@
 
 
 # instance fields
-.field public a:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public a:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 .field public b:I
 
-.field public final synthetic c:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 .field public final synthetic d:Lu1/Y;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu1/Y;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu1/Y;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LX1/I0;->c:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p1, p0, LX1/I0;->c:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iput-object p2, p0, LX1/I0;->d:Lu1/Y;
 
@@ -38,11 +38,11 @@
 
     new-instance p1, LX1/I0;
 
-    iget-object v0, p0, LX1/I0;->c:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/I0;->c:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/I0;->d:Lu1/Y;
 
-    invoke-direct {p1, v0, v1, p2}, LX1/I0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu1/Y;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LX1/I0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu1/Y;Lc7/f;)V
 
     return-object p1
 .end method
@@ -82,7 +82,7 @@
 
     if-ne v1, v2, :cond_0
 
-    iget-object v0, p0, LX1/I0;->a:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/I0;->a:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
@@ -100,9 +100,9 @@
     :cond_1
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object p1, p0, LX1/I0;->c:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object p1, p0, LX1/I0;->c:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    iput-object p1, p0, LX1/I0;->a:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p1, p0, LX1/I0;->a:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iput v2, p0, LX1/I0;->b:I
 
@@ -128,7 +128,7 @@
     :goto_0
     check-cast p1, Lx1/i;
 
-    iput-object p1, v0, Lcom/armmc/app/ui/profile/ProfileFragment;->B0:Lx1/i;
+    iput-object p1, v0, Lcom/minehost/app/ui/profile/ProfileFragment;->B0:Lx1/i;
 
     sget-object p1, LX6/r;->a:LX6/r;
 

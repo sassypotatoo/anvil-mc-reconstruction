@@ -46,7 +46,7 @@
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -240,7 +240,7 @@
     return-void
 
     :pswitch_8
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -270,7 +270,7 @@
     return-void
 
     :pswitch_9
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -300,7 +300,7 @@
     return-void
 
     :pswitch_a
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -324,7 +324,7 @@
     return-void
 
     :pswitch_b
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -342,7 +342,7 @@
     return-void
 
     :pswitch_c
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -362,7 +362,7 @@
     return-void
 
     :pswitch_d
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -380,7 +380,7 @@
     return-void
 
     :pswitch_e
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -410,7 +410,7 @@
     return-void
 
     :pswitch_f
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -440,7 +440,7 @@
     return-void
 
     :pswitch_10
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -464,7 +464,7 @@
     return-void
 
     :pswitch_11
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -594,7 +594,7 @@
     return-void
 
     :pswitch_18
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 
@@ -622,7 +622,7 @@
     return-void
 
     :pswitch_19
-    sget-object p1, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
     invoke-virtual {v3, v4}, Lh/v;->findViewById(I)Landroid/view/View;
 

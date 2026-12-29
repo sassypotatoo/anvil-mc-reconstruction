@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/logs/LogsFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/logs/LogsFragment;
 
 .field public final synthetic c:Landroid/content/Context;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LV1/L;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iput-object p1, p0, LV1/L;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     iput-object p2, p0, LV1/L;->c:Landroid/content/Context;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LV1/L;
 
-    iget-object v0, p0, LV1/L;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v0, p0, LV1/L;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     iget-object v1, p0, LV1/L;->c:Landroid/content/Context;
 
-    invoke-direct {p1, v0, v1, p2}, LV1/L;-><init>(Lcom/armmc/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LV1/L;-><init>(Lcom/minehost/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
 
     return-object p1
 .end method
@@ -96,7 +96,7 @@
     :cond_1
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object p1, p0, LV1/L;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object p1, p0, LV1/L;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->u()Landroidx/fragment/app/T;
 
@@ -110,7 +110,7 @@
 
     const/4 v6, 0x0
 
-    invoke-direct {v4, p1, v5, v6}, LV1/K;-><init>(Lcom/armmc/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
+    invoke-direct {v4, p1, v5, v6}, LV1/K;-><init>(Lcom/minehost/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
 
     iput v2, p0, LV1/L;->a:I
 

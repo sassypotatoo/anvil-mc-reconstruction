@@ -94,7 +94,7 @@
 
     iget v1, p0, Lj2/G0;->b:I
 
-    invoke-virtual {p1, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {p1, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object p1
 
@@ -110,13 +110,13 @@
 
     if-nez v3, :cond_3
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v3
 
     if-eqz v3, :cond_2
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v3
 
@@ -128,7 +128,7 @@
 
     if-nez v3, :cond_2
 
-    invoke-static {p1}, LY1/H2;->d(Lcom/armmc/app/ui/servers/ServerData;)LY1/G2;
+    invoke-static {p1}, LY1/H2;->d(Lcom/minehost/app/ui/servers/ServerData;)LY1/G2;
 
     move-result-object v3
 
@@ -193,7 +193,7 @@
 
     move-result-object v0
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -273,11 +273,11 @@
     iget-object v1, v6, LY1/t2;->b:Ljava/lang/String;
 
     :cond_7
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object p1
 

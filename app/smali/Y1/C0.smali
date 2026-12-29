@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic b:F
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;FFII)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;FFII)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/C0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/C0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput p2, p0, LY1/C0;->b:F
 
@@ -42,7 +42,7 @@
 .method public final onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .locals 6
 
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     const-string v0, "it"
 
@@ -58,9 +58,9 @@
 
     move-result p1
 
-    iget-object v0, p0, LY1/C0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v0, p0, LY1/C0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->A2:Landroid/view/View;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->A2:Landroid/view/View;
 
     const/4 v2, 0x0
 
@@ -80,7 +80,7 @@
 
     invoke-virtual {v1, v4}, Landroid/view/View;->setTranslationX(F)V
 
-    iget-object v0, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->A2:Landroid/view/View;
+    iget-object v0, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->A2:Landroid/view/View;
 
     if-eqz v0, :cond_0
 

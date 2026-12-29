@@ -1331,7 +1331,7 @@
     :cond_1
     sget-object p1, La2/h;->c:[I
 
-    iget-object v1, p0, La2/j;->r:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v1, p0, La2/j;->r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
 

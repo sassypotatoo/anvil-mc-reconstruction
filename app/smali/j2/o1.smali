@@ -26,7 +26,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;LC5/h;LC5/h;LC5/h;Lj2/f1;Ljava/util/List;LY1/X3;LC5/h;LX6/g;LC5/h;ZZLj2/f1;Ljava/util/ArrayList;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;LC5/h;LC5/h;LC5/h;Lj2/f1;Ljava/util/List;LY1/X3;LC5/h;LX6/g;LC5/h;ZZLj2/f1;Ljava/util/ArrayList;)V
     .locals 0
 
     const-string p2, "server"

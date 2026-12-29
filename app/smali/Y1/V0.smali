@@ -8,20 +8,20 @@
 
 .field public final synthetic b:I
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic d:Landroid/graphics/drawable/Drawable;
 
 
 # direct methods
-.method public constructor <init>([Ljava/lang/String;ZILcom/armmc/app/ui/servers/CreateServerFragment;Landroid/graphics/drawable/Drawable;Landroid/content/Context;)V
+.method public constructor <init>([Ljava/lang/String;ZILcom/minehost/app/ui/servers/CreateServerFragment;Landroid/graphics/drawable/Drawable;Landroid/content/Context;)V
     .locals 0
 
     iput-boolean p2, p0, LY1/V0;->a:Z
 
     iput p3, p0, LY1/V0;->b:I
 
-    iput-object p4, p0, LY1/V0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p4, p0, LY1/V0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p5, p0, LY1/V0;->d:Landroid/graphics/drawable/Drawable;
 
@@ -51,7 +51,7 @@
 
     int-to-float p2, p2
 
-    iget-object v0, p0, LY1/V0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v0, p0, LY1/V0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->r()Landroid/content/res/Resources;
 
@@ -110,7 +110,7 @@
 
     invoke-static {p3, p2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p2, p0, LY1/V0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p2, p0, LY1/V0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {p2}, Landroidx/fragment/app/u;->o()Landroid/view/LayoutInflater;
 

@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/PumpkinService;
+.field public final synthetic b:Lcom/minehost/app/PumpkinService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/PumpkinService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/PumpkinService;I)V
     .locals 0
 
     iput p2, p0, Lu1/k1;->a:I
 
-    iput-object p1, p0, Lu1/k1;->b:Lcom/armmc/app/PumpkinService;
+    iput-object p1, p0, Lu1/k1;->b:Lcom/minehost/app/PumpkinService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,9 +40,9 @@
 
     packed-switch v3, :pswitch_data_0
 
-    iget-object v2, v1, Lu1/k1;->b:Lcom/armmc/app/PumpkinService;
+    iget-object v2, v1, Lu1/k1;->b:Lcom/minehost/app/PumpkinService;
 
-    sget v3, Lcom/armmc/app/PumpkinService;->B:I
+    sget v3, Lcom/minehost/app/PumpkinService;->B:I
 
     const-string v3, "r"
 
@@ -136,7 +136,7 @@
     :catch_1
     :goto_2
     :try_start_3
-    iget-boolean v3, v2, Lcom/armmc/app/PumpkinService;->e:Z
+    iget-boolean v3, v2, Lcom/minehost/app/PumpkinService;->e:Z
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 
@@ -145,7 +145,7 @@
     if-eqz v9, :cond_0
 
     :try_start_4
-    invoke-virtual {v2, v9, v4}, Lcom/armmc/app/PumpkinService;->d(Ljava/io/RandomAccessFile;Ljava/io/File;)V
+    invoke-virtual {v2, v9, v4}, Lcom/minehost/app/PumpkinService;->d(Ljava/io/RandomAccessFile;Ljava/io/File;)V
     :try_end_4
     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_2
     .catchall {:try_start_4 .. :try_end_4} :catchall_2
@@ -155,7 +155,7 @@
     if-eqz v8, :cond_1
 
     :try_start_5
-    invoke-static {v8, v5, v6, v7}, Lcom/armmc/app/PumpkinService;->e(Ljava/io/RandomAccessFile;Ljava/io/File;J)V
+    invoke-static {v8, v5, v6, v7}, Lcom/minehost/app/PumpkinService;->e(Ljava/io/RandomAccessFile;Ljava/io/File;J)V
     :try_end_5
     .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_5} :catch_3
     .catchall {:try_start_5 .. :try_end_5} :catchall_2
@@ -261,9 +261,9 @@
     throw v0
 
     :pswitch_0
-    iget-object v3, v1, Lu1/k1;->b:Lcom/armmc/app/PumpkinService;
+    iget-object v3, v1, Lu1/k1;->b:Lcom/minehost/app/PumpkinService;
 
-    sget v4, Lcom/armmc/app/PumpkinService;->B:I
+    sget v4, Lcom/minehost/app/PumpkinService;->B:I
 
     const-string v4, "activity"
 
@@ -342,7 +342,7 @@
     const-wide/16 v6, 0x0
 
     :goto_5
-    iget-boolean v0, v3, Lcom/armmc/app/PumpkinService;->e:Z
+    iget-boolean v0, v3, Lcom/minehost/app/PumpkinService;->e:Z
 
     if-eqz v0, :cond_b
 
@@ -353,7 +353,7 @@
     :try_end_f
     .catch Ljava/lang/InterruptedException; {:try_start_f .. :try_end_f} :catch_e
 
-    iget-boolean v0, v3, Lcom/armmc/app/PumpkinService;->e:Z
+    iget-boolean v0, v3, Lcom/minehost/app/PumpkinService;->e:Z
 
     if-eqz v0, :cond_b
 
@@ -395,12 +395,12 @@
 
     const/4 v0, 0x1
 
-    iput-boolean v0, v3, Lcom/armmc/app/PumpkinService;->u:Z
+    iput-boolean v0, v3, Lcom/minehost/app/PumpkinService;->u:Z
 
     :try_start_10
-    iget-object v0, v3, Lcom/armmc/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
+    iget-object v0, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
 
-    invoke-virtual {v0}, Lcom/armmc/app/PumpkinServer;->stopServer()V
+    invoke-virtual {v0}, Lcom/minehost/app/PumpkinServer;->stopServer()V
     :try_end_10
     .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_10} :catch_c
 
@@ -461,11 +461,11 @@
     invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
     :try_start_11
-    iget-object v0, v3, Lcom/armmc/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
+    iget-object v0, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
 
     const-string v4, "tellraw @a [{\"text\":\"[\",\"color\":\"gray\"},{\"text\":\"ANVIL-MC\",\"color\":\"green\",\"bold\":true},{\"text\":\"] \",\"color\":\"gray\"},{\"text\":\"Warning: Server is running low on memory and may stop soon.\",\"color\":\"red\"}]"
 
-    invoke-virtual {v0, v4}, Lcom/armmc/app/PumpkinServer;->executeCommand(Ljava/lang/String;)Z
+    invoke-virtual {v0, v4}, Lcom/minehost/app/PumpkinServer;->executeCommand(Ljava/lang/String;)Z
     :try_end_11
     .catch Ljava/lang/Exception; {:try_start_11 .. :try_end_11} :catch_d
 
@@ -510,16 +510,16 @@
     :pswitch_1
     const-string v0, "Tunnel terminated from service: "
 
-    iget-object v3, v1, Lu1/k1;->b:Lcom/armmc/app/PumpkinService;
+    iget-object v3, v1, Lu1/k1;->b:Lcom/minehost/app/PumpkinService;
 
-    sget v4, Lcom/armmc/app/PumpkinService;->B:I
+    sget v4, Lcom/minehost/app/PumpkinService;->B:I
 
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     const-string v4, "Failed to terminate tunnel from service: "
 
     :try_start_12
-    iget-boolean v5, v3, Lcom/armmc/app/PumpkinService;->t:Z
+    iget-boolean v5, v3, Lcom/minehost/app/PumpkinService;->t:Z
 
     if-eqz v5, :cond_c
 
@@ -633,12 +633,12 @@
     return-object v0
 
     :pswitch_2
-    iget-object v0, v1, Lu1/k1;->b:Lcom/armmc/app/PumpkinService;
+    iget-object v0, v1, Lu1/k1;->b:Lcom/minehost/app/PumpkinService;
 
-    sget v2, Lcom/armmc/app/PumpkinService;->B:I
+    sget v2, Lcom/minehost/app/PumpkinService;->B:I
 
     :try_start_13
-    iget-object v0, v0, Lcom/armmc/app/PumpkinService;->v:Lb7/a;
+    iget-object v0, v0, Lcom/minehost/app/PumpkinService;->v:Lb7/a;
 
     if-eqz v0, :cond_10
 
@@ -665,13 +665,13 @@
     return-object v0
 
     :pswitch_3
-    sget v0, Lcom/armmc/app/PumpkinService;->B:I
+    sget v0, Lcom/minehost/app/PumpkinService;->B:I
 
     new-instance v0, Lh2/n;
 
     const-string v2, "armmc:pumpkin"
 
-    iget-object v3, v1, Lu1/k1;->b:Lcom/armmc/app/PumpkinService;
+    iget-object v3, v1, Lu1/k1;->b:Lcom/minehost/app/PumpkinService;
 
     invoke-direct {v0, v3, v2}, Lh2/n;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 

@@ -10,7 +10,7 @@
 
 .field public C0:LY1/O;
 
-.field public D0:Lcom/armmc/app/ui/servers/CropImageView;
+.field public D0:Lcom/minehost/app/ui/servers/CropImageView;
 
 .field public E0:Landroid/widget/Button;
 
@@ -147,9 +147,9 @@
 
     move-result-object v0
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CropImageView;
+    check-cast v0, Lcom/minehost/app/ui/servers/CropImageView;
 
-    iput-object v0, p0, LY1/o1;->D0:Lcom/armmc/app/ui/servers/CropImageView;
+    iput-object v0, p0, LY1/o1;->D0:Lcom/minehost/app/ui/servers/CropImageView;
 
     const v0, 0x7f0a0144
 
@@ -340,11 +340,11 @@
 
     if-eqz v0, :cond_5
 
-    iget-object v2, p0, LY1/o1;->D0:Lcom/armmc/app/ui/servers/CropImageView;
+    iget-object v2, p0, LY1/o1;->D0:Lcom/minehost/app/ui/servers/CropImageView;
 
     if-eqz v2, :cond_4
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/ui/servers/CropImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+    invoke-virtual {v2, v0}, Lcom/minehost/app/ui/servers/CropImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
     goto :goto_3
 

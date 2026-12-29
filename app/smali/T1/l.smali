@@ -240,9 +240,9 @@
     goto :goto_3
 
     :cond_7
-    check-cast v2, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v2, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object p1, v2, Lcom/armmc/app/ui/servers/QuickSetupFragment;->s0:Landroid/view/View;
+    iget-object p1, v2, Lcom/minehost/app/ui/servers/QuickSetupFragment;->s0:Landroid/view/View;
 
     if-eqz p1, :cond_8
 
@@ -250,7 +250,7 @@
 
     const/16 p3, 0xa
 
-    invoke-direct {p2, p3, v2}, LY1/i3;-><init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+    invoke-direct {p2, p3, v2}, LY1/i3;-><init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
 
     invoke-virtual {p1, p2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 

@@ -235,7 +235,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Ljava/lang/String;ZLB1/c;Lg2/a;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Ljava/lang/String;ZLB1/c;Lg2/a;)V
     .locals 0
 
     .line 16

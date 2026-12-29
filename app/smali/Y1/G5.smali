@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic b:Landroid/graphics/drawable/Drawable;
 
@@ -12,10 +12,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Landroid/graphics/drawable/Drawable;Lcom/google/android/material/button/MaterialButton;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Landroid/graphics/drawable/Drawable;Lcom/google/android/material/button/MaterialButton;)V
     .locals 0
 
-    iput-object p1, p0, LY1/G5;->a:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/G5;->a:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-object p2, p0, LY1/G5;->b:Landroid/graphics/drawable/Drawable;
 
@@ -35,7 +35,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p1, p0, LY1/G5;->a:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p1, p0, LY1/G5;->a:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->x()Z
 

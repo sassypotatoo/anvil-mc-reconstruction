@@ -11,13 +11,13 @@
 
 .field public final synthetic b:LY1/E3;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 .field public final synthetic d:LY1/D3;
 
 
 # direct methods
-.method public synthetic constructor <init>(LY1/E3;Lcom/armmc/app/ui/servers/QuickSetupFragment;LY1/D3;)V
+.method public synthetic constructor <init>(LY1/E3;Lcom/minehost/app/ui/servers/QuickSetupFragment;LY1/D3;)V
     .locals 1
 
     .line 1
@@ -29,14 +29,14 @@
 
     iput-object p1, p0, LY1/y3;->b:LY1/E3;
 
-    iput-object p2, p0, LY1/y3;->c:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p2, p0, LY1/y3;->c:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iput-object p3, p0, LY1/y3;->d:LY1/D3;
 
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;LY1/E3;LY1/D3;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;LY1/E3;LY1/D3;)V
     .locals 1
 
     .line 2
@@ -46,7 +46,7 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/y3;->c:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p1, p0, LY1/y3;->c:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iput-object p2, p0, LY1/y3;->b:LY1/E3;
 
@@ -66,18 +66,18 @@
 
     iget-object v0, p0, LY1/y3;->b:LY1/E3;
 
-    iget-object v1, p0, LY1/y3;->c:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v1, p0, LY1/y3;->c:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iget-object v2, p0, LY1/y3;->d:LY1/D3;
 
     if-eqz v0, :cond_0
 
-    iget-object v3, v1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->S4:Ljava/util/LinkedHashMap;
+    iget-object v3, v1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->S4:Ljava/util/LinkedHashMap;
 
     invoke-interface {v3, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     :cond_0
-    iget-object v3, v1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->T4:Ljava/util/LinkedHashMap;
+    iget-object v3, v1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->T4:Ljava/util/LinkedHashMap;
 
     invoke-interface {v3, v2}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -125,21 +125,21 @@
     goto :goto_0
 
     :cond_3
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->U0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->U0()V
 
     :cond_4
     :goto_1
     return-void
 
     :pswitch_0
-    iget-object v5, p0, LY1/y3;->c:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v5, p0, LY1/y3;->c:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iget-object v8, p0, LY1/y3;->b:LY1/E3;
 
     :try_start_0
     sget-object v0, LY1/g1;->a:Ljava/util/List;
 
-    iget-object v0, v5, Lcom/armmc/app/ui/servers/QuickSetupFragment;->R4:Ly1/F;
+    iget-object v0, v5, Lcom/minehost/app/ui/servers/QuickSetupFragment;->R4:Ly1/F;
 
     iget-object v1, v8, LY1/E3;->a:Ljava/util/ArrayList;
 
@@ -194,7 +194,7 @@
     goto :goto_3
 
     :goto_4
-    iget-object v0, v5, Lcom/armmc/app/ui/servers/QuickSetupFragment;->o0:Landroid/os/Handler;
+    iget-object v0, v5, Lcom/minehost/app/ui/servers/QuickSetupFragment;->o0:Landroid/os/Handler;
 
     new-instance v4, LC5/o;
 

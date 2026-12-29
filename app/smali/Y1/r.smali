@@ -11,18 +11,18 @@
 
 .field public final synthetic b:Landroid/view/View;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILandroid/view/View;Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;)V
+.method public synthetic constructor <init>(ILandroid/view/View;Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;)V
     .locals 0
 
     iput p1, p0, LY1/r;->a:I
 
     iput-object p2, p0, LY1/r;->b:Landroid/view/View;
 
-    iput-object p3, p0, LY1/r;->c:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+    iput-object p3, p0, LY1/r;->c:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -60,9 +60,9 @@
 
     move-result p1
 
-    iget-object v0, p0, LY1/r;->c:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+    iget-object v0, p0, LY1/r;->c:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;->d0(F)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;->d0(F)V
 
     return-void
 
@@ -89,9 +89,9 @@
 
     move-result p1
 
-    iget-object v0, p0, LY1/r;->c:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+    iget-object v0, p0, LY1/r;->c:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;->d0(F)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;->d0(F)V
 
     return-void
 

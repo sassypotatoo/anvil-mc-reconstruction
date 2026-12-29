@@ -38,7 +38,7 @@
 .method public final invoke()Ljava/lang/Object;
     .locals 6
 
-    sget-boolean v0, Lcom/armmc/app/DashboardSocketService;->P:Z
+    sget-boolean v0, Lcom/minehost/app/DashboardSocketService;->P:Z
 
     iget-object v0, p0, Lu1/T;->a:Landroid/content/Context;
 
@@ -86,7 +86,7 @@
 
     if-gez v4, :cond_2
 
-    invoke-static {v1, v5}, Lcom/armmc/app/DashboardSocketService;->o(Landroid/app/ActivityManager;Ljava/lang/String;)Z
+    invoke-static {v1, v5}, Lcom/minehost/app/DashboardSocketService;->o(Landroid/app/ActivityManager;Ljava/lang/String;)Z
 
     move-result v4
 
@@ -102,7 +102,7 @@
     goto :goto_1
 
     :cond_2
-    invoke-static {v1, v5}, Lcom/armmc/app/DashboardSocketService;->o(Landroid/app/ActivityManager;Ljava/lang/String;)Z
+    invoke-static {v1, v5}, Lcom/minehost/app/DashboardSocketService;->o(Landroid/app/ActivityManager;Ljava/lang/String;)Z
 
     move-result v1
 

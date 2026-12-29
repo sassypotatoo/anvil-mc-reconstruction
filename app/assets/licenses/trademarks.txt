@@ -1,6 +1,6 @@
 TRADEMARK & BRAND ATTRIBUTION
 
-This application, Anvil-MC, utilizes names, logos, and links to external services for identification and navigational purposes only.
+This application, MineHost, utilizes names, logos, and links to external services for identification and navigational purposes only.
 
 Minecraft & Microsoft
 NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang Synergies AB.
@@ -25,8 +25,8 @@ PowerNukkitX: (https://github.com/PowerNukkitX/PowerNukkitX)
 Modrinth, Rinth, Inc.: (https://modrinth.com)
 
 Non-Affiliation & Downloads
-Anvil-MC is not affiliated with, endorsed by, or sponsored by PaperMC, Purpur, FabricMC, NeoForged, Minecraft Forge, Pumpkin, PowerNukkitX, or Modrinth. Their logos are shown only to identify the software a server runs.
+MineHost is not affiliated with, endorsed by, or sponsored by PaperMC, Purpur, FabricMC, NeoForged, Minecraft Forge, Pumpkin, PowerNukkitX, or Modrinth. Their logos are shown only to identify the software a server runs.
 
-Anvil-MC does not host or re-distribute these server JAR files. When a user sets up a server, the software is downloaded on their device directly from the developer's official servers. Pumpkin is the exception: it is included with the app under its GNU GPL v3 license (see the PumpkinMC entry in this list). All software downloaded this way is subject to the terms and licenses provided by the respective developers. Mods, plugins and modpacks are listed from Modrinth's public API; their names and icons belong to their authors.
+MineHost does not host or re-distribute these server JAR files. When a user sets up a server, the software is downloaded on their device directly from the developer's official servers. Pumpkin is the exception: it is included with the app under its GNU GPL v3 license (see the PumpkinMC entry in this list). All software downloaded this way is subject to the terms and licenses provided by the respective developers. Mods, plugins and modpacks are listed from Modrinth's public API; their names and icons belong to their authors.
 
 All other product names, logos, and brands are property of their respective owners.

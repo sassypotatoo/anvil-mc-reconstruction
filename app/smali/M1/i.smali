@@ -32,7 +32,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/DashboardSocketService;Lu1/Y;)V
+.method public constructor <init>(Lcom/minehost/app/DashboardSocketService;Lu1/Y;)V
     .locals 1
 
     const-string v0, "callbacks"
@@ -151,15 +151,15 @@
 
     move-object v6, v3
 
-    check-cast v6, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v6, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v7
 
     if-eqz v7, :cond_1
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v7
 
@@ -171,7 +171,7 @@
 
     if-nez v7, :cond_1
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
 
     move-result-object v6
 
@@ -187,7 +187,7 @@
     move-object v3, v5
 
     :goto_0
-    check-cast v3, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v3, Lcom/minehost/app/ui/servers/ServerData;
 
     if-nez v3, :cond_3
 
@@ -198,11 +198,11 @@
 
     move-result-wide v6
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
 
     move-result-object v8
 
@@ -249,15 +249,15 @@
     goto/16 :goto_2
 
     :cond_4
-    sget-boolean v9, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v9, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
-    sget-boolean v9, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v9, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
     if-nez v9, :cond_c
 
-    sget-object v9, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v9, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
-    sget-boolean v9, Lcom/armmc/app/BenchmarkService;->F:Z
+    sget-boolean v9, Lcom/minehost/app/BenchmarkService;->F:Z
 
     if-eqz v9, :cond_5
 
@@ -274,7 +274,7 @@
 
     invoke-static {v8, v4}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v9
 
@@ -302,7 +302,7 @@
     goto :goto_2
 
     :cond_7
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
 
     move-result-object v8
 
@@ -330,7 +330,7 @@
 
     invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {v7, v3}, LI1/L;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)LI1/a;
+    invoke-static {v7, v3}, LI1/L;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)LI1/a;
 
     move-result-object v4
 
@@ -355,7 +355,7 @@
     goto :goto_2
 
     :cond_9
-    invoke-virtual {v0, v3}, LM1/i;->c(Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/Integer;
+    invoke-virtual {v0, v3}, LM1/i;->c(Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/Integer;
 
     move-result-object v4
 
@@ -373,7 +373,7 @@
     goto :goto_2
 
     :cond_b
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -407,19 +407,19 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v3, v1, v10}, LM1/i;->d(Lcom/armmc/app/ui/servers/ServerData;Ljava/util/List;I)V
+    invoke-virtual {v0, v3, v1, v10}, LM1/i;->d(Lcom/minehost/app/ui/servers/ServerData;Ljava/util/List;I)V
 
     goto/16 :goto_1a
 
     :cond_c
     :goto_2
-    invoke-static {v3}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v3}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v4
 
-    sget-object v6, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v6, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getScheduledTasks()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getScheduledTasks()Ljava/lang/String;
 
     move-result-object v7
 
@@ -429,7 +429,7 @@
 
     move-result-object v6
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v7
 
@@ -468,9 +468,9 @@
 
     move-result-object v14
 
-    check-cast v14, Lcom/armmc/app/ui/servers/ScheduledTask;
+    check-cast v14, Lcom/minehost/app/ui/servers/ScheduledTask;
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
 
     move-result-object v14
 
@@ -606,15 +606,15 @@
 
     move-object v7, v6
 
-    check-cast v7, Lcom/armmc/app/ui/servers/ScheduledTask;
+    check-cast v7, Lcom/minehost/app/ui/servers/ScheduledTask;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ScheduledTask;->getEnabled()Z
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ScheduledTask;->getEnabled()Z
 
     move-result v8
 
     if-eqz v8, :cond_12
 
-    invoke-virtual {v7, v4}, Lcom/armmc/app/ui/servers/ScheduledTask;->isValid(LY1/r4;)Z
+    invoke-virtual {v7, v4}, Lcom/minehost/app/ui/servers/ScheduledTask;->isValid(LY1/r4;)Z
 
     move-result v7
 
@@ -634,15 +634,15 @@
     goto/16 :goto_1a
 
     :cond_14
-    sget-boolean v2, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v2, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
-    sget-boolean v2, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v2, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
     if-eqz v2, :cond_15
 
-    sget v2, Lcom/armmc/app/ChunkyPregenService;->J:I
+    sget v2, Lcom/minehost/app/ChunkyPregenService;->J:I
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
@@ -651,9 +651,9 @@
     goto/16 :goto_1a
 
     :cond_15
-    sget-object v2, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v2, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
-    sget-boolean v2, Lcom/armmc/app/BenchmarkService;->F:Z
+    sget-boolean v2, Lcom/minehost/app/BenchmarkService;->F:Z
 
     if-eqz v2, :cond_16
 
@@ -664,7 +664,7 @@
 
     move-result-wide v6
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
 
     move-result-object v2
 
@@ -699,13 +699,13 @@
 
     move-result-object v14
 
-    check-cast v14, Lcom/armmc/app/ui/servers/ScheduledTask;
+    check-cast v14, Lcom/minehost/app/ui/servers/ScheduledTask;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v15
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
 
     move-result-object v11
 
@@ -727,7 +727,7 @@
 
     invoke-static {v15, v5}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getEveryMinutes()Ljava/lang/Integer;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getEveryMinutes()Ljava/lang/Integer;
 
     move-result-object v5
 
@@ -775,7 +775,7 @@
     goto/16 :goto_19
 
     :cond_1a
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getDailyAtMinutes()Ljava/lang/Integer;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getDailyAtMinutes()Ljava/lang/Integer;
 
     move-result-object v5
 
@@ -836,7 +836,7 @@
     :goto_b
     if-nez v2, :cond_1b
 
-    invoke-virtual {v0, v3}, LM1/i;->c(Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/Integer;
+    invoke-virtual {v0, v3}, LM1/i;->c(Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/Integer;
 
     move-result-object v2
 
@@ -845,7 +845,7 @@
     move/from16 v2, v18
 
     :cond_1b
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getOnlyWithPlayers()Z
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getOnlyWithPlayers()Z
 
     move-result v5
 
@@ -862,11 +862,11 @@
 
     if-nez v5, :cond_1d
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v5
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
 
     move-result-object v10
 
@@ -898,11 +898,11 @@
 
     :cond_1d
     :goto_c
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getId()Ljava/lang/String;
 
     move-result-object v2
 
@@ -956,11 +956,11 @@
 
     invoke-static {v4, v5}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v3}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v3}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v6
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v7
 
@@ -968,7 +968,7 @@
 
     invoke-static {v6, v8}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getActionEnum()LY1/N3;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getActionEnum()LY1/N3;
 
     move-result-object v8
 
@@ -990,7 +990,7 @@
     goto/16 :goto_18
 
     :cond_21
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getPayload()Ljava/lang/String;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getPayload()Ljava/lang/String;
 
     move-result-object v10
 
@@ -1017,7 +1017,7 @@
     :cond_23
     if-eqz v1, :cond_24
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getWarn()Z
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getWarn()Z
 
     move-result v1
 
@@ -1031,7 +1031,7 @@
     const/4 v1, 0x0
 
     :goto_10
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ScheduledTask;->getWarnMessage()Ljava/lang/String;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ScheduledTask;->getWarnMessage()Ljava/lang/String;
 
     move-result-object v11
 
@@ -1182,11 +1182,11 @@
     goto/16 :goto_18
 
     :pswitch_3
-    sget-object v1, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v1, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getWEATHER_PRESETS$cp()Ljava/util/List;
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getWEATHER_PRESETS$cp()Ljava/util/List;
 
     move-result-object v1
 
@@ -1217,11 +1217,11 @@
     goto/16 :goto_18
 
     :pswitch_4
-    sget-object v1, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v1, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getTIME_PRESETS$cp()Ljava/util/List;
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getTIME_PRESETS$cp()Ljava/util/List;
 
     move-result-object v1
 
@@ -1512,7 +1512,7 @@
     goto :goto_1a
 
     :cond_31
-    invoke-virtual {v14, v2}, Lcom/armmc/app/ui/servers/ScheduledTask;->actionLabel(Landroid/content/Context;)Ljava/lang/String;
+    invoke-virtual {v14, v2}, Lcom/minehost/app/ui/servers/ScheduledTask;->actionLabel(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 
@@ -1538,7 +1538,7 @@
 
     const/4 v13, 0x0
 
-    invoke-virtual {v0, v3, v9, v13}, LM1/i;->d(Lcom/armmc/app/ui/servers/ServerData;Ljava/util/List;I)V
+    invoke-virtual {v0, v3, v9, v13}, LM1/i;->d(Lcom/minehost/app/ui/servers/ServerData;Ljava/util/List;I)V
 
     goto :goto_1a
 
@@ -1598,10 +1598,10 @@
 
 
 # virtual methods
-.method public final c(Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/Integer;
+.method public final c(Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/Integer;
     .locals 3
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getPort()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getPort()Ljava/lang/String;
 
     move-result-object v0
 
@@ -1618,14 +1618,14 @@
     goto :goto_0
 
     :cond_0
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
     iget v0, v0, LY1/r4;->g:I
 
     :goto_0
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -1645,7 +1645,7 @@
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
@@ -1718,7 +1718,7 @@
     return-object p1
 .end method
 
-.method public final d(Lcom/armmc/app/ui/servers/ServerData;Ljava/util/List;I)V
+.method public final d(Lcom/minehost/app/ui/servers/ServerData;Ljava/util/List;I)V
     .locals 7
 
     iget-boolean v0, p0, LM1/i;->g:Z
@@ -1763,7 +1763,7 @@
 
     move v6, p3
 
-    invoke-direct/range {v1 .. v6}, LM1/e;-><init>(LM1/i;Lcom/armmc/app/ui/servers/ServerData;LM1/c;Ljava/util/List;I)V
+    invoke-direct/range {v1 .. v6}, LM1/e;-><init>(LM1/i;Lcom/minehost/app/ui/servers/ServerData;LM1/c;Ljava/util/List;I)V
 
     iget-wide p1, v4, LM1/c;->a:J
 

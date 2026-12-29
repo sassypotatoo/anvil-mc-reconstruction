@@ -1572,13 +1572,13 @@
 
     sget v5, LQ1/O;->r:I
 
-    invoke-virtual {v3, v5}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v3, v5}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v3
 
     if-eqz v3, :cond_3e
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object v3
 

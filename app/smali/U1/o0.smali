@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;I)V
     .locals 0
 
     iput p2, p0, LU1/o0;->a:I
 
-    iput-object p1, p0, LU1/o0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/o0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,17 +40,17 @@
 
     const/4 v4, 0x0
 
-    iget-object v5, v0, LU1/o0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v5, v0, LU1/o0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     iget v6, v0, LU1/o0;->a:I
 
     packed-switch v6, :pswitch_data_0
 
-    iget-object v1, v5, Lcom/armmc/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
+    iget-object v1, v5, Lcom/minehost/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
 
     invoke-virtual {v1}, Ljava/util/AbstractCollection;->clear()V
 
-    iget-object v1, v5, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object v1, v5, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz v1, :cond_5
 
@@ -126,7 +126,7 @@
 
     check-cast v2, LU1/o;
 
-    iget-object v3, v5, Lcom/armmc/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
+    iget-object v3, v5, Lcom/minehost/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
 
     iget-object v2, v2, LU1/o;->b:Ljava/io/File;
 
@@ -139,7 +139,7 @@
     goto :goto_1
 
     :cond_4
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->y0()V
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->y0()V
 
     return-void
 
@@ -149,16 +149,16 @@
     throw v4
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->j0()V
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->j0()V
 
     return-void
 
     :pswitch_1
-    iget-object v1, v5, Lcom/armmc/app/ui/files/FilesFragment;->n0:Landroid/os/Handler;
+    iget-object v1, v5, Lcom/minehost/app/ui/files/FilesFragment;->n0:Landroid/os/Handler;
 
-    iget-object v2, v5, Lcom/armmc/app/ui/files/FilesFragment;->y0:LA1/H;
+    iget-object v2, v5, Lcom/minehost/app/ui/files/FilesFragment;->y0:LA1/H;
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
@@ -180,7 +180,7 @@
 
     new-instance v3, LU1/H1;
 
-    invoke-direct {v3, v1, v5, v4}, LU1/H1;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+    invoke-direct {v3, v1, v5, v4}, LU1/H1;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
 
     const/4 v1, 0x3
 
@@ -189,7 +189,7 @@
     return-void
 
     :pswitch_2
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -206,7 +206,7 @@
     goto :goto_3
 
     :cond_6
-    iget-object v2, v5, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object v2, v5, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz v2, :cond_9
 
@@ -270,7 +270,7 @@
     throw v4
 
     :pswitch_3
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     sget-object v1, LU1/w;->g:Ly7/i0;
 
@@ -282,20 +282,20 @@
 
     if-eqz v1, :cond_a
 
-    invoke-virtual {v5, v1}, Lcom/armmc/app/ui/files/FilesFragment;->F0(LU1/p;)V
+    invoke-virtual {v5, v1}, Lcom/minehost/app/ui/files/FilesFragment;->F0(LU1/p;)V
 
     :cond_a
     return-void
 
     :pswitch_4
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->c0()V
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->c0()V
 
     return-void
 
     :pswitch_5
-    sget-object v6, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v6, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v5}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -323,11 +323,11 @@
 
     const/4 v9, 0x6
 
-    invoke-static {v7, v9}, Lcom/armmc/app/ui/files/FilesFragment;->N0(FI)I
+    invoke-static {v7, v9}, Lcom/minehost/app/ui/files/FilesFragment;->N0(FI)I
 
     move-result v10
 
-    invoke-static {v7, v9}, Lcom/armmc/app/ui/files/FilesFragment;->N0(FI)I
+    invoke-static {v7, v9}, Lcom/minehost/app/ui/files/FilesFragment;->N0(FI)I
 
     move-result v11
 
@@ -337,7 +337,7 @@
 
     const/16 v11, 0xc8
 
-    invoke-static {v7, v11}, Lcom/armmc/app/ui/files/FilesFragment;->N0(FI)I
+    invoke-static {v7, v11}, Lcom/minehost/app/ui/files/FilesFragment;->N0(FI)I
 
     move-result v11
 
@@ -353,7 +353,7 @@
 
     invoke-virtual {v10, v11}, Landroid/widget/PopupWindow;->setBackgroundDrawable(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-static {v7, v9}, Lcom/armmc/app/ui/files/FilesFragment;->N0(FI)I
+    invoke-static {v7, v9}, Lcom/minehost/app/ui/files/FilesFragment;->N0(FI)I
 
     move-result v9
 
@@ -363,7 +363,7 @@
 
     const v9, 0x7f0400ff
 
-    invoke-virtual {v5, v9}, Lcom/armmc/app/ui/files/FilesFragment;->P0(I)I
+    invoke-virtual {v5, v9}, Lcom/minehost/app/ui/files/FilesFragment;->P0(I)I
 
     move-result v9
 
@@ -402,7 +402,7 @@
 
     check-cast v12, LU1/N1;
 
-    iget-object v14, v5, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object v14, v5, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz v14, :cond_e
 
@@ -426,7 +426,7 @@
 
     invoke-direct {v15, v6}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    invoke-static {v12}, Lcom/armmc/app/ui/files/FilesFragment;->p0(LU1/N1;)I
+    invoke-static {v12}, Lcom/minehost/app/ui/files/FilesFragment;->p0(LU1/N1;)I
 
     move-result v1
 
@@ -444,19 +444,19 @@
 
     const/16 v4, 0x30
 
-    invoke-static {v7, v4}, Lcom/armmc/app/ui/files/FilesFragment;->N0(FI)I
+    invoke-static {v7, v4}, Lcom/minehost/app/ui/files/FilesFragment;->N0(FI)I
 
     move-result v4
 
     invoke-virtual {v15, v4}, Landroid/widget/TextView;->setMinHeight(I)V
 
-    invoke-static {v7, v1}, Lcom/armmc/app/ui/files/FilesFragment;->N0(FI)I
+    invoke-static {v7, v1}, Lcom/minehost/app/ui/files/FilesFragment;->N0(FI)I
 
     move-result v1
 
     const/16 v4, 0xe
 
-    invoke-static {v7, v4}, Lcom/armmc/app/ui/files/FilesFragment;->N0(FI)I
+    invoke-static {v7, v4}, Lcom/minehost/app/ui/files/FilesFragment;->N0(FI)I
 
     move-result v4
 
@@ -471,7 +471,7 @@
     :cond_c
     const v1, 0x7f040138
 
-    invoke-virtual {v5, v1}, Lcom/armmc/app/ui/files/FilesFragment;->P0(I)I
+    invoke-virtual {v5, v1}, Lcom/minehost/app/ui/files/FilesFragment;->P0(I)I
 
     move-result v1
 
@@ -515,15 +515,15 @@
     throw v16
 
     :cond_f
-    iput-object v10, v5, Lcom/armmc/app/ui/files/FilesFragment;->t0:Landroid/widget/PopupWindow;
+    iput-object v10, v5, Lcom/minehost/app/ui/files/FilesFragment;->t0:Landroid/widget/PopupWindow;
 
-    iget-object v1, v5, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object v1, v5, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
     const/16 v3, 0x8
 
-    invoke-static {v7, v3}, Lcom/armmc/app/ui/files/FilesFragment;->N0(FI)I
+    invoke-static {v7, v3}, Lcom/minehost/app/ui/files/FilesFragment;->N0(FI)I
 
     move-result v3
 
@@ -540,19 +540,19 @@
     :pswitch_6
     move-object/from16 v16, v4
 
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v5}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
     move-result-object v1
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->h0()Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->h0()Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
     if-eqz v2, :cond_10
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 
@@ -569,19 +569,19 @@
     :pswitch_7
     move-object/from16 v16, v4
 
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v5}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
     move-result-object v1
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->h0()Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->h0()Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
     if-eqz v2, :cond_11
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 
@@ -598,20 +598,20 @@
     :pswitch_8
     move-object/from16 v16, v4
 
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     move-object/from16 v1, v16
 
-    invoke-virtual {v5, v1}, Lcom/armmc/app/ui/files/FilesFragment;->i0(Ljava/io/File;)V
+    invoke-virtual {v5, v1}, Lcom/minehost/app/ui/files/FilesFragment;->i0(Ljava/io/File;)V
 
     return-void
 
     :pswitch_9
-    iput-boolean v1, v5, Lcom/armmc/app/ui/files/FilesFragment;->q0:Z
+    iput-boolean v1, v5, Lcom/minehost/app/ui/files/FilesFragment;->q0:Z
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->t0()V
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->t0()V
 
-    iget-object v2, v5, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object v2, v5, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -619,7 +619,7 @@
 
     invoke-virtual {v2}, Landroid/view/View;->requestFocus()Z
 
-    invoke-virtual {v5, v1}, Lcom/armmc/app/ui/files/FilesFragment;->J0(Z)V
+    invoke-virtual {v5, v1}, Lcom/minehost/app/ui/files/FilesFragment;->J0(Z)V
 
     return-void
 

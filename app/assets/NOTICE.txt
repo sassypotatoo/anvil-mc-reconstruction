@@ -1,10 +1,10 @@
 ================================================================================
- ANVIL-MC — COPYRIGHT AND LICENCE NOTICE
+ MINEHOST — COPYRIGHT AND LICENCE NOTICE
 ================================================================================
 
-Copyright (c) 2026 Anvil-MC. All rights reserved.
+Copyright (c) 2026 MineHost. All rights reserved.
 
-Application packages: com.armmc.app, com.armmc.mobile
+Application packages: com.minehost.app, com.minehost.package
 Contact:              support@anvil-mc.com
 Project:              https://anvil-mc.com
 

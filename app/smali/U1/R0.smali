@@ -144,7 +144,7 @@
     :goto_0
     check-cast p1, LU1/I;
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     iget-object v0, v9, LU1/R0;->e:Landroid/content/Context;
 

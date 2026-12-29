@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic c:I
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;ILc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;ILc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lj2/V0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/V0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput p2, p0, Lj2/V0;->c:I
 
@@ -36,11 +36,11 @@
 
     new-instance p1, Lj2/V0;
 
-    iget-object v0, p0, Lj2/V0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v0, p0, Lj2/V0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget v1, p0, Lj2/V0;->c:I
 
-    invoke-direct {p1, v0, v1, p2}, Lj2/V0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;ILc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, Lj2/V0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;ILc7/f;)V
 
     return-object p1
 .end method
@@ -74,7 +74,7 @@
 
     iget v1, p0, Lj2/V0;->a:I
 
-    iget-object v2, p0, Lj2/V0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v2, p0, Lj2/V0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const/4 v3, 0x1
 
@@ -98,7 +98,7 @@
     :cond_1
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object p1, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
+    iget-object p1, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->o0:Lv7/u0;
 
     if-eqz p1, :cond_2
 
@@ -118,7 +118,7 @@
 
     iget v0, p0, Lj2/V0;->c:I
 
-    invoke-static {v2, v0, p1}, Lcom/armmc/app/worldmap/WorldMapFragment;->c0(Lcom/armmc/app/worldmap/WorldMapFragment;ILj2/l0;)V
+    invoke-static {v2, v0, p1}, Lcom/minehost/app/worldmap/WorldMapFragment;->c0(Lcom/minehost/app/worldmap/WorldMapFragment;ILj2/l0;)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

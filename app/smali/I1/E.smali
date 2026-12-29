@@ -44,7 +44,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Landroid/content/Context;Landroid/content/Intent;Lcom/armmc/app/ArmMCApplication;ILcom/armmc/app/ui/servers/ServerData;I)V
+.method public synthetic constructor <init>(Landroid/content/Context;Landroid/content/Intent;Lcom/minehost/app/ArmMCApplication;ILcom/minehost/app/ui/servers/ServerData;I)V
     .locals 0
 
     .line 2
@@ -86,7 +86,7 @@
 
     iget-object v3, p0, LI1/E;->f:Ljava/lang/Object;
 
-    check-cast v3, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v3, Lcom/minehost/app/ui/servers/ServerData;
 
     iget v4, p0, LI1/E;->d:I
 
@@ -133,22 +133,22 @@
     invoke-static {v1, v5, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     :goto_0
-    sget v0, Lcom/armmc/app/ArmMCApplication;->d:I
+    sget v0, Lcom/minehost/app/ArmMCApplication;->d:I
 
-    sget-boolean v0, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v0, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
-    sget-boolean v0, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v0, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
     if-eqz v0, :cond_0
 
-    sget v0, Lcom/armmc/app/ChunkyPregenService;->J:I
+    sget v0, Lcom/minehost/app/ChunkyPregenService;->J:I
 
     if-ne v0, v2, :cond_0
 
     goto :goto_1
 
     :cond_0
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -156,7 +156,7 @@
 
     sput-object v0, Lu1/A1;->u:Ljava/lang/Integer;
 
-    invoke-static {v3, v4, v8}, Lu1/A1;->r(Lcom/armmc/app/ui/servers/ServerData;IZ)V
+    invoke-static {v3, v4, v8}, Lu1/A1;->r(Lcom/minehost/app/ui/servers/ServerData;IZ)V
 
     :goto_1
     sget-object v0, LX6/r;->a:LX6/r;

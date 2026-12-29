@@ -274,7 +274,7 @@
 
     move-object v1, v0
 
-    check-cast v1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    check-cast v1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     const v0, 0x7f140206
 
@@ -292,7 +292,7 @@
 
     invoke-virtual {v3, p1}, Lu4/d;->setCancelable(Z)V
 
-    iget-object p1, v1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object p1, v1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     iget-object v4, p1, Lcom/google/firebase/auth/FirebaseAuth;->f:Ls5/o;
 
@@ -303,9 +303,9 @@
     :cond_4
     const/4 p1, 0x1
 
-    iput-boolean p1, v1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->u0:Z
+    iput-boolean p1, v1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->u0:Z
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->h0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->h0()V
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->u()Landroidx/fragment/app/T;
 
@@ -327,7 +327,7 @@
 
     const/4 v9, 0x0
 
-    invoke-direct/range {v0 .. v9}, LX1/z;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Lu4/d;Ls5/o;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;LX1/p;Lc7/f;)V
+    invoke-direct/range {v0 .. v9}, LX1/z;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Lu4/d;Ls5/o;Landroid/widget/TextView;Lcom/google/android/material/button/MaterialButton;Lcom/google/android/material/button/MaterialButton;LX1/p;Lc7/f;)V
 
     const/4 v1, 0x3
 

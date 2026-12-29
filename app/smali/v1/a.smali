@@ -80,7 +80,7 @@
     move-object v2, v0
 
     :cond_2
-    iget-object v0, v4, Lv1/c;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, v4, Lv1/c;->a:Lcom/minehost/app/MainActivity;
 
     if-eqz v2, :cond_3
 

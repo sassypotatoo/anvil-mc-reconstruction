@@ -268,7 +268,7 @@
     :pswitch_6
     iget-object v0, p0, LY1/Y0;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/worldmap/WeatherView;
+    check-cast v0, Lcom/minehost/app/worldmap/WeatherView;
 
     invoke-virtual {v0}, Landroid/view/View;->isAttachedToWindow()Z
 
@@ -283,7 +283,7 @@
 
     move-result-wide v1
 
-    iget-wide v3, v0, Lcom/armmc/app/worldmap/WeatherView;->u:J
+    iget-wide v3, v0, Lcom/minehost/app/worldmap/WeatherView;->u:J
 
     sub-long/2addr v1, v3
 
@@ -1308,7 +1308,7 @@
     :pswitch_1c
     iget-object v0, p0, LY1/Y0;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -1323,15 +1323,15 @@
     goto :goto_f
 
     :cond_20
-    iget v1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->y3:I
+    iget v1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->y3:I
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->l2(I)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->l2(I)V
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->O5:LD0/v;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->O5:LD0/v;
 
     if-eqz v1, :cond_23
 
-    iget v2, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->y3:I
+    iget v2, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->y3:I
 
     const/4 v3, -0x1
 
@@ -1339,7 +1339,7 @@
 
     if-ne v2, v3, :cond_22
 
-    iget-object v2, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->V5:LX6/g;
+    iget-object v2, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->V5:LX6/g;
 
     if-eqz v2, :cond_21
 
@@ -1363,7 +1363,7 @@
     invoke-virtual {v1, v4}, Landroidx/activity/w;->b(Z)V
 
     :cond_23
-    iget-object v0, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v0, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     const-wide/16 v1, 0x1f4
 

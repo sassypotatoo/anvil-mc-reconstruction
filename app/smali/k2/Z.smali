@@ -10,16 +10,16 @@
 
 .field public synthetic c:Ljava/lang/Object;
 
-.field public final synthetic d:Lcom/armmc/app/wrapped/WrappedReminder$Worker;
+.field public final synthetic d:Lcom/minehost/app/wrapped/WrappedReminder$Worker;
 
 .field public e:I
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/WrappedReminder$Worker;Le7/c;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/WrappedReminder$Worker;Le7/c;)V
     .locals 0
 
-    iput-object p1, p0, Lk2/Z;->d:Lcom/armmc/app/wrapped/WrappedReminder$Worker;
+    iput-object p1, p0, Lk2/Z;->d:Lcom/minehost/app/wrapped/WrappedReminder$Worker;
 
     invoke-direct {p0, p2}, Le7/c;-><init>(Lc7/f;)V
 
@@ -41,9 +41,9 @@
 
     iput p1, p0, Lk2/Z;->e:I
 
-    iget-object p1, p0, Lk2/Z;->d:Lcom/armmc/app/wrapped/WrappedReminder$Worker;
+    iget-object p1, p0, Lk2/Z;->d:Lcom/minehost/app/wrapped/WrappedReminder$Worker;
 
-    invoke-virtual {p1, p0}, Lcom/armmc/app/wrapped/WrappedReminder$Worker;->a(Lc7/f;)Ljava/lang/Object;
+    invoke-virtual {p1, p0}, Lcom/minehost/app/wrapped/WrappedReminder$Worker;->a(Lc7/f;)Ljava/lang/Object;
 
     move-result-object p1
 

@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field public final a:Lcom/armmc/app/ui/servers/ServerData;
+.field public final a:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final b:Ljava/util/HashMap;
 
@@ -12,12 +12,12 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/util/HashMap;Z)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/util/HashMap;Z)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Le2/d;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p1, p0, Le2/d;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p2, p0, Le2/d;->b:Ljava/util/HashMap;
 
@@ -74,11 +74,11 @@
     :cond_1
     check-cast p1, Le2/d;
 
-    iget-object v0, p1, Le2/d;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p1, Le2/d;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    iget-object v1, p0, Le2/d;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, Le2/d;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v1, v0}, Lcom/armmc/app/ui/servers/ServerData;->equals(Ljava/lang/Object;)Z
+    invoke-virtual {v1, v0}, Lcom/minehost/app/ui/servers/ServerData;->equals(Ljava/lang/Object;)Z
 
     move-result v0
 
@@ -121,9 +121,9 @@
 .method public final hashCode()I
     .locals 2
 
-    iget-object v0, p0, Le2/d;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, Le2/d;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->hashCode()I
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->hashCode()I
 
     move-result v0
 
@@ -159,7 +159,7 @@
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    iget-object v1, p0, Le2/d;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, Le2/d;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

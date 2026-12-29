@@ -52,13 +52,13 @@
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget-object v4, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v4, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     iget-object v2, v2, Lq1/g;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    invoke-virtual {v2, v3}, Lcom/armmc/app/worldmap/WorldMapFragment;->m0(Lj2/A;)V
+    invoke-virtual {v2, v3}, Lcom/minehost/app/worldmap/WorldMapFragment;->m0(Lj2/A;)V
 
     return-object v1
 
@@ -80,9 +80,9 @@
 
     iget-object v2, v2, Lq1/g;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v5, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v5, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v5, v5, LY1/C4;->b:Ljava/lang/Object;
 
@@ -102,7 +102,7 @@
 
     invoke-direct/range {v4 .. v11}, Lj2/A;-><init>(JLjava/lang/String;IILk2/h;Lj2/z;)V
 
-    invoke-virtual {v2, v4}, Lcom/armmc/app/worldmap/WorldMapFragment;->m0(Lj2/A;)V
+    invoke-virtual {v2, v4}, Lcom/minehost/app/worldmap/WorldMapFragment;->m0(Lj2/A;)V
 
     return-object v1
 
@@ -113,9 +113,9 @@
 
     iget-object v2, v2, Lq1/g;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v5, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v5, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v5, v5, LY1/C4;->b:Ljava/lang/Object;
 
@@ -135,7 +135,7 @@
 
     invoke-direct/range {v4 .. v11}, Lj2/A;-><init>(JLjava/lang/String;IILk2/h;Lj2/z;)V
 
-    invoke-virtual {v2, v4}, Lcom/armmc/app/worldmap/WorldMapFragment;->m0(Lj2/A;)V
+    invoke-virtual {v2, v4}, Lcom/minehost/app/worldmap/WorldMapFragment;->m0(Lj2/A;)V
 
     return-object v1
 
@@ -150,11 +150,11 @@
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget-object v5, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v5, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     iget-object v2, v2, Lq1/g;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -165,7 +165,7 @@
     goto/16 :goto_2
 
     :cond_0
-    iget-object v6, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v6, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v6, v6, LY1/C4;->b:Ljava/lang/Object;
 
@@ -173,9 +173,9 @@
 
     sget-object v7, Lj2/j;->a:Ljava/util/List;
 
-    iget-object v7, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->D0:Ljava/util/LinkedHashMap;
+    iget-object v7, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->D0:Ljava/util/LinkedHashMap;
 
-    iget-object v8, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->G0:Ljava/lang/String;
+    iget-object v8, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->G0:Ljava/lang/String;
 
     invoke-static {v7, v6, v8}, Lj2/j;->a(Ljava/util/LinkedHashMap;Lk2/h;Ljava/lang/String;)Ljava/util/List;
 
@@ -231,7 +231,7 @@
 
     new-instance v10, Lj2/g0;
 
-    invoke-direct {v10, v2, v4, v3, v6}, Lj2/g0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;IILk2/h;)V
+    invoke-direct {v10, v2, v4, v3, v6}, Lj2/g0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;IILk2/h;)V
 
     const v3, 0x7f080192
 
@@ -309,7 +309,7 @@
 
     invoke-virtual {v4, v3, v9}, LP0/d;->b(Ljava/util/List;LS1/d;)V
 
-    invoke-virtual {v2, v5}, Lcom/armmc/app/worldmap/WorldMapFragment;->t0(Landroid/view/View;)V
+    invoke-virtual {v2, v5}, Lcom/minehost/app/worldmap/WorldMapFragment;->t0(Landroid/view/View;)V
 
     :goto_2
     return-object v1

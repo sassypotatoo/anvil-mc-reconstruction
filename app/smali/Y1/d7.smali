@@ -8,7 +8,7 @@
 
 
 # direct methods
-.method public static a(Landroid/view/View;Lcom/armmc/app/ui/servers/WhitelistEntry;LY1/x1;ZLandroidx/fragment/app/u;)V
+.method public static a(Landroid/view/View;Lcom/minehost/app/ui/servers/WhitelistEntry;LY1/x1;ZLandroidx/fragment/app/u;)V
     .locals 8
 
     const-string v0, "entry"
@@ -27,13 +27,13 @@
 
     check-cast v1, Landroid/widget/TextView;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getKind()LY1/N6;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getKind()LY1/N6;
 
     move-result-object v1
 
@@ -164,7 +164,7 @@
 
     const/4 p2, 0x0
 
-    invoke-static {p4, p0, p1, p2}, LY1/d7;->c(Landroidx/fragment/app/u;Landroid/widget/ImageView;Lcom/armmc/app/ui/servers/WhitelistEntry;Ljava/lang/Integer;)V
+    invoke-static {p4, p0, p1, p2}, LY1/d7;->c(Landroidx/fragment/app/u;Landroid/widget/ImageView;Lcom/minehost/app/ui/servers/WhitelistEntry;Ljava/lang/Integer;)V
 
     return-void
 .end method
@@ -303,7 +303,7 @@
     return-object p0
 .end method
 
-.method public static c(Landroidx/fragment/app/u;Landroid/widget/ImageView;Lcom/armmc/app/ui/servers/WhitelistEntry;Ljava/lang/Integer;)V
+.method public static c(Landroidx/fragment/app/u;Landroid/widget/ImageView;Lcom/minehost/app/ui/servers/WhitelistEntry;Ljava/lang/Integer;)V
     .locals 3
 
     const-string v0, "avatarView"
@@ -407,7 +407,7 @@
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getKind()LY1/N6;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getKind()LY1/N6;
 
     move-result-object v1
 
@@ -432,7 +432,7 @@
 
     move-result-object p0
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object p2
 

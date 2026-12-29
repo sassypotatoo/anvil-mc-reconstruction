@@ -11,18 +11,18 @@
 
 .field public final synthetic b:Landroid/view/ViewGroup;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ConfettiView;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ConfettiView;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/view/ViewGroup;Lcom/armmc/app/ui/servers/ConfettiView;I)V
+.method public synthetic constructor <init>(Landroid/view/ViewGroup;Lcom/minehost/app/ui/servers/ConfettiView;I)V
     .locals 0
 
     iput p3, p0, LX1/l;->a:I
 
     iput-object p1, p0, LX1/l;->b:Landroid/view/ViewGroup;
 
-    iput-object p2, p0, LX1/l;->c:Lcom/armmc/app/ui/servers/ConfettiView;
+    iput-object p2, p0, LX1/l;->c:Lcom/minehost/app/ui/servers/ConfettiView;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,7 +42,7 @@
 
     iget-object v1, p0, LX1/l;->b:Landroid/view/ViewGroup;
 
-    iget-object v2, p0, LX1/l;->c:Lcom/armmc/app/ui/servers/ConfettiView;
+    iget-object v2, p0, LX1/l;->c:Lcom/minehost/app/ui/servers/ConfettiView;
 
     const/16 v3, 0x1d
 
@@ -57,7 +57,7 @@
     :pswitch_0
     iget-object v0, p0, LX1/l;->b:Landroid/view/ViewGroup;
 
-    iget-object v1, p0, LX1/l;->c:Lcom/armmc/app/ui/servers/ConfettiView;
+    iget-object v1, p0, LX1/l;->c:Lcom/minehost/app/ui/servers/ConfettiView;
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 
@@ -68,7 +68,7 @@
     :pswitch_1
     iget-object v0, p0, LX1/l;->b:Landroid/view/ViewGroup;
 
-    iget-object v1, p0, LX1/l;->c:Lcom/armmc/app/ui/servers/ConfettiView;
+    iget-object v1, p0, LX1/l;->c:Lcom/minehost/app/ui/servers/ConfettiView;
 
     invoke-virtual {v0, v1}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
 

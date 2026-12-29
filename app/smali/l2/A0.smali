@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+.field public final synthetic b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
 .field public final synthetic c:Ll2/z;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ll2/z;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ll2/z;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Ll2/A0;->b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iput-object p1, p0, Ll2/A0;->b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iput-object p2, p0, Ll2/A0;->c:Ll2/z;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, Ll2/A0;
 
-    iget-object v0, p0, Ll2/A0;->b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v0, p0, Ll2/A0;->b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iget-object v1, p0, Ll2/A0;->c:Ll2/z;
 
-    invoke-direct {p1, v0, v1, p2}, Ll2/A0;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ll2/z;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, Ll2/A0;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ll2/z;Lc7/f;)V
 
     return-object p1
 .end method
@@ -74,7 +74,7 @@
 
     iget v1, p0, Ll2/A0;->a:I
 
-    iget-object v2, p0, Ll2/A0;->b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v2, p0, Ll2/A0;->b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     const/4 v3, 0x1
 
@@ -99,7 +99,7 @@
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
     :goto_0
-    iget-object p1, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->k0:Landroid/widget/FrameLayout;
+    iget-object p1, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->k0:Landroid/widget/FrameLayout;
 
     if-eqz p1, :cond_3
 
@@ -117,7 +117,7 @@
 
     :cond_2
     :goto_1
-    iget-object p1, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->k0:Landroid/widget/FrameLayout;
+    iget-object p1, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->k0:Landroid/widget/FrameLayout;
 
     if-eqz p1, :cond_3
 

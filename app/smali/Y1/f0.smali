@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic c:Ly1/E;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ly1/E;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ly1/E;I)V
     .locals 0
 
     iput p3, p0, LY1/f0;->a:I
 
-    iput-object p1, p0, LY1/f0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/f0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/f0;->c:Ly1/E;
 
@@ -38,15 +38,15 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LY1/f0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p1, p0, LY1/f0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     const/4 v0, 0x0
 
-    iput-boolean v0, p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->s5:Z
+    iput-boolean v0, p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->s5:Z
 
     iget-object v0, p0, LY1/f0;->c:Ly1/E;
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
 
     iget-object v0, p1, Landroidx/fragment/app/u;->S:Landroid/view/View;
 
@@ -67,7 +67,7 @@
     :cond_0
     new-instance v1, LY1/j0;
 
-    invoke-direct {v1, p1, v0}, LY1/j0;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Landroid/widget/ScrollView;)V
+    invoke-direct {v1, p1, v0}, LY1/j0;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Landroid/widget/ScrollView;)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
@@ -78,17 +78,17 @@
     :pswitch_0
     const/4 p1, 0x1
 
-    iget-object v0, p0, LY1/f0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v0, p0, LY1/f0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iput-boolean p1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->s5:Z
+    iput-boolean p1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->s5:Z
 
     const/16 p1, 0x19
 
-    iput p1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->r5:I
+    iput p1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->r5:I
 
     iget-object p1, p0, LY1/f0;->c:Ly1/E;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
 
     return-void
 

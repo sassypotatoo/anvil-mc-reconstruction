@@ -166,7 +166,7 @@
     :pswitch_1
     sget-object v0, LY1/u1;->j:Landroid/content/Context;
 
-    sget-object v1, LY1/u1;->i:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v1, LY1/u1;->i:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-boolean v2, LY1/u1;->h:Z
 
@@ -190,7 +190,7 @@
 
     const-string v3, "command"
 
-    invoke-static {v1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -202,11 +202,11 @@
 
     new-instance v1, Landroid/content/Intent;
 
-    const-class v4, Lcom/armmc/app/JarServerService;
+    const-class v4, Lcom/minehost/app/JarServerService;
 
     invoke-direct {v1, v0, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v4, "com.armmc.app.JAR_ACTION_EXECUTE_COMMAND"
+    const-string v4, "com.minehost.app.JAR_ACTION_EXECUTE_COMMAND"
 
     invoke-virtual {v1, v4}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -217,11 +217,11 @@
     :cond_9
     new-instance v1, Landroid/content/Intent;
 
-    const-class v4, Lcom/armmc/app/PumpkinService;
+    const-class v4, Lcom/minehost/app/PumpkinService;
 
     invoke-direct {v1, v0, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v4, "com.armmc.app.ACTION_EXECUTE_COMMAND"
+    const-string v4, "com.minehost.app.ACTION_EXECUTE_COMMAND"
 
     invoke-virtual {v1, v4}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 

@@ -321,7 +321,7 @@
 
     check-cast p2, Ljava/lang/String;
 
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     sget-object v0, LY1/K4;->a:LY1/K4;
 

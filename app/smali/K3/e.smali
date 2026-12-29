@@ -312,7 +312,7 @@
     :pswitch_2
     iget-object v0, p0, LK3/e;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     iget-object v1, v0, Landroidx/fragment/app/u;->S:Landroid/view/View;
 
@@ -321,7 +321,7 @@
     goto :goto_6
 
     :cond_1
-    iget-object v1, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
+    iget-object v1, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
 
     const-string v2, "viewPager"
 
@@ -339,7 +339,7 @@
     move v5, v1
 
     :goto_4
-    iget-object v1, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v1, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz v1, :cond_8
 
@@ -356,7 +356,7 @@
     goto :goto_6
 
     :cond_3
-    iget-object v1, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
+    iget-object v1, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
 
     if-eqz v1, :cond_7
 
@@ -366,7 +366,7 @@
 
     if-nez v1, :cond_5
 
-    iget-object v1, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
+    iget-object v1, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
 
     if-eqz v1, :cond_4
 
@@ -383,7 +383,7 @@
 
     :cond_5
     :goto_5
-    iget-object v0, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
+    iget-object v0, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
 
     if-eqz v0, :cond_6
 
@@ -643,7 +643,7 @@
     :pswitch_5
     iget-object v0, p0, LK3/e;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/components/BlockTrackView;
+    check-cast v0, Lcom/minehost/app/ui/components/BlockTrackView;
 
     invoke-virtual {v0}, Landroid/view/View;->isAttachedToWindow()Z
 
@@ -663,7 +663,7 @@
 
     if-nez v1, :cond_13
 
-    invoke-static {v0}, Lcom/armmc/app/ui/components/BlockTrackView;->a(Lcom/armmc/app/ui/components/BlockTrackView;)Z
+    invoke-static {v0}, Lcom/minehost/app/ui/components/BlockTrackView;->a(Lcom/minehost/app/ui/components/BlockTrackView;)Z
 
     move-result v1
 
@@ -680,7 +680,7 @@
 
     :cond_13
     :goto_b
-    iput-boolean v5, v0, Lcom/armmc/app/ui/components/BlockTrackView;->z:Z
+    iput-boolean v5, v0, Lcom/minehost/app/ui/components/BlockTrackView;->z:Z
 
     :goto_c
     return-void
@@ -703,9 +703,9 @@
     :pswitch_7
     iget-object v0, p0, LK3/e;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    check-cast v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
-    iput-boolean v5, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->S0:Z
+    iput-boolean v5, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->S0:Z
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -720,11 +720,11 @@
     goto :goto_10
 
     :cond_14
-    iget-object v1, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->R0:LQ1/n;
+    iget-object v1, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->R0:LQ1/n;
 
     if-nez v1, :cond_15
 
-    iget-object v1, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->I0:LQ1/s;
+    iget-object v1, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->I0:LQ1/s;
 
     instance-of v1, v1, LQ1/q;
 
@@ -737,11 +737,11 @@
 
     move-result-wide v1
 
-    iget-wide v6, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->N0:J
+    iget-wide v6, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->N0:J
 
     sub-long/2addr v1, v6
 
-    iget-object v4, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->R0:LQ1/n;
+    iget-object v4, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->R0:LQ1/n;
 
     if-eqz v4, :cond_16
 
@@ -750,7 +750,7 @@
     goto :goto_d
 
     :cond_16
-    iget v4, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->M0:F
+    iget v4, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->M0:F
 
     :goto_d
     long-to-float v6, v1
@@ -774,7 +774,7 @@
     goto :goto_e
 
     :cond_17
-    iget v4, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->L0:F
+    iget v4, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->L0:F
 
     sub-float v9, v6, v4
 
@@ -798,15 +798,15 @@
     add-float/2addr v4, v9
 
     :goto_e
-    iput v4, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->L0:F
+    iput v4, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->L0:F
 
-    invoke-virtual {v0}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->f0()V
+    invoke-virtual {v0}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->f0()V
 
-    iget-object v4, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->R0:LQ1/n;
+    iget-object v4, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->R0:LQ1/n;
 
     if-eqz v4, :cond_19
 
-    iget v6, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->L0:F
+    iget v6, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->L0:F
 
     const v9, 0x3f7eb852    # 0.995f
 
@@ -818,21 +818,21 @@
 
     if-ltz v1, :cond_19
 
-    iput-object v3, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->R0:LQ1/n;
+    iput-object v3, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->R0:LQ1/n;
 
-    invoke-virtual {v0, v4}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->m0(LQ1/s;)V
+    invoke-virtual {v0, v4}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->m0(LQ1/s;)V
 
     goto :goto_f
 
     :cond_19
-    iget-object v1, v0, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->I0:LQ1/s;
+    iget-object v1, v0, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->I0:LQ1/s;
 
     instance-of v5, v1, LQ1/q;
 
     :goto_f
     if-eqz v5, :cond_1a
 
-    invoke-virtual {v0}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->v0()V
+    invoke-virtual {v0}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->v0()V
 
     :cond_1a
     :goto_10
@@ -841,7 +841,7 @@
     :pswitch_8
     iget-object v0, p0, LK3/e;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/transfer/phone/PhoneTransferAnimView;
+    check-cast v0, Lcom/minehost/app/transfer/phone/PhoneTransferAnimView;
 
     invoke-virtual {v0}, Landroid/view/View;->isAttachedToWindow()Z
 
@@ -855,13 +855,13 @@
 
     if-nez v1, :cond_1c
 
-    invoke-static {v0}, Lcom/armmc/app/transfer/phone/PhoneTransferAnimView;->a(Lcom/armmc/app/transfer/phone/PhoneTransferAnimView;)Z
+    invoke-static {v0}, Lcom/minehost/app/transfer/phone/PhoneTransferAnimView;->a(Lcom/minehost/app/transfer/phone/PhoneTransferAnimView;)Z
 
     move-result v1
 
     if-eqz v1, :cond_1c
 
-    iget-object v1, v0, Lcom/armmc/app/transfer/phone/PhoneTransferAnimView;->a:LQ1/P;
+    iget-object v1, v0, Lcom/minehost/app/transfer/phone/PhoneTransferAnimView;->a:LQ1/P;
 
     sget-object v2, LQ1/P;->e:LQ1/P;
 
@@ -878,7 +878,7 @@
 
     :cond_1c
     :goto_11
-    iput-boolean v5, v0, Lcom/armmc/app/transfer/phone/PhoneTransferAnimView;->J:Z
+    iput-boolean v5, v0, Lcom/minehost/app/transfer/phone/PhoneTransferAnimView;->J:Z
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 

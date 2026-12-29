@@ -294,19 +294,19 @@
 
     packed-switch v7, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     iget-object v0, p0, LY1/l3;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/JarServerService;
+    check-cast v0, Lcom/minehost/app/JarServerService;
 
-    iget-boolean v1, v0, Lcom/armmc/app/JarServerService;->t:Z
+    iget-boolean v1, v0, Lcom/minehost/app/JarServerService;->t:Z
 
     if-nez v1, :cond_1
 
-    sget-object v1, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
+    sget-object v1, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
 
-    invoke-virtual {v1}, Lcom/armmc/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
+    invoke-virtual {v1}, Lcom/minehost/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
 
     move-result v1
 
@@ -317,14 +317,14 @@
     :cond_0
     const-string v1, "no start request 10 s after creation"
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/JarServerService;->e(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/JarServerService;->e(Ljava/lang/String;)V
 
     :cond_1
     :goto_0
     return-void
 
     :pswitch_0
-    sget v0, Lcom/armmc/app/ArmMCApplication;->d:I
+    sget v0, Lcom/minehost/app/ArmMCApplication;->d:I
 
     sget-object v0, LU1/h0;->a:LU1/h0;
 
@@ -332,7 +332,7 @@
 
     iget-object v1, p0, LY1/l3;->b:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/ArmMCApplication;
+    check-cast v1, Lcom/minehost/app/ArmMCApplication;
 
     invoke-static {v1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -428,11 +428,11 @@
     return-void
 
     :pswitch_4
-    sget v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     iget-object v0, p0, LY1/l3;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     invoke-static {v0}, Landroidx/lifecycle/V;->f(Landroidx/lifecycle/u;)Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
 
@@ -440,7 +440,7 @@
 
     new-instance v3, Ll2/t0;
 
-    invoke-direct {v3, v0, v6}, Ll2/t0;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Lc7/f;)V
+    invoke-direct {v3, v0, v6}, Ll2/t0;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Lc7/f;)V
 
     invoke-static {v1, v6, v6, v3, v2}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
@@ -526,11 +526,11 @@
     return-void
 
     :pswitch_8
-    sget v0, Lcom/armmc/app/worldmap/WorldMapView;->Y0:I
+    sget v0, Lcom/minehost/app/worldmap/WorldMapView;->Y0:I
 
     iget-object v0, p0, LY1/l3;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v0, Lcom/minehost/app/worldmap/WorldMapView;
 
     invoke-virtual {v0}, Landroid/view/View;->invalidate()V
 
@@ -550,13 +550,13 @@
     :pswitch_a
     iget-object v0, p0, LY1/l3;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/worldmap/WorldMapLoaderView;
+    check-cast v0, Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
     invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
 
     invoke-virtual {v0, v1}, Landroid/view/View;->setAlpha(F)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/worldmap/WorldMapLoaderView;->b()V
+    invoke-virtual {v0}, Lcom/minehost/app/worldmap/WorldMapLoaderView;->b()V
 
     return-void
 
@@ -575,7 +575,7 @@
     return-void
 
     :pswitch_d
-    sget v0, Lcom/armmc/app/widget/ServerTileService;->a:I
+    sget v0, Lcom/minehost/app/widget/ServerTileService;->a:I
 
     iget-object v0, p0, LY1/l3;->b:Ljava/lang/Object;
 
@@ -1177,7 +1177,7 @@
 
     move-result-object v0
 
-    check-cast v0, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/ServersFragment;
 
     if-eqz v0, :cond_12
 
@@ -1192,7 +1192,7 @@
     :cond_11
     if-eqz v6, :cond_12
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     :cond_12
     return-void
@@ -1243,7 +1243,7 @@
 
     check-cast v0, Ljava/util/List;
 
-    invoke-static {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->k0(Ljava/util/List;)V
+    invoke-static {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->k0(Ljava/util/List;)V
 
     return-void
 

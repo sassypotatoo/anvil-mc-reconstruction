@@ -1,6 +1,13 @@
 # Current State
 
 ## Current phase
+- **MineHost identity migration — implemented, awaiting CI verification:**
+  package/namespace `com.minehost.package` / `com.minehost.app.*`,
+  user-facing branding, icons and assets migrated to MineHost; build
+  workflow, smoke test, runtime driver, patch scripts and docs updated.
+  Must pass a green CI run (build + sign + install + launch + on-device smoke
+  test under the new package, including engine start / `libarmor` unseal) to
+  be complete.
 - **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
 - **Phase 2 — backend/Google-auth UI gray-out: COMPLETE; core gates, premium
   theme unlock and Quick Setup entry verified on-device in the CI emulator
@@ -15,6 +22,9 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- MineHost identity migration (package `com.minehost.package`, namespace
+  `com/minehost`, MineHost branding/assets/tooling/docs) — commit recorded
+  once pushed; earlier history below is pre-migration (`com.armmc.mobile`).
 - Onboarding retry-safe step transitions in the UI driver: `e31c5d00` — CI
   run `52429688998` (result recorded below once complete).
 - Android settings background-optimization dialog matcher + Logs Web
@@ -64,6 +74,13 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
+- **MineHost migration run: pending** (commit pushed with this change). The
+  runs listed below are pre-migration green runs on package
+  `com.armmc.mobile`; build + emulator smoke test must be re-verified under
+  `com.minehost.package`. Expected new checks: build job MineHost identity
+  assertions in `tools/verify-patches.sh`; runtime driver asserts installed
+  package `com.minehost.package` versionName 2.4.2, main toolbar title
+  `MineHost`, and no legacy Anvil-MC text captured in UI dumps.
 - **Latest green — run `52437430509` (commit `31f8751e`), conclusion
   `success`, tag `recovery/20261229-31f8751e`**: build job (72 static
   patch checks, apktool build, zipalign, apksigner sign+verify, artifact
@@ -180,8 +197,41 @@ recovery-point scheme).
 
 ## Completed
 
+### MineHost identity migration (implemented; CI verification pending)
+- Manifest package `com.armmc.mobile` → `com.minehost.package`; authorities,
+  permissions and components updated (`com.minehost.package.*`); app classes
+  moved `app/smali/com/armmc/` → `app/smali/com/minehost/` (97 files) with all
+  `Lcom/armmc/…` descriptors and `com.armmc.` internal string literals
+  migrated; res XML custom view/nav classes updated.
+- Branding: all localized strings and smali user-facing text (app name,
+  `[Anvil]` → `[MineHost]` log prefixes, MOTD, chat/clipboard/notification
+  text, update messages, WebAuthn display name, datapack dialog), asset text
+  (`NOTICE.txt`, licenses, `credit.txt`, JRE `release`), zips
+  (`AnvilWelcome.zip` internal dialog text / `waypoint-icons.mcpack`
+  description).
+- Visual assets regenerated as MineHost with the bundled
+  `space_grotesk_bold.ttf`: `logo.png`, `logo_transparent.png`, all
+  `mipmap-*/ic_launcher*.webp`, traced vector wordmark `logo_text.xml`,
+  traced `ic_stat_anvil_mc.xml` (rounded-square + two-line cutout).
+- Kept technical identifiers/domains: `anvil-mc.com` (api/dashboard/download/
+  relays/`wss://api.anvil-mc.com/device`), `.anvil-mc.app` subdomains,
+  `support@anvil-mc.com`, `https://anvil-mc.com/subscribe`, WebAuthn RP id,
+  User-Agent strings, update filenames, `anvil-pc-transfer:` scheme, server
+  datapack/command/namespace identifiers, `armmc_prefs` / `armmc:*`
+  preferences and channels, keyword filters, resource names (`anvil_cmd_*`,
+  `ic_stat_anvil_mc`), Geyser plugin `com/armmc/geyser/*`, stock snapshots.
+- Tooling: `apktool.yml` output `minehost_2.4.2.apk`; workflow artifact
+  `minehost-2.4.2-reconstruction-apk`, APK
+  `dist/minehost-2.4.2-reconstruction.apk`; `smoke-test.sh` and
+  `runtime-check.py` target `com.minehost.package`; `apply-backend-gate.py`
+  paths under `com/minehost`; `verify-patches.sh` remaps current paths to
+  stock snapshots + adds MineHost identity/branding assertions.
+- Runtime risk to verify in CI: `libarmor` unsealing of `arm-mrp.jar.enc`
+  under the new package name (previously verified working under
+  `com.armmc.mobile` with the reconstruction signature).
+
 ### Phase 1 (verified in CI)
-- Reference APK identified: `anvil-mc_2.4.2.apk`, `com.armmc.mobile`
+- Reference APK identified: `anvil-mc_2.4.2.apk`, `com.armmc.mobile` (pre-migration; app now ships as `com.minehost.package`)
   v2.4.2 (versionCode 142), minSdk 26 / targetSdk 36, 215 MB, sha256
   `1922152458ae3df3ee9bf32764b3bc5a79444f7f779283db805fd66e23944a3d`.
 - Fresh apktool 3.0.3 decode of stock 2.4.2 into `app/` (17,778 Smali
@@ -380,9 +430,12 @@ recovery-point scheme).
   Sign-In OAuth (SHA-1 binding), Play Billing and Firebase Installations/
   App Check will reject the re-signed app. Verified at runtime: Firebase
   Installations 403 `PERMISSION_DENIED`, FCM token retrieval fails.
-- **`libarmor.so`** is package/signature-bound; `arm-mrp.jar.enc` may fail
-  to unseal ("Unseal failed") with the reconstruction signature. Not yet
-  exercised at runtime.
+- **`libarmor.so`** is package/signature-bound; `arm-mrp.jar.enc` unsealed
+  successfully under the reconstruction signature with the pre-migration
+  package `com.armmc.mobile` (engine start verified in CI). Under the new
+  package `com.minehost.package` unsealing may fail if `libarmor` also binds
+  the package name — this is exercised by the CI smoke test and recorded
+  here once verified.
 - **Resource renames**: the 61 `$`-prefixed drawables now compile as
   `rc_…`; public.xml IDs are unchanged and no Smali references them by
   name; the original names cannot be reproduced through aapt2.
@@ -403,7 +456,12 @@ recovery-point scheme).
   `actions/download-artifact@v4` in CI logs (non-failing; cosmetic).
 
 ## Next task
-Runtime verification remaining: remaining gated surfaces on-device where
+1. Verify the MineHost migration in CI: build + sign + artifact names,
+   install/launch of `com.minehost.package/com.minehost.app.MainActivity`,
+   identity/branding assertions, and server engine start + console under the
+   new package (watch `libarmor` unseal). Fix any failures and re-run until
+   green; then tag a recovery point.
+2. Runtime verification remaining: remaining gated surfaces on-device where
 feasible (Quick Setup remote tunnel cards disabled / local card enabled,
 Profile menu rows, benchmark intro, claim/subscription screens),
 server stop/restart via the card, and a clearer App Check/Firebase

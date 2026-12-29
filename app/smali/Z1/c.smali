@@ -399,7 +399,7 @@
     return-void
 .end method
 
-.method public static d(Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;LI1/b;Ljava/util/List;)V
+.method public static d(Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;LI1/b;Ljava/util/List;)V
     .locals 17
 
     move-object/from16 v0, p2
@@ -467,7 +467,7 @@
 
     invoke-virtual {v8, v10, v9}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v11
 
@@ -640,7 +640,7 @@
     invoke-virtual {v11, v7, v1}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     :cond_7
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v1
 
@@ -935,7 +935,7 @@
     return-object v1
 .end method
 
-.method public static h(Lcom/armmc/app/ui/servers/ServerData;)LZ6/f;
+.method public static h(Lcom/minehost/app/ui/servers/ServerData;)LZ6/f;
     .locals 5
 
     const-string v0, "server"
@@ -952,7 +952,7 @@
 
     invoke-virtual {v0, v1, v2}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getPort()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getPort()Ljava/lang/String;
 
     move-result-object v1
 
@@ -980,7 +980,7 @@
 
     invoke-virtual {v0, v2, v1}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getMaxPlayers()I
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getMaxPlayers()I
 
     move-result v1
 
@@ -998,7 +998,7 @@
 
     invoke-virtual {v0, v1, v2}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getMotd()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getMotd()Ljava/lang/String;
 
     move-result-object v1
 
@@ -1010,7 +1010,7 @@
 
     invoke-virtual {v0, v2, v1}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v1
 
@@ -1022,7 +1022,7 @@
 
     invoke-virtual {v0, v2, v1}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getWhitelistEnabled()Ljava/lang/Boolean;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getWhitelistEnabled()Ljava/lang/Boolean;
 
     move-result-object v1
 
@@ -1040,7 +1040,7 @@
 
     invoke-virtual {v0, v2, v1}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getOnlineMode()Z
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getOnlineMode()Z
 
     move-result v1
 
@@ -1052,7 +1052,7 @@
 
     invoke-virtual {v0, v2, v1}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getViewDistance()I
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getViewDistance()I
 
     move-result v1
 
@@ -1064,7 +1064,7 @@
 
     invoke-virtual {v0, v2, v1}, LZ6/f;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getHardcore()Z
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getHardcore()Z
 
     move-result v1
 
@@ -1078,7 +1078,7 @@
 
     sget-object v1, LZ1/c;->o:Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getGamemode()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getGamemode()Ljava/lang/String;
 
     move-result-object v2
 
@@ -1127,7 +1127,7 @@
     :cond_1
     sget-object v1, LZ1/c;->p:Ljava/lang/Object;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getDifficulty()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getDifficulty()Ljava/lang/String;
 
     move-result-object p0
 
@@ -1317,7 +1317,7 @@
 
 
 # virtual methods
-.method public final a(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)V
+.method public final a(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)V
     .locals 2
 
     const-string v0, "server"
@@ -1338,7 +1338,7 @@
     :catch_0
     const-string v0, ""
 
-    invoke-virtual {p0, p2, p1, v0}, LZ1/c;->c(Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;)V
+    invoke-virtual {p0, p2, p1, v0}, LZ1/c;->c(Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;)V
 
     return-void
 .end method
@@ -1366,7 +1366,7 @@
 
     :cond_0
     :goto_0
-    sget-object v0, Lcom/armmc/app/ui/servers/WhitelistEntry;->Companion:LY1/M6;
+    sget-object v0, Lcom/minehost/app/ui/servers/WhitelistEntry;->Companion:LY1/M6;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1399,9 +1399,9 @@
 
     move-result-object v1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    check-cast v1, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object v1
 
@@ -1525,7 +1525,7 @@
     return-void
 .end method
 
-.method public final c(Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;)V
+.method public final c(Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;)V
     .locals 7
 
     const-string v0, "server"
@@ -1552,7 +1552,7 @@
     invoke-direct {p3, p1, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
     :try_start_0
-    invoke-static {p2}, LZ1/c;->h(Lcom/armmc/app/ui/servers/ServerData;)LZ6/f;
+    invoke-static {p2}, LZ1/c;->h(Lcom/minehost/app/ui/servers/ServerData;)LZ6/f;
 
     move-result-object p1
 
@@ -1562,7 +1562,7 @@
 
     if-nez v0, :cond_1
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object p2
 
@@ -1764,11 +1764,11 @@
 
     check-cast v2, Ljava/lang/String;
 
-    new-instance v3, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    new-instance v3, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     const-string v4, ""
 
-    invoke-direct {v3, v2, v4}, Lcom/armmc/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v3, v2, v4}, Lcom/minehost/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
     :try_end_0

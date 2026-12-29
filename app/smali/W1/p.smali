@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/onboarding/OnboardingFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/onboarding/OnboardingFragment;I)V
     .locals 0
 
     iput p2, p0, LW1/p;->a:I
 
-    iput-object p1, p0, LW1/p;->b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    iput-object p1, p0, LW1/p;->b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,9 +36,9 @@
 
     check-cast p1, LB1/l;
 
-    iget-object p2, p0, LW1/p;->b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    iget-object p2, p0, LW1/p;->b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
-    iget-object p2, p2, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object p2, p2, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz p2, :cond_0
 
@@ -54,9 +54,9 @@
     :pswitch_0
     check-cast p1, LB1/l;
 
-    iget-object p2, p0, LW1/p;->b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    iget-object p2, p0, LW1/p;->b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
-    iget-object p2, p2, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object p2, p2, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz p2, :cond_1
 

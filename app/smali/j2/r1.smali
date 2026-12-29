@@ -33,13 +33,13 @@
 .method public static final a(LD1/q;Lkotlin/jvm/internal/r;Lkotlin/jvm/internal/r;LC5/h;Lj2/o1;Landroid/content/Context;)V
     .locals 9
 
-    iget-object v1, p0, LD1/q;->o:Lcom/armmc/app/worldmap/LocatorPreviewView;
+    iget-object v1, p0, LD1/q;->o:Lcom/minehost/app/worldmap/LocatorPreviewView;
 
     iget-boolean v0, p1, Lkotlin/jvm/internal/r;->a:Z
 
     iget-boolean v2, p2, Lkotlin/jvm/internal/r;->a:Z
 
-    iget-object v3, v1, Lcom/armmc/app/worldmap/LocatorPreviewView;->u:Landroid/animation/ValueAnimator;
+    iget-object v3, v1, Lcom/minehost/app/worldmap/LocatorPreviewView;->u:Landroid/animation/ValueAnimator;
 
     if-eqz v3, :cond_0
 
@@ -48,9 +48,9 @@
     :cond_0
     move v3, v2
 
-    iget v2, v1, Lcom/armmc/app/worldmap/LocatorPreviewView;->f:F
+    iget v2, v1, Lcom/minehost/app/worldmap/LocatorPreviewView;->f:F
 
-    iget v4, v1, Lcom/armmc/app/worldmap/LocatorPreviewView;->t:F
+    iget v4, v1, Lcom/minehost/app/worldmap/LocatorPreviewView;->t:F
 
     const/4 v5, 0x0
 
@@ -81,9 +81,9 @@
 
     if-nez v0, :cond_3
 
-    iput v3, v1, Lcom/armmc/app/worldmap/LocatorPreviewView;->f:F
+    iput v3, v1, Lcom/minehost/app/worldmap/LocatorPreviewView;->f:F
 
-    iput v5, v1, Lcom/armmc/app/worldmap/LocatorPreviewView;->t:F
+    iput v5, v1, Lcom/minehost/app/worldmap/LocatorPreviewView;->t:F
 
     invoke-virtual {v1}, Landroid/view/View;->invalidate()V
 
@@ -106,13 +106,13 @@
 
     new-instance v0, Lj2/d;
 
-    invoke-direct/range {v0 .. v5}, Lj2/d;-><init>(Lcom/armmc/app/worldmap/LocatorPreviewView;FFFF)V
+    invoke-direct/range {v0 .. v5}, Lj2/d;-><init>(Lcom/minehost/app/worldmap/LocatorPreviewView;FFFF)V
 
     invoke-virtual {v6, v0}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
     invoke-virtual {v6}, Landroid/animation/ValueAnimator;->start()V
 
-    iput-object v6, v1, Lcom/armmc/app/worldmap/LocatorPreviewView;->u:Landroid/animation/ValueAnimator;
+    iput-object v6, v1, Lcom/minehost/app/worldmap/LocatorPreviewView;->u:Landroid/animation/ValueAnimator;
 
     :goto_1
     iget-object v0, p0, LD1/q;->n:Landroid/widget/LinearLayout;

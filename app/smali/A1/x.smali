@@ -68,7 +68,7 @@
     return v5
 
     :pswitch_0
-    sget-boolean v0, Lcom/armmc/app/DashboardSocketService;->P:Z
+    sget-boolean v0, Lcom/minehost/app/DashboardSocketService;->P:Z
 
     invoke-virtual {p1}, Ljava/io/File;->isFile()Z
 
@@ -93,7 +93,7 @@
     return v5
 
     :pswitch_1
-    sget-object v0, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v0, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
     invoke-virtual {p1}, Ljava/io/File;->isFile()Z
 
@@ -242,7 +242,7 @@
     return p1
 
     :pswitch_e
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
 
@@ -294,7 +294,7 @@
     return v5
 
     :pswitch_10
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -309,7 +309,7 @@
     return p1
 
     :pswitch_11
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -326,7 +326,7 @@
     return p1
 
     :pswitch_12
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -341,7 +341,7 @@
     return p1
 
     :pswitch_13
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 

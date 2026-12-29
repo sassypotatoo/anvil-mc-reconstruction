@@ -1542,13 +1542,13 @@
 
     iget v5, v3, LA1/p;->a:I
 
-    invoke-virtual {v4, v5}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v4, v5}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v4
 
     if-eqz v4, :cond_7
 
-    sget v5, Lcom/armmc/app/transfer/phone/PhoneTransferService;->e:I
+    sget v5, Lcom/minehost/app/transfer/phone/PhoneTransferService;->e:I
 
     sget v5, LQ1/O;->O:I
 
@@ -1562,7 +1562,7 @@
 
     new-instance v8, Landroid/content/Intent;
 
-    const-class v9, Lcom/armmc/app/MainActivity;
+    const-class v9, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v8, v2, v9}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -1588,7 +1588,7 @@
 
     move-result-object v11
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 
@@ -2851,7 +2851,7 @@
 
     invoke-direct {v3, v0}, LQ1/t;-><init>(I)V
 
-    const-string v4, "com.armmc.phonetransfer"
+    const-string v4, "com.minehost.phonetransfer"
 
     invoke-interface {v2, v4, v3, v1}, Lg4/m;->startDiscovery(Ljava/lang/String;Lg4/p;Lg4/o;)Lcom/google/android/gms/tasks/Task;
 

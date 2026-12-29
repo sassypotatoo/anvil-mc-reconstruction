@@ -52,9 +52,9 @@
 
     move-object v5, v1
 
-    check-cast v5, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v5, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object p1, v5, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object p1, v5, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-nez p1, :cond_0
 
@@ -89,7 +89,7 @@
 
     iget v8, p0, LQ1/w;->b:I
 
-    invoke-direct/range {v3 .. v9}, Lj2/Z0;-><init>(Lj2/O;Lcom/armmc/app/worldmap/WorldMapFragment;Ljava/lang/Long;Landroid/content/Context;ILc7/f;)V
+    invoke-direct/range {v3 .. v9}, Lj2/Z0;-><init>(Lj2/O;Lcom/minehost/app/worldmap/WorldMapFragment;Ljava/lang/Long;Landroid/content/Context;ILc7/f;)V
 
     const/4 p2, 0x3
 

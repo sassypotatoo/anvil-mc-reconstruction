@@ -86,7 +86,7 @@
 
     packed-switch v6, :pswitch_data_0
 
-    sget-object v6, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v6, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     check-cast v5, Lkotlin/jvm/internal/u;
 
@@ -109,7 +109,7 @@
 
     move-object v8, v3
 
-    check-cast v8, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v8, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     invoke-virtual {v8}, Landroidx/fragment/app/u;->u()Landroidx/fragment/app/T;
 
@@ -127,11 +127,11 @@
 
     move-object v10, v1
 
-    check-cast v10, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v10, Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 v12, 0x0
 
-    invoke-direct/range {v6 .. v12}, Lj2/b1;-><init>(Landroid/view/View;Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Landroid/graphics/Bitmap;Lc7/f;)V
+    invoke-direct/range {v6 .. v12}, Lj2/b1;-><init>(Landroid/view/View;Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Landroid/graphics/Bitmap;Lc7/f;)V
 
     const/4 v1, 0x3
 
@@ -156,13 +156,13 @@
     return-void
 
     :pswitch_1
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     check-cast v4, LU1/w1;
 
-    check-cast v3, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v3, Lcom/minehost/app/ui/files/FilesFragment;
 
-    iput-object p1, v3, Lcom/armmc/app/ui/files/FilesFragment;->u0:LU1/p;
+    iput-object p1, v3, Lcom/minehost/app/ui/files/FilesFragment;->u0:LU1/p;
 
     check-cast v5, Lu4/d;
 
@@ -191,7 +191,7 @@
     :pswitch_2
     check-cast v4, Ljava/lang/Integer;
 
-    check-cast v3, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v3, Lcom/minehost/app/ui/backups/BackupsFragment;
 
     if-eqz v4, :cond_1
 
@@ -218,9 +218,9 @@
 
     check-cast v2, LS1/i;
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v3, v2, v1}, Lcom/armmc/app/ui/backups/BackupsFragment;->c0(LS1/i;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {v3, v2, v1}, Lcom/minehost/app/ui/backups/BackupsFragment;->c0(LS1/i;Lcom/minehost/app/ui/servers/ServerData;)V
 
     :goto_1
     return-void
@@ -252,7 +252,7 @@
     :goto_2
     move-object v6, v3
 
-    check-cast v6, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v6, Lcom/minehost/app/ui/backups/BackupsFragment;
 
     invoke-virtual {v6}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -272,9 +272,9 @@
 
     move-object v9, v1
 
-    check-cast v9, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v9, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-direct/range {v5 .. v10}, LS1/d;-><init>(Lcom/armmc/app/ui/backups/BackupsFragment;Landroid/content/Context;LS1/i;Lcom/armmc/app/ui/servers/ServerData;Z)V
+    invoke-direct/range {v5 .. v10}, LS1/d;-><init>(Lcom/minehost/app/ui/backups/BackupsFragment;Landroid/content/Context;LS1/i;Lcom/minehost/app/ui/servers/ServerData;Z)V
 
     invoke-direct {p1, v5}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 

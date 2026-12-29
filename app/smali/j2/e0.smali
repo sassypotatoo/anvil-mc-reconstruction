@@ -13,11 +13,11 @@
 
 .field public final synthetic c:LD0/v;
 
-.field public final synthetic d:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic d:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;Lj2/a0;LD0/v;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;Lj2/a0;LD0/v;)V
     .locals 1
 
     .line 1
@@ -27,7 +27,7 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj2/e0;->d:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/e0;->d:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput-object p2, p0, Lj2/e0;->b:Lj2/a0;
 
@@ -36,7 +36,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lj2/a0;LD0/v;Lcom/armmc/app/worldmap/WorldMapFragment;)V
+.method public synthetic constructor <init>(Lj2/a0;LD0/v;Lcom/minehost/app/worldmap/WorldMapFragment;)V
     .locals 1
 
     .line 2
@@ -50,7 +50,7 @@
 
     iput-object p2, p0, Lj2/e0;->c:LD0/v;
 
-    iput-object p3, p0, Lj2/e0;->d:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p3, p0, Lj2/e0;->d:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     return-void
 .end method
@@ -66,7 +66,7 @@
 
     iget-object v2, v0, Lj2/e0;->c:LD0/v;
 
-    iget-object v3, v0, Lj2/e0;->d:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v3, v0, Lj2/e0;->d:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const-wide/16 v4, 0xdc
 
@@ -84,7 +84,7 @@
 
     packed-switch v14, :pswitch_data_0
 
-    sget-object v14, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v14, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     sget-object v14, Lj2/a0;->p:Landroid/view/animation/PathInterpolator;
 
@@ -208,13 +208,13 @@
     invoke-virtual {v4}, Landroid/view/ViewPropertyAnimator;->start()V
 
     :goto_1
-    iget-object v3, v3, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v3, v3, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v3, :cond_4
 
-    iget-object v3, v3, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v3, v3, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v3}, Lcom/armmc/app/worldmap/WorldMapView;->getPicked()Lj2/d2;
+    invoke-virtual {v3}, Lcom/minehost/app/worldmap/WorldMapView;->getPicked()Lj2/d2;
 
     move-result-object v11
 
@@ -234,19 +234,19 @@
     return-object v1
 
     :pswitch_0
-    sget-object v11, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v11, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
-    invoke-virtual {v3}, Lcom/armmc/app/worldmap/WorldMapFragment;->k0()Z
+    invoke-virtual {v3}, Lcom/minehost/app/worldmap/WorldMapFragment;->k0()Z
 
-    iget-object v3, v3, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v3, v3, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v3, :cond_6
 
-    iget-object v3, v3, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v3, v3, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
     const/4 v11, 0x0
 
-    invoke-virtual {v3, v11}, Lcom/armmc/app/worldmap/WorldMapView;->x(Lj2/d2;)V
+    invoke-virtual {v3, v11}, Lcom/minehost/app/worldmap/WorldMapView;->x(Lj2/d2;)V
 
     :cond_6
     sget-object v3, Lj2/a0;->p:Landroid/view/animation/PathInterpolator;
@@ -280,11 +280,11 @@
 
     invoke-virtual {v12}, Lj2/a0;->d()V
 
-    iget-object v11, v3, LD1/k;->q:Lcom/armmc/app/worldmap/ChatListView;
+    iget-object v11, v3, LD1/k;->q:Lcom/minehost/app/worldmap/ChatListView;
 
     const/4 v13, 0x1
 
-    iput-boolean v13, v11, Lcom/armmc/app/worldmap/ChatListView;->L0:Z
+    iput-boolean v13, v11, Lcom/minehost/app/worldmap/ChatListView;->L0:Z
 
     invoke-virtual {v11}, Landroidx/recyclerview/widget/RecyclerView;->getAdapter()LP0/M;
 

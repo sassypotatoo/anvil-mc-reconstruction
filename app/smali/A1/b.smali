@@ -20,7 +20,7 @@
     return-void
 .end method
 
-.method public static a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public static a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 5
 
     const-string v0, "context"
@@ -124,7 +124,7 @@
     :cond_4
     sget-object v0, LA1/b;->a:Ljava/util/concurrent/ConcurrentHashMap$KeySetView;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
@@ -141,7 +141,7 @@
     goto :goto_2
 
     :cond_5
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getAutoBackupOnStop()Ljava/lang/Boolean;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getAutoBackupOnStop()Ljava/lang/Boolean;
 
     move-result-object v0
 
@@ -175,15 +175,15 @@
     goto :goto_2
 
     :cond_7
-    sget-boolean v0, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v0, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
-    sget-boolean v0, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v0, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
     if-eqz v0, :cond_8
 
-    sget v0, Lcom/armmc/app/ChunkyPregenService;->J:I
+    sget v0, Lcom/minehost/app/ChunkyPregenService;->J:I
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -193,7 +193,7 @@
     return-void
 
     :cond_8
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v0
 
@@ -211,7 +211,7 @@
     sget-object v0, LA1/K;->c:LA1/K;
 
     :goto_3
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
@@ -241,7 +241,7 @@
 
     invoke-static {v3, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 

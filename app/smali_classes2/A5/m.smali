@@ -379,7 +379,7 @@
     return-object p0
 .end method
 
-.method public static t(Lcom/armmc/app/ui/servers/CreateServerFragment;ILandroid/content/Context;I)V
+.method public static t(Lcom/minehost/app/ui/servers/CreateServerFragment;ILandroid/content/Context;I)V
     .locals 0
 
     invoke-virtual {p0, p1}, Landroidx/fragment/app/u;->s(I)Ljava/lang/String;

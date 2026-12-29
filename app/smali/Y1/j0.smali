@@ -11,11 +11,11 @@
 
 .field public final synthetic b:Landroid/widget/ScrollView;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/widget/ScrollView;Lcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public synthetic constructor <init>(Landroid/widget/ScrollView;Lcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 1
 
     .line 1
@@ -27,12 +27,12 @@
 
     iput-object p1, p0, LY1/j0;->b:Landroid/widget/ScrollView;
 
-    iput-object p2, p0, LY1/j0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/j0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Landroid/widget/ScrollView;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Landroid/widget/ScrollView;)V
     .locals 1
 
     .line 2
@@ -42,7 +42,7 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/j0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/j0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/j0;->b:Landroid/widget/ScrollView;
 
@@ -56,7 +56,7 @@
 
     iget-object v0, p0, LY1/j0;->b:Landroid/widget/ScrollView;
 
-    iget-object v1, p0, LY1/j0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v1, p0, LY1/j0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     const/4 v2, 0x0
 
@@ -64,20 +64,20 @@
 
     packed-switch v3, :pswitch_data_0
 
-    iget v1, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->U5:I
+    iget v1, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->U5:I
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/ScrollView;->scrollTo(II)V
 
     return-void
 
     :pswitch_0
-    sget-object v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     new-instance v3, Landroid/graphics/Rect;
 
     invoke-direct {v3}, Landroid/graphics/Rect;-><init>()V
 
-    iget-object v4, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->Q1:Landroid/view/View;
+    iget-object v4, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->Q1:Landroid/view/View;
 
     const/4 v5, 0x0
 
@@ -87,7 +87,7 @@
 
     invoke-virtual {v4, v3}, Landroid/view/View;->getDrawingRect(Landroid/graphics/Rect;)V
 
-    iget-object v1, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->Q1:Landroid/view/View;
+    iget-object v1, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->Q1:Landroid/view/View;
 
     if-eqz v1, :cond_1
 

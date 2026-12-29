@@ -6,7 +6,7 @@
 # instance fields
 .field public a:Z
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
 .field public final synthetic c:I
 
@@ -14,10 +14,10 @@
 
 
 # direct methods
-.method public constructor <init>(ILandroid/view/View;Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;)V
+.method public constructor <init>(ILandroid/view/View;Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;)V
     .locals 0
 
-    iput-object p3, p0, LY1/v;->b:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+    iput-object p3, p0, LY1/v;->b:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
     iput p1, p0, LY1/v;->c:I
 
@@ -58,9 +58,9 @@
     goto :goto_0
 
     :cond_0
-    iget-object p1, p0, LY1/v;->b:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+    iget-object p1, p0, LY1/v;->b:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
-    iget v0, p1, Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;->w0:I
+    iget v0, p1, Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;->w0:I
 
     iget v1, p0, LY1/v;->c:I
 
@@ -96,11 +96,11 @@
 
     const/4 v3, 0x1
 
-    invoke-direct {v1, v3, v2, p1}, LY1/r;-><init>(ILandroid/view/View;Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;)V
+    invoke-direct {v1, v3, v2, p1}, LY1/r;-><init>(ILandroid/view/View;Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;)V
 
     invoke-virtual {v0, v1}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    iput-object v0, p1, Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;->v0:Landroid/animation/ValueAnimator;
+    iput-object v0, p1, Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;->v0:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
 

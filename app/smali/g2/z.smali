@@ -127,17 +127,17 @@
     :pswitch_0
     iget-object v0, p0, Lg2/z;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/PumpkinService;
+    check-cast v0, Lcom/minehost/app/PumpkinService;
 
     check-cast p1, LH1/m;
 
-    sget v2, Lcom/armmc/app/PumpkinService;->B:I
+    sget v2, Lcom/minehost/app/PumpkinService;->B:I
 
     const-string v2, "state"
 
     invoke-static {p1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iput-object p1, v0, Lcom/armmc/app/PumpkinService;->z:LH1/m;
+    iput-object p1, v0, Lcom/minehost/app/PumpkinService;->z:LH1/m;
 
     const-string p1, "notification"
 
@@ -151,7 +151,7 @@
 
     check-cast p1, Landroid/app/NotificationManager;
 
-    invoke-virtual {v0}, Lcom/armmc/app/PumpkinService;->a()Landroid/app/Notification;
+    invoke-virtual {v0}, Lcom/minehost/app/PumpkinService;->a()Landroid/app/Notification;
 
     move-result-object v0
 
@@ -478,9 +478,9 @@
     return-object p1
 
     :pswitch_d
-    check-cast p1, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast p1, Lcom/minehost/app/worldmap/WorldMapView;
 
-    sget-object v0, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-static {p1, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -510,16 +510,16 @@
     invoke-direct {v1, v0}, Lj2/b2;-><init>(Lj2/A;)V
 
     :goto_1
-    invoke-virtual {p1, v1}, Lcom/armmc/app/worldmap/WorldMapView;->n(Lj2/d2;)V
+    invoke-virtual {p1, v1}, Lcom/minehost/app/worldmap/WorldMapView;->n(Lj2/d2;)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 
     return-object p1
 
     :pswitch_e
-    check-cast p1, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast p1, Lcom/minehost/app/worldmap/WorldMapView;
 
-    sget-object v0, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-static {p1, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -527,7 +527,7 @@
 
     check-cast v0, Lj2/d2;
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/worldmap/WorldMapView;->n(Lj2/d2;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/worldmap/WorldMapView;->n(Lj2/d2;)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

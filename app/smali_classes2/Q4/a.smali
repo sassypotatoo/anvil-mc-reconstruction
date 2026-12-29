@@ -36,9 +36,9 @@
 
     iget-object p1, p0, LQ4/a;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    check-cast p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->u0:Landroid/widget/LinearLayout;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->u0:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_3
 
@@ -84,9 +84,9 @@
     :pswitch_0
     iget-object p1, p0, LQ4/a;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/onboarding/LoginFragment;
+    check-cast p1, Lcom/minehost/app/ui/onboarding/LoginFragment;
 
-    iget-object p1, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->v0:Landroid/widget/LinearLayout;
+    iget-object p1, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->v0:Landroid/widget/LinearLayout;
 
     if-eqz p1, :cond_5
 
@@ -108,9 +108,9 @@
     :pswitch_1
     iget-object p1, p0, LQ4/a;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/logs/LogsFragment;
+    check-cast p1, Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iget-object v0, p1, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v0, p1, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     if-eqz v0, :cond_6
 
@@ -125,7 +125,7 @@
 
     const/4 p2, 0x0
 
-    invoke-virtual {p1, p2}, Lcom/armmc/app/ui/logs/LogsFragment;->k0(Z)V
+    invoke-virtual {p1, p2}, Lcom/minehost/app/ui/logs/LogsFragment;->k0(Z)V
 
     :cond_7
     return-void

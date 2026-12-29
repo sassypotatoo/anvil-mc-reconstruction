@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+.field public final synthetic b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
 .field public final synthetic c:Landroid/widget/FrameLayout;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Landroid/widget/FrameLayout;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Landroid/widget/FrameLayout;I)V
     .locals 0
 
     iput p3, p0, Ll2/r0;->a:I
 
-    iput-object p1, p0, Ll2/r0;->b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iput-object p1, p0, Ll2/r0;->b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iput-object p2, p0, Ll2/r0;->c:Landroid/widget/FrameLayout;
 
@@ -38,9 +38,9 @@
 
     packed-switch v0, :pswitch_data_0
 
-    iget-object v0, p0, Ll2/r0;->b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v0, p0, Ll2/r0;->b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget-object v0, v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->T:Landroid/widget/FrameLayout;
+    iget-object v0, v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->T:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_0
 
@@ -60,9 +60,9 @@
     throw v0
 
     :pswitch_0
-    iget-object v0, p0, Ll2/r0;->b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v0, p0, Ll2/r0;->b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget-object v0, v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->T:Landroid/widget/FrameLayout;
+    iget-object v0, v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->T:Landroid/widget/FrameLayout;
 
     if-eqz v0, :cond_1
 

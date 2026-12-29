@@ -11,18 +11,18 @@
 
 .field public final synthetic b:Landroid/content/Context;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic d:Landroid/graphics/Bitmap;
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Landroid/graphics/Bitmap;Lc7/f;)V
+.method public constructor <init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Landroid/graphics/Bitmap;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, Lj2/a1;->b:Landroid/content/Context;
 
-    iput-object p2, p0, Lj2/a1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, Lj2/a1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, Lj2/a1;->d:Landroid/graphics/Bitmap;
 
@@ -40,13 +40,13 @@
 
     new-instance v0, Lj2/a1;
 
-    iget-object v1, p0, Lj2/a1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, Lj2/a1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v2, p0, Lj2/a1;->d:Landroid/graphics/Bitmap;
 
     iget-object v3, p0, Lj2/a1;->b:Landroid/content/Context;
 
-    invoke-direct {v0, v3, v1, v2, p2}, Lj2/a1;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Landroid/graphics/Bitmap;Lc7/f;)V
+    invoke-direct {v0, v3, v1, v2, p2}, Lj2/a1;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Landroid/graphics/Bitmap;Lc7/f;)V
 
     iput-object p1, v0, Lj2/a1;->a:Ljava/lang/Object;
 
@@ -88,14 +88,14 @@
 
     iget-object p1, p0, Lj2/a1;->b:Landroid/content/Context;
 
-    iget-object v0, p0, Lj2/a1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, Lj2/a1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v1, p0, Lj2/a1;->d:Landroid/graphics/Bitmap;
 
     :try_start_0
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 

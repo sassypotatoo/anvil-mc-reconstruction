@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/SubscriptionFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/SubscriptionFragment;I)V
     .locals 0
 
     iput p2, p0, LX1/X0;->a:I
 
-    iput-object p1, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iput-object p1, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,23 +36,23 @@
 
     const-string p1, "https://anvil-mc.com/privacy-policy/"
 
-    iget-object v0, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object v0, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->f0(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->f0(Ljava/lang/String;)V
 
     return-void
 
     :pswitch_0
     const-string p1, "https://anvil-mc.com/terms-of-service/"
 
-    iget-object v0, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object v0, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->f0(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->f0(Ljava/lang/String;)V
 
     return-void
 
     :pswitch_1
-    iget-object p1, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object p1, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -72,7 +72,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    iget-object p1, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->o0:LB1/x;
+    iget-object p1, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->o0:LB1/x;
 
     if-eqz p1, :cond_0
 
@@ -88,9 +88,9 @@
     return-void
 
     :pswitch_2
-    iget-object p1, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object p1, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
-    iget-object v0, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->l0:LX1/Z;
+    iget-object v0, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->l0:LX1/Z;
 
     if-eqz v0, :cond_1
 
@@ -107,7 +107,7 @@
     return-void
 
     :pswitch_3
-    iget-object p1, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object p1, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -118,9 +118,9 @@
     return-void
 
     :pswitch_4
-    iget-object p1, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object p1, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
-    iget-object v0, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->o0:LB1/x;
+    iget-object v0, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->o0:LB1/x;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->l()Landroidx/fragment/app/x;
 
@@ -135,7 +135,7 @@
     goto :goto_1
 
     :cond_2
-    iget-object v3, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v3, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v3}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -143,7 +143,7 @@
 
     invoke-virtual {v3, v2}, Landroid/view/View;->setEnabled(Z)V
 
-    iget-object v2, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v2, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -157,7 +157,7 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p1, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
+    iget-object p1, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
 
     invoke-virtual {v0, v1, p1}, LB1/x;->c(Landroid/app/Activity;Ljava/lang/String;)V
 
@@ -185,28 +185,28 @@
     return-void
 
     :pswitch_5
-    iget-object p1, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object p1, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     const-string v0, "stripe-yearly"
 
-    iput-object v0, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
+    iput-object v0, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0()V
 
     return-void
 
     :pswitch_6
-    iget-object p1, p0, LX1/X0;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object p1, p0, LX1/X0;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     const-string v0, "stripe-monthly"
 
-    iput-object v0, p1, Lcom/armmc/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
+    iput-object v0, p1, Lcom/minehost/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0()V
 
     return-void
 

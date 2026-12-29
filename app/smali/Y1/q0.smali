@@ -11,13 +11,13 @@
 
 .field public final synthetic b:Ljava/io/File;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic d:Ly1/E;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ljava/io/File;Ly1/E;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ljava/io/File;Ly1/E;)V
     .locals 1
 
     .line 1
@@ -27,7 +27,7 @@
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/q0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/q0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/q0;->b:Ljava/io/File;
 
@@ -36,7 +36,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Ljava/io/File;Lcom/armmc/app/ui/servers/CreateServerFragment;Ly1/E;)V
+.method public synthetic constructor <init>(Ljava/io/File;Lcom/minehost/app/ui/servers/CreateServerFragment;Ly1/E;)V
     .locals 1
 
     .line 2
@@ -48,7 +48,7 @@
 
     iput-object p1, p0, LY1/q0;->b:Ljava/io/File;
 
-    iput-object p2, p0, LY1/q0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/q0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p3, p0, LY1/q0;->d:Ly1/E;
 
@@ -64,7 +64,7 @@
 
     iget-object v1, p0, LY1/q0;->d:Ly1/E;
 
-    iget-object v2, p0, LY1/q0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v2, p0, LY1/q0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget-object v3, p0, LY1/q0;->b:Ljava/io/File;
 
@@ -72,18 +72,18 @@
 
     packed-switch v4, :pswitch_data_0
 
-    sget-object v4, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v4, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v3}, Ljava/io/File;->delete()Z
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->o1(Ly1/E;)V
 
     return-object v0
 
     :pswitch_0
-    sget-object v4, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v4, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    invoke-virtual {v2, v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
+    invoke-virtual {v2, v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->e0(Ljava/io/File;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -141,9 +141,9 @@
 
     new-instance v5, LY1/q0;
 
-    invoke-direct {v5, v3, v2, v1}, LY1/q0;-><init>(Ljava/io/File;Lcom/armmc/app/ui/servers/CreateServerFragment;Ly1/E;)V
+    invoke-direct {v5, v3, v2, v1}, LY1/q0;-><init>(Ljava/io/File;Lcom/minehost/app/ui/servers/CreateServerFragment;Ly1/E;)V
 
-    invoke-virtual {v2, v4, v6, v7, v5}, Lcom/armmc/app/ui/servers/CreateServerFragment;->S1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ll7/a;)V
+    invoke-virtual {v2, v4, v6, v7, v5}, Lcom/minehost/app/ui/servers/CreateServerFragment;->S1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ll7/a;)V
 
     return-object v0
 

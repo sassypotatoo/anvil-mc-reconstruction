@@ -50,7 +50,7 @@
 
     iget-object v0, p0, LU1/h;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v0, Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {p1, v0}, LY1/Y4;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 

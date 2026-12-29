@@ -164,9 +164,9 @@
 
     iget-object p1, v0, Ll2/X;->a:Ll2/Y;
 
-    check-cast p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget p1, p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->O:I
+    iget p1, p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->O:I
 
     int-to-float p1, p1
 

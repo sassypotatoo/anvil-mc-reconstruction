@@ -72,7 +72,7 @@
 
 .field public final q:Ljava/lang/Long;
 
-.field public final r:Lcom/armmc/app/ui/servers/TunnelStatus;
+.field public final r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
 .field public final s:Ljava/lang/String;
 
@@ -92,7 +92,7 @@
 
 
 # direct methods
-.method public constructor <init>(LY1/x1;ZLjava/lang/String;Ljava/lang/String;ZZLjava/lang/String;ZZLY1/P1;LY1/P1;ZZZZZLjava/lang/Long;Lcom/armmc/app/ui/servers/TunnelStatus;Ljava/lang/String;ZZZLjava/lang/String;ZLjava/lang/Long;ZLjava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Ljava/lang/String;IZZZZZZZZLjava/lang/Integer;ILjava/lang/String;Ljava/lang/String;)V
+.method public constructor <init>(LY1/x1;ZLjava/lang/String;Ljava/lang/String;ZZLjava/lang/String;ZZLY1/P1;LY1/P1;ZZZZZLjava/lang/Long;Lcom/minehost/app/ui/servers/TunnelStatus;Ljava/lang/String;ZZZLjava/lang/String;ZLjava/lang/Long;ZLjava/lang/String;Ljava/lang/String;Ljava/util/ArrayList;Ljava/lang/String;IZZZZZZZZLjava/lang/Integer;ILjava/lang/String;Ljava/lang/String;)V
     .locals 4
 
     move-object/from16 v0, p18
@@ -161,7 +161,7 @@
 
     iput-object p1, p0, La2/j;->q:Ljava/lang/Long;
 
-    iput-object v0, p0, La2/j;->r:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iput-object v0, p0, La2/j;->r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     iput-object v1, p0, La2/j;->s:Ljava/lang/String;
 
@@ -375,9 +375,9 @@
 .method public final c()Z
     .locals 2
 
-    iget-object v0, p0, La2/j;->r:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v0, p0, La2/j;->r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    sget-object v1, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v1, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-ne v0, v1, :cond_1
 
@@ -599,9 +599,9 @@
     goto/16 :goto_0
 
     :cond_12
-    iget-object v0, p0, La2/j;->r:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v0, p0, La2/j;->r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    iget-object v1, p1, La2/j;->r:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v1, p1, La2/j;->r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-eq v0, v1, :cond_13
 
@@ -1037,7 +1037,7 @@
 
     mul-int/2addr v0, v1
 
-    iget-object v3, p0, La2/j;->r:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v3, p0, La2/j;->r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v3}, Ljava/lang/Object;->hashCode()I
 
@@ -1437,7 +1437,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, La2/j;->r:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v1, p0, La2/j;->r:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

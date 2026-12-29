@@ -2432,7 +2432,7 @@
 
     iget-object v0, p0, LI5/a;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-static {v0}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -2606,9 +2606,9 @@
 
     iget-object v0, p0, LI5/a;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-boolean v0, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->D4:Z
+    iget-boolean v0, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->D4:Z
 
     return v0
 .end method
@@ -2618,7 +2618,7 @@
 
     iget-object v0, p0, LI5/a;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-static {v0}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -2701,11 +2701,11 @@
 
     iget-object v1, p0, LI5/a;->b:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v1, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iput-boolean v0, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->D4:Z
+    iput-boolean v0, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->D4:Z
 
-    iget-object v0, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->G4:Ljava/lang/Object;
+    iget-object v0, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->G4:Ljava/lang/Object;
 
     invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
 
@@ -2713,7 +2713,7 @@
 
     xor-int/lit8 v0, v0, 0x1
 
-    invoke-virtual {v1, v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->l0(Z)V
+    invoke-virtual {v1, v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->l0(Z)V
 
     return-void
 .end method

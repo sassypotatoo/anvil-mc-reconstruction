@@ -150,7 +150,7 @@
 
     new-instance v3, Landroid/widget/FrameLayout;
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v4
 
@@ -158,13 +158,13 @@
 
     new-instance v4, Ll2/b;
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v5
 
     iget-object v6, v0, Ll2/d0;->c:Ll2/Z;
 
-    invoke-direct {v4, v5, v6}, Ll2/b;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ll2/Z;)V
+    invoke-direct {v4, v5, v6}, Ll2/b;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ll2/Z;)V
 
     iput-object v4, v0, Ll2/d0;->i:Ll2/b;
 
@@ -216,11 +216,11 @@
 
     new-instance v12, Ll2/o;
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v13
 
-    invoke-direct {v12, v13}, Ll2/o;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;)V
+    invoke-direct {v12, v13}, Ll2/o;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;)V
 
     invoke-virtual {v12, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -288,7 +288,7 @@
 
     invoke-static {v0, v4}, Ll2/X;->A(Ll2/X;Landroid/widget/LinearLayout;)V
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v10
 
@@ -298,13 +298,13 @@
 
     invoke-virtual {v13, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v10
 
     const/high16 v15, 0x41e00000    # 28.0f
 
-    invoke-static {v10, v11, v15, v7}, Lcom/bumptech/glide/d;->f(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/lang/Integer;FI)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v10, v11, v15, v7}, Lcom/bumptech/glide/d;->f(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/lang/Integer;FI)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v7
 
@@ -371,7 +371,7 @@
 
     invoke-virtual {v13, v9}, Landroid/view/View;->setCameraDistance(F)V
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v9
 
@@ -387,7 +387,7 @@
 
     const/16 v8, 0x40
 
-    invoke-static {v9, v11, v8, v6, v15}, LX4/c;->f(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ll2/O;IIF)Ll2/B0;
+    invoke-static {v9, v11, v8, v6, v15}, LX4/c;->f(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ll2/O;IIF)Ll2/B0;
 
     move-result-object v6
 
@@ -492,11 +492,11 @@
     move-object/from16 v20, v11
 
     :goto_2
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v19
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v2
 
@@ -506,9 +506,9 @@
 
     iget-object v2, v0, Ll2/X;->a:Ll2/Y;
 
-    check-cast v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget v2, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->N:I
+    iget v2, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->N:I
 
     const/16 v8, 0x30
 
@@ -524,11 +524,11 @@
 
     const/16 v25, 0x60
 
-    invoke-static/range {v19 .. v25}, Ll2/k0;->l(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Typeface;IFFI)F
+    invoke-static/range {v19 .. v25}, Ll2/k0;->l(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Typeface;IFFI)F
 
     move-result v2
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v8
 
@@ -570,13 +570,13 @@
 
     new-instance v2, Landroid/view/View;
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v6
 
     invoke-direct {v2, v6}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v6
 
@@ -620,7 +620,7 @@
 
     invoke-virtual {v13, v2, v8}, Landroid/view/ViewGroup;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v2
 
@@ -742,7 +742,7 @@
 
     invoke-static {v0, v4}, Ll2/X;->A(Ll2/X;Landroid/widget/LinearLayout;)V
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v1
 
@@ -750,7 +750,7 @@
 
     const/4 v6, 0x0
 
-    invoke-virtual {v5, v1, v2, v8, v6}, Ll2/k0;->r(Lcom/armmc/app/wrapped/ui/WrappedActivity;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v5, v1, v2, v8, v6}, Ll2/k0;->r(Lcom/minehost/app/wrapped/ui/WrappedActivity;FIZ)Landroid/widget/TextView;
 
     move-result-object v1
 
@@ -862,9 +862,9 @@
 
     iget-object v3, v0, Ll2/X;->a:Ll2/Y;
 
-    check-cast v3, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v3, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget v3, v3, Lcom/armmc/app/wrapped/ui/WrappedActivity;->O:I
+    iget v3, v3, Lcom/minehost/app/wrapped/ui/WrappedActivity;->O:I
 
     int-to-float v3, v3
 

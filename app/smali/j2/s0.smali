@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lj2/s0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/s0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, Lj2/s0;
 
-    iget-object v0, p0, Lj2/s0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v0, p0, Lj2/s0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    invoke-direct {p1, v0, p2}, Lj2/s0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, Lj2/s0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -92,9 +92,9 @@
 
     iput v2, p0, Lj2/s0;->a:I
 
-    iget-object p1, p0, Lj2/s0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object p1, p0, Lj2/s0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    invoke-static {p1, p0}, Lcom/armmc/app/worldmap/WorldMapFragment;->h0(Lcom/armmc/app/worldmap/WorldMapFragment;Le7/c;)Ljava/lang/Object;
+    invoke-static {p1, p0}, Lcom/minehost/app/worldmap/WorldMapFragment;->h0(Lcom/minehost/app/worldmap/WorldMapFragment;Le7/c;)Ljava/lang/Object;
 
     move-result-object p1
 

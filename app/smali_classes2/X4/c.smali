@@ -370,9 +370,9 @@
 
     move-result-object v6
 
-    iget-object v7, p0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v7, p0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v7}, Lcom/armmc/app/worldmap/WorldMapView;->getFollowed()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/minehost/app/worldmap/WorldMapView;->getFollowed()Ljava/lang/String;
 
     move-result-object v7
 
@@ -1657,7 +1657,7 @@
 
     new-instance v3, Landroid/content/Intent;
 
-    const-class v4, Lcom/armmc/app/MainActivity;
+    const-class v4, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v3, p0, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -1864,11 +1864,11 @@
 
     new-instance v3, Landroid/content/Intent;
 
-    const-class v4, Lcom/armmc/app/JarServerService;
+    const-class v4, Lcom/minehost/app/JarServerService;
 
     invoke-direct {v3, p0, v4}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v4, "com.armmc.app.JAR_ACTION_WHITELIST_ALLOW"
+    const-string v4, "com.minehost.app.JAR_ACTION_WHITELIST_ALLOW"
 
     invoke-virtual {v3, v4}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -1904,7 +1904,7 @@
 
     new-instance v4, Landroid/content/Intent;
 
-    const-class v5, Lcom/armmc/app/MainActivity;
+    const-class v5, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v4, p0, v5}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -3168,9 +3168,9 @@
 
     iget-object v8, v0, LD1/k;->B:Landroid/widget/LinearLayout;
 
-    iget-object v9, v0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v9, v0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v9}, Lcom/armmc/app/worldmap/WorldMapView;->getNames()Ljava/util/Set;
+    invoke-virtual {v9}, Lcom/minehost/app/worldmap/WorldMapView;->getNames()Ljava/util/Set;
 
     move-result-object v10
 
@@ -3498,7 +3498,7 @@
 
     invoke-static {v10, v11}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v11, v9, Lcom/armmc/app/worldmap/WorldMapView;->E:Ljava/util/HashMap;
+    iget-object v11, v9, Lcom/minehost/app/worldmap/WorldMapView;->E:Ljava/util/HashMap;
 
     invoke-virtual {v11, v10}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -3508,7 +3508,7 @@
 
     if-nez v11, :cond_9
 
-    iget-object v11, v9, Lcom/armmc/app/worldmap/WorldMapView;->F:Ll7/l;
+    iget-object v11, v9, Lcom/minehost/app/worldmap/WorldMapView;->F:Ll7/l;
 
     invoke-interface {v11, v10}, Ll7/l;->invoke(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -4591,7 +4591,7 @@
     :cond_1
     new-instance v2, LC5/q;
 
-    const-class v3, Lcom/armmc/app/wrapped/WrappedReminder$Worker;
+    const-class v3, Lcom/minehost/app/wrapped/WrappedReminder$Worker;
 
     invoke-direct {v2, v3}, LC5/q;-><init>(Ljava/lang/Class;)V
 
@@ -4758,12 +4758,12 @@
     return p0
 .end method
 
-.method public static final f(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ll2/O;IIF)Ll2/B0;
+.method public static final f(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ll2/O;IIF)Ll2/B0;
     .locals 1
 
     new-instance v0, Ll2/B0;
 
-    invoke-direct {v0, p0, p3, p4, p1}, Ll2/B0;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;IFLl2/O;)V
+    invoke-direct {v0, p0, p3, p4, p1}, Ll2/B0;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;IFLl2/O;)V
 
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
@@ -6999,7 +6999,7 @@
     return p0
 
     :cond_1
-    sget-object v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
     iget-object v0, p0, LU1/o;->a:Ljava/lang/String;
 

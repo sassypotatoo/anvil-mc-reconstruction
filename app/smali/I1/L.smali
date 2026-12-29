@@ -10,7 +10,7 @@
     return-void
 .end method
 
-.method public static a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)LI1/a;
+.method public static a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)LI1/a;
     .locals 13
 
     const-string v0, "context"
@@ -31,7 +31,7 @@
 
     move-result-object v1
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -43,7 +43,7 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -55,7 +55,7 @@
 
     if-ne v1, v2, :cond_3
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object v0
 
@@ -111,7 +111,7 @@
     return-object v6
 
     :cond_3
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v1
 
@@ -225,7 +225,7 @@
     return-object v7
 
     :cond_8
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v5
 
@@ -233,7 +233,7 @@
 
     if-ne v5, v2, :cond_b
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -321,7 +321,7 @@
 
     const/4 v10, 0x0
 
-    const-string v11, "[Anvil] Bedrock 26.60+ is off for this server until the next Anvil-MC update: PowerNukkitX could not start NetherNet last time"
+    const-string v11, "[MineHost] Bedrock 26.60+ is off for this server until the next MineHost update: PowerNukkitX could not start NetherNet last time"
 
     invoke-direct/range {v7 .. v12}, LI1/a;-><init>(LI1/b;Ljava/lang/String;Ljava/io/File;Ljava/lang/String;Z)V
 
@@ -376,7 +376,7 @@
     :goto_8
     if-nez v9, :cond_10
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p0
 
@@ -426,7 +426,7 @@
     const-string p0, "PowerNukkitX"
 
     :goto_a
-    const-string p1, "[Anvil] Bedrock 26.60+ needs an Anvil-MC update for this "
+    const-string p1, "[MineHost] Bedrock 26.60+ needs an MineHost update for this "
 
     const-string v0, " build"
 

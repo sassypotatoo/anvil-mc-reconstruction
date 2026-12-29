@@ -42,7 +42,7 @@
 
     packed-switch v1, :pswitch_data_0
 
-    sget-object v1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 
@@ -54,7 +54,7 @@
     return-void
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 
@@ -73,7 +73,7 @@
     return-void
 
     :pswitch_2
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 
@@ -82,7 +82,7 @@
     return-void
 
     :pswitch_3
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 
@@ -91,7 +91,7 @@
     return-void
 
     :pswitch_4
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 
@@ -100,7 +100,7 @@
     return-void
 
     :pswitch_5
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v0}, Lh/v;->dismiss()V
 

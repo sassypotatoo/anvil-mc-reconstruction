@@ -9,14 +9,14 @@
 # instance fields
 .field public synthetic a:Ljava/lang/Object;
 
-.field public final synthetic b:Lcom/armmc/app/transfer/phone/PhoneTransferService;
+.field public final synthetic b:Lcom/minehost/app/transfer/phone/PhoneTransferService;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/transfer/phone/PhoneTransferService;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/transfer/phone/PhoneTransferService;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LQ1/l0;->b:Lcom/armmc/app/transfer/phone/PhoneTransferService;
+    iput-object p1, p0, LQ1/l0;->b:Lcom/minehost/app/transfer/phone/PhoneTransferService;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance v0, LQ1/l0;
 
-    iget-object v1, p0, LQ1/l0;->b:Lcom/armmc/app/transfer/phone/PhoneTransferService;
+    iget-object v1, p0, LQ1/l0;->b:Lcom/minehost/app/transfer/phone/PhoneTransferService;
 
-    invoke-direct {v0, v1, p2}, LQ1/l0;-><init>(Lcom/armmc/app/transfer/phone/PhoneTransferService;Lc7/f;)V
+    invoke-direct {v0, v1, p2}, LQ1/l0;-><init>(Lcom/minehost/app/transfer/phone/PhoneTransferService;Lc7/f;)V
 
     iput-object p1, v0, LQ1/l0;->a:Ljava/lang/Object;
 
@@ -76,11 +76,11 @@
 
     move-result v0
 
-    iget-object v1, p0, LQ1/l0;->b:Lcom/armmc/app/transfer/phone/PhoneTransferService;
+    iget-object v1, p0, LQ1/l0;->b:Lcom/minehost/app/transfer/phone/PhoneTransferService;
 
     if-nez v0, :cond_1
 
-    iget-boolean p1, v1, Lcom/armmc/app/transfer/phone/PhoneTransferService;->d:Z
+    iget-boolean p1, v1, Lcom/minehost/app/transfer/phone/PhoneTransferService;->d:Z
 
     if-eqz p1, :cond_2
 
@@ -93,14 +93,14 @@
     :cond_0
     const/4 p1, 0x0
 
-    iput-boolean p1, v1, Lcom/armmc/app/transfer/phone/PhoneTransferService;->d:Z
+    iput-boolean p1, v1, Lcom/minehost/app/transfer/phone/PhoneTransferService;->d:Z
 
     invoke-virtual {v1}, Landroid/app/Service;->stopSelf()V
 
     goto :goto_0
 
     :cond_1
-    iget-boolean v0, v1, Lcom/armmc/app/transfer/phone/PhoneTransferService;->d:Z
+    iget-boolean v0, v1, Lcom/minehost/app/transfer/phone/PhoneTransferService;->d:Z
 
     if-eqz v0, :cond_2
 
@@ -112,7 +112,7 @@
 
     check-cast v0, Landroid/app/NotificationManager;
 
-    invoke-virtual {v1, p1}, Lcom/armmc/app/transfer/phone/PhoneTransferService;->a(LQ1/s;)Landroid/app/Notification;
+    invoke-virtual {v1, p1}, Lcom/minehost/app/transfer/phone/PhoneTransferService;->a(LQ1/s;)Landroid/app/Notification;
 
     move-result-object p1
 

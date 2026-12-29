@@ -10,10 +10,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;)V
     .locals 1
 
-    invoke-direct {p0, p1}, LQ/f;-><init>(Lcom/armmc/app/MainActivity;)V
+    invoke-direct {p0, p1}, LQ/f;-><init>(Lcom/minehost/app/MainActivity;)V
 
     const/4 v0, 0x1
 
@@ -21,7 +21,7 @@
 
     new-instance v0, LQ/d;
 
-    invoke-direct {v0, p0, p1}, LQ/d;-><init>(LQ/e;Lcom/armmc/app/MainActivity;)V
+    invoke-direct {v0, p0, p1}, LQ/d;-><init>(LQ/e;Lcom/minehost/app/MainActivity;)V
 
     iput-object v0, p0, LQ/e;->i:LQ/d;
 
@@ -35,7 +35,7 @@
 
     iget-object v0, p0, LQ/f;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v0}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
@@ -84,9 +84,9 @@
 
     iget-object v0, p0, LQ/f;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    invoke-static {v0}, LJ/e;->q(Lcom/armmc/app/MainActivity;)Landroid/window/SplashScreen;
+    invoke-static {v0}, LJ/e;->q(Lcom/minehost/app/MainActivity;)Landroid/window/SplashScreen;
 
     move-result-object v0
 

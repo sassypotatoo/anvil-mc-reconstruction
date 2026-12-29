@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/SubscriptionFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/SubscriptionFragment;I)V
     .locals 0
 
     iput p2, p0, LX1/b1;->a:I
 
-    iput-object p1, p0, LX1/b1;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iput-object p1, p0, LX1/b1;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -40,7 +40,7 @@
 
     sget-object v3, LX6/r;->a:LX6/r;
 
-    iget-object v4, p0, LX1/b1;->b:Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    iget-object v4, p0, LX1/b1;->b:Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     iget v5, p0, LX1/b1;->a:I
 
@@ -48,7 +48,7 @@
 
     if-nez p1, :cond_0
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->h0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->h0()V
 
     return-object v3
 
@@ -62,11 +62,11 @@
     :pswitch_0
     check-cast p1, LB1/l;
 
-    iput-object p1, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->q0:LB1/l;
+    iput-object p1, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->q0:LB1/l;
 
-    iget-object p1, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->q0:LB1/l;
+    iget-object p1, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->q0:LB1/l;
 
-    iget-object v5, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v5, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v5}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -108,7 +108,7 @@
     move-object v5, v7
 
     :goto_0
-    iget-object v8, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v8, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v8}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -118,7 +118,7 @@
 
     if-eqz v9, :cond_2
 
-    iget-object v1, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v1, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -145,7 +145,7 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v1, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v1, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -184,7 +184,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p1, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object p1, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -213,11 +213,11 @@
     :goto_2
     invoke-virtual {p1, v6}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object p1, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    iget-object p2, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object p2, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {p2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -231,20 +231,20 @@
 
     invoke-virtual {p1, p2}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->j0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->j0()V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->l0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->l0()V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->c0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->c0()V
 
     return-object v3
 
     :pswitch_1
     check-cast p1, LB1/l;
 
-    iput-object p1, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->n0:LB1/l;
+    iput-object p1, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->n0:LB1/l;
 
-    iget-object v5, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v5, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v5}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -254,7 +254,7 @@
 
     if-eqz v6, :cond_7
 
-    iget-object v1, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v1, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -279,7 +279,7 @@
 
     invoke-virtual {p2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p2, v4, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object p2, v4, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {p2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -296,9 +296,9 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->j0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->j0()V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->g0()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->g0()V
 
     return-object v3
 

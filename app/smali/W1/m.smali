@@ -30,7 +30,7 @@
     return-void
 .end method
 
-.method public constructor <init>(LB1/x;Lcom/armmc/app/ui/profile/SubscriptionFragment;)V
+.method public constructor <init>(LB1/x;Lcom/minehost/app/ui/profile/SubscriptionFragment;)V
     .locals 1
 
     const/4 v0, 0x2
@@ -699,9 +699,9 @@
 
     invoke-interface {v3, v0}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
 
-    check-cast v13, Lcom/armmc/app/MainActivity;
+    check-cast v13, Lcom/minehost/app/MainActivity;
 
-    iget-object v0, v13, Lcom/armmc/app/MainActivity;->P:Lx1/O;
+    iget-object v0, v13, Lcom/minehost/app/MainActivity;->P:Lx1/O;
 
     if-eqz v0, :cond_1f
 
@@ -743,7 +743,7 @@
 
     check-cast v13, LB1/x;
 
-    check-cast v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;
+    check-cast v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;
 
     if-eqz v3, :cond_2c
 
@@ -752,7 +752,7 @@
     :try_start_2
     sget-object v0, Lw1/a;->a:Lcom/google/firebase/analytics/FirebaseAnalytics;
 
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
 
     iget-object v3, v12, Landroidx/fragment/app/u;->f:Landroid/os/Bundle;
 
@@ -773,11 +773,11 @@
     const-string v3, ""
 
     :cond_21
-    iget-object v8, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->m0:LX1/a0;
+    iget-object v8, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->m0:LX1/a0;
 
     iget-object v8, v8, LX1/a0;->a:Ljava/lang/String;
 
-    iget-object v11, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
+    iget-object v11, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
 
     invoke-static {v11, v7}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -794,7 +794,7 @@
 
     invoke-virtual {v13}, LB1/x;->e()V
 
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->p0:Ljava/lang/String;
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -1110,7 +1110,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1118,7 +1118,7 @@
 
     invoke-virtual {v0, v14}, Landroid/view/View;->setEnabled(Z)V
 
-    invoke-virtual {v12}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->l0()V
+    invoke-virtual {v12}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->l0()V
 
     invoke-virtual {v13}, LB1/x;->e()V
 
@@ -1129,7 +1129,7 @@
 
     if-eqz v2, :cond_31
 
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1137,7 +1137,7 @@
 
     invoke-virtual {v0, v9}, Landroid/view/View;->setEnabled(Z)V
 
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1158,7 +1158,7 @@
 
     if-nez v0, :cond_32
 
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1168,7 +1168,7 @@
 
     invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1176,14 +1176,14 @@
 
     invoke-virtual {v0, v14}, Landroid/view/View;->setEnabled(Z)V
 
-    invoke-virtual {v12}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->l0()V
+    invoke-virtual {v12}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->l0()V
 
-    invoke-virtual {v12}, Lcom/armmc/app/ui/profile/SubscriptionFragment;->h0()V
+    invoke-virtual {v12}, Lcom/minehost/app/ui/profile/SubscriptionFragment;->h0()V
 
     goto :goto_1a
 
     :cond_32
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1197,7 +1197,7 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v0, v12, Lcom/armmc/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
+    iget-object v0, v12, Lcom/minehost/app/ui/profile/SubscriptionFragment;->k0:LD1/j;
 
     invoke-static {v0}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -1215,7 +1215,7 @@
 
     if-eqz v0, :cond_33
 
-    check-cast v12, Lcom/armmc/app/ui/profile/ProfileFragment;
+    check-cast v12, Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {v12}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -1241,11 +1241,11 @@
 
     instance-of v2, v0, LB1/f;
 
-    check-cast v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     if-eqz v2, :cond_3b
 
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz v0, :cond_34
 
@@ -1256,14 +1256,14 @@
 
     if-eqz v0, :cond_46
 
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-nez v0, :cond_35
 
     goto/16 :goto_1c
 
     :cond_35
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->r0:LB1/x;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->r0:LB1/x;
 
     if-nez v0, :cond_36
 
@@ -1283,13 +1283,13 @@
     goto/16 :goto_1c
 
     :cond_37
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     const-string v2, "pagerAdapter"
 
     if-eqz v0, :cond_3a
 
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->t0:Landroid/os/Handler;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->t0:Landroid/os/Handler;
 
     invoke-virtual {v0, v10}, Landroid/os/Handler;->removeCallbacksAndMessages(Ljava/lang/Object;)V
 
@@ -1302,7 +1302,7 @@
     goto/16 :goto_1c
 
     :cond_38
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz v0, :cond_39
 
@@ -1323,7 +1323,7 @@
 
     if-eqz v2, :cond_3c
 
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz v0, :cond_46
 
@@ -1344,7 +1344,7 @@
 
     invoke-virtual {v13}, LB1/x;->e()V
 
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz v0, :cond_3d
 
@@ -1353,7 +1353,7 @@
     :cond_3d
     sget-object v0, Lw1/a;->a:Lcom/google/firebase/analytics/FirebaseAnalytics;
 
-    iget-object v0, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->s0:Ljava/lang/String;
+    iget-object v0, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->s0:Ljava/lang/String;
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -1420,7 +1420,7 @@
 
     if-ne v2, v3, :cond_46
 
-    iget-object v2, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->s0:Ljava/lang/String;
+    iget-object v2, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->s0:Ljava/lang/String;
 
     invoke-static {v2, v7}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -1428,7 +1428,7 @@
 
     if-eqz v2, :cond_40
 
-    iget-object v2, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->r0:LB1/x;
+    iget-object v2, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->r0:LB1/x;
 
     if-eqz v2, :cond_40
 
@@ -1443,7 +1443,7 @@
     check-cast v2, LB1/l;
 
     :cond_40
-    iget-object v2, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->q0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v2, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->q0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v2, :cond_42
 
@@ -1542,7 +1542,7 @@
 
     if-eqz v2, :cond_46
 
-    iget-object v2, v12, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v2, v12, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz v2, :cond_44
 

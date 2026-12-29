@@ -351,7 +351,7 @@
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v2}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v2}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     const v2, 0x7f0a01b6
 
@@ -367,7 +367,7 @@
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v2}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v2}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     const v2, 0x7f0a0801
 
@@ -541,7 +541,7 @@
 
     invoke-virtual {v1, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v1}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     iget-object v1, v2, LD1/p;->c:Ljava/lang/Object;
 
@@ -775,11 +775,11 @@
 
     move-result-object v4
 
-    check-cast v4, Lcom/armmc/app/ui/components/WorldPreviewView;
+    check-cast v4, Lcom/minehost/app/ui/components/WorldPreviewView;
 
     iget-boolean v5, v0, LW1/B;->B:Z
 
-    invoke-virtual {v4, v5}, Lcom/armmc/app/ui/components/WorldPreviewView;->setOnScreen(Z)V
+    invoke-virtual {v4, v5}, Lcom/minehost/app/ui/components/WorldPreviewView;->setOnScreen(Z)V
 
     iget-boolean v5, v0, LW1/B;->A:Z
 
@@ -787,10 +787,10 @@
 
     const/4 v5, 0x0
 
-    invoke-virtual {v4, v5}, Lcom/armmc/app/ui/components/WorldPreviewView;->c(F)V
+    invoke-virtual {v4, v5}, Lcom/minehost/app/ui/components/WorldPreviewView;->c(F)V
 
     :cond_13
-    iput-object v4, v0, LW1/B;->z:Lcom/armmc/app/ui/components/WorldPreviewView;
+    iput-object v4, v0, LW1/B;->z:Lcom/minehost/app/ui/components/WorldPreviewView;
 
     invoke-virtual {v1, v12}, Landroid/view/View;->findViewById(I)Landroid/view/View;
 
@@ -1196,7 +1196,7 @@
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-static {v2}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+    invoke-static {v2}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 
     :goto_9
     invoke-virtual {v3}, LW1/A;->q()V
@@ -1585,11 +1585,11 @@
 
     move-result-object v1
 
-    check-cast v1, Lcom/armmc/app/ui/components/WorldPreviewView;
+    check-cast v1, Lcom/minehost/app/ui/components/WorldPreviewView;
 
     iget v2, v0, LW1/B;->l:I
 
-    invoke-virtual {v1, v2}, Lcom/armmc/app/ui/components/WorldPreviewView;->setTopInset(I)V
+    invoke-virtual {v1, v2}, Lcom/minehost/app/ui/components/WorldPreviewView;->setTopInset(I)V
 
     const v1, 0x7f0a0a16
 
@@ -1913,11 +1913,11 @@
     move-result-object v4
 
     :cond_1
-    instance-of v5, v4, Lcom/armmc/app/ui/components/LineRevealTextView;
+    instance-of v5, v4, Lcom/minehost/app/ui/components/LineRevealTextView;
 
     if-eqz v5, :cond_2
 
-    check-cast v4, Lcom/armmc/app/ui/components/LineRevealTextView;
+    check-cast v4, Lcom/minehost/app/ui/components/LineRevealTextView;
 
     goto :goto_0
 
@@ -1929,9 +1929,9 @@
 
     if-eqz v4, :cond_6
 
-    sget v6, Lcom/armmc/app/ui/components/LineRevealTextView;->w:I
+    sget v6, Lcom/minehost/app/ui/components/LineRevealTextView;->w:I
 
-    iget-object v6, v4, Lcom/armmc/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
+    iget-object v6, v4, Lcom/minehost/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
 
     if-eqz v6, :cond_3
 
@@ -1975,7 +1975,7 @@
 
     move-result-object v8
 
-    iput-object v8, v4, Lcom/armmc/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
+    iput-object v8, v4, Lcom/minehost/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
 
     long-to-float v8, v6
 
@@ -2015,7 +2015,7 @@
 
     invoke-virtual {v8}, Landroid/animation/ValueAnimator;->start()V
 
-    iput-object v8, v4, Lcom/armmc/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
+    iput-object v8, v4, Lcom/minehost/app/ui/components/LineRevealTextView;->v:Landroid/animation/ValueAnimator;
 
     :cond_6
     invoke-static {v3}, LW3/f;->t(Landroid/view/View;)Ljava/util/List;

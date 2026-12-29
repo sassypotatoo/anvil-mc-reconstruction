@@ -116,7 +116,7 @@
 
     iget v1, v4, LY1/a3;->A0:I
 
-    invoke-virtual {p1, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {p1, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v7
 
@@ -130,7 +130,7 @@
 
     move-object v11, p0
 
-    invoke-virtual/range {v5 .. v11}, LY1/N2;->e(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;ZLe7/c;)Ljava/lang/Object;
+    invoke-virtual/range {v5 .. v11}, LY1/N2;->e(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Ljava/lang/String;ZLe7/c;)Ljava/lang/Object;
 
     move-result-object p1
 

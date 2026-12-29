@@ -60,16 +60,16 @@
 
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v0, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v2, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->B0:Lu4/d;
+    iget-object v2, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->B0:Lu4/d;
 
     if-eqz v2, :cond_0
 
     invoke-virtual {v2}, Lh/v;->dismiss()V
 
     :cond_0
-    iget-object v2, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v2, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v2, v2, LY1/C4;->c:Ljava/lang/Object;
 
@@ -118,7 +118,7 @@
     goto :goto_0
 
     :cond_2
-    invoke-virtual {v0, v3}, Lcom/armmc/app/worldmap/WorldMapFragment;->p0(Ljava/util/ArrayList;)V
+    invoke-virtual {v0, v3}, Lcom/minehost/app/worldmap/WorldMapFragment;->p0(Ljava/util/ArrayList;)V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
@@ -144,9 +144,9 @@
     :pswitch_1
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+    check-cast v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
-    iget-boolean v0, v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->F:Z
+    iget-boolean v0, v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->F:Z
 
     if-eqz v0, :cond_3
 
@@ -236,11 +236,11 @@
 
     check-cast v2, Lu1/a1;
 
-    iget-object v2, v2, Lu1/a1;->d:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iget-object v2, v2, Lu1/a1;->d:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     sget-object v3, LY1/P6;->a:LY1/P6;
 
-    invoke-virtual {v0, v2, v3}, LY1/Q6;->m0(Lcom/armmc/app/ui/servers/WhitelistEntry;LY1/P6;)V
+    invoke-virtual {v0, v2, v3}, LY1/Q6;->m0(Lcom/minehost/app/ui/servers/WhitelistEntry;LY1/P6;)V
 
     goto :goto_1
 
@@ -347,19 +347,19 @@
     throw v0
 
     :pswitch_5
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/empty/BlockPhoneView;
+    check-cast v0, Lcom/minehost/app/ui/servers/empty/BlockPhoneView;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/empty/BlockPhoneView;->d()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/empty/BlockPhoneView;->d()V
 
     iget-object v0, v1, LI1/i;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->D()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->D()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
@@ -420,9 +420,9 @@
     :pswitch_8
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object v2, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->m2:LY1/I6;
+    iget-object v2, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->m2:LY1/I6;
 
     if-eqz v2, :cond_b
 
@@ -443,9 +443,9 @@
 
     check-cast v2, LY1/v2;
 
-    iput-object v2, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->S3:LY1/v2;
+    iput-object v2, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->S3:LY1/v2;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->R0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->R0()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
@@ -547,7 +547,7 @@
 
     iget-object v2, v0, Landroidx/fragment/app/u;->I:Landroidx/fragment/app/u;
 
-    instance-of v3, v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    instance-of v3, v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v4, v1, LI1/i;->c:Ljava/lang/Object;
 
@@ -557,7 +557,7 @@
 
     invoke-virtual {v0}, Lu4/e;->c0()V
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v0, v0, LY1/r2;->E0:Ljava/lang/String;
 
@@ -573,12 +573,12 @@
 
     iget-object v0, v4, Lk2/o;->a:Lk2/h;
 
-    invoke-virtual {v2, v0, v3}, Lcom/armmc/app/worldmap/WorldMapFragment;->C0(Lk2/h;Ll7/l;)V
+    invoke-virtual {v2, v0, v3}, Lcom/minehost/app/worldmap/WorldMapFragment;->C0(Lk2/h;Ll7/l;)V
 
     goto :goto_3
 
     :cond_f
-    instance-of v3, v2, Lcom/armmc/app/ui/servers/ServersFragment;
+    instance-of v3, v2, Lcom/minehost/app/ui/servers/ServersFragment;
 
     if-eqz v3, :cond_12
 
@@ -608,13 +608,13 @@
     :cond_11
     invoke-virtual {v0}, Lu4/e;->c0()V
 
-    check-cast v2, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v2, Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget v3, v0, LY1/r2;->D0:I
 
     iget-object v0, v0, LY1/r2;->E0:Ljava/lang/String;
 
-    invoke-virtual {v2, v3, v0, v4}, Lcom/armmc/app/ui/servers/ServersFragment;->P0(ILjava/lang/String;Lk2/o;)V
+    invoke-virtual {v2, v3, v0, v4}, Lcom/minehost/app/ui/servers/ServersFragment;->P0(ILjava/lang/String;Lk2/o;)V
 
     :cond_12
     :goto_3
@@ -688,22 +688,22 @@
     :pswitch_c
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v2, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->g5:Ly1/E;
+    iget-object v2, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->g5:Ly1/E;
 
     iget-object v3, v1, LI1/i;->c:Ljava/lang/Object;
 
     check-cast v3, LY1/e;
 
-    invoke-virtual {v0, v3, v2, v9}, Lcom/armmc/app/ui/servers/CreateServerFragment;->h1(LY1/e;Ly1/E;Z)V
+    invoke-virtual {v0, v3, v2, v9}, Lcom/minehost/app/ui/servers/CreateServerFragment;->h1(LY1/e;Ly1/E;Z)V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_d
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
@@ -713,9 +713,9 @@
 
     iget-object v0, v1, LI1/i;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->n1()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->n1()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
@@ -761,7 +761,7 @@
     :cond_16
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/BenchmarkResultFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/BenchmarkResultFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->l()Landroidx/fragment/app/x;
 
@@ -825,7 +825,7 @@
     :cond_19
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/BenchmarkIntroFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/BenchmarkIntroFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->l()Landroidx/fragment/app/x;
 
@@ -887,7 +887,7 @@
 
     iget-object v2, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/profile/ProfileFragment;
+    check-cast v2, Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v2}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -904,7 +904,7 @@
     :pswitch_11
     iget-object v0, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     iget-object v2, v0, Landroidx/fragment/app/u;->S:Landroid/view/View;
 
@@ -912,17 +912,17 @@
 
     move-object v12, v4
 
-    check-cast v12, Lcom/armmc/app/MainActivity;
+    check-cast v12, Lcom/minehost/app/MainActivity;
 
     if-eqz v2, :cond_20
 
-    iget-object v0, v0, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
+    iget-object v0, v0, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->n0:LW1/B;
 
     if-eqz v0, :cond_1f
 
     new-instance v10, LB5/d;
 
-    const-class v13, Lcom/armmc/app/MainActivity;
+    const-class v13, Lcom/minehost/app/MainActivity;
 
     const-string v14, "onOpeningMotionDone"
 
@@ -938,11 +938,11 @@
 
     iput-boolean v8, v0, LW1/B;->A:Z
 
-    iget-object v0, v0, LW1/B;->z:Lcom/armmc/app/ui/components/WorldPreviewView;
+    iget-object v0, v0, LW1/B;->z:Lcom/minehost/app/ui/components/WorldPreviewView;
 
     if-eqz v0, :cond_1e
 
-    iget-object v2, v0, Lcom/armmc/app/ui/components/WorldPreviewView;->w:Ljava/lang/Float;
+    iget-object v2, v0, Lcom/minehost/app/ui/components/WorldPreviewView;->w:Ljava/lang/Float;
 
     if-nez v2, :cond_1d
 
@@ -951,7 +951,7 @@
     goto :goto_7
 
     :cond_1d
-    iput-object v10, v0, Lcom/armmc/app/ui/components/WorldPreviewView;->y:LB5/d;
+    iput-object v10, v0, Lcom/minehost/app/ui/components/WorldPreviewView;->y:LB5/d;
 
     new-array v2, v3, [F
 
@@ -973,13 +973,13 @@
 
     new-instance v3, LT1/p;
 
-    invoke-direct {v3, v0, v9}, LT1/p;-><init>(Lcom/armmc/app/ui/components/WorldPreviewView;I)V
+    invoke-direct {v3, v0, v9}, LT1/p;-><init>(Lcom/minehost/app/ui/components/WorldPreviewView;I)V
 
     invoke-virtual {v2, v3}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
     invoke-virtual {v2}, Landroid/animation/ValueAnimator;->start()V
 
-    iput-object v2, v0, Lcom/armmc/app/ui/components/WorldPreviewView;->x:Landroid/animation/ValueAnimator;
+    iput-object v2, v0, Lcom/minehost/app/ui/components/WorldPreviewView;->x:Landroid/animation/ValueAnimator;
 
     goto :goto_7
 
@@ -996,7 +996,7 @@
     throw v7
 
     :cond_20
-    invoke-virtual {v12}, Lcom/armmc/app/MainActivity;->D()V
+    invoke-virtual {v12}, Lcom/minehost/app/MainActivity;->D()V
 
     :goto_7
     sget-object v0, LX6/r;->a:LX6/r;
@@ -1010,9 +1010,9 @@
 
     iget-object v2, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/logs/LogsFragment;
+    check-cast v2, Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iget-object v2, v2, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v2, v2, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     if-nez v2, :cond_21
 
@@ -1047,9 +1047,9 @@
 
     iget-object v2, v1, LI1/i;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/logs/LogsFragment;
+    check-cast v2, Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/ui/logs/LogsFragment;->e0(Ljava/lang/String;)V
+    invoke-virtual {v2, v0}, Lcom/minehost/app/ui/logs/LogsFragment;->e0(Ljava/lang/String;)V
 
     sget-object v0, LX6/r;->a:LX6/r;
 

@@ -36,13 +36,13 @@
 
     iget-object v0, p0, LY1/z;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+    check-cast v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->z:Lf2/k;
+    iget-object v1, v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->z:Lf2/k;
 
     if-eqz v1, :cond_0
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->h()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->h()V
 
     :cond_0
     const/4 v0, 0x1

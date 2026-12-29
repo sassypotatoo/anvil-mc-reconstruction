@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/onboarding/SignUpFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/onboarding/SignUpFragment;I)V
     .locals 0
 
     iput p2, p0, LW1/F;->a:I
 
-    iput-object p1, p0, LW1/F;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iput-object p1, p0, LW1/F;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,13 +34,13 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LW1/F;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object p1, p0, LW1/F;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->f0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->f0()V
 
     const/4 v0, 0x1
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->i0(Z)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->i0(Z)V
 
     new-instance v0, Lo4/a;
 
@@ -72,7 +72,7 @@
 
     const/4 v3, 0x0
 
-    invoke-direct {v2, p1, v0, v3}, LW1/G;-><init>(Lcom/armmc/app/ui/onboarding/SignUpFragment;LX/r;Lc7/f;)V
+    invoke-direct {v2, p1, v0, v3}, LW1/G;-><init>(Lcom/minehost/app/ui/onboarding/SignUpFragment;LX/r;Lc7/f;)V
 
     const/4 p1, 0x3
 
@@ -81,13 +81,13 @@
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LW1/F;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object p1, p0, LW1/F;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    iget-boolean v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->z0:Z
+    iget-boolean v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->z0:Z
 
     xor-int/lit8 v1, v0, 0x1
 
-    iput-boolean v1, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->z0:Z
+    iput-boolean v1, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->z0:Z
 
     const/4 v1, 0x0
 
@@ -97,7 +97,7 @@
 
     if-nez v0, :cond_2
 
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
 
     if-eqz v0, :cond_1
 
@@ -107,7 +107,7 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTransformationMethod(Landroid/text/method/TransformationMethod;)V
 
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->p0:Landroid/widget/ImageView;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->p0:Landroid/widget/ImageView;
 
     if-eqz v0, :cond_0
 
@@ -128,7 +128,7 @@
     throw v1
 
     :cond_2
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
 
     if-eqz v0, :cond_6
 
@@ -138,7 +138,7 @@
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setTransformationMethod(Landroid/text/method/TransformationMethod;)V
 
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->p0:Landroid/widget/ImageView;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->p0:Landroid/widget/ImageView;
 
     if-eqz v0, :cond_5
 
@@ -147,7 +147,7 @@
     invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setImageResource(I)V
 
     :goto_0
-    iget-object p1, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
+    iget-object p1, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
 
     if-eqz p1, :cond_4
 
@@ -189,25 +189,25 @@
     :pswitch_1
     const-string p1, "https://anvil-mc.com/privacy-policy/"
 
-    iget-object v0, p0, LW1/F;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object v0, p0, LW1/F;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->h0(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->h0(Ljava/lang/String;)V
 
     return-void
 
     :pswitch_2
     const-string p1, "https://anvil-mc.com/terms-of-service/"
 
-    iget-object v0, p0, LW1/F;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object v0, p0, LW1/F;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->h0(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->h0(Ljava/lang/String;)V
 
     return-void
 
     :pswitch_3
-    iget-object p1, p0, LW1/F;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object p1, p0, LW1/F;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->f0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->f0()V
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -222,11 +222,11 @@
     return-void
 
     :pswitch_4
-    iget-object p1, p0, LW1/F;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object p1, p0, LW1/F;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->f0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->f0()V
 
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->n0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->n0:Landroid/widget/EditText;
 
     const/4 v1, 0x0
 
@@ -268,7 +268,7 @@
     move-object v4, v2
 
     :goto_3
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
 
     if-eqz v0, :cond_18
 
@@ -296,7 +296,7 @@
     move-object v5, v2
 
     :goto_5
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->s0:Landroid/widget/TextView;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->s0:Landroid/widget/TextView;
 
     if-eqz v0, :cond_17
 
@@ -324,7 +324,7 @@
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     :goto_6
     move v0, v3
@@ -352,7 +352,7 @@
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     goto :goto_6
 
@@ -374,7 +374,7 @@
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     :goto_8
     move v0, v3
@@ -396,13 +396,13 @@
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     goto :goto_8
 
     :cond_e
     :goto_9
-    iget-object v2, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->t0:Landroid/widget/CheckBox;
+    iget-object v2, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->t0:Landroid/widget/CheckBox;
 
     if-eqz v2, :cond_16
 
@@ -420,7 +420,7 @@
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     move v0, v3
 
@@ -430,7 +430,7 @@
     goto :goto_a
 
     :cond_10
-    invoke-virtual {p1, v6}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->i0(Z)V
+    invoke-virtual {p1, v6}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->i0(Z)V
 
     iget-object v0, p1, Landroidx/fragment/app/u;->f:Landroid/os/Bundle;
 
@@ -461,7 +461,7 @@
 
     invoke-direct/range {v3 .. v8}, Ls5/d;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
 
-    iget-object v2, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v2, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v2, :cond_12
 
@@ -483,7 +483,7 @@
 
     const/4 v3, 0x1
 
-    invoke-direct {v2, p1, v3}, LW1/E;-><init>(Lcom/armmc/app/ui/onboarding/SignUpFragment;I)V
+    invoke-direct {v2, p1, v3}, LW1/E;-><init>(Lcom/minehost/app/ui/onboarding/SignUpFragment;I)V
 
     invoke-virtual {v0, v1, v2}, Lcom/google/android/gms/tasks/Task;->addOnCompleteListener(Landroid/app/Activity;Lcom/google/android/gms/tasks/OnCompleteListener;)Lcom/google/android/gms/tasks/Task;
 
@@ -495,7 +495,7 @@
     throw v1
 
     :cond_13
-    iget-object v2, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v2, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v2, :cond_15
 
@@ -523,7 +523,7 @@
 
     const/4 v3, 0x2
 
-    invoke-direct {v2, p1, v3}, LW1/E;-><init>(Lcom/armmc/app/ui/onboarding/SignUpFragment;I)V
+    invoke-direct {v2, p1, v3}, LW1/E;-><init>(Lcom/minehost/app/ui/onboarding/SignUpFragment;I)V
 
     invoke-virtual {v0, v1, v2}, Lcom/google/android/gms/tasks/Task;->addOnCompleteListener(Landroid/app/Activity;Lcom/google/android/gms/tasks/OnCompleteListener;)Lcom/google/android/gms/tasks/Task;
 
@@ -565,9 +565,9 @@
     throw v1
 
     :pswitch_5
-    iget-object p1, p0, LW1/F;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object p1, p0, LW1/F;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->f0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->f0()V
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 

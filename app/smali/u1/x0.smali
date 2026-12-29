@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/MainActivity;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/MainActivity;I)V
     .locals 0
 
     iput p2, p0, Lu1/x0;->a:I
 
-    iput-object p1, p0, Lu1/x0;->b:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/x0;->b:Lcom/minehost/app/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,7 +36,7 @@
 
     const/4 v2, 0x0
 
-    iget-object v3, p0, Lu1/x0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v3, p0, Lu1/x0;->b:Lcom/minehost/app/MainActivity;
 
     const-string v4, "anim"
 
@@ -44,7 +44,7 @@
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object v5, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     invoke-static {p1, v4, v0}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -56,7 +56,7 @@
 
     move-result p1
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_1
 
@@ -64,7 +64,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setAlpha(F)V
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_0
 
@@ -85,7 +85,7 @@
     throw v2
 
     :pswitch_0
-    sget-object v5, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     invoke-static {p1, v4, v0}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -97,7 +97,7 @@
 
     move-result p1
 
-    iget v0, v3, Lcom/armmc/app/MainActivity;->j0:F
+    iget v0, v3, Lcom/minehost/app/MainActivity;->j0:F
 
     sub-float v0, p1, v0
 
@@ -114,9 +114,9 @@
     goto :goto_0
 
     :cond_2
-    iput p1, v3, Lcom/armmc/app/MainActivity;->j0:F
+    iput p1, v3, Lcom/minehost/app/MainActivity;->j0:F
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_4
 
@@ -124,7 +124,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setAlpha(F)V
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_3
 
@@ -146,7 +146,7 @@
     throw v2
 
     :pswitch_1
-    sget-object v5, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     invoke-static {p1, v4, v0}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -158,7 +158,7 @@
 
     move-result p1
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_6
 
@@ -166,7 +166,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setAlpha(F)V
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_5
 
@@ -187,7 +187,7 @@
     throw v2
 
     :pswitch_2
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     const-string v0, "null cannot be cast to non-null type kotlin.Int"
 
@@ -209,7 +209,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_8
 
@@ -217,7 +217,7 @@
 
     invoke-virtual {v0, p1}, Landroid/view/View;->setBackgroundTintList(Landroid/content/res/ColorStateList;)V
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_7
 

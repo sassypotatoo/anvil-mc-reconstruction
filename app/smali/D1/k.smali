@@ -60,9 +60,9 @@
 
 .field public final a0:Landroid/widget/TextView;
 
-.field public final b:Lcom/armmc/app/worldmap/WorldMapView;
+.field public final b:Lcom/minehost/app/worldmap/WorldMapView;
 
-.field public final b0:Lcom/armmc/app/worldmap/TimeRingView;
+.field public final b0:Lcom/minehost/app/worldmap/TimeRingView;
 
 .field public final c:Landroid/widget/LinearLayout;
 
@@ -70,7 +70,7 @@
 
 .field public final d:Landroid/view/View;
 
-.field public final d0:Lcom/armmc/app/worldmap/SkyDialView;
+.field public final d0:Lcom/minehost/app/worldmap/SkyDialView;
 
 .field public final e:Landroid/widget/TextView;
 
@@ -86,7 +86,7 @@
 
 .field public final h:Landroid/widget/TextView;
 
-.field public final h0:Lcom/armmc/app/worldmap/WeatherView;
+.field public final h0:Lcom/minehost/app/worldmap/WeatherView;
 
 .field public final i:Landroid/widget/ImageButton;
 
@@ -110,7 +110,7 @@
 
 .field public final p:Landroid/widget/EditText;
 
-.field public final q:Lcom/armmc/app/worldmap/ChatListView;
+.field public final q:Lcom/minehost/app/worldmap/ChatListView;
 
 .field public final r:Landroidx/constraintlayout/widget/ConstraintLayout;
 
@@ -120,26 +120,26 @@
 
 .field public final u:Landroid/widget/LinearLayout;
 
-.field public final v:Lcom/armmc/app/worldmap/SkyDialView;
+.field public final v:Lcom/minehost/app/worldmap/SkyDialView;
 
 .field public final w:Landroid/widget/LinearLayout;
 
 .field public final x:Landroid/widget/ImageButton;
 
-.field public final y:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+.field public final y:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
 .field public final z:Landroid/widget/LinearLayout;
 
 
 # direct methods
-.method public constructor <init>(Landroid/widget/FrameLayout;Lcom/armmc/app/worldmap/WorldMapView;Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/ImageButton;Landroid/widget/TextView;Landroid/widget/ImageButton;Lcom/google/android/material/card/MaterialCardView;Landroid/widget/ImageButton;Landroid/widget/FrameLayout;Landroid/widget/ImageButton;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/EditText;Lcom/armmc/app/worldmap/ChatListView;Landroidx/constraintlayout/widget/ConstraintLayout;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Landroid/widget/LinearLayout;Lcom/armmc/app/worldmap/SkyDialView;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Lcom/armmc/app/worldmap/WorldMapLoaderView;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Landroid/widget/LinearLayout;Landroid/widget/HorizontalScrollView;Lcom/google/android/material/progressindicator/LinearProgressIndicator;Lcom/google/android/material/button/MaterialButton;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Landroid/widget/ImageButton;Landroid/widget/ImageView;LD1/m;LD1/m;LD1/m;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/ImageButton;Landroid/widget/FrameLayout;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/FrameLayout;Landroid/widget/TextView;Lcom/armmc/app/worldmap/TimeRingView;Lcom/google/android/material/button/MaterialButton;Lcom/armmc/app/worldmap/SkyDialView;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Lcom/armmc/app/worldmap/WeatherView;LD1/o;LD1/o;LD1/o;)V
+.method public constructor <init>(Landroid/widget/FrameLayout;Lcom/minehost/app/worldmap/WorldMapView;Landroid/widget/LinearLayout;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/ImageButton;Landroid/widget/TextView;Landroid/widget/ImageButton;Lcom/google/android/material/card/MaterialCardView;Landroid/widget/ImageButton;Landroid/widget/FrameLayout;Landroid/widget/ImageButton;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/EditText;Lcom/minehost/app/worldmap/ChatListView;Landroidx/constraintlayout/widget/ConstraintLayout;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Landroid/widget/LinearLayout;Lcom/minehost/app/worldmap/SkyDialView;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Lcom/minehost/app/worldmap/WorldMapLoaderView;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Landroid/widget/LinearLayout;Landroid/widget/HorizontalScrollView;Lcom/google/android/material/progressindicator/LinearProgressIndicator;Lcom/google/android/material/button/MaterialButton;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Landroid/widget/ImageButton;Landroid/widget/ImageView;LD1/m;LD1/m;LD1/m;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/ImageButton;Landroid/widget/FrameLayout;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/FrameLayout;Landroid/widget/TextView;Lcom/minehost/app/worldmap/TimeRingView;Lcom/google/android/material/button/MaterialButton;Lcom/minehost/app/worldmap/SkyDialView;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;Landroid/widget/ImageButton;Lcom/minehost/app/worldmap/WeatherView;LD1/o;LD1/o;LD1/o;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, LD1/k;->a:Landroid/widget/FrameLayout;
 
-    iput-object p2, p0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iput-object p2, p0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
     iput-object p3, p0, LD1/k;->c:Landroid/widget/LinearLayout;
 
@@ -173,7 +173,7 @@
 
     move-object/from16 p1, p17
 
-    iput-object p1, p0, LD1/k;->q:Lcom/armmc/app/worldmap/ChatListView;
+    iput-object p1, p0, LD1/k;->q:Lcom/minehost/app/worldmap/ChatListView;
 
     move-object/from16 p1, p18
 
@@ -193,7 +193,7 @@
 
     move-object/from16 p1, p22
 
-    iput-object p1, p0, LD1/k;->v:Lcom/armmc/app/worldmap/SkyDialView;
+    iput-object p1, p0, LD1/k;->v:Lcom/minehost/app/worldmap/SkyDialView;
 
     move-object/from16 p1, p23
 
@@ -205,7 +205,7 @@
 
     move-object/from16 p1, p25
 
-    iput-object p1, p0, LD1/k;->y:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+    iput-object p1, p0, LD1/k;->y:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
     move-object/from16 p1, p26
 
@@ -321,7 +321,7 @@
 
     move-object/from16 p1, p54
 
-    iput-object p1, p0, LD1/k;->b0:Lcom/armmc/app/worldmap/TimeRingView;
+    iput-object p1, p0, LD1/k;->b0:Lcom/minehost/app/worldmap/TimeRingView;
 
     move-object/from16 p1, p55
 
@@ -329,7 +329,7 @@
 
     move-object/from16 p1, p56
 
-    iput-object p1, p0, LD1/k;->d0:Lcom/armmc/app/worldmap/SkyDialView;
+    iput-object p1, p0, LD1/k;->d0:Lcom/minehost/app/worldmap/SkyDialView;
 
     move-object/from16 p1, p57
 
@@ -345,7 +345,7 @@
 
     move-object/from16 p1, p60
 
-    iput-object p1, p0, LD1/k;->h0:Lcom/armmc/app/worldmap/WeatherView;
+    iput-object p1, p0, LD1/k;->h0:Lcom/minehost/app/worldmap/WeatherView;
 
     move-object/from16 p1, p61
 

@@ -21,7 +21,7 @@
 
 .field public final synthetic t:Ljava/lang/String;
 
-.field public final synthetic u:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic u:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic v:Ljava/util/ArrayList;
 
@@ -33,7 +33,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/String;LY1/J4;Ly1/E;ILY1/g;Landroid/content/Context;Ljava/lang/String;Lcom/armmc/app/ui/servers/CreateServerFragment;Ljava/util/ArrayList;LI1/f;Lcom/google/android/material/button/MaterialButton;Lu4/d;)V
+.method public synthetic constructor <init>(Ljava/lang/String;LY1/J4;Ly1/E;ILY1/g;Landroid/content/Context;Ljava/lang/String;Lcom/minehost/app/ui/servers/CreateServerFragment;Ljava/util/ArrayList;LI1/f;Lcom/google/android/material/button/MaterialButton;Lu4/d;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -52,7 +52,7 @@
 
     iput-object p7, p0, LY1/i0;->t:Ljava/lang/String;
 
-    iput-object p8, p0, LY1/i0;->u:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p8, p0, LY1/i0;->u:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p9, p0, LY1/i0;->v:Ljava/util/ArrayList;
 
@@ -70,7 +70,7 @@
 .method public final run()V
     .locals 15
 
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     const-string v0, "/"
 
@@ -275,7 +275,7 @@
 
     move-object v1, v5
 
-    iget-object v5, p0, LY1/i0;->u:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v5, p0, LY1/i0;->u:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     if-eqz v10, :cond_8
 
@@ -316,7 +316,7 @@
 
     invoke-direct {v2, v3, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    iget-object v0, v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
+    iget-object v0, v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
 
     invoke-static {v1, v2, v10, v4, v0}, LY1/P1;->h(Landroid/content/Context;Ljava/io/File;Ly1/E;Ljava/lang/String;Ly1/F;)LY1/g;
 
@@ -387,7 +387,7 @@
 
     invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {v6}, Lcom/armmc/app/ui/servers/CreateServerFragment;->x0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v6}, Lcom/minehost/app/ui/servers/CreateServerFragment;->x0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v6
 
@@ -406,7 +406,7 @@
 
     move-result-object v11
 
-    iget-object v14, v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
+    iget-object v14, v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
 
     invoke-virtual {v14}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -428,7 +428,7 @@
     goto :goto_8
 
     :cond_d
-    iget-object v0, v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v0, v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v4, LY1/n0;
 
@@ -436,7 +436,7 @@
 
     iget-object v6, p0, LY1/i0;->x:Lcom/google/android/material/button/MaterialButton;
 
-    invoke-direct/range {v4 .. v14}, LY1/n0;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Lcom/google/android/material/button/MaterialButton;LY1/I4;ILY1/J4;Ly1/E;Ljava/util/Map;LY1/g;Ljava/lang/String;Lu4/d;)V
+    invoke-direct/range {v4 .. v14}, LY1/n0;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Lcom/google/android/material/button/MaterialButton;LY1/I4;ILY1/J4;Ly1/E;Ljava/util/Map;LY1/g;Ljava/lang/String;Lu4/d;)V
 
     invoke-virtual {v0, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

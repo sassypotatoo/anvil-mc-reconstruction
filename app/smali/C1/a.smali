@@ -929,7 +929,7 @@
 .method public g(Landroid/view/View;LT/r0;)LT/r0;
     .locals 8
 
-    sget p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     iget-object p1, p2, LT/r0;->a:LT/n0;
 
@@ -943,13 +943,13 @@
 
     iget-object v1, p0, LC1/a;->b:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iput v0, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->i0:I
+    iput v0, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->i0:I
 
     iget p1, p1, LJ/b;->d:I
 
-    iput p1, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->j0:I
+    iput p1, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->j0:I
 
     const/16 p1, 0x10
 
@@ -957,7 +957,7 @@
 
     move-result v0
 
-    iget-object v2, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->U:Ll2/b0;
+    iget-object v2, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->U:Ll2/b0;
 
     const/4 v3, 0x0
 
@@ -975,7 +975,7 @@
 
     check-cast v2, Landroid/widget/FrameLayout$LayoutParams;
 
-    iget v6, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->i0:I
+    iget v6, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->i0:I
 
     const/16 v7, 0xa
 
@@ -1003,7 +1003,7 @@
 
     check-cast v2, Landroid/widget/FrameLayout$LayoutParams;
 
-    iget v6, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->i0:I
+    iget v6, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->i0:I
 
     const/16 v7, 0x14
 
@@ -1023,7 +1023,7 @@
 
     iput v6, v2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    iget-object v2, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->X:Landroid/widget/LinearLayout;
+    iget-object v2, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->X:Landroid/widget/LinearLayout;
 
     const-string v6, "watermark"
 
@@ -1037,7 +1037,7 @@
 
     check-cast v2, Landroid/widget/FrameLayout$LayoutParams;
 
-    iget v5, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->j0:I
+    iget v5, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->j0:I
 
     invoke-static {v1, p1}, Ll2/k0;->j(Landroid/content/Context;I)I
 
@@ -1061,7 +1061,7 @@
 
     iput p1, v2, Landroid/widget/FrameLayout$LayoutParams;->rightMargin:I
 
-    iget-object p1, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->U:Ll2/b0;
+    iget-object p1, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->U:Ll2/b0;
 
     if-eqz p1, :cond_1
 
@@ -1069,7 +1069,7 @@
 
     invoke-virtual {v0}, Landroid/view/View;->requestLayout()V
 
-    iget-object p1, v1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->X:Landroid/widget/LinearLayout;
+    iget-object p1, v1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->X:Landroid/widget/LinearLayout;
 
     if-eqz p1, :cond_0
 
@@ -2237,7 +2237,7 @@
 
     iget-object v1, p0, LC1/a;->b:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/MainActivity;
+    check-cast v1, Lcom/minehost/app/MainActivity;
 
     invoke-static {v1}, Lcom/google/android/gms/internal/consent_sdk/zza;->zza(Landroid/content/Context;)Lcom/google/android/gms/internal/consent_sdk/zza;
 

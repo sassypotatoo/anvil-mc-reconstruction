@@ -9,20 +9,20 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
     .locals 0
 
     iput p3, p0, Lj2/f1;->a:I
 
-    iput-object p1, p0, Lj2/f1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/f1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iput-object p2, p0, Lj2/f1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, Lj2/f1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,9 +46,9 @@
 
     packed-switch v4, :pswitch_data_0
 
-    sget-object v4, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v4, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
-    iget-object v4, v0, Lj2/f1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v4, v0, Lj2/f1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     invoke-virtual {v4}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -63,13 +63,13 @@
 
     invoke-direct {v6, v5}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    iget-object v7, v0, Lj2/f1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v7, v0, Lj2/f1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v7
 
-    invoke-virtual {v6, v7}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v6, v7}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v6
 
@@ -80,7 +80,7 @@
     :cond_1
     sget-object v7, LA1/J;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v7
 
@@ -98,13 +98,13 @@
     move v3, v8
 
     :goto_0
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v7
 
     if-nez v7, :cond_5
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v7
 
@@ -121,7 +121,7 @@
     goto :goto_1
 
     :cond_3
-    iget-object v3, v4, Lcom/armmc/app/worldmap/WorldMapFragment;->W0:Lu4/d;
+    iget-object v3, v4, Lcom/minehost/app/worldmap/WorldMapFragment;->W0:Lu4/d;
 
     if-eqz v3, :cond_4
 
@@ -150,7 +150,7 @@
 
     const-string v5, "serverId"
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -183,9 +183,9 @@
     return-object v1
 
     :pswitch_0
-    sget-object v4, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v4, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
-    iget-object v6, v0, Lj2/f1;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v6, v0, Lj2/f1;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     invoke-virtual {v6}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -200,7 +200,7 @@
 
     move-result-object v15
 
-    iget-object v4, v6, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v4, v6, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v4, v4, LY1/C4;->b:Ljava/lang/Object;
 
@@ -254,7 +254,7 @@
 
     move-result-object v2
 
-    iget-object v3, v6, Lcom/armmc/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
+    iget-object v3, v6, Lcom/minehost/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
 
     invoke-static {v8, v3}, Lj2/A1;->f(Landroid/content/Context;Lj2/P1;)Ljava/lang/String;
 
@@ -288,11 +288,11 @@
 
     new-instance v5, Lj2/i0;
 
-    iget-object v9, v0, Lj2/f1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v9, v0, Lj2/f1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     const/16 v17, 0x0
 
-    invoke-direct/range {v5 .. v17}, Lj2/i0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;I)V
+    invoke-direct/range {v5 .. v17}, Lj2/i0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;I)V
 
     invoke-virtual {v11, v5}, Landroid/widget/CompoundButton;->setOnCheckedChangeListener(Landroid/widget/CompoundButton$OnCheckedChangeListener;)V
 
@@ -300,7 +300,7 @@
 
     const/16 v17, 0x1
 
-    invoke-direct/range {v5 .. v17}, Lj2/i0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;I)V
+    invoke-direct/range {v5 .. v17}, Lj2/i0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;I)V
 
     move-object v2, v8
 
@@ -330,7 +330,7 @@
 
     invoke-virtual {v7, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    invoke-virtual {v6, v14}, Lcom/armmc/app/worldmap/WorldMapFragment;->t0(Landroid/view/View;)V
+    invoke-virtual {v6, v14}, Lcom/minehost/app/worldmap/WorldMapFragment;->t0(Landroid/view/View;)V
 
     move-object v10, v3
 
@@ -354,7 +354,7 @@
 
     move-object v9, v4
 
-    invoke-static/range {v5 .. v15}, Lcom/armmc/app/worldmap/WorldMapFragment;->x0(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;)V
+    invoke-static/range {v5 .. v15}, Lcom/minehost/app/worldmap/WorldMapFragment;->x0(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/view/View;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/content/Context;Lk2/h;)V
 
     :goto_3
     return-object v1

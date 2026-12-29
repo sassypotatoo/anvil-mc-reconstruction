@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
     .locals 0
 
     iput p2, p0, LX1/f0;->a:I
 
-    iput-object p1, p0, LX1/f0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p1, p0, LX1/f0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,7 +34,7 @@
 
     packed-switch v0, :pswitch_data_0
 
-    iget-object v0, p0, LX1/f0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/f0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -44,7 +44,7 @@
 
     const-string v1, "web_dashboard"
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/ui/profile/ProfileFragment;->l0(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/ui/profile/ProfileFragment;->l0(Ljava/lang/String;)V
 
     :cond_0
     sget-object v0, LX6/r;->a:LX6/r;
@@ -52,16 +52,16 @@
     return-object v0
 
     :pswitch_0
-    iget-object v0, p0, LX1/f0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/f0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/profile/ProfileFragment;->k0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/profile/ProfileFragment;->k0()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_1
-    iget-object v0, p0, LX1/f0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/f0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -85,9 +85,9 @@
     return-object v0
 
     :pswitch_2
-    iget-object v0, p0, LX1/f0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/f0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/profile/ProfileFragment;->m0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/profile/ProfileFragment;->m0()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 

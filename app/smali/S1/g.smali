@@ -34,7 +34,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ArmMCApplication;Lu1/b0;Z)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ArmMCApplication;Lu1/b0;Z)V
     .locals 1
 
     .line 2
@@ -109,7 +109,7 @@
     return-void
 
     :pswitch_0
-    sget-boolean v0, Lcom/armmc/app/DashboardSocketService;->P:Z
+    sget-boolean v0, Lcom/minehost/app/DashboardSocketService;->P:Z
 
     iget-boolean v0, p0, LS1/g;->b:Z
 
@@ -119,16 +119,16 @@
 
     iget-object v2, p0, LS1/g;->c:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/DashboardSocketService;
+    check-cast v2, Lcom/minehost/app/DashboardSocketService;
 
-    invoke-virtual {v2, v1, v0}, Lcom/armmc/app/DashboardSocketService;->i(Ljava/lang/String;Z)V
+    invoke-virtual {v2, v1, v0}, Lcom/minehost/app/DashboardSocketService;->i(Ljava/lang/String;Z)V
 
     return-void
 
     :pswitch_1
     iget-object v3, p0, LS1/g;->c:Ljava/lang/Object;
 
-    check-cast v3, Lcom/armmc/app/ArmMCApplication;
+    check-cast v3, Lcom/minehost/app/ArmMCApplication;
 
     iget-object v4, p0, LS1/g;->d:Ljava/lang/Object;
 
@@ -136,7 +136,7 @@
 
     iget-boolean v5, p0, LS1/g;->b:Z
 
-    sget v6, Lcom/armmc/app/ArmMCApplication;->d:I
+    sget v6, Lcom/minehost/app/ArmMCApplication;->d:I
 
     const-string v6, "[JRE] "
 
@@ -161,13 +161,13 @@
 
     invoke-direct {v8, v3}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v8, v7}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v8, v7}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v9
 
     iget-object v10, v4, Lu1/b0;->a:Lu1/a0;
 
-    invoke-static {v9, v10}, Lcom/armmc/app/ArmMCApplication;->b(Lcom/armmc/app/ui/servers/ServerData;Lu1/a0;)Z
+    invoke-static {v9, v10}, Lcom/minehost/app/ArmMCApplication;->b(Lcom/minehost/app/ui/servers/ServerData;Lu1/a0;)Z
 
     move-result v10
 
@@ -175,7 +175,7 @@
 
     if-eqz v9, :cond_1
 
-    invoke-virtual {v9}, Lcom/armmc/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
+    invoke-virtual {v9}, Lcom/minehost/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
 
     move-result-object v9
 
@@ -199,7 +199,7 @@
 
     invoke-virtual {v8, v7}, LY1/C4;->z(I)V
 
-    sget-object v2, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v2, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v2, Lu1/A1;->u:Ljava/lang/Integer;
 
@@ -234,7 +234,7 @@
     const-string v1, "NeoForge"
 
     :goto_4
-    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
     new-instance v8, Ljava/lang/StringBuilder;
 
@@ -250,7 +250,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     sget-boolean v1, LY1/q6;->a:Z
 
@@ -267,7 +267,7 @@
 
     new-instance v0, Landroid/content/Intent;
 
-    const-string v1, "com.armmc.app.INSTALLER_ENDED"
+    const-string v1, "com.minehost.app.INSTALLER_ENDED"
 
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -460,7 +460,7 @@
     :pswitch_3
     iget-object v0, p0, LS1/g;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/BenchmarkIntroFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/BenchmarkIntroFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -484,9 +484,9 @@
     :pswitch_4
     iget-object v0, p0, LS1/g;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v0, Lcom/minehost/app/ui/backups/BackupsFragment;
 
-    iget-object v3, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->k0:LD1/c;
+    iget-object v3, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->k0:LD1/c;
 
     if-nez v3, :cond_e
 
@@ -497,7 +497,7 @@
 
     if-eqz v3, :cond_16
 
-    iget-object v2, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->n0:Ljava/lang/Object;
+    iget-object v2, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->n0:Ljava/lang/Object;
 
     new-instance v3, Ljava/util/ArrayList;
 
@@ -546,7 +546,7 @@
     goto :goto_a
 
     :cond_10
-    iput-object v3, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->n0:Ljava/lang/Object;
+    iput-object v3, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->n0:Ljava/lang/Object;
 
     invoke-virtual {v3}, Ljava/util/ArrayList;->isEmpty()Z
 
@@ -592,7 +592,7 @@
 
     :cond_13
     :goto_b
-    iget-object v2, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->p0:Ljava/lang/String;
+    iget-object v2, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->p0:Ljava/lang/String;
 
     invoke-virtual {v5}, LS1/i;->c()Ljava/lang/String;
 
@@ -604,10 +604,10 @@
 
     if-eqz v2, :cond_14
 
-    iput-object v1, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->p0:Ljava/lang/String;
+    iput-object v1, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->p0:Ljava/lang/String;
 
     :cond_14
-    iget-object v2, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->o0:Ljava/lang/String;
+    iget-object v2, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->o0:Ljava/lang/String;
 
     invoke-virtual {v5}, LS1/i;->c()Ljava/lang/String;
 
@@ -619,11 +619,11 @@
 
     if-eqz v2, :cond_15
 
-    iput-object v1, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->o0:Ljava/lang/String;
+    iput-object v1, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->o0:Ljava/lang/String;
 
     :cond_15
     :goto_c
-    invoke-virtual {v0}, Lcom/armmc/app/ui/backups/BackupsFragment;->k0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/backups/BackupsFragment;->k0()V
 
     goto :goto_d
 

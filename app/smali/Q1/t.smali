@@ -35,7 +35,7 @@
 
     iget-object v0, p2, Lcom/google/android/gms/common/internal/m;->a:Ljava/lang/String;
 
-    const-string v1, "com.armmc.phonetransfer"
+    const-string v1, "com.minehost.phonetransfer"
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 

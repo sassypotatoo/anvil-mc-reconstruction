@@ -30,7 +30,7 @@
 
     packed-switch p1, :pswitch_data_0
 
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     sget-object p1, LU1/n;->a:Ly7/i0;
 
@@ -41,7 +41,7 @@
     return-void
 
     :pswitch_0
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     sget-object p1, LU1/w;->a:LU1/w;
 

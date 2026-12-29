@@ -512,9 +512,9 @@
 
     check-cast v2, Ll2/Y;
 
-    check-cast v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->t(Ljava/lang/String;)Landroid/graphics/Bitmap;
+    invoke-virtual {v2, v0}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->t(Ljava/lang/String;)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
@@ -529,13 +529,13 @@
 
     iget-object v2, v1, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapView;
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    iput-object v0, v2, Lcom/armmc/app/worldmap/WorldMapView;->H:Ljava/lang/String;
+    iput-object v0, v2, Lcom/minehost/app/worldmap/WorldMapView;->H:Ljava/lang/String;
 
-    invoke-virtual {v2}, Lcom/armmc/app/worldmap/WorldMapView;->l()V
+    invoke-virtual {v2}, Lcom/minehost/app/worldmap/WorldMapView;->l()V
 
     return-object v13
 
@@ -550,9 +550,9 @@
 
     iget-object v2, v1, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v3, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->L0:Lj2/a0;
+    iget-object v3, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->L0:Lj2/a0;
 
     if-eqz v3, :cond_1
 
@@ -610,9 +610,9 @@
 
     iget-object v2, v1, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iput-boolean v0, v2, Lcom/armmc/app/worldmap/WorldMapFragment;->F0:Z
+    iput-boolean v0, v2, Lcom/minehost/app/worldmap/WorldMapFragment;->F0:Z
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -637,7 +637,7 @@
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
     :cond_3
-    invoke-virtual {v2}, Lcom/armmc/app/worldmap/WorldMapFragment;->B0()V
+    invoke-virtual {v2}, Lcom/minehost/app/worldmap/WorldMapFragment;->B0()V
 
     return-object v13
 
@@ -652,11 +652,11 @@
 
     iget-object v2, v1, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    sget-object v3, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v3, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/worldmap/WorldMapFragment;->w0(Z)V
+    invoke-virtual {v2, v0}, Lcom/minehost/app/worldmap/WorldMapFragment;->w0(Z)V
 
     return-object v13
 
@@ -1511,7 +1511,7 @@
 
     iget-object v2, v1, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/logs/LogsFragment;
+    check-cast v2, Lcom/minehost/app/ui/logs/LogsFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->n()Landroid/content/Context;
 
@@ -1597,11 +1597,11 @@
 
     iget-object v2, v1, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v2, Lcom/minehost/app/ui/files/FilesFragment;
 
-    sget-object v3, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/ui/files/FilesFragment;->C0(LU1/o;)V
+    invoke-virtual {v2, v0}, Lcom/minehost/app/ui/files/FilesFragment;->C0(LU1/o;)V
 
     return-object v13
 
@@ -1614,9 +1614,9 @@
 
     iget-object v2, v1, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v2, Lcom/minehost/app/ui/files/FilesFragment;
 
-    sget-object v3, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1627,13 +1627,13 @@
     goto :goto_c
 
     :cond_16
-    iget-boolean v3, v2, Lcom/armmc/app/ui/files/FilesFragment;->p0:Z
+    iget-boolean v3, v2, Lcom/minehost/app/ui/files/FilesFragment;->p0:Z
 
     if-nez v3, :cond_17
 
     const/4 v3, 0x0
 
-    invoke-virtual {v2, v3}, Lcom/armmc/app/ui/files/FilesFragment;->i0(Ljava/io/File;)V
+    invoke-virtual {v2, v3}, Lcom/minehost/app/ui/files/FilesFragment;->i0(Ljava/io/File;)V
 
     :cond_17
     iget-object v0, v0, LU1/o;->b:Ljava/io/File;
@@ -1642,7 +1642,7 @@
 
     move-result-object v0
 
-    iget-object v3, v2, Lcom/armmc/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
+    iget-object v3, v2, Lcom/minehost/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
 
     invoke-virtual {v3, v0}, Ljava/util/AbstractCollection;->remove(Ljava/lang/Object;)Z
 
@@ -1653,7 +1653,7 @@
     invoke-interface {v3, v0}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
 
     :cond_18
-    invoke-virtual {v2}, Lcom/armmc/app/ui/files/FilesFragment;->y0()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/files/FilesFragment;->y0()V
 
     :goto_c
     return-object v13
@@ -1667,9 +1667,9 @@
 
     iget-object v2, v1, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v2, Lcom/minehost/app/ui/files/FilesFragment;
 
-    iget-boolean v3, v2, Lcom/armmc/app/ui/files/FilesFragment;->p0:Z
+    iget-boolean v3, v2, Lcom/minehost/app/ui/files/FilesFragment;->p0:Z
 
     iget-object v4, v0, LU1/o;->b:Ljava/io/File;
 
@@ -1683,7 +1683,7 @@
 
     move-result-object v0
 
-    iget-object v3, v2, Lcom/armmc/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
+    iget-object v3, v2, Lcom/minehost/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
 
     invoke-virtual {v3, v0}, Ljava/util/AbstractCollection;->remove(Ljava/lang/Object;)Z
 
@@ -1694,7 +1694,7 @@
     invoke-interface {v3, v0}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
 
     :cond_19
-    invoke-virtual {v2}, Lcom/armmc/app/ui/files/FilesFragment;->y0()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/files/FilesFragment;->y0()V
 
     goto :goto_d
 
@@ -1703,7 +1703,7 @@
 
     if-eqz v3, :cond_1e
 
-    iget-object v2, v2, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object v2, v2, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz v2, :cond_1d
 
@@ -1743,18 +1743,18 @@
     throw v16
 
     :cond_1e
-    invoke-static {v4}, Lcom/armmc/app/ui/files/FilesFragment;->r0(Ljava/io/File;)Z
+    invoke-static {v4}, Lcom/minehost/app/ui/files/FilesFragment;->r0(Ljava/io/File;)Z
 
     move-result v3
 
     if-eqz v3, :cond_1f
 
-    invoke-virtual {v2, v4}, Lcom/armmc/app/ui/files/FilesFragment;->s0(Ljava/io/File;)V
+    invoke-virtual {v2, v4}, Lcom/minehost/app/ui/files/FilesFragment;->s0(Ljava/io/File;)V
 
     goto :goto_d
 
     :cond_1f
-    invoke-virtual {v2, v0}, Lcom/armmc/app/ui/files/FilesFragment;->C0(LU1/o;)V
+    invoke-virtual {v2, v0}, Lcom/minehost/app/ui/files/FilesFragment;->C0(LU1/o;)V
 
     :cond_20
     :goto_d

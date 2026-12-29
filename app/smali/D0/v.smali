@@ -57,45 +57,45 @@
 
     packed-switch v4, :pswitch_data_0
 
-    check-cast v3, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v3, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     invoke-virtual {v3}, Landroid/app/Activity;->finish()V
 
     return-void
 
     :pswitch_0
-    sget-object v4, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v4, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
-    check-cast v3, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v3, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    invoke-virtual {v3}, Lcom/armmc/app/worldmap/WorldMapFragment;->j0()Z
-
-    move-result v4
-
-    if-nez v4, :cond_0
-
-    invoke-virtual {v3}, Lcom/armmc/app/worldmap/WorldMapFragment;->k0()Z
+    invoke-virtual {v3}, Lcom/minehost/app/worldmap/WorldMapFragment;->j0()Z
 
     move-result v4
 
     if-nez v4, :cond_0
 
-    iget-object v4, v3, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    invoke-virtual {v3}, Lcom/minehost/app/worldmap/WorldMapFragment;->k0()Z
+
+    move-result v4
+
+    if-nez v4, :cond_0
+
+    iget-object v4, v3, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v4, :cond_0
 
-    iget-object v4, v4, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v4, v4, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v4, v0}, Lcom/armmc/app/worldmap/WorldMapView;->x(Lj2/d2;)V
+    invoke-virtual {v4, v0}, Lcom/minehost/app/worldmap/WorldMapView;->x(Lj2/d2;)V
 
     :cond_0
-    iget-object v3, v3, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v3, v3, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v3, :cond_1
 
-    iget-object v0, v3, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v0, v3, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v0}, Lcom/armmc/app/worldmap/WorldMapView;->getPicked()Lj2/d2;
+    invoke-virtual {v0}, Lcom/minehost/app/worldmap/WorldMapView;->getPicked()Lj2/d2;
 
     move-result-object v0
 
@@ -147,15 +147,15 @@
     return-void
 
     :pswitch_4
-    check-cast v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget v0, v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iget v0, v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
     if-lez v0, :cond_4
 
     sub-int/2addr v0, v2
 
-    invoke-virtual {v3, v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K0(I)V
+    invoke-virtual {v3, v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K0(I)V
 
     goto :goto_1
 
@@ -176,67 +176,67 @@
     return-void
 
     :pswitch_5
-    check-cast v3, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v3, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget v0, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->y3:I
+    iget v0, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->y3:I
 
     const/4 v1, -0x1
 
     if-eq v0, v1, :cond_5
 
-    invoke-virtual {v3, v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->c1(I)V
+    invoke-virtual {v3, v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->c1(I)V
 
     goto :goto_2
 
     :cond_5
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->z0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->z0()V
 
     :goto_2
     return-void
 
     :pswitch_6
-    check-cast v3, Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    check-cast v3, Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->e0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->e0()V
 
     return-void
 
     :pswitch_7
-    check-cast v3, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast v3, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->d0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->d0()V
 
     return-void
 
     :pswitch_8
-    check-cast v3, Lcom/armmc/app/ui/logs/LogsFragment;
+    check-cast v3, Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v3, v1}, Lcom/armmc/app/ui/logs/LogsFragment;->m0(Z)V
+    invoke-virtual {v3, v1}, Lcom/minehost/app/ui/logs/LogsFragment;->m0(Z)V
 
     return-void
 
     :pswitch_9
-    check-cast v3, Lcom/armmc/app/ui/files/FilesFragment;
+    check-cast v3, Lcom/minehost/app/ui/files/FilesFragment;
 
-    iget-boolean v4, v3, Lcom/armmc/app/ui/files/FilesFragment;->p0:Z
+    iget-boolean v4, v3, Lcom/minehost/app/ui/files/FilesFragment;->p0:Z
 
     if-eqz v4, :cond_6
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/files/FilesFragment;->j0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/files/FilesFragment;->j0()V
 
     goto :goto_3
 
     :cond_6
-    iget-boolean v4, v3, Lcom/armmc/app/ui/files/FilesFragment;->q0:Z
+    iget-boolean v4, v3, Lcom/minehost/app/ui/files/FilesFragment;->q0:Z
 
     if-eqz v4, :cond_7
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/files/FilesFragment;->c0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/files/FilesFragment;->c0()V
 
     goto :goto_3
 
     :cond_7
-    iget-object v4, v3, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object v4, v3, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz v4, :cond_9
 
@@ -296,18 +296,18 @@
     throw v0
 
     :pswitch_a
-    sget-object v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
-    check-cast v3, Lcom/armmc/app/ui/files/FilePreviewFragment;
+    check-cast v3, Lcom/minehost/app/ui/files/FilePreviewFragment;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/files/FilePreviewFragment;->t0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/files/FilePreviewFragment;->t0()V
 
     return-void
 
     :pswitch_b
-    check-cast v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    check-cast v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
-    invoke-virtual {v3}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->c0()V
+    invoke-virtual {v3}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->c0()V
 
     return-void
 

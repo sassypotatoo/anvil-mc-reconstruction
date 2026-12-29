@@ -970,15 +970,15 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     iget-object v0, p0, Lu1/Y;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/DashboardSocketService;
+    check-cast v0, Lcom/minehost/app/DashboardSocketService;
 
-    iget-object v1, v0, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object v1, v0, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz v1, :cond_0
 
@@ -986,7 +986,7 @@
 
     const/4 v3, 0x1
 
-    invoke-direct {v2, v0, p1, v3}, Lu1/S;-><init>(Lcom/armmc/app/DashboardSocketService;Ljava/lang/String;I)V
+    invoke-direct {v2, v0, p1, v3}, Lu1/S;-><init>(Lcom/minehost/app/DashboardSocketService;Ljava/lang/String;I)V
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

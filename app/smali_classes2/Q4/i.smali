@@ -64,11 +64,11 @@
 
     iget-object p1, p0, LQ4/i;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    check-cast p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->f0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->f0()V
 
-    iget-object p2, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->n0:Landroid/widget/EditText;
+    iget-object p2, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->n0:Landroid/widget/EditText;
 
     const/4 v0, 0x0
 
@@ -76,13 +76,13 @@
 
     invoke-virtual {p2}, Landroid/view/View;->clearFocus()V
 
-    iget-object p2, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
+    iget-object p2, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->o0:Landroid/widget/EditText;
 
     if-eqz p2, :cond_2
 
     invoke-virtual {p2}, Landroid/view/View;->clearFocus()V
 
-    iget-object p1, p1, Lcom/armmc/app/ui/onboarding/SignUpFragment;->l0:Landroidx/constraintlayout/widget/ConstraintLayout;
+    iget-object p1, p1, Lcom/minehost/app/ui/onboarding/SignUpFragment;->l0:Landroidx/constraintlayout/widget/ConstraintLayout;
 
     if-eqz p1, :cond_1
 
@@ -126,25 +126,25 @@
 
     iget-object p1, p0, LQ4/i;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/onboarding/LoginFragment;
+    check-cast p1, Lcom/minehost/app/ui/onboarding/LoginFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->d0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->d0()V
 
-    iget-object p2, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->n0:Landroid/widget/EditText;
+    iget-object p2, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->n0:Landroid/widget/EditText;
 
     if-eqz p2, :cond_5
 
     invoke-virtual {p2}, Landroid/view/View;->clearFocus()V
 
     :cond_5
-    iget-object p2, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
+    iget-object p2, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
 
     if-eqz p2, :cond_6
 
     invoke-virtual {p2}, Landroid/view/View;->clearFocus()V
 
     :cond_6
-    iget-object p1, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->l0:Landroidx/constraintlayout/widget/ConstraintLayout;
+    iget-object p1, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->l0:Landroidx/constraintlayout/widget/ConstraintLayout;
 
     if-eqz p1, :cond_7
 

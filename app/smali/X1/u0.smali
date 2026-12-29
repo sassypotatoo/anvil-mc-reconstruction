@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 .field public final synthetic c:Ls5/o;
 
 
 # direct methods
-.method public constructor <init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+.method public constructor <init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
     .locals 0
 
-    iput-object p2, p0, LX1/u0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p2, p0, LX1/u0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iput-object p3, p0, LX1/u0;->c:Ls5/o;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LX1/u0;
 
-    iget-object v0, p0, LX1/u0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/u0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/u0;->c:Ls5/o;
 
-    invoke-direct {p1, p2, v0, v1}, LX1/u0;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+    invoke-direct {p1, p2, v0, v1}, LX1/u0;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
 
     return-object p1
 .end method
@@ -84,7 +84,7 @@
 
     const/4 v6, 0x1
 
-    iget-object v7, p0, LX1/u0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v7, p0, LX1/u0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     if-eqz v1, :cond_2
 
@@ -149,7 +149,7 @@
     :goto_0
     check-cast p1, Ljava/lang/String;
 
-    iget-object v1, v7, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v1, v7, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     if-nez v1, :cond_4
 
@@ -171,7 +171,7 @@
 
     new-instance v8, LX1/t0;
 
-    invoke-direct {v8, v7, p1, v4}, LX1/t0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Ljava/lang/String;Lc7/f;)V
+    invoke-direct {v8, v7, p1, v4}, LX1/t0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Ljava/lang/String;Lc7/f;)V
 
     iput v5, p0, LX1/u0;->a:I
 
@@ -188,7 +188,7 @@
     :goto_2
     check-cast p1, Ly1/g;
 
-    iget-object v0, v7, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v0, v7, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     if-nez v0, :cond_7
 
@@ -229,7 +229,7 @@
     return-object v2
 
     :goto_3
-    iget-object v0, v7, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v0, v7, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     if-nez v0, :cond_9
 

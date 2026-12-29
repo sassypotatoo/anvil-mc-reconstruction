@@ -14,7 +14,7 @@
     return-object p0
 .end method
 
-.method public static bridge synthetic b(Lcom/armmc/app/PumpkinService;Landroid/app/Notification;)V
+.method public static bridge synthetic b(Lcom/minehost/app/PumpkinService;Landroid/app/Notification;)V
     .locals 2
 
     const/4 v0, 0x1

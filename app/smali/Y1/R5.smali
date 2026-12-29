@@ -13,7 +13,7 @@
 
 .field public final synthetic C:Landroid/view/View;
 
-.field public final synthetic D:Lcom/armmc/app/ui/servers/AiCardBorderView;
+.field public final synthetic D:Lcom/minehost/app/ui/servers/AiCardBorderView;
 
 .field public final synthetic E:Landroid/widget/TextView;
 
@@ -29,7 +29,7 @@
 
 .field public final synthetic K:Landroid/widget/TextView;
 
-.field public final synthetic L:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic L:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic M:Landroid/widget/TextView;
 
@@ -41,11 +41,11 @@
 
 .field public final synthetic c:Lu4/d;
 
-.field public final synthetic d:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic d:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic e:Ljava/util/ArrayList;
 
-.field public final synthetic f:Lcom/armmc/app/ui/servers/AiCardBorderView;
+.field public final synthetic f:Lcom/minehost/app/ui/servers/AiCardBorderView;
 
 .field public final synthetic t:Landroid/view/View;
 
@@ -63,16 +63,16 @@
 
 
 # direct methods
-.method public constructor <init>(Lu4/d;Lcom/armmc/app/ui/servers/ServersFragment;Ljava/util/ArrayList;Lcom/armmc/app/ui/servers/AiCardBorderView;Landroid/view/View;Lcom/google/android/material/button/MaterialButton;JLandroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Lcom/armmc/app/ui/servers/AiCardBorderView;Landroid/widget/TextView;Lcom/google/android/material/progressindicator/LinearProgressIndicator;Landroid/widget/TextView;Ls5/o;Ljava/lang/String;Ljava/lang/String;Landroid/widget/TextView;Lcom/armmc/app/ui/servers/ServerData;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lc7/f;)V
+.method public constructor <init>(Lu4/d;Lcom/minehost/app/ui/servers/ServersFragment;Ljava/util/ArrayList;Lcom/minehost/app/ui/servers/AiCardBorderView;Landroid/view/View;Lcom/google/android/material/button/MaterialButton;JLandroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Lcom/minehost/app/ui/servers/AiCardBorderView;Landroid/widget/TextView;Lcom/google/android/material/progressindicator/LinearProgressIndicator;Landroid/widget/TextView;Ls5/o;Ljava/lang/String;Ljava/lang/String;Landroid/widget/TextView;Lcom/minehost/app/ui/servers/ServerData;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LY1/R5;->c:Lu4/d;
 
-    iput-object p2, p0, LY1/R5;->d:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p2, p0, LY1/R5;->d:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-object p3, p0, LY1/R5;->e:Ljava/util/ArrayList;
 
-    iput-object p4, p0, LY1/R5;->f:Lcom/armmc/app/ui/servers/AiCardBorderView;
+    iput-object p4, p0, LY1/R5;->f:Lcom/minehost/app/ui/servers/AiCardBorderView;
 
     iput-object p5, p0, LY1/R5;->t:Landroid/view/View;
 
@@ -96,7 +96,7 @@
 
     move-object/from16 p1, p16
 
-    iput-object p1, p0, LY1/R5;->D:Lcom/armmc/app/ui/servers/AiCardBorderView;
+    iput-object p1, p0, LY1/R5;->D:Lcom/minehost/app/ui/servers/AiCardBorderView;
 
     move-object/from16 p1, p17
 
@@ -128,7 +128,7 @@
 
     move-object/from16 p1, p24
 
-    iput-object p1, p0, LY1/R5;->L:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p1, p0, LY1/R5;->L:Lcom/minehost/app/ui/servers/ServerData;
 
     move-object/from16 p1, p25
 
@@ -166,15 +166,15 @@
 
     iget-object v6, v0, LY1/R5;->K:Landroid/widget/TextView;
 
-    iget-object v7, v0, LY1/R5;->L:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v7, v0, LY1/R5;->L:Lcom/minehost/app/ui/servers/ServerData;
 
     move-object/from16 v22, v3
 
-    iget-object v3, v0, LY1/R5;->d:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v3, v0, LY1/R5;->d:Lcom/minehost/app/ui/servers/ServersFragment;
 
     move-object/from16 v23, v5
 
-    iget-object v5, v0, LY1/R5;->f:Lcom/armmc/app/ui/servers/AiCardBorderView;
+    iget-object v5, v0, LY1/R5;->f:Lcom/minehost/app/ui/servers/AiCardBorderView;
 
     move-object/from16 v24, v6
 
@@ -204,7 +204,7 @@
 
     move-object/from16 v16, v1
 
-    iget-object v1, v0, LY1/R5;->D:Lcom/armmc/app/ui/servers/AiCardBorderView;
+    iget-object v1, v0, LY1/R5;->D:Lcom/minehost/app/ui/servers/AiCardBorderView;
 
     move-object/from16 v17, v1
 
@@ -236,7 +236,7 @@
 
     move-object/from16 v1, p1
 
-    invoke-direct/range {v1 .. v28}, LY1/R5;-><init>(Lu4/d;Lcom/armmc/app/ui/servers/ServersFragment;Ljava/util/ArrayList;Lcom/armmc/app/ui/servers/AiCardBorderView;Landroid/view/View;Lcom/google/android/material/button/MaterialButton;JLandroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Lcom/armmc/app/ui/servers/AiCardBorderView;Landroid/widget/TextView;Lcom/google/android/material/progressindicator/LinearProgressIndicator;Landroid/widget/TextView;Ls5/o;Ljava/lang/String;Ljava/lang/String;Landroid/widget/TextView;Lcom/armmc/app/ui/servers/ServerData;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lc7/f;)V
+    invoke-direct/range {v1 .. v28}, LY1/R5;-><init>(Lu4/d;Lcom/minehost/app/ui/servers/ServersFragment;Ljava/util/ArrayList;Lcom/minehost/app/ui/servers/AiCardBorderView;Landroid/view/View;Lcom/google/android/material/button/MaterialButton;JLandroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/view/View;Lcom/minehost/app/ui/servers/AiCardBorderView;Landroid/widget/TextView;Lcom/google/android/material/progressindicator/LinearProgressIndicator;Landroid/widget/TextView;Ls5/o;Ljava/lang/String;Ljava/lang/String;Landroid/widget/TextView;Lcom/minehost/app/ui/servers/ServerData;Landroid/widget/TextView;Landroid/widget/LinearLayout;Lc7/f;)V
 
     return-object v1
 .end method
@@ -288,11 +288,11 @@
 
     const/4 v13, 0x0
 
-    iget-object v2, v1, LY1/R5;->f:Lcom/armmc/app/ui/servers/AiCardBorderView;
+    iget-object v2, v1, LY1/R5;->f:Lcom/minehost/app/ui/servers/AiCardBorderView;
 
     iget-object v12, v1, LY1/R5;->t:Landroid/view/View;
 
-    iget-object v10, v1, LY1/R5;->d:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v10, v1, LY1/R5;->d:Lcom/minehost/app/ui/servers/ServersFragment;
 
     const/4 v11, 0x0
 
@@ -424,7 +424,7 @@
     goto :goto_2
 
     :cond_6
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/AiCardBorderView;->a()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/AiCardBorderView;->a()V
 
     invoke-virtual {v12}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -682,7 +682,7 @@
 
     iget-object v7, v1, LY1/R5;->K:Landroid/widget/TextView;
 
-    iget-object v8, v1, LY1/R5;->d:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v8, v1, LY1/R5;->d:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget-object v11, v1, LY1/R5;->w:Landroid/view/View;
 
@@ -706,7 +706,7 @@
 
     move-object/from16 v21, v13
 
-    invoke-direct/range {v18 .. v25}, LY1/Q;-><init>(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/armmc/app/ui/servers/ServersFragment;Ljava/lang/String;)V
+    invoke-direct/range {v18 .. v25}, LY1/Q;-><init>(Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/minehost/app/ui/servers/ServersFragment;Ljava/lang/String;)V
 
     move-object/from16 v2, v18
 
@@ -787,7 +787,7 @@
 
     move-result v2
 
-    iget-object v3, v1, LY1/R5;->L:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, v1, LY1/R5;->L:Lcom/minehost/app/ui/servers/ServerData;
 
     const v4, 0x7f0801d1
 
@@ -811,7 +811,7 @@
 
     const/4 v2, 0x2
 
-    invoke-direct {v0, v14, v10, v3, v2}, LY1/S4;-><init>(Lu4/d;Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v0, v14, v10, v3, v2}, LY1/S4;-><init>(Lu4/d;Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v15, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -844,7 +844,7 @@
 
     const/4 v4, 0x3
 
-    invoke-direct {v0, v14, v10, v3, v4}, LY1/S4;-><init>(Lu4/d;Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v0, v14, v10, v3, v4}, LY1/S4;-><init>(Lu4/d;Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     invoke-virtual {v15, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -906,7 +906,7 @@
 
     if-eqz v3, :cond_19
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/AiCardBorderView;->a()V
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/AiCardBorderView;->a()V
 
     invoke-virtual {v12}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -994,9 +994,9 @@
 
     invoke-virtual {v3}, Landroid/view/ViewPropertyAnimator;->start()V
 
-    iget-object v3, v1, LY1/R5;->D:Lcom/armmc/app/ui/servers/AiCardBorderView;
+    iget-object v3, v1, LY1/R5;->D:Lcom/minehost/app/ui/servers/AiCardBorderView;
 
-    iget-object v3, v3, Lcom/armmc/app/ui/servers/AiCardBorderView;->f:Landroid/animation/ValueAnimator;
+    iget-object v3, v3, Lcom/minehost/app/ui/servers/AiCardBorderView;->f:Landroid/animation/ValueAnimator;
 
     invoke-virtual {v3}, Landroid/animation/ValueAnimator;->isRunning()Z
 
@@ -1241,7 +1241,7 @@
 
     if-eqz v2, :cond_1b
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/AiCardBorderView;->a()V
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/AiCardBorderView;->a()V
 
     invoke-virtual {v12}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -1344,7 +1344,7 @@
     goto :goto_f
 
     :cond_1b
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/AiCardBorderView;->a()V
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/AiCardBorderView;->a()V
 
     invoke-virtual {v12}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 

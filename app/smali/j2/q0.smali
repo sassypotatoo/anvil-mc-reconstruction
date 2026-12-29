@@ -23,7 +23,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;Ljava/util/Set;LA5/y;ILcom/armmc/app/worldmap/WorldMapView;Lk2/h;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;Ljava/util/Set;LA5/y;ILcom/minehost/app/worldmap/WorldMapView;Lk2/h;)V
     .locals 1
 
     .line 1
@@ -48,7 +48,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lu4/d;Ljava/util/HashMap;Lu1/U0;Ljava/lang/Long;ILcom/armmc/app/MainActivity;)V
+.method public synthetic constructor <init>(Lu4/d;Ljava/util/HashMap;Lu1/U0;Ljava/lang/Long;ILcom/minehost/app/MainActivity;)V
     .locals 1
 
     .line 2
@@ -94,7 +94,7 @@
 
     packed-switch v6, :pswitch_data_0
 
-    sget-object v6, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v6, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v5, Lu4/d;
 
@@ -133,22 +133,22 @@
 
     if-eqz v2, :cond_1
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    invoke-static {v3, v1, v0, v4}, Lcom/armmc/app/MainActivity;->P(Ljava/util/HashMap;ILcom/armmc/app/MainActivity;Lu1/U0;)V
+    invoke-static {v3, v1, v0, v4}, Lcom/minehost/app/MainActivity;->P(Ljava/util/HashMap;ILcom/minehost/app/MainActivity;Lu1/U0;)V
 
     :cond_1
     :goto_0
     return-void
 
     :pswitch_0
-    check-cast v5, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v5, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v6, v5, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v6, v5, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v6, :cond_5
 
-    iget-object v7, v5, Lcom/armmc/app/worldmap/WorldMapFragment;->r0:LY1/C4;
+    iget-object v7, v5, Lcom/minehost/app/worldmap/WorldMapFragment;->r0:LY1/C4;
 
     iget-object v7, v7, LY1/C4;->b:Ljava/lang/Object;
 
@@ -169,7 +169,7 @@
     goto :goto_2
 
     :cond_3
-    iget-object v0, v5, Lcom/armmc/app/worldmap/WorldMapFragment;->m0:Ljava/util/HashSet;
+    iget-object v0, v5, Lcom/minehost/app/worldmap/WorldMapFragment;->m0:Ljava/util/HashSet;
 
     invoke-virtual {v0}, Ljava/util/HashSet;->clear()V
 
@@ -177,7 +177,7 @@
 
     invoke-static {v3, v0}, LY6/t;->j0(Ljava/lang/Iterable;Ljava/util/Collection;)V
 
-    iget-object v0, v5, Lcom/armmc/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
+    iget-object v0, v5, Lcom/minehost/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
 
     if-eqz v0, :cond_5
 
@@ -200,9 +200,9 @@
     invoke-static {v6, v0, v1}, Lj2/A1;->b(LD1/k;ZZ)V
 
     :cond_4
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v2, v3}, Lcom/armmc/app/worldmap/WorldMapView;->setPending(Ljava/util/Set;)V
+    invoke-virtual {v2, v3}, Lcom/minehost/app/worldmap/WorldMapView;->setPending(Ljava/util/Set;)V
 
     :cond_5
     :goto_2

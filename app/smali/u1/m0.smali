@@ -13,7 +13,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/MainActivity;LD0/I;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/MainActivity;LD0/I;I)V
     .locals 0
 
     iput p3, p0, Lu1/m0;->a:I
@@ -36,38 +36,38 @@
 
     packed-switch v0, :pswitch_data_0
 
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     const v0, 0x7f0a0565
 
-    invoke-static {p1, v0}, Lcom/armmc/app/MainActivity;->C(LD0/I;I)V
+    invoke-static {p1, v0}, Lcom/minehost/app/MainActivity;->C(LD0/I;I)V
 
     return-void
 
     :pswitch_0
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     const v0, 0x7f0a0557
 
-    invoke-static {p1, v0}, Lcom/armmc/app/MainActivity;->C(LD0/I;I)V
+    invoke-static {p1, v0}, Lcom/minehost/app/MainActivity;->C(LD0/I;I)V
 
     return-void
 
     :pswitch_1
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     const v0, 0x7f0a0560
 
-    invoke-static {p1, v0}, Lcom/armmc/app/MainActivity;->C(LD0/I;I)V
+    invoke-static {p1, v0}, Lcom/minehost/app/MainActivity;->C(LD0/I;I)V
 
     return-void
 
     :pswitch_2
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     const v0, 0x7f0a0568
 
-    invoke-static {p1, v0}, Lcom/armmc/app/MainActivity;->C(LD0/I;I)V
+    invoke-static {p1, v0}, Lcom/minehost/app/MainActivity;->C(LD0/I;I)V
 
     return-void
 

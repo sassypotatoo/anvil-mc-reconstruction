@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 .field public final synthetic b:I
 
@@ -17,12 +17,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;IIZ)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;IIZ)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/s3;->a:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p1, p0, LY1/s3;->a:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iput p2, p0, LY1/s3;->b:I
 
@@ -40,9 +40,9 @@
 
     move-object/from16 v1, p0
 
-    iget-object v3, v1, LY1/s3;->a:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v3, v1, LY1/s3;->a:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-object v0, v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Z3:Ljava/lang/String;
+    iget-object v0, v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Z3:Ljava/lang/String;
 
     if-eqz v0, :cond_0
 
@@ -58,27 +58,27 @@
 
     invoke-static {v0, v2}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->n0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->n0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     if-nez v0, :cond_1
 
     :cond_0
-    iget-object v0, v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;->d4:Ljava/lang/String;
+    iget-object v0, v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;->d4:Ljava/lang/String;
 
     :cond_1
-    iget-object v2, v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;->H4:Ljava/lang/String;
+    iget-object v2, v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;->H4:Ljava/lang/String;
 
     iget v7, v1, LY1/s3;->b:I
 
     mul-int/lit8 v4, v7, 0x5
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->x0()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->x0()Ljava/lang/String;
 
     move-result-object v5
 
-    iget-object v6, v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;->R4:Ly1/F;
+    iget-object v6, v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;->R4:Ly1/F;
 
     invoke-virtual {v6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -369,7 +369,7 @@
     goto :goto_5
 
     :cond_6
-    iget-object v0, v3, Lcom/armmc/app/ui/servers/QuickSetupFragment;->o0:Landroid/os/Handler;
+    iget-object v0, v3, Lcom/minehost/app/ui/servers/QuickSetupFragment;->o0:Landroid/os/Handler;
 
     new-instance v2, LY1/A3;
 
@@ -377,7 +377,7 @@
 
     iget-boolean v5, v1, LY1/s3;->d:Z
 
-    invoke-direct/range {v2 .. v7}, LY1/A3;-><init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;IZLy1/y;I)V
+    invoke-direct/range {v2 .. v7}, LY1/A3;-><init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;IZLy1/y;I)V
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

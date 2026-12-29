@@ -11,18 +11,18 @@
 
 .field public final synthetic b:Lu4/d;
 
-.field public final synthetic c:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lu4/d;Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;I)V
+.method public synthetic constructor <init>(Lu4/d;Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;I)V
     .locals 0
 
     iput p3, p0, LX1/c;->a:I
 
     iput-object p1, p0, LX1/c;->b:Lu4/d;
 
-    iput-object p2, p0, LX1/c;->c:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iput-object p2, p0, LX1/c;->c:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,7 +42,7 @@
 
     invoke-virtual {p1}, Lh/v;->dismiss()V
 
-    iget-object p1, p0, LX1/c;->c:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object p1, p0, LX1/c;->c:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -57,9 +57,9 @@
 
     invoke-virtual {p1}, Lh/v;->dismiss()V
 
-    iget-object p1, p0, LX1/c;->c:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object p1, p0, LX1/c;->c:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    iget-object v0, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v0, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     iget-object v0, v0, Lcom/google/firebase/auth/FirebaseAuth;->f:Ls5/o;
 
@@ -68,11 +68,11 @@
     goto :goto_0
 
     :cond_0
-    invoke-virtual {p1}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->j0()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->j0()Ljava/lang/String;
 
     move-result-object v1
 
-    iget-object v2, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v2, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -84,7 +84,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v2, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v2, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -96,7 +96,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object v2, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v2, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -106,7 +106,7 @@
 
     invoke-virtual {v2, v3}, Landroid/view/View;->setEnabled(Z)V
 
-    iget-object v2, p1, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
+    iget-object v2, p1, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->k0:Lq1/u;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -128,7 +128,7 @@
 
     const/4 v4, 0x0
 
-    invoke-direct {v3, v4, p1, v1, v0}, LX1/i;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ls5/o;)V
+    invoke-direct {v3, v4, p1, v1, v0}, LX1/i;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;Ljava/lang/String;Ls5/o;)V
 
     const/4 p1, 0x3
 

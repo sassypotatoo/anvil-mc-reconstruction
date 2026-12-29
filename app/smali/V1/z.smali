@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/logs/LogsFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/logs/LogsFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/logs/LogsFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/logs/LogsFragment;I)V
     .locals 0
 
     iput p2, p0, LV1/z;->a:I
 
-    iput-object p1, p0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iput-object p1, p0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,13 +36,13 @@
 
     packed-switch v1, :pswitch_data_0
 
-    iget-object v1, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {v2}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v2}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v2
 
@@ -65,7 +65,7 @@
     goto :goto_0
 
     :cond_0
-    iget-object v4, v1, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v4, v1, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     invoke-static {v4}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -73,7 +73,7 @@
 
     invoke-virtual {v4, v3}, Landroid/view/View;->setEnabled(Z)V
 
-    iget-object v3, v1, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v3, v1, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     invoke-static {v3}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -91,7 +91,7 @@
 
     const/4 v5, 0x0
 
-    invoke-direct {v4, v2, v1, v5}, LV1/I;-><init>(Ljava/util/List;Lcom/armmc/app/ui/logs/LogsFragment;Lc7/f;)V
+    invoke-direct {v4, v2, v1, v5}, LV1/I;-><init>(Ljava/util/List;Lcom/minehost/app/ui/logs/LogsFragment;Lc7/f;)V
 
     const/4 v1, 0x3
 
@@ -121,7 +121,7 @@
     return-void
 
     :pswitch_0
-    iget-object v1, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -171,50 +171,50 @@
     return-void
 
     :pswitch_1
-    iget-object v1, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/logs/LogsFragment;->i0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/logs/LogsFragment;->i0()V
 
     return-void
 
     :pswitch_2
     const/4 v1, 0x1
 
-    iget-object v2, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v2, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/logs/LogsFragment;->k0(Z)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/logs/LogsFragment;->k0(Z)V
 
     return-void
 
     :pswitch_3
     const/4 v1, 0x0
 
-    iget-object v2, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v2, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/logs/LogsFragment;->m0(Z)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/logs/LogsFragment;->m0(Z)V
 
     return-void
 
     :pswitch_4
     const/4 v1, 0x1
 
-    iget-object v2, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v2, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/logs/LogsFragment;->m0(Z)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/logs/LogsFragment;->m0(Z)V
 
     return-void
 
     :pswitch_5
-    iget-object v1, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iget-object v2, v1, Lcom/armmc/app/ui/logs/LogsFragment;->C0:Landroid/widget/PopupWindow;
+    iget-object v2, v1, Lcom/minehost/app/ui/logs/LogsFragment;->C0:Landroid/widget/PopupWindow;
 
     if-eqz v2, :cond_2
 
     invoke-virtual {v2}, Landroid/widget/PopupWindow;->dismiss()V
 
     :cond_2
-    iget-object v2, v1, Lcom/armmc/app/ui/logs/LogsFragment;->n0:LA5/n;
+    iget-object v2, v1, Lcom/minehost/app/ui/logs/LogsFragment;->n0:LA5/n;
 
     const/4 v3, 0x0
 
@@ -233,7 +233,7 @@
     goto/16 :goto_4
 
     :cond_3
-    iget-object v4, v1, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v4, v1, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     invoke-static {v4}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -299,7 +299,7 @@
 
     const/4 v10, 0x6
 
-    invoke-virtual {v1, v10}, Lcom/armmc/app/ui/logs/LogsFragment;->d0(I)I
+    invoke-virtual {v1, v10}, Lcom/minehost/app/ui/logs/LogsFragment;->d0(I)I
 
     move-result v12
 
@@ -385,7 +385,7 @@
 
     const/16 v5, 0x2c
 
-    invoke-virtual {v1, v5}, Lcom/armmc/app/ui/logs/LogsFragment;->d0(I)I
+    invoke-virtual {v1, v5}, Lcom/minehost/app/ui/logs/LogsFragment;->d0(I)I
 
     move-result v5
 
@@ -393,7 +393,7 @@
 
     const/16 v6, 0x16
 
-    invoke-virtual {v1, v6}, Lcom/armmc/app/ui/logs/LogsFragment;->d0(I)I
+    invoke-virtual {v1, v6}, Lcom/minehost/app/ui/logs/LogsFragment;->d0(I)I
 
     move-result v6
 
@@ -450,7 +450,7 @@
 
     const/16 v3, 0x8
 
-    invoke-virtual {v1, v3}, Lcom/armmc/app/ui/logs/LogsFragment;->d0(I)I
+    invoke-virtual {v1, v3}, Lcom/minehost/app/ui/logs/LogsFragment;->d0(I)I
 
     move-result v3
 
@@ -473,7 +473,7 @@
 
     invoke-virtual {v7, v2}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 
-    iput-object v8, v1, Lcom/armmc/app/ui/logs/LogsFragment;->C0:Landroid/widget/PopupWindow;
+    iput-object v8, v1, Lcom/minehost/app/ui/logs/LogsFragment;->C0:Landroid/widget/PopupWindow;
 
     :goto_4
     return-void
@@ -488,35 +488,35 @@
     :pswitch_6
     const/4 v1, 0x0
 
-    iget-object v2, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v2, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/logs/LogsFragment;->k0(Z)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/logs/LogsFragment;->k0(Z)V
 
     return-void
 
     :pswitch_7
-    iget-object v1, v0, LV1/z;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, v0, LV1/z;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/logs/LogsFragment;->f0()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/logs/LogsFragment;->f0()Z
 
     move-result v2
 
     if-eqz v2, :cond_8
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/logs/LogsFragment;->l0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/logs/LogsFragment;->l0()V
 
     goto :goto_5
 
     :cond_8
-    iget-object v2, v1, Lcom/armmc/app/ui/logs/LogsFragment;->q0:Li2/e;
+    iget-object v2, v1, Lcom/minehost/app/ui/logs/LogsFragment;->q0:Li2/e;
 
     if-eqz v2, :cond_9
 
-    iget-object v2, v2, Li2/e;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, v2, Li2/e;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v2, :cond_9
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -534,21 +534,21 @@
 
     move-result-object v3
 
-    const-string v6, "com.armmc.app.widget.ServerLaunchEntry"
+    const-string v6, "com.minehost.app.widget.ServerLaunchEntry"
 
     invoke-direct {v5, v3, v6}, Landroid/content/ComponentName;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {v4, v5}, Landroid/content/Intent;->setComponent(Landroid/content/ComponentName;)Landroid/content/Intent;
 
-    const-string v3, "com.armmc.app.action.START_SERVER"
+    const-string v3, "com.minehost.app.action.START_SERVER"
 
     invoke-virtual {v4, v3}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
-    const-string v3, "com.armmc.app.extra.SERVER_ID"
+    const-string v3, "com.minehost.app.extra.SERVER_ID"
 
     invoke-virtual {v4, v3, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    const-string v2, "com.armmc.app.extra.LAUNCH_SOURCE"
+    const-string v2, "com.minehost.app.extra.LAUNCH_SOURCE"
 
     const-string v3, "console"
 

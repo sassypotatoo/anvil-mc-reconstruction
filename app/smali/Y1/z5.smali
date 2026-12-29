@@ -11,18 +11,18 @@
 
 .field public final synthetic b:Ljava/io/File;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;Lc7/f;)V
+.method public constructor <init>(Landroid/content/Context;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LY1/z5;->a:Landroid/content/Context;
 
     iput-object p2, p0, LY1/z5;->b:Ljava/io/File;
 
-    iput-object p3, p0, LY1/z5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p3, p0, LY1/z5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 p1, 0x2
 
@@ -40,11 +40,11 @@
 
     iget-object v0, p0, LY1/z5;->b:Ljava/io/File;
 
-    iget-object v1, p0, LY1/z5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LY1/z5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v2, p0, LY1/z5;->a:Landroid/content/Context;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LY1/z5;-><init>(Landroid/content/Context;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LY1/z5;-><init>(Landroid/content/Context;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;Lc7/f;)V
 
     return-object p1
 .end method
@@ -87,13 +87,13 @@
 
     iget-object v0, p0, LY1/z5;->b:Ljava/io/File;
 
-    iget-object v1, p0, LY1/z5;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LY1/z5;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     const-string v2, "serverData"
 
     invoke-static {v1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v1}, LY1/E;->d(Lcom/armmc/app/ui/servers/ServerData;)Ly1/E;
+    invoke-static {v1}, LY1/E;->d(Lcom/minehost/app/ui/servers/ServerData;)Ly1/E;
 
     move-result-object v1
 

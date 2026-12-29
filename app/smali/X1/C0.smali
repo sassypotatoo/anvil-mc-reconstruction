@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 .field public final synthetic c:LB1/x;
 
 
 # direct methods
-.method public constructor <init>(LB1/x;Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;)V
+.method public constructor <init>(LB1/x;Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;)V
     .locals 0
 
-    iput-object p3, p0, LX1/C0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p3, p0, LX1/C0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iput-object p1, p0, LX1/C0;->c:LB1/x;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LX1/C0;
 
-    iget-object v0, p0, LX1/C0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/C0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/C0;->c:LB1/x;
 
-    invoke-direct {p1, v1, p2, v0}, LX1/C0;-><init>(LB1/x;Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;)V
+    invoke-direct {p1, v1, p2, v0}, LX1/C0;-><init>(LB1/x;Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;)V
 
     return-object p1
 .end method
@@ -96,7 +96,7 @@
     :cond_1
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object p1, p0, LX1/C0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object p1, p0, LX1/C0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->u()Landroidx/fragment/app/T;
 
@@ -110,7 +110,7 @@
 
     const/4 v6, 0x0
 
-    invoke-direct {v4, v5, v6, p1}, LX1/B0;-><init>(LB1/x;Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;)V
+    invoke-direct {v4, v5, v6, p1}, LX1/B0;-><init>(LB1/x;Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;)V
 
     iput v2, p0, LX1/C0;->a:I
 

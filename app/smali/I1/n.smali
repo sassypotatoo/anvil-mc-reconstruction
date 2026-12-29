@@ -918,7 +918,7 @@
     throw v0
 .end method
 
-.method public static h(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)Z
+.method public static h(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)Z
     .locals 8
 
     const-string v0, "context"
@@ -929,7 +929,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -961,7 +961,7 @@
 
     move-result-object v0
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -992,7 +992,7 @@
     goto :goto_1
 
     :cond_2
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
@@ -1281,7 +1281,7 @@
 
 
 # virtual methods
-.method public final j(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)V
+.method public final j(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)V
     .locals 3
 
     const-string v0, "context"
@@ -1292,7 +1292,7 @@
 
     invoke-static {p2, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p1, p2, p3}, LI1/n;->h(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)Z
+    invoke-static {p1, p2, p3}, LI1/n;->h(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)Z
 
     move-result v0
 
@@ -1340,12 +1340,12 @@
 
     if-eqz v1, :cond_3
 
-    invoke-virtual {p0, p1, p2, p3, v0}, LI1/n;->l(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/io/File;)I
+    invoke-virtual {p0, p1, p2, p3, v0}, LI1/n;->l(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/io/File;)I
 
     goto :goto_1
 
     :cond_3
-    invoke-virtual {p0, p1, p2, p3, v0}, LI1/n;->k(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/io/File;)I
+    invoke-virtual {p0, p1, p2, p3, v0}, LI1/n;->k(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/io/File;)I
 
     :goto_1
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
@@ -1364,7 +1364,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p3
 
@@ -1380,7 +1380,7 @@
 
     move-result-object p1
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p3
 
@@ -1411,7 +1411,7 @@
     return-void
 
     :goto_2
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p2
 
@@ -1445,7 +1445,7 @@
     return-void
 .end method
 
-.method public final k(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/io/File;)I
+.method public final k(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/io/File;)I
     .locals 16
 
     move-object/from16 v1, p1
@@ -1460,7 +1460,7 @@
 
     invoke-direct {v9, v2, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v12
 
@@ -1597,7 +1597,7 @@
     goto/16 :goto_4
 
     :cond_3
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v13
 
@@ -1728,7 +1728,7 @@
     return v6
 .end method
 
-.method public final l(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/io/File;)I
+.method public final l(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/io/File;)I
     .locals 19
 
     move-object/from16 v0, p1
@@ -2166,7 +2166,7 @@
 
     if-nez v13, :cond_f
 
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v13
 
@@ -2262,7 +2262,7 @@
     const/4 v0, 0x0
 
     :goto_c
-    invoke-virtual/range {p2 .. p2}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual/range {p2 .. p2}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v5
 

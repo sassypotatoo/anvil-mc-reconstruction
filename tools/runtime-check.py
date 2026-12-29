@@ -26,9 +26,10 @@ import xml.etree.ElementTree as ET
 
 OUT = os.environ.get("SMOKE_LOG_DIR", "smoke-logs")
 os.makedirs(OUT, exist_ok=True)
-PKG = "com.armmc.mobile"
+PKG = "com.minehost.package"
 failures = []
 ALL_TEXTS = []
+SEEN_TEXTS = []
 
 
 def adb(*args, check=True, binary=False, timeout=60):
@@ -166,6 +167,7 @@ def ui_dump(name, retries=3, rounds=3):
         nodes, texts = parse_dump(xml)
         if texts:
             ALL_TEXTS = texts
+            SEEN_TEXTS.extend(texts)
         return nodes
     print("INFO ui_dump(%s): uiautomator dump unavailable: %s" % (name, last_err))
     return {}
@@ -264,6 +266,16 @@ def advance_to(next_rid, retap_rid, label, name, timeout=75):
     )
 
 
+# 0) Installed package identity.
+pkg_dump = adb("shell", "dumpsys", "package", PKG, check=False)
+version_match = re.search(r"versionName=(\S+)", pkg_dump)
+print("INFO package %s versionName=%s" % (PKG, version_match.group(1) if version_match else "?"))
+if "Package [" + PKG + "]" in pkg_dump and version_match and version_match.group(1) == "2.4.2":
+    print("PASS identity: %s installed (versionName=2.4.2)" % PKG)
+else:
+    failures.append("identity: expected installed package %s versionName=2.4.2" % PKG)
+    print("FAIL identity: package check failed")
+
 # 1) Onboarding welcome page.
 nodes = wait_for_id("getStartedButton", "step1_welcome")
 screenshot("step1_welcome")
@@ -289,6 +301,12 @@ nodes = advance_to("navProfile", "skipForNowText", "account", "step4_main", time
 screenshot("step4_main")
 expect_present(nodes, "navProfile", "main")
 expect_present(nodes, "navServers", "main")
+toolbar_title = nodes.get("toolbar_title", {}).get("text", "")
+if toolbar_title == "MineHost":
+    print("PASS branding: main toolbar title is MineHost")
+else:
+    failures.append("branding: main toolbar title %r expected 'MineHost'" % toolbar_title)
+    print("FAIL branding: main toolbar title %r" % toolbar_title)
 
 # 5) Profile screen gates.
 tap(nodes, "navProfile", "main")
@@ -785,7 +803,7 @@ if wizard_finished and engine_seen:
         "Done!",
         "[Geyser-Spigot]",
         "[ViaVersion]",
-        "[Anvil-MC]",
+        "[MineHost]",
     )
     hit = [m for m in markers if m.lower() in joined.lower()]
     if hit:
@@ -831,6 +849,18 @@ if wizard_finished and engine_seen:
                 "logs-logcat.txt")
 else:
     print("INFO logs: skipped (engine not verified)")
+
+with open(os.path.join(OUT, "seen_texts.txt"), "w", encoding="utf-8") as fh:
+    fh.write("\n".join(SEEN_TEXTS))
+legacy_brand = []
+for bad in ("Anvil-MC", "[Anvil]", "Anvil MC", "anvil mc"):
+    if any(bad in t for t in SEEN_TEXTS):
+        legacy_brand.append(bad)
+if legacy_brand:
+    failures.append("branding: legacy brand text still shown in UI: %s" % ", ".join(legacy_brand))
+    print("FAIL branding: legacy brand text in UI: %s" % ", ".join(legacy_brand))
+else:
+    print("PASS branding: no legacy Anvil-MC text seen across %d captured UI texts" % len(SEEN_TEXTS))
 
 if failures:
     print("\nUI verification FAILED (%d issue(s)):" % len(failures))

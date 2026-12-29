@@ -105,19 +105,19 @@
     :try_start_1
     sget-object p1, LJ1/l;->a:LJ1/l;
 
-    iget-object v1, v4, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v1, v4, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     iget-object v5, v4, Lx1/O;->b:Lh/B;
 
     iget-object v5, v5, Lh/B;->b:Ljava/lang/Object;
 
-    check-cast v5, Lcom/armmc/app/MainActivity;
+    check-cast v5, Lcom/minehost/app/MainActivity;
 
-    iget-object v5, v5, Lcom/armmc/app/MainActivity;->U:LB1/x;
+    iget-object v5, v5, Lcom/minehost/app/MainActivity;->U:LB1/x;
 
     iput v3, p0, Lx1/F;->a:I
 
-    invoke-virtual {p1, v1, v5, p0}, LJ1/l;->c(Lcom/armmc/app/MainActivity;LB1/x;Le7/c;)Ljava/lang/Enum;
+    invoke-virtual {p1, v1, v5, p0}, LJ1/l;->c(Lcom/minehost/app/MainActivity;LB1/x;Le7/c;)Ljava/lang/Enum;
 
     move-result-object p1
 

@@ -11,16 +11,16 @@
 
 .field public final synthetic b:Ljava/util/List;
 
-.field public final synthetic c:Lcom/armmc/app/ui/logs/LogsFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/logs/LogsFragment;
 
 
 # direct methods
-.method public constructor <init>(Ljava/util/List;Lcom/armmc/app/ui/logs/LogsFragment;Lc7/f;)V
+.method public constructor <init>(Ljava/util/List;Lcom/minehost/app/ui/logs/LogsFragment;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LV1/I;->b:Ljava/util/List;
 
-    iput-object p2, p0, LV1/I;->c:Lcom/armmc/app/ui/logs/LogsFragment;
+    iput-object p2, p0, LV1/I;->c:Lcom/minehost/app/ui/logs/LogsFragment;
 
     const/4 p1, 0x2
 
@@ -38,9 +38,9 @@
 
     iget-object v0, p0, LV1/I;->b:Ljava/util/List;
 
-    iget-object v1, p0, LV1/I;->c:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v1, p0, LV1/I;->c:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    invoke-direct {p1, v0, v1, p2}, LV1/I;-><init>(Ljava/util/List;Lcom/armmc/app/ui/logs/LogsFragment;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LV1/I;-><init>(Ljava/util/List;Lcom/minehost/app/ui/logs/LogsFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -116,9 +116,9 @@
 
     :cond_2
     :goto_0
-    iget-object v6, p0, LV1/I;->c:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v6, p0, LV1/I;->c:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iget-object v0, v6, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v0, v6, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     if-eqz v0, :cond_3
 
@@ -127,7 +127,7 @@
     invoke-virtual {v0, v2}, Landroid/view/View;->setEnabled(Z)V
 
     :cond_3
-    iget-object v0, v6, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v0, v6, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     if-eqz v0, :cond_4
 
@@ -146,7 +146,7 @@
 
     check-cast v5, Ljava/lang/String;
 
-    iget-object v0, v6, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v0, v6, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     if-eqz v0, :cond_6
 
@@ -240,7 +240,7 @@
 
     if-eqz p1, :cond_7
 
-    iget-object v0, v6, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object v0, v6, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     if-eqz v0, :cond_7
 

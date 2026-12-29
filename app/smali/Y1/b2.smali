@@ -15,7 +15,7 @@
 
 .field public final synthetic d:Landroid/view/View;
 
-.field public final synthetic e:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic e:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic f:Lkotlin/jvm/internal/u;
 
@@ -25,7 +25,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lu4/d;Landroid/os/Handler;Lkotlin/jvm/internal/u;Landroid/view/View;Lcom/armmc/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;)V
+.method public synthetic constructor <init>(Lu4/d;Landroid/os/Handler;Lkotlin/jvm/internal/u;Landroid/view/View;Lcom/minehost/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,7 +38,7 @@
 
     iput-object p4, p0, LY1/b2;->d:Landroid/view/View;
 
-    iput-object p5, p0, LY1/b2;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p5, p0, LY1/b2;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p6, p0, LY1/b2;->f:Lkotlin/jvm/internal/u;
 
@@ -73,11 +73,11 @@
 
     iget-object v1, p0, LY1/b2;->d:Landroid/view/View;
 
-    iget-object v2, p0, LY1/b2;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, LY1/b2;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 v6, 0x0
 
-    invoke-static/range {v1 .. v6}, LY1/P1;->v0(Landroid/view/View;Lcom/armmc/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;Z)V
+    invoke-static/range {v1 .. v6}, LY1/P1;->v0(Landroid/view/View;Lcom/minehost/app/ui/servers/ServerData;Lkotlin/jvm/internal/u;Lkotlin/jvm/internal/u;Landroid/content/Context;Z)V
 
     iget-object v0, p0, LY1/b2;->c:Lkotlin/jvm/internal/u;
 

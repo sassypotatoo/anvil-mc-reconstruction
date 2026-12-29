@@ -7,18 +7,18 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/worldmap/ChatListView;
+.field public final synthetic a:Lcom/minehost/app/worldmap/ChatListView;
 
 .field public final synthetic b:Lj2/a0;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/ChatListView;Lj2/a0;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/ChatListView;Lj2/a0;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj2/U;->a:Lcom/armmc/app/worldmap/ChatListView;
+    iput-object p1, p0, Lj2/U;->a:Lcom/minehost/app/worldmap/ChatListView;
 
     iput-object p2, p0, Lj2/U;->b:Lj2/a0;
 
@@ -44,7 +44,7 @@
 
     invoke-direct {p1, p2, p3}, Lj2/V;-><init>(Lj2/a0;I)V
 
-    iget-object p2, p0, Lj2/U;->a:Lcom/armmc/app/worldmap/ChatListView;
+    iget-object p2, p0, Lj2/U;->a:Lcom/minehost/app/worldmap/ChatListView;
 
     invoke-virtual {p2, p1}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 

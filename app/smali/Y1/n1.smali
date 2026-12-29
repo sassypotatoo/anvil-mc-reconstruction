@@ -36,11 +36,11 @@
 
     iget-object p1, p0, LY1/n1;->b:LY1/o1;
 
-    iget-object v0, p1, LY1/o1;->D0:Lcom/armmc/app/ui/servers/CropImageView;
+    iget-object v0, p1, LY1/o1;->D0:Lcom/minehost/app/ui/servers/CropImageView;
 
     if-eqz v0, :cond_3
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/CropImageView;->getCroppedBitmap()Landroid/graphics/Bitmap;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/CropImageView;->getCroppedBitmap()Landroid/graphics/Bitmap;
 
     move-result-object v0
 

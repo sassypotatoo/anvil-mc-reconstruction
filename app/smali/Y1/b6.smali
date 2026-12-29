@@ -13,11 +13,11 @@
 
 .field public final synthetic c:Ljava/io/File;
 
-.field public final synthetic d:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic d:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
-.method public constructor <init>(LY1/r6;Landroid/content/Context;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;Lc7/f;)V
+.method public constructor <init>(LY1/r6;Landroid/content/Context;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, LY1/b6;->a:LY1/r6;
@@ -26,7 +26,7 @@
 
     iput-object p3, p0, LY1/b6;->c:Ljava/io/File;
 
-    iput-object p4, p0, LY1/b6;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p4, p0, LY1/b6;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     const/4 p1, 0x2
 
@@ -44,7 +44,7 @@
 
     iget-object v3, p0, LY1/b6;->c:Ljava/io/File;
 
-    iget-object v4, p0, LY1/b6;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, p0, LY1/b6;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v1, p0, LY1/b6;->a:LY1/r6;
 
@@ -52,7 +52,7 @@
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, LY1/b6;-><init>(LY1/r6;Landroid/content/Context;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;Lc7/f;)V
+    invoke-direct/range {v0 .. v5}, LY1/b6;-><init>(LY1/r6;Landroid/content/Context;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;Lc7/f;)V
 
     return-object v0
 .end method
@@ -102,7 +102,7 @@
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
-    iget-object v3, p0, LY1/b6;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, p0, LY1/b6;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v2, :cond_0
 
@@ -141,7 +141,7 @@
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    invoke-static {v3}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v3}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v2
 
@@ -156,7 +156,7 @@
 
     :cond_2
     :goto_0
-    invoke-static {v3}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v3}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object p1
 

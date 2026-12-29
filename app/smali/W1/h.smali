@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/onboarding/LoginFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/onboarding/LoginFragment;I)V
     .locals 0
 
     iput p2, p0, LW1/h;->a:I
 
-    iput-object p1, p0, LW1/h;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iput-object p1, p0, LW1/h;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,17 +34,17 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LW1/h;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iget-object p1, p0, LW1/h;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
-    iget-boolean v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->x0:Z
+    iget-boolean v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->x0:Z
 
     xor-int/lit8 v1, v0, 0x1
 
-    iput-boolean v1, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->x0:Z
+    iput-boolean v1, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->x0:Z
 
     if-nez v0, :cond_1
 
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
 
     if-eqz v0, :cond_0
 
@@ -55,7 +55,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTransformationMethod(Landroid/text/method/TransformationMethod;)V
 
     :cond_0
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->p0:Landroid/widget/ImageView;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->p0:Landroid/widget/ImageView;
 
     if-eqz v0, :cond_3
 
@@ -66,7 +66,7 @@
     goto :goto_0
 
     :cond_1
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
 
     if-eqz v0, :cond_2
 
@@ -77,7 +77,7 @@
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTransformationMethod(Landroid/text/method/TransformationMethod;)V
 
     :cond_2
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->p0:Landroid/widget/ImageView;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->p0:Landroid/widget/ImageView;
 
     if-eqz v0, :cond_3
 
@@ -87,7 +87,7 @@
 
     :cond_3
     :goto_0
-    iget-object p1, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
+    iget-object p1, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
 
     if-eqz p1, :cond_5
 
@@ -113,13 +113,13 @@
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LW1/h;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iget-object p1, p0, LW1/h;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->d0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->d0()V
 
     const/4 v0, 0x1
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/LoginFragment;->e0(Z)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/LoginFragment;->e0(Z)V
 
     new-instance v0, Lo4/a;
 
@@ -151,7 +151,7 @@
 
     const/4 v3, 0x0
 
-    invoke-direct {v2, p1, v0, v3}, LW1/i;-><init>(Lcom/armmc/app/ui/onboarding/LoginFragment;LX/r;Lc7/f;)V
+    invoke-direct {v2, p1, v0, v3}, LW1/i;-><init>(Lcom/minehost/app/ui/onboarding/LoginFragment;LX/r;Lc7/f;)V
 
     const/4 p1, 0x3
 
@@ -160,11 +160,11 @@
     return-void
 
     :pswitch_1
-    iget-object p1, p0, LW1/h;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iget-object p1, p0, LW1/h;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->d0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->d0()V
 
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->n0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->n0:Landroid/widget/EditText;
 
     if-eqz v0, :cond_6
 
@@ -210,7 +210,7 @@
 
     invoke-static {v0, v2}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
 
     goto :goto_2
 
@@ -235,16 +235,16 @@
 
     invoke-static {v0, v2}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
 
     goto :goto_2
 
     :cond_9
     const/4 v1, 0x1
 
-    invoke-virtual {p1, v1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->e0(Z)V
+    invoke-virtual {p1, v1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->e0(Z)V
 
-    iget-object v2, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v2, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v2, :cond_a
 
@@ -284,7 +284,7 @@
 
     const/4 v3, 0x1
 
-    invoke-direct {v2, p1, v3}, LW1/g;-><init>(Lcom/armmc/app/ui/onboarding/LoginFragment;I)V
+    invoke-direct {v2, p1, v3}, LW1/g;-><init>(Lcom/minehost/app/ui/onboarding/LoginFragment;I)V
 
     invoke-virtual {v0, v1, v2}, Lcom/google/android/gms/tasks/Task;->addOnCompleteListener(Landroid/app/Activity;Lcom/google/android/gms/tasks/OnCompleteListener;)Lcom/google/android/gms/tasks/Task;
 
@@ -301,9 +301,9 @@
     throw p1
 
     :pswitch_2
-    iget-object p1, p0, LW1/h;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iget-object p1, p0, LW1/h;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->d0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->d0()V
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -318,11 +318,11 @@
     return-void
 
     :pswitch_3
-    iget-object p1, p0, LW1/h;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iget-object p1, p0, LW1/h;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->d0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->d0()V
 
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->n0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->n0:Landroid/widget/EditText;
 
     const-string v1, ""
 
@@ -362,7 +362,7 @@
     move-object v4, v1
 
     :goto_4
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->o0:Landroid/widget/EditText;
 
     if-eqz v0, :cond_e
 
@@ -390,7 +390,7 @@
     move-object v7, v1
 
     :goto_6
-    iget-object v0, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->t0:Landroid/widget/TextView;
+    iget-object v0, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->t0:Landroid/widget/TextView;
 
     if-eqz v0, :cond_f
 
@@ -419,7 +419,7 @@
 
     invoke-static {v0, v3}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
 
     :goto_7
     move v0, v2
@@ -447,7 +447,7 @@
 
     invoke-static {v0, v3}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
 
     goto :goto_7
 
@@ -469,7 +469,7 @@
 
     invoke-static {v0, v3}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
 
     goto :goto_9
 
@@ -482,9 +482,9 @@
     goto :goto_a
 
     :cond_13
-    invoke-virtual {p1, v1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->e0(Z)V
+    invoke-virtual {p1, v1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->e0(Z)V
 
-    iget-object v3, p1, Lcom/armmc/app/ui/onboarding/LoginFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v3, p1, Lcom/minehost/app/ui/onboarding/LoginFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v3, :cond_14
 
@@ -516,7 +516,7 @@
 
     const/4 v3, 0x3
 
-    invoke-direct {v2, p1, v3}, LW1/g;-><init>(Lcom/armmc/app/ui/onboarding/LoginFragment;I)V
+    invoke-direct {v2, p1, v3}, LW1/g;-><init>(Lcom/minehost/app/ui/onboarding/LoginFragment;I)V
 
     invoke-virtual {v0, v1, v2}, Lcom/google/android/gms/tasks/Task;->addOnCompleteListener(Landroid/app/Activity;Lcom/google/android/gms/tasks/OnCompleteListener;)Lcom/google/android/gms/tasks/Task;
 
@@ -533,9 +533,9 @@
     throw p1
 
     :pswitch_4
-    iget-object p1, p0, LW1/h;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iget-object p1, p0, LW1/h;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->d0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->d0()V
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 

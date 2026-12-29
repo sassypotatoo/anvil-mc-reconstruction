@@ -72,9 +72,9 @@
     return-void
 
     :pswitch_2
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v0, Lu1/A1;->y:LY1/O4;
 
@@ -86,9 +86,9 @@
     return-void
 
     :pswitch_3
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v0, Lu1/A1;->y:LY1/O4;
 
@@ -100,9 +100,9 @@
     return-void
 
     :pswitch_4
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v0, Lu1/A1;->y:LY1/O4;
 
@@ -114,20 +114,20 @@
     return-void
 
     :pswitch_5
-    invoke-static {}, Lcom/armmc/app/LogManager;->e()V
+    invoke-static {}, Lcom/minehost/app/LogManager;->e()V
 
     return-void
 
     :pswitch_6
-    invoke-static {}, Lcom/armmc/app/LogManager;->b()V
+    invoke-static {}, Lcom/minehost/app/LogManager;->b()V
 
     return-void
 
     :pswitch_7
     :try_start_0
-    sget-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
+    sget-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
 
-    invoke-virtual {v0}, Lcom/armmc/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
+    invoke-virtual {v0}, Lcom/minehost/app/jre/VMLauncher;->nativeResetThreadAffinity()Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
@@ -198,7 +198,7 @@
     return-void
 
     :pswitch_f
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     sget-object v0, LU1/h0;->a:LU1/h0;
 

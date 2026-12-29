@@ -15,7 +15,7 @@
 
 .field public final synthetic d:Ljava/lang/String;
 
-.field public final synthetic e:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic e:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic f:LB1/c;
 
@@ -29,7 +29,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/content/Context;Ljava/io/File;Ly1/E;Ljava/lang/String;Lcom/armmc/app/ui/servers/CreateServerFragment;LB1/c;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
+.method public synthetic constructor <init>(Landroid/content/Context;Ljava/io/File;Ly1/E;Ljava/lang/String;Lcom/minehost/app/ui/servers/CreateServerFragment;LB1/c;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -42,7 +42,7 @@
 
     iput-object p4, p0, LY1/d0;->d:Ljava/lang/String;
 
-    iput-object p5, p0, LY1/d0;->e:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p5, p0, LY1/d0;->e:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p6, p0, LY1/d0;->f:LB1/c;
 
@@ -62,13 +62,13 @@
 .method public final run()V
     .locals 11
 
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object v0, p0, LY1/d0;->a:Landroid/content/Context;
 
-    iget-object v2, p0, LY1/d0;->e:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v2, p0, LY1/d0;->e:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v1, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
+    iget-object v1, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
 
     iget-object v3, p0, LY1/d0;->b:Ljava/io/File;
 
@@ -80,7 +80,7 @@
 
     move-result-object v4
 
-    iget-object v0, v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v0, v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v1, LY1/o0;
 
@@ -94,7 +94,7 @@
 
     iget-object v8, p0, LY1/d0;->w:Landroid/view/View;
 
-    invoke-direct/range {v1 .. v10}, LY1/o0;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;LB1/c;LY1/g;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Ly1/E;Ljava/lang/String;)V
+    invoke-direct/range {v1 .. v10}, LY1/o0;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;LB1/c;LY1/g;Landroid/view/View;Landroid/view/View;Landroid/view/View;Landroid/view/View;Ly1/E;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

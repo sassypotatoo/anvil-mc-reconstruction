@@ -117,11 +117,11 @@
 
     move-result-object v7
 
-    check-cast v7, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v7, Lcom/minehost/app/ui/servers/ServerData;
 
     new-instance v12, Ljava/io/File;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v13
 
@@ -131,7 +131,7 @@
 
     invoke-direct {v12, v3, v9}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    invoke-static {v7}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v7}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v9
 
@@ -326,7 +326,7 @@
     goto :goto_3
 
     :cond_7
-    invoke-static {v7}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v7}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -340,7 +340,7 @@
 
     new-instance v0, Ljava/io/File;
 
-    invoke-static {v7}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v7}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v8
 
@@ -604,7 +604,7 @@
     :cond_15
     sget-object v0, Lj2/Q1;->a:Lj2/Q1;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -646,11 +646,11 @@
     :cond_17
     new-instance v0, Le2/d;
 
-    invoke-static {v7}, Le2/e;->c(Lcom/armmc/app/ui/servers/ServerData;)Z
+    invoke-static {v7}, Le2/e;->c(Lcom/minehost/app/ui/servers/ServerData;)Z
 
     move-result v5
 
-    invoke-direct {v0, v7, v13, v5}, Le2/d;-><init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/util/HashMap;Z)V
+    invoke-direct {v0, v7, v13, v5}, Le2/d;-><init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/util/HashMap;Z)V
 
     invoke-virtual {v4, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -868,9 +868,9 @@
 
     check-cast v6, Le2/d;
 
-    iget-object v6, v6, Le2/d;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v6, v6, Le2/d;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v6}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 

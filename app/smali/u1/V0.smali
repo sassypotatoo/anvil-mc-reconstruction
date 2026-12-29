@@ -11,16 +11,16 @@
 
 .field public final synthetic b:Ljava/util/LinkedHashSet;
 
-.field public final synthetic c:Lcom/armmc/app/MainActivity;
+.field public final synthetic c:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public constructor <init>(Lc7/f;Lcom/armmc/app/MainActivity;Ljava/util/LinkedHashSet;)V
+.method public constructor <init>(Lc7/f;Lcom/minehost/app/MainActivity;Ljava/util/LinkedHashSet;)V
     .locals 0
 
     iput-object p3, p0, Lu1/V0;->b:Ljava/util/LinkedHashSet;
 
-    iput-object p2, p0, Lu1/V0;->c:Lcom/armmc/app/MainActivity;
+    iput-object p2, p0, Lu1/V0;->c:Lcom/minehost/app/MainActivity;
 
     const/4 p2, 0x2
 
@@ -38,9 +38,9 @@
 
     iget-object v0, p0, Lu1/V0;->b:Ljava/util/LinkedHashSet;
 
-    iget-object v1, p0, Lu1/V0;->c:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lu1/V0;->c:Lcom/minehost/app/MainActivity;
 
-    invoke-direct {p1, p2, v1, v0}, Lu1/V0;-><init>(Lc7/f;Lcom/armmc/app/MainActivity;Ljava/util/LinkedHashSet;)V
+    invoke-direct {p1, p2, v1, v0}, Lu1/V0;-><init>(Lc7/f;Lcom/minehost/app/MainActivity;Ljava/util/LinkedHashSet;)V
 
     return-object p1
 .end method
@@ -106,7 +106,7 @@
 
     iget-object v3, p0, Lu1/V0;->b:Ljava/util/LinkedHashSet;
 
-    iget-object v4, p0, Lu1/V0;->c:Lcom/armmc/app/MainActivity;
+    iget-object v4, p0, Lu1/V0;->c:Lcom/minehost/app/MainActivity;
 
     const/4 v5, 0x4
 

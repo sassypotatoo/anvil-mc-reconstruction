@@ -104,19 +104,19 @@
 
     iget v4, v0, Lj2/B0;->b:I
 
-    invoke-virtual {v2, v4}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v2, v4}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
     if-eqz v2, :cond_e
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v5
 
     if-eqz v5, :cond_e
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v5
 
@@ -143,7 +143,7 @@
 
     invoke-static {v8, v7}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v3, v2}, Lj2/Q1;->C(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/util/HashMap;
+    invoke-static {v3, v2}, Lj2/Q1;->C(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/util/HashMap;
 
     move-result-object v7
 
@@ -491,7 +491,7 @@
 
     sget-object v1, Lj2/Q1;->a:Lj2/Q1;
 
-    invoke-static {v3, v2}, Lj2/Q1;->d(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/util/ArrayList;
+    invoke-static {v3, v2}, Lj2/Q1;->d(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/util/ArrayList;
 
     move-result-object v1
 

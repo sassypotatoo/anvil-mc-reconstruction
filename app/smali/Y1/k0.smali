@@ -11,18 +11,18 @@
 
 .field public final synthetic b:Ljava/util/LinkedHashMap;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/util/LinkedHashMap;Lcom/armmc/app/ui/servers/CreateServerFragment;I)V
+.method public synthetic constructor <init>(Ljava/util/LinkedHashMap;Lcom/minehost/app/ui/servers/CreateServerFragment;I)V
     .locals 0
 
     iput p3, p0, LY1/k0;->a:I
 
     iput-object p1, p0, LY1/k0;->b:Ljava/util/LinkedHashMap;
 
-    iput-object p2, p0, LY1/k0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/k0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,7 +36,7 @@
 
     sget-object v0, LX6/r;->a:LX6/r;
 
-    iget-object v1, p0, LY1/k0;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v1, p0, LY1/k0;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget-object v2, p0, LY1/k0;->b:Ljava/util/LinkedHashMap;
 
@@ -48,7 +48,7 @@
 
     packed-switch v4, :pswitch_data_0
 
-    sget-object v4, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v4, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -91,13 +91,13 @@
 
     iget-object v2, v2, LY1/I4;->b:Ljava/lang/String;
 
-    invoke-virtual {v1, v4, v3, v2, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->J1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v1, v4, v3, v2, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->J1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     :goto_0
     return-object v0
 
     :pswitch_0
-    sget-object v4, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v4, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -117,7 +117,7 @@
 
     const/4 v3, 0x0
 
-    invoke-static {v1, v2, p1, v3}, LA5/m;->t(Lcom/armmc/app/ui/servers/CreateServerFragment;ILandroid/content/Context;I)V
+    invoke-static {v1, v2, p1, v3}, LA5/m;->t(Lcom/minehost/app/ui/servers/CreateServerFragment;ILandroid/content/Context;I)V
 
     goto :goto_1
 
@@ -140,7 +140,7 @@
 
     const-string v4, "NeoForge"
 
-    invoke-virtual {v1, v4, v2, v3, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->J1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v1, v4, v2, v3, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->J1(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     :goto_1
     return-object v0

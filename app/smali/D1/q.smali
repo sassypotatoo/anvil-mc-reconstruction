@@ -32,7 +32,7 @@
 
 .field public final n:Landroid/widget/LinearLayout;
 
-.field public final o:Lcom/armmc/app/worldmap/LocatorPreviewView;
+.field public final o:Lcom/minehost/app/worldmap/LocatorPreviewView;
 
 .field public final p:Landroid/widget/TextView;
 
@@ -40,7 +40,7 @@
 
 
 # direct methods
-.method public constructor <init>(Landroidx/core/widget/NestedScrollView;Landroid/widget/TextView;LD1/n;LD1/n;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;LD1/n;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Lcom/google/android/material/switchmaterial/SwitchMaterial;Landroid/widget/LinearLayout;Lcom/armmc/app/worldmap/LocatorPreviewView;Lcom/google/android/material/button/MaterialButton;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)V
+.method public constructor <init>(Landroidx/core/widget/NestedScrollView;Landroid/widget/TextView;LD1/n;LD1/n;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/LinearLayout;LD1/n;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/LinearLayout;Landroid/widget/TextView;Landroid/widget/ImageView;Landroid/widget/LinearLayout;Lcom/google/android/material/switchmaterial/SwitchMaterial;Landroid/widget/LinearLayout;Lcom/minehost/app/worldmap/LocatorPreviewView;Lcom/google/android/material/button/MaterialButton;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;Landroid/widget/TextView;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -83,7 +83,7 @@
 
     move-object/from16 p1, p20
 
-    iput-object p1, p0, LD1/q;->o:Lcom/armmc/app/worldmap/LocatorPreviewView;
+    iput-object p1, p0, LD1/q;->o:Lcom/minehost/app/worldmap/LocatorPreviewView;
 
     move-object/from16 p1, p22
 

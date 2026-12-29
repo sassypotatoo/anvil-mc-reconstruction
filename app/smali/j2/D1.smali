@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+.field public final synthetic a:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
 .field public final synthetic b:LJ6/c;
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapLoaderView;LJ6/c;Lb2/a;II)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapLoaderView;LJ6/c;Lb2/a;II)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj2/D1;->a:Lcom/armmc/app/worldmap/WorldMapLoaderView;
+    iput-object p1, p0, Lj2/D1;->a:Lcom/minehost/app/worldmap/WorldMapLoaderView;
 
     iput-object p2, p0, Lj2/D1;->b:LJ6/c;
 

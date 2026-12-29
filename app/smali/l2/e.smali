@@ -20,7 +20,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;)V
     .locals 9
 
     const/4 v0, 0x1

@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ArmMCMessagingService;
+.field public final synthetic b:Lcom/minehost/app/ArmMCMessagingService;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ArmMCMessagingService;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ArmMCMessagingService;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lu1/u;->b:Lcom/armmc/app/ArmMCMessagingService;
+    iput-object p1, p0, Lu1/u;->b:Lcom/minehost/app/ArmMCMessagingService;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, Lu1/u;
 
-    iget-object v0, p0, Lu1/u;->b:Lcom/armmc/app/ArmMCMessagingService;
+    iget-object v0, p0, Lu1/u;->b:Lcom/minehost/app/ArmMCMessagingService;
 
-    invoke-direct {p1, v0, p2}, Lu1/u;-><init>(Lcom/armmc/app/ArmMCMessagingService;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, Lu1/u;-><init>(Lcom/minehost/app/ArmMCMessagingService;Lc7/f;)V
 
     return-object p1
 .end method
@@ -92,7 +92,7 @@
 
     sget-object p1, LJ1/e;->a:LJ1/e;
 
-    iget-object v1, p0, Lu1/u;->b:Lcom/armmc/app/ArmMCMessagingService;
+    iget-object v1, p0, Lu1/u;->b:Lcom/minehost/app/ArmMCMessagingService;
 
     invoke-virtual {v1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 

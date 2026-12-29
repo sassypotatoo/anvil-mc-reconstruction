@@ -61,7 +61,7 @@
     return-void
 
     :pswitch_2
-    iget-object v0, p1, LY1/Q6;->Y0:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iget-object v0, p1, LY1/Q6;->Y0:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     if-eqz v0, :cond_1
 

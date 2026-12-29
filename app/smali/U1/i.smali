@@ -77,15 +77,15 @@
 
     check-cast p2, LY1/A4;
 
-    iget-object p1, p1, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p1, p1, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
-    iget-object p2, p2, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p2, p2, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {p2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p2
 

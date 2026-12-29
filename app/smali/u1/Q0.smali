@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lu1/Q0;->b:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/Q0;->b:Lcom/minehost/app/MainActivity;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, Lu1/Q0;
 
-    iget-object v0, p0, Lu1/Q0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lu1/Q0;->b:Lcom/minehost/app/MainActivity;
 
-    invoke-direct {p1, v0, p2}, Lu1/Q0;-><init>(Lcom/armmc/app/MainActivity;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, Lu1/Q0;-><init>(Lcom/minehost/app/MainActivity;Lc7/f;)V
 
     return-object p1
 .end method
@@ -68,7 +68,7 @@
 
     iget v1, p0, Lu1/Q0;->a:I
 
-    iget-object v2, p0, Lu1/Q0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v2, p0, Lu1/Q0;->b:Lcom/minehost/app/MainActivity;
 
     const-string v3, "getApplicationContext(...)"
 

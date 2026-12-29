@@ -124,9 +124,9 @@
 
     move-object v4, v2
 
-    check-cast v4, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v4, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v5
 
@@ -138,7 +138,7 @@
 
     if-eqz v5, :cond_2
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v4
 
@@ -150,7 +150,7 @@
     move-object v2, v3
 
     :goto_2
-    check-cast v2, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v2, Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v2, :cond_b
 
@@ -254,9 +254,9 @@
 
     iget-object v0, v0, Lu1/Y;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/DashboardSocketService;
+    check-cast v0, Lcom/minehost/app/DashboardSocketService;
 
-    iget-object v0, v0, Lcom/armmc/app/DashboardSocketService;->y:LO1/k;
+    iget-object v0, v0, Lcom/minehost/app/DashboardSocketService;->y:LO1/k;
 
     if-eqz v0, :cond_a
 

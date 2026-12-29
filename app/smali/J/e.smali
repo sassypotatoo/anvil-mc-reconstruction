@@ -212,7 +212,7 @@
     return-object p0
 .end method
 
-.method public static bridge synthetic q(Lcom/armmc/app/MainActivity;)Landroid/window/SplashScreen;
+.method public static bridge synthetic q(Lcom/minehost/app/MainActivity;)Landroid/window/SplashScreen;
     .locals 0
 
     invoke-virtual {p0}, Landroid/app/Activity;->getSplashScreen()Landroid/window/SplashScreen;

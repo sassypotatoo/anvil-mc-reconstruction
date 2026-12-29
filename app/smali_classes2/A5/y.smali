@@ -364,7 +364,7 @@
     throw v0
 .end method
 
-.method public constructor <init>(ZLcom/armmc/app/worldmap/WorldMapFragment;Landroid/widget/FrameLayout;Lcom/armmc/app/worldmap/WorldMapView;Lk2/h;Landroid/content/Context;)V
+.method public constructor <init>(ZLcom/minehost/app/worldmap/WorldMapFragment;Landroid/widget/FrameLayout;Lcom/minehost/app/worldmap/WorldMapView;Lk2/h;Landroid/content/Context;)V
     .locals 1
 
     const/4 v0, 0x3
@@ -388,7 +388,7 @@
     if-nez p1, :cond_1
 
     .line 42
-    iget-object p1, p2, Lcom/armmc/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
+    iget-object p1, p2, Lcom/minehost/app/worldmap/WorldMapFragment;->l0:Lj2/P1;
 
     if-nez p1, :cond_0
 
@@ -905,7 +905,7 @@
 
     iget-object v1, p0, LA5/y;->c:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v1, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget v1, v1, Landroidx/fragment/app/u;->J:I
 
@@ -973,13 +973,13 @@
 
     move-object v5, v0
 
-    check-cast v5, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v5, Lcom/minehost/app/worldmap/WorldMapView;
 
     iget-object v0, p0, LA5/y;->c:Ljava/lang/Object;
 
     move-object v2, v0
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v0, p0, LA5/y;->f:Ljava/lang/Object;
 

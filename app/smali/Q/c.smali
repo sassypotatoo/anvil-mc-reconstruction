@@ -46,7 +46,7 @@
 
     iget-object v2, v0, LQ/f;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/MainActivity;
+    check-cast v2, Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v2}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 
@@ -132,9 +132,9 @@
 
     iget-object v0, v0, LQ/f;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    invoke-direct {v1, v0}, Lq1/g;-><init>(Lcom/armmc/app/MainActivity;)V
+    invoke-direct {v1, v0}, Lq1/g;-><init>(Lcom/minehost/app/MainActivity;)V
 
     iget-object v0, v1, Lq1/g;->b:Ljava/lang/Object;
 
@@ -148,7 +148,7 @@
 
     iput-object p1, v0, LQ/h;->c:Landroid/window/SplashScreenView;
 
-    sget-object p1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     new-instance p1, Landroid/os/Handler;
 

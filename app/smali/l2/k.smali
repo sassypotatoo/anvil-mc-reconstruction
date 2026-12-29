@@ -322,7 +322,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;I)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;I)V
     .locals 19
 
     move-object/from16 v0, p0

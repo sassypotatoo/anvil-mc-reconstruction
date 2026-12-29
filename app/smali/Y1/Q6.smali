@@ -58,7 +58,7 @@
 
 .field public final X0:Landroid/os/Handler;
 
-.field public Y0:Lcom/armmc/app/ui/servers/WhitelistEntry;
+.field public Y0:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
 .field public Z0:Ll7/l;
 
@@ -181,7 +181,7 @@
 
     if-eqz v1, :cond_0
 
-    sget-object v2, Lcom/armmc/app/ui/servers/WhitelistEntry;->Companion:LY1/M6;
+    sget-object v2, Lcom/minehost/app/ui/servers/WhitelistEntry;->Companion:LY1/M6;
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1080,11 +1080,11 @@
 
     if-ne p3, p2, :cond_7
 
-    new-instance p2, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    new-instance p2, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     const-string p3, ""
 
-    invoke-direct {p2, p1, p3}, Lcom/armmc/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p2, p1, p3}, Lcom/minehost/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     iget-object p1, p0, LY1/Q6;->a1:Ljava/util/List;
 
@@ -1114,9 +1114,9 @@
 
     move-result-object p3
 
-    check-cast p3, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    check-cast p3, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    invoke-virtual {p3, p2}, Lcom/armmc/app/ui/servers/WhitelistEntry;->matches(Lcom/armmc/app/ui/servers/WhitelistEntry;)Z
+    invoke-virtual {p3, p2}, Lcom/minehost/app/ui/servers/WhitelistEntry;->matches(Lcom/minehost/app/ui/servers/WhitelistEntry;)Z
 
     move-result p3
 
@@ -1137,7 +1137,7 @@
 
     :cond_3
     :goto_0
-    iput-object p2, p0, LY1/Q6;->Y0:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iput-object p2, p0, LY1/Q6;->Y0:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     iget-object p1, p0, LY1/Q6;->S0:Landroid/widget/Button;
 
@@ -1195,7 +1195,7 @@
     throw v0
 .end method
 
-.method public final m0(Lcom/armmc/app/ui/servers/WhitelistEntry;LY1/P6;)V
+.method public final m0(Lcom/minehost/app/ui/servers/WhitelistEntry;LY1/P6;)V
     .locals 6
 
     iget-object v0, p0, LY1/Q6;->a1:Ljava/util/List;
@@ -1232,9 +1232,9 @@
 
     move-result-object v4
 
-    check-cast v4, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    check-cast v4, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    invoke-virtual {v4, p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->matches(Lcom/armmc/app/ui/servers/WhitelistEntry;)Z
+    invoke-virtual {v4, p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->matches(Lcom/minehost/app/ui/servers/WhitelistEntry;)Z
 
     move-result v4
 
@@ -1246,7 +1246,7 @@
 
     invoke-virtual {p2, v2}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object p1
 
@@ -1275,7 +1275,7 @@
 
     :cond_3
     :goto_0
-    iput-object p1, p0, LY1/Q6;->Y0:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iput-object p1, p0, LY1/Q6;->Y0:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     iget-object v0, p0, LY1/Q6;->I0:Lcom/google/android/material/card/MaterialCardView;
 
@@ -1317,7 +1317,7 @@
 
     if-eqz v0, :cond_10
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object v4
 
@@ -1327,7 +1327,7 @@
 
     if-eqz v0, :cond_f
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getUuid()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getUuid()Ljava/lang/String;
 
     move-result-object v4
 
@@ -1337,13 +1337,13 @@
 
     if-eqz v0, :cond_e
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getUuid()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getUuid()Ljava/lang/String;
 
     move-result-object v4
 
     invoke-virtual {v0, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getUuid()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getUuid()Ljava/lang/String;
 
     move-result-object v0
 
@@ -1439,7 +1439,7 @@
 
     move-result-object v0
 
-    invoke-static {p0, p2, p1, v0}, LY1/d7;->c(Landroidx/fragment/app/u;Landroid/widget/ImageView;Lcom/armmc/app/ui/servers/WhitelistEntry;Ljava/lang/Integer;)V
+    invoke-static {p0, p2, p1, v0}, LY1/d7;->c(Landroidx/fragment/app/u;Landroid/widget/ImageView;Lcom/minehost/app/ui/servers/WhitelistEntry;Ljava/lang/Integer;)V
 
     return-void
 
@@ -1672,9 +1672,9 @@
 
     if-ne v0, v3, :cond_9
 
-    new-instance v0, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    new-instance v0, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    sget-object v2, Lcom/armmc/app/ui/servers/WhitelistEntry;->Companion:LY1/M6;
+    sget-object v2, Lcom/minehost/app/ui/servers/WhitelistEntry;->Companion:LY1/M6;
 
     invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -1682,7 +1682,7 @@
 
     move-result-object v2
 
-    invoke-direct {v0, v1, v2}, Lcom/armmc/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {v0, v1, v2}, Lcom/minehost/app/ui/servers/WhitelistEntry;-><init>(Ljava/lang/String;Ljava/lang/String;)V
 
     iget-object v1, p0, LY1/Q6;->a1:Ljava/util/List;
 
@@ -1712,15 +1712,15 @@
 
     move-result-object v2
 
-    check-cast v2, Lcom/armmc/app/ui/servers/WhitelistEntry;
+    check-cast v2, Lcom/minehost/app/ui/servers/WhitelistEntry;
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/ui/servers/WhitelistEntry;->matches(Lcom/armmc/app/ui/servers/WhitelistEntry;)Z
+    invoke-virtual {v2, v0}, Lcom/minehost/app/ui/servers/WhitelistEntry;->matches(Lcom/minehost/app/ui/servers/WhitelistEntry;)Z
 
     move-result v2
 
     if-eqz v2, :cond_6
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/WhitelistEntry;->getName()Ljava/lang/String;
 
     move-result-object v0
 
@@ -1862,7 +1862,7 @@
 
     const/4 v0, 0x0
 
-    iput-object v0, p0, LY1/Q6;->Y0:Lcom/armmc/app/ui/servers/WhitelistEntry;
+    iput-object v0, p0, LY1/Q6;->Y0:Lcom/minehost/app/ui/servers/WhitelistEntry;
 
     iget-object v1, p0, LY1/Q6;->I0:Lcom/google/android/material/card/MaterialCardView;
 

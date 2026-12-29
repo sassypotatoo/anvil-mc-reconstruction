@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 .field public final synthetic c:Ls5/o;
 
 
 # direct methods
-.method public constructor <init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+.method public constructor <init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
     .locals 0
 
-    iput-object p2, p0, LX1/x0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p2, p0, LX1/x0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iput-object p3, p0, LX1/x0;->c:Ls5/o;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LX1/x0;
 
-    iget-object v0, p0, LX1/x0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/x0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/x0;->c:Ls5/o;
 
-    invoke-direct {p1, p2, v0, v1}, LX1/x0;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+    invoke-direct {p1, p2, v0, v1}, LX1/x0;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
 
     return-object p1
 .end method
@@ -78,7 +78,7 @@
 
     const/4 v3, 0x0
 
-    iget-object v4, p0, LX1/x0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v4, p0, LX1/x0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     if-eqz v1, :cond_1
 
@@ -108,7 +108,7 @@
 
     iget-object v5, p0, LX1/x0;->c:Ls5/o;
 
-    invoke-direct {v1, v3, v4, v5}, LX1/w0;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+    invoke-direct {v1, v3, v4, v5}, LX1/w0;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
 
     iput v2, p0, LX1/x0;->a:I
 
@@ -124,7 +124,7 @@
     :goto_0
     check-cast p1, Ly1/K;
 
-    iget-object v0, v4, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v0, v4, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     sget-object v1, LX6/r;->a:LX6/r;
 
@@ -159,7 +159,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p1, v4, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object p1, v4, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 

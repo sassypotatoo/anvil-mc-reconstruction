@@ -10,11 +10,11 @@
 .method public final run()V
     .locals 3
 
-    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->access$flushBroadcastBuffer(Lcom/armmc/app/LogManager;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->access$flushBroadcastBuffer(Lcom/minehost/app/LogManager;)V
 
-    invoke-static {}, Lcom/armmc/app/LogManager;->access$getBroadcastHandler$p()Landroid/os/Handler;
+    invoke-static {}, Lcom/minehost/app/LogManager;->access$getBroadcastHandler$p()Landroid/os/Handler;
 
     move-result-object v0
 

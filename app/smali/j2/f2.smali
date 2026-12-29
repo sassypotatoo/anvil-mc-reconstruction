@@ -44,11 +44,11 @@
 
     iget-object p1, p0, Lj2/f2;->b:Landroid/view/KeyEvent$Callback;
 
-    check-cast p1, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast p1, Lcom/minehost/app/worldmap/WorldMapView;
 
     const/4 v0, 0x0
 
-    iput-boolean v0, p1, Lcom/armmc/app/worldmap/WorldMapView;->S0:Z
+    iput-boolean v0, p1, Lcom/minehost/app/worldmap/WorldMapView;->S0:Z
 
     const/4 p1, 0x1
 
@@ -90,18 +90,18 @@
 
     move-object v2, v0
 
-    check-cast v2, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v2, Lcom/minehost/app/worldmap/WorldMapView;
 
-    iget-boolean v0, v2, Lcom/armmc/app/worldmap/WorldMapView;->S0:Z
+    iget-boolean v0, v2, Lcom/minehost/app/worldmap/WorldMapView;->S0:Z
 
     if-eqz v0, :cond_0
 
     goto :goto_2
 
     :cond_0
-    iget v0, v2, Lcom/armmc/app/worldmap/WorldMapView;->O:F
+    iget v0, v2, Lcom/minehost/app/worldmap/WorldMapView;->O:F
 
-    invoke-virtual {v2}, Lcom/armmc/app/worldmap/WorldMapView;->r()F
+    invoke-virtual {v2}, Lcom/minehost/app/worldmap/WorldMapView;->r()F
 
     move-result v3
 
@@ -113,7 +113,7 @@
 
     if-ltz v0, :cond_1
 
-    invoke-virtual {v2}, Lcom/armmc/app/worldmap/WorldMapView;->w()F
+    invoke-virtual {v2}, Lcom/minehost/app/worldmap/WorldMapView;->w()F
 
     move-result v0
 
@@ -123,13 +123,13 @@
     goto :goto_1
 
     :cond_1
-    iget v0, v2, Lcom/armmc/app/worldmap/WorldMapView;->O:F
+    iget v0, v2, Lcom/minehost/app/worldmap/WorldMapView;->O:F
 
     const v3, 0x400ccccd    # 2.2f
 
     mul-float/2addr v0, v3
 
-    invoke-virtual {v2}, Lcom/armmc/app/worldmap/WorldMapView;->r()F
+    invoke-virtual {v2}, Lcom/minehost/app/worldmap/WorldMapView;->r()F
 
     move-result v3
 
@@ -140,7 +140,7 @@
     goto :goto_0
 
     :goto_1
-    iget v0, v2, Lcom/armmc/app/worldmap/WorldMapView;->O:F
+    iget v0, v2, Lcom/minehost/app/worldmap/WorldMapView;->O:F
 
     div-float v0, v3, v0
 
@@ -156,7 +156,7 @@
 
     float-to-double v6, v6
 
-    iget-wide v8, v2, Lcom/armmc/app/worldmap/WorldMapView;->P:D
+    iget-wide v8, v2, Lcom/minehost/app/worldmap/WorldMapView;->P:D
 
     sub-double/2addr v6, v8
 
@@ -178,7 +178,7 @@
 
     float-to-double v10, p1
 
-    iget-wide v12, v2, Lcom/armmc/app/worldmap/WorldMapView;->Q:D
+    iget-wide v12, v2, Lcom/minehost/app/worldmap/WorldMapView;->Q:D
 
     sub-double/2addr v10, v12
 
@@ -186,7 +186,7 @@
 
     sub-double/2addr v6, v10
 
-    invoke-virtual/range {v2 .. v7}, Lcom/armmc/app/worldmap/WorldMapView;->b(FDD)V
+    invoke-virtual/range {v2 .. v7}, Lcom/minehost/app/worldmap/WorldMapView;->b(FDD)V
 
     :cond_2
     :goto_2
@@ -220,17 +220,17 @@
 
     iget-object p1, p0, Lj2/f2;->b:Landroid/view/KeyEvent$Callback;
 
-    check-cast p1, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast p1, Lcom/minehost/app/worldmap/WorldMapView;
 
     const/4 v0, 0x1
 
-    iput-boolean v0, p1, Lcom/armmc/app/worldmap/WorldMapView;->N0:Z
+    iput-boolean v0, p1, Lcom/minehost/app/worldmap/WorldMapView;->N0:Z
 
-    iget-object v1, p1, Lcom/armmc/app/worldmap/WorldMapView;->R0:Landroid/widget/OverScroller;
+    iget-object v1, p1, Lcom/minehost/app/worldmap/WorldMapView;->R0:Landroid/widget/OverScroller;
 
     invoke-virtual {v1, v0}, Landroid/widget/OverScroller;->forceFinished(Z)V
 
-    iget-object p1, p1, Lcom/armmc/app/worldmap/WorldMapView;->Q0:Landroid/animation/ValueAnimator;
+    iget-object p1, p1, Lcom/minehost/app/worldmap/WorldMapView;->Q0:Landroid/animation/ValueAnimator;
 
     if-eqz p1, :cond_0
 
@@ -282,7 +282,7 @@
 
     iget-object p2, p0, Lj2/f2;->b:Landroid/view/KeyEvent$Callback;
 
-    check-cast p2, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast p2, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     invoke-static {p2, p1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -341,15 +341,15 @@
 
     iget-object p1, p0, Lj2/f2;->b:Landroid/view/KeyEvent$Callback;
 
-    check-cast p1, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast p1, Lcom/minehost/app/worldmap/WorldMapView;
 
-    iget-object v0, p1, Lcom/armmc/app/worldmap/WorldMapView;->R0:Landroid/widget/OverScroller;
+    iget-object v0, p1, Lcom/minehost/app/worldmap/WorldMapView;->R0:Landroid/widget/OverScroller;
 
-    iget-wide v1, p1, Lcom/armmc/app/worldmap/WorldMapView;->P:D
+    iget-wide v1, p1, Lcom/minehost/app/worldmap/WorldMapView;->P:D
 
     double-to-int v1, v1
 
-    iget-wide v2, p1, Lcom/armmc/app/worldmap/WorldMapView;->Q:D
+    iget-wide v2, p1, Lcom/minehost/app/worldmap/WorldMapView;->Q:D
 
     double-to-int v2, v2
 
@@ -397,15 +397,15 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     iget-object p1, p0, Lj2/f2;->b:Landroid/view/KeyEvent$Callback;
 
-    check-cast p1, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast p1, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     const/4 v0, 0x1
 
-    invoke-virtual {p1, v0}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->v(Z)V
+    invoke-virtual {p1, v0}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->v(Z)V
 
     return-void
 
@@ -437,31 +437,31 @@
 
     iget-object p1, p0, Lj2/f2;->b:Landroid/view/KeyEvent$Callback;
 
-    check-cast p1, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast p1, Lcom/minehost/app/worldmap/WorldMapView;
 
     const/4 p2, 0x0
 
-    iput-object p2, p1, Lcom/armmc/app/worldmap/WorldMapView;->H:Ljava/lang/String;
+    iput-object p2, p1, Lcom/minehost/app/worldmap/WorldMapView;->H:Ljava/lang/String;
 
-    invoke-static {p1}, Lcom/armmc/app/worldmap/WorldMapView;->a(Lcom/armmc/app/worldmap/WorldMapView;)V
+    invoke-static {p1}, Lcom/minehost/app/worldmap/WorldMapView;->a(Lcom/minehost/app/worldmap/WorldMapView;)V
 
-    iget-wide v0, p1, Lcom/armmc/app/worldmap/WorldMapView;->P:D
+    iget-wide v0, p1, Lcom/minehost/app/worldmap/WorldMapView;->P:D
 
     float-to-double p2, p3
 
     sub-double/2addr v0, p2
 
-    iput-wide v0, p1, Lcom/armmc/app/worldmap/WorldMapView;->P:D
+    iput-wide v0, p1, Lcom/minehost/app/worldmap/WorldMapView;->P:D
 
-    iget-wide p2, p1, Lcom/armmc/app/worldmap/WorldMapView;->Q:D
+    iget-wide p2, p1, Lcom/minehost/app/worldmap/WorldMapView;->Q:D
 
     float-to-double v0, p4
 
     sub-double/2addr p2, v0
 
-    iput-wide p2, p1, Lcom/armmc/app/worldmap/WorldMapView;->Q:D
+    iput-wide p2, p1, Lcom/minehost/app/worldmap/WorldMapView;->Q:D
 
-    invoke-virtual {p1}, Lcom/armmc/app/worldmap/WorldMapView;->e()V
+    invoke-virtual {p1}, Lcom/minehost/app/worldmap/WorldMapView;->e()V
 
     invoke-virtual {p1}, Landroid/view/View;->invalidate()V
 
@@ -503,11 +503,11 @@
 
     move-object v3, v1
 
-    check-cast v3, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v3, Lcom/minehost/app/worldmap/WorldMapView;
 
     const/4 v1, 0x1
 
-    iput-boolean v1, v3, Lcom/armmc/app/worldmap/WorldMapView;->N0:Z
+    iput-boolean v1, v3, Lcom/minehost/app/worldmap/WorldMapView;->N0:Z
 
     invoke-virtual {v2}, Landroid/view/MotionEvent;->getX()F
 
@@ -517,13 +517,13 @@
 
     move-result v8
 
-    iget v4, v3, Lcom/armmc/app/worldmap/WorldMapView;->d0:F
+    iget v4, v3, Lcom/minehost/app/worldmap/WorldMapView;->d0:F
 
     const/high16 v5, 0x41d00000    # 26.0f
 
     mul-float v6, v5, v4
 
-    iget-object v4, v3, Lcom/armmc/app/worldmap/WorldMapView;->K:Ll7/a;
+    iget-object v4, v3, Lcom/minehost/app/worldmap/WorldMapView;->K:Ll7/a;
 
     invoke-interface {v4}, Ll7/a;->invoke()Ljava/lang/Object;
 
@@ -535,7 +535,7 @@
 
     move-result-wide v4
 
-    iget-object v10, v3, Lcom/armmc/app/worldmap/WorldMapView;->D:Ljava/util/LinkedHashMap;
+    iget-object v10, v3, Lcom/minehost/app/worldmap/WorldMapView;->D:Ljava/util/LinkedHashMap;
 
     invoke-virtual {v10}, Ljava/util/LinkedHashMap;->values()Ljava/util/Collection;
 
@@ -575,7 +575,7 @@
 
     if-eqz v16, :cond_0
 
-    invoke-static/range {v3 .. v9}, Lcom/armmc/app/worldmap/WorldMapView;->y(Lcom/armmc/app/worldmap/WorldMapView;JFFFLj2/X1;)Z
+    invoke-static/range {v3 .. v9}, Lcom/minehost/app/worldmap/WorldMapView;->y(Lcom/minehost/app/worldmap/WorldMapView;JFFFLj2/X1;)Z
 
     move-result v9
 
@@ -624,7 +624,7 @@
 
     if-nez v14, :cond_2
 
-    invoke-static/range {v3 .. v9}, Lcom/armmc/app/worldmap/WorldMapView;->y(Lcom/armmc/app/worldmap/WorldMapView;JFFFLj2/X1;)Z
+    invoke-static/range {v3 .. v9}, Lcom/minehost/app/worldmap/WorldMapView;->y(Lcom/minehost/app/worldmap/WorldMapView;JFFFLj2/X1;)Z
 
     move-result v9
 
@@ -652,15 +652,15 @@
     :goto_2
     if-eqz v4, :cond_8
 
-    invoke-virtual {v3}, Lcom/armmc/app/worldmap/WorldMapView;->getOnHeadTap()Ll7/l;
+    invoke-virtual {v3}, Lcom/minehost/app/worldmap/WorldMapView;->getOnHeadTap()Ll7/l;
 
     move-result-object v2
 
-    invoke-virtual {v3, v13}, Lcom/armmc/app/worldmap/WorldMapView;->x(Lj2/d2;)V
+    invoke-virtual {v3, v13}, Lcom/minehost/app/worldmap/WorldMapView;->x(Lj2/d2;)V
 
     if-nez v2, :cond_6
 
-    iget-object v5, v3, Lcom/armmc/app/worldmap/WorldMapView;->c0:Ljava/lang/String;
+    iget-object v5, v3, Lcom/minehost/app/worldmap/WorldMapView;->c0:Ljava/lang/String;
 
     invoke-static {v5, v4}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -672,7 +672,7 @@
     move-object v13, v4
 
     :cond_7
-    iput-object v13, v3, Lcom/armmc/app/worldmap/WorldMapView;->c0:Ljava/lang/String;
+    iput-object v13, v3, Lcom/minehost/app/worldmap/WorldMapView;->c0:Ljava/lang/String;
 
     if-eqz v2, :cond_a
 
@@ -681,7 +681,7 @@
     goto :goto_3
 
     :cond_8
-    iput-object v13, v3, Lcom/armmc/app/worldmap/WorldMapView;->c0:Ljava/lang/String;
+    iput-object v13, v3, Lcom/minehost/app/worldmap/WorldMapView;->c0:Ljava/lang/String;
 
     invoke-virtual {v2}, Landroid/view/MotionEvent;->getX()F
 
@@ -691,11 +691,11 @@
 
     move-result v2
 
-    invoke-virtual {v3, v4, v2}, Lcom/armmc/app/worldmap/WorldMapView;->A(FF)Lj2/d2;
+    invoke-virtual {v3, v4, v2}, Lcom/minehost/app/worldmap/WorldMapView;->A(FF)Lj2/d2;
 
     move-result-object v2
 
-    invoke-virtual {v3}, Lcom/armmc/app/worldmap/WorldMapView;->getPicked()Lj2/d2;
+    invoke-virtual {v3}, Lcom/minehost/app/worldmap/WorldMapView;->getPicked()Lj2/d2;
 
     move-result-object v4
 
@@ -708,7 +708,7 @@
     move-object v13, v2
 
     :cond_9
-    invoke-virtual {v3, v13}, Lcom/armmc/app/worldmap/WorldMapView;->x(Lj2/d2;)V
+    invoke-virtual {v3, v13}, Lcom/minehost/app/worldmap/WorldMapView;->x(Lj2/d2;)V
 
     :cond_a
     :goto_3
@@ -748,9 +748,9 @@
 
     iget-object v0, p0, Lj2/f2;->b:Landroid/view/KeyEvent$Callback;
 
-    check-cast v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget-object v1, v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
+    iget-object v1, v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
 
     if-eqz v1, :cond_3
 
@@ -770,14 +770,14 @@
 
     if-gez p1, :cond_1
 
-    iget p1, v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->c0:I
+    iget p1, v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->c0:I
 
     if-lez p1, :cond_0
 
     sub-int/2addr p1, v1
 
     :goto_0
-    invoke-static {v0, p1}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->x(Lcom/armmc/app/wrapped/ui/WrappedActivity;I)V
+    invoke-static {v0, p1}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->x(Lcom/minehost/app/wrapped/ui/WrappedActivity;I)V
 
     goto :goto_1
 
@@ -787,9 +787,9 @@
     goto :goto_0
 
     :cond_1
-    iget p1, v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->c0:I
+    iget p1, v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->c0:I
 
-    iget-object v2, v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->b0:Ljava/lang/Object;
+    iget-object v2, v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->b0:Ljava/lang/Object;
 
     invoke-static {v2}, LY6/n;->b0(Ljava/util/List;)I
 
@@ -797,11 +797,11 @@
 
     if-ge p1, v2, :cond_2
 
-    iget p1, v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->c0:I
+    iget p1, v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->c0:I
 
     add-int/2addr p1, v1
 
-    invoke-static {v0, p1}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->x(Lcom/armmc/app/wrapped/ui/WrappedActivity;I)V
+    invoke-static {v0, p1}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->x(Lcom/minehost/app/wrapped/ui/WrappedActivity;I)V
 
     :cond_2
     :goto_1

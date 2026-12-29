@@ -4,10 +4,10 @@
 
 
 # virtual methods
-.method public final a()Lcom/armmc/app/frp/FRPClient;
+.method public final a()Lcom/minehost/app/frp/FRPClient;
     .locals 2
 
-    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$getInstance$cp()Lcom/armmc/app/frp/FRPClient;
+    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$getInstance$cp()Lcom/minehost/app/frp/FRPClient;
 
     move-result-object v0
 
@@ -16,21 +16,21 @@
     monitor-enter p0
 
     :try_start_0
-    invoke-static {}, Lcom/armmc/app/frp/FRPClient;->access$getInstance$cp()Lcom/armmc/app/frp/FRPClient;
+    invoke-static {}, Lcom/minehost/app/frp/FRPClient;->access$getInstance$cp()Lcom/minehost/app/frp/FRPClient;
 
     move-result-object v0
 
     if-nez v0, :cond_0
 
-    new-instance v0, Lcom/armmc/app/frp/FRPClient;
+    new-instance v0, Lcom/minehost/app/frp/FRPClient;
 
     const/4 v1, 0x0
 
-    invoke-direct {v0, v1}, Lcom/armmc/app/frp/FRPClient;-><init>(Lkotlin/jvm/internal/f;)V
+    invoke-direct {v0, v1}, Lcom/minehost/app/frp/FRPClient;-><init>(Lkotlin/jvm/internal/f;)V
 
-    invoke-static {v0}, Lcom/armmc/app/frp/FRPClient;->access$setInstance$cp(Lcom/armmc/app/frp/FRPClient;)V
+    invoke-static {v0}, Lcom/minehost/app/frp/FRPClient;->access$setInstance$cp(Lcom/minehost/app/frp/FRPClient;)V
 
-    invoke-static {v0}, Lcom/armmc/app/frp/FRPClient;->access$initialize(Lcom/armmc/app/frp/FRPClient;)Z
+    invoke-static {v0}, Lcom/minehost/app/frp/FRPClient;->access$initialize(Lcom/minehost/app/frp/FRPClient;)Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 

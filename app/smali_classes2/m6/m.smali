@@ -424,7 +424,7 @@
     return-void
 
     :pswitch_4
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     new-instance v0, Lu1/w0;
 
@@ -443,7 +443,7 @@
     return-void
 
     :pswitch_5
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     iget-object v0, p0, Lm6/m;->c:Ljava/lang/Object;
 
@@ -471,19 +471,19 @@
     return-void
 
     :pswitch_6
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     iget-object v0, p0, Lm6/m;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/JarServerService;
+    check-cast v0, Lcom/minehost/app/JarServerService;
 
-    iget-boolean v1, v0, Lcom/armmc/app/JarServerService;->t:Z
+    iget-boolean v1, v0, Lcom/minehost/app/JarServerService;->t:Z
 
     if-nez v1, :cond_c
 
-    sget-object v1, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
+    sget-object v1, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
 
-    invoke-virtual {v1}, Lcom/armmc/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
+    invoke-virtual {v1}, Lcom/minehost/app/jre/VMLauncher;->getJvmAlreadyCreated()Z
 
     move-result v1
 
@@ -510,7 +510,7 @@
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/JarServerService;->e(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/JarServerService;->e(Ljava/lang/String;)V
 
     :cond_c
     :goto_7
@@ -543,9 +543,9 @@
 
     iget-object v2, p0, Lm6/m;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/DashboardSocketService;
+    check-cast v2, Lcom/minehost/app/DashboardSocketService;
 
-    iget-object v3, v2, Lcom/armmc/app/DashboardSocketService;->f:Ljava/util/ArrayList;
+    iget-object v3, v2, Lcom/minehost/app/DashboardSocketService;->f:Ljava/util/ArrayList;
 
     invoke-virtual {v3, v1}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
@@ -557,7 +557,7 @@
 
     if-lt v1, v3, :cond_d
 
-    invoke-virtual {v2}, Lcom/armmc/app/DashboardSocketService;->g()V
+    invoke-virtual {v2}, Lcom/minehost/app/DashboardSocketService;->g()V
 
     goto :goto_8
 

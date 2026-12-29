@@ -471,7 +471,7 @@
                                         <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/modsErrorText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/create_server_no_internet" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
                                         <com.google.android.material.button.MaterialButton android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:id="@id/modsRetryButton" android:layout_width="wrap_content" android:layout_height="32.0dp" android:minWidth="0.0dp" android:text="@string/action_retry" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" app:cornerRadius="8.0dp" app:strokeColor="?colorBorder" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
                                     </LinearLayout>
-                                    <com.armmc.app.ui.components.BoundedScrollView android:scrollbarStyle="insideOverlay" android:id="@id/modsListScroll" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:fadeScrollbars="true">
+                                    <com.minehost.app.ui.components.BoundedScrollView android:scrollbarStyle="insideOverlay" android:id="@id/modsListScroll" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:fadeScrollbars="true">
                                         <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
                                             <LinearLayout android:orientation="vertical" android:id="@id/modsListContainer" android:layout_width="match_parent" android:layout_height="wrap_content" />
                                             <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/modsListFooter" android:background="?selectableItemBackground" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48.0dp">
@@ -479,7 +479,7 @@
                                                 <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/modsListFooterText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dp" />
                                             </LinearLayout>
                                         </LinearLayout>
-                                    </com.armmc.app.ui.components.BoundedScrollView>
+                                    </com.minehost.app.ui.components.BoundedScrollView>
                                 </LinearLayout>
                             </LinearLayout>
                             <LinearLayout android:orientation="vertical" android:id="@id/datapacksContentContainer" android:visibility="visible" android:layout_width="match_parent" android:layout_height="wrap_content">
@@ -507,7 +507,7 @@
                                         <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/datapacksErrorText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/create_server_no_internet" android:layout_weight="1.0" android:layout_marginStart="8.0dp" />
                                         <com.google.android.material.button.MaterialButton android:textSize="11.0sp" android:textColor="?colorSecondaryText" android:id="@id/datapacksRetryButton" android:layout_width="wrap_content" android:layout_height="32.0dp" android:minWidth="0.0dp" android:text="@string/action_retry" android:insetTop="0.0dp" android:insetBottom="0.0dp" android:paddingStart="10.0dp" android:paddingEnd="10.0dp" app:cornerRadius="8.0dp" app:strokeColor="?colorBorder" style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
                                     </LinearLayout>
-                                    <com.armmc.app.ui.components.BoundedScrollView android:scrollbarStyle="insideOverlay" android:id="@id/datapacksListScroll" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:fadeScrollbars="true">
+                                    <com.minehost.app.ui.components.BoundedScrollView android:scrollbarStyle="insideOverlay" android:id="@id/datapacksListScroll" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:fadeScrollbars="true">
                                         <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
                                             <LinearLayout android:orientation="vertical" android:id="@id/datapacksListContainer" android:layout_width="match_parent" android:layout_height="wrap_content" />
                                             <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/datapacksListFooter" android:background="?selectableItemBackground" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48.0dp">
@@ -515,7 +515,7 @@
                                                 <TextView android:textSize="12.0sp" android:textColor="?colorSecondaryText" android:id="@id/datapacksListFooterText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dp" />
                                             </LinearLayout>
                                         </LinearLayout>
-                                    </com.armmc.app.ui.components.BoundedScrollView>
+                                    </com.minehost.app.ui.components.BoundedScrollView>
                                 </LinearLayout>
                             </LinearLayout>
                         </LinearLayout>

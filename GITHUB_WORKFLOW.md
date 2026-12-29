@@ -61,17 +61,20 @@ Runner: `ubuntu-latest`. Two jobs:
 5. `bash tools/prepare-build.sh` — expands
    `native/{arm64-v8a,x86_64}/libpumpkin.so.xz` into
    `app/lib/<arch>/libpumpkin.so` and removes any `.xz` under `app/lib`.
-6. `bash tools/verify-patches.sh` — 72 static assertions covering the
-   premium unlock and every Phase 2 backend gate (plus native library and
-   resource-normalization checks).
+6. `bash tools/verify-patches.sh` — static assertions covering the premium
+   unlock, every Phase 2 backend gate, native library and
+   resource-normalization checks, and the MineHost identity (manifest package
+   `com.minehost.package`, no legacy `com.armmc` references in
+   manifest/res/smali, `app_name` = MineHost, no legacy Anvil-MC branding
+   strings, smoke-test/runtime-check package targets).
 7. `java -Xmx6G -jar tools/apktool_3.0.3.jar b app --aapt "$AAPT2" -j 4
-   -o dist/…-unsigned.apk`.
+   -o dist/minehost-2.4.2-reconstruction-unsigned.apk`.
 8. `zipalign -f -p 4` → aligned APK.
 9. `apksigner sign` with the reconstruction keystore.
 10. `apksigner verify --verbose --print-certs` and `zipalign -c -p 4`.
 11. `sha256sum` → `dist/SHA256SUMS.txt`.
 12. `actions/upload-artifact@v4` uploads the APK and `SHA256SUMS.txt` as
-    artifact `anvil-mc-2.4.2-reconstruction-apk` (retention 30 days,
+    artifact `minehost-2.4.2-reconstruction-apk` (retention 30 days,
     `if-no-files-found: error`).
 
 ### Job `smoke-test` — Emulator smoke test (needs `build-apk`; timeout 45 min)
@@ -85,7 +88,8 @@ Runs on `ubuntu-latest` with `reactivecircus/android-emulator-runner@v2`
    - sets `settings put global hide_error_dialogs 1`,
      `settings put secure anr_show_background 0` and animation scales 0
      (suppresses stray launcher ANR dialogs on slow emulators);
-   - installs the APK and launches `com.armmc.app.MainActivity`;
+   - installs the APK and launches
+     `com.minehost.package/com.minehost.app.MainActivity`;
    - detects Java crashes, native crashes (`Process:` / `Cmdline:` /
      `>>> pkg <<<` / `Fatal signal`), and ANRs; requires MainActivity to be
      the resumed activity; retries up to 3 times on a startup crash
@@ -104,7 +108,9 @@ Runs on `ubuntu-latest` with `reactivecircus/android-emulator-runner@v2`
      state guard); `quickSetupCard`/`fullSetupCard` are enabled and the
      Quick Setup name step is reached; `ui_dump()` dismisses stray
      "isn't responding" system dialogs (Wait/BACK) and retries; saves XML
-     dumps and screenshots per step;
+     dumps and screenshots per step; also asserts the installed package is
+     `com.minehost.package` versionName 2.4.2, the main toolbar title is
+     `MineHost`, and no captured UI text contains legacy Anvil-MC branding;
    - re-checks crash buffers after UI verification.
 3. Uploads `smoke-logs/` as artifact `smoke-test-logs` (`if: always()`).
 
@@ -135,8 +141,9 @@ certificate or Play licensing are expected to be unavailable (see
 
 ## Artifacts
 
-- `anvil-mc-2.4.2-reconstruction.apk` — signed, aligned rebuild of
-  `com.armmc.mobile` 2.4.2.
+- `minehost-2.4.2-reconstruction.apk` — signed, aligned MineHost rebuild of
+  `com.minehost.package` 2.4.2 (migrated from Anvil MC branding; technical
+  backend domains unchanged).
 - `SHA256SUMS.txt` — SHA-256 of the APK.
 
 ## Local machine restrictions

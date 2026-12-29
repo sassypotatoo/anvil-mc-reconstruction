@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
     .locals 0
 
     iput p2, p0, LY1/P4;->a:I
 
-    iput-object p1, p0, LY1/P4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/P4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -38,13 +38,13 @@
 
     const/4 v2, 0x3
 
-    iget-object v3, p0, LY1/P4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v3, p0, LY1/P4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget v4, p0, LY1/P4;->a:I
 
     packed-switch v4, :pswitch_data_0
 
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     const-string p1, "https://discord.com/invite/3gQW23CXkM"
 
@@ -53,14 +53,14 @@
     return-void
 
     :pswitch_0
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->x0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->x0()V
 
     return-void
 
     :pswitch_1
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -96,7 +96,7 @@
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->setData(Landroid/net/Uri;)Landroid/content/Intent;
 
-    iget-object v0, v3, Lcom/armmc/app/ui/servers/ServersFragment;->l1:Landroidx/fragment/app/o;
+    iget-object v0, v3, Lcom/minehost/app/ui/servers/ServersFragment;->l1:Landroidx/fragment/app/o;
 
     invoke-virtual {v0, p1}, Landroidx/fragment/app/o;->a(Ljava/lang/Object;)V
 
@@ -109,7 +109,7 @@
 
     if-lt p1, v0, :cond_0
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/ServersFragment;->k1:Landroidx/fragment/app/o;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/ServersFragment;->k1:Landroidx/fragment/app/o;
 
     const-string v0, "android.permission.POST_NOTIFICATIONS"
 
@@ -118,16 +118,16 @@
     goto :goto_0
 
     :cond_0
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
 
     if-nez p1, :cond_1
 
     goto :goto_0
 
     :cond_1
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->E0()Z
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->E0()Z
 
     move-result v0
 
@@ -140,14 +140,14 @@
     goto :goto_0
 
     :cond_2
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
 
     if-nez p1, :cond_3
 
     goto :goto_0
 
     :cond_3
-    iget-boolean v0, v3, Lcom/armmc/app/ui/servers/ServersFragment;->j1:Z
+    iget-boolean v0, v3, Lcom/minehost/app/ui/servers/ServersFragment;->j1:Z
 
     if-eqz v0, :cond_4
 
@@ -156,27 +156,27 @@
     goto :goto_0
 
     :cond_4
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->x0()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->x0()V
 
     :goto_0
     return-void
 
     :pswitch_3
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->y1()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->y1()V
 
     return-void
 
     :pswitch_4
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServersFragment;->c1()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServersFragment;->c1()V
 
     return-void
 
     :pswitch_5
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {v3}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -211,7 +211,7 @@
     return-void
 
     :pswitch_6
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     :try_start_0
     sget-object v0, Lw1/a;->a:Lcom/google/firebase/analytics/FirebaseAnalytics;
@@ -247,7 +247,7 @@
     return-void
 
     :pswitch_7
-    sget-object v4, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v4, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     :try_start_1
     sget-object v4, Lw1/a;->a:Lcom/google/firebase/analytics/FirebaseAnalytics;
@@ -285,11 +285,11 @@
 
     new-instance v12, LY1/d5;
 
-    invoke-direct {v12, v4, v3, v1}, LY1/d5;-><init>(Lu4/d;Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v12, v4, v3, v1}, LY1/d5;-><init>(Lu4/d;Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
     new-instance p1, LY1/d5;
 
-    invoke-direct {p1, v4, v3, v0}, LY1/d5;-><init>(Lu4/d;Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {p1, v4, v3, v0}, LY1/d5;-><init>(Lu4/d;Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
     const v0, 0x7f0a02b4
 
@@ -344,7 +344,7 @@
     return-void
 
     :pswitch_8
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     :try_start_2
     sget-object p1, Lw1/a;->a:Lcom/google/firebase/analytics/FirebaseAnalytics;

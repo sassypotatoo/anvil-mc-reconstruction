@@ -99,7 +99,7 @@
     goto/16 :goto_1
 
     :cond_0
-    sget-object v12, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v12, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->g()Z
 
@@ -158,7 +158,7 @@
 
     invoke-direct {v12, v0}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v12, v14}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v12, v14}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v12
 
@@ -167,7 +167,7 @@
     goto/16 :goto_1
 
     :cond_6
-    invoke-virtual {v12}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v12}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v15
 
@@ -183,7 +183,7 @@
 
     if-nez v5, :cond_b
 
-    invoke-virtual {v12}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v12}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v5
 
@@ -228,7 +228,7 @@
     :cond_9
     new-instance v9, Landroid/content/Intent;
 
-    const-class v10, Lcom/armmc/app/MainActivity;
+    const-class v10, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v9, v0, v10}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -459,7 +459,7 @@
 
     invoke-direct {v14, v6}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v14, v5}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v14, v5}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v14
 
@@ -508,7 +508,7 @@
 
     invoke-static {v0, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v3, Lu1/A1;->G:Ljava/lang/Object;
 
@@ -566,19 +566,19 @@
     monitor-exit v3
 
     :try_start_3
-    sget-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     if-eqz v0, :cond_13
 
-    invoke-virtual {v0, v12}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v0, v12}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->isRunning()Z
+    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->isRunning()Z
 
     move-result v11
 
     if-eqz v11, :cond_13
 
-    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->stop()Z
     :try_end_3
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_1
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
@@ -600,7 +600,7 @@
     monitor-enter v3
 
     :try_start_4
-    sput-object v12, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sput-object v12, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     sput-boolean v13, Lu1/A1;->q:Z
     :try_end_4
@@ -633,7 +633,7 @@
     monitor-enter v3
 
     :try_start_6
-    sput-object v12, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sput-object v12, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     sput-boolean v13, Lu1/A1;->q:Z
     :try_end_6
@@ -660,7 +660,7 @@
 
     invoke-direct {v0, v6}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    sget-object v21, Lcom/armmc/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v21, Lcom/minehost/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     const/16 v22, 0x0
 
@@ -672,11 +672,11 @@
 
     move/from16 v19, v5
 
-    invoke-virtual/range {v18 .. v23}, LY1/C4;->L(ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
+    invoke-virtual/range {v18 .. v23}, LY1/C4;->L(ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
 
     move/from16 v3, v19
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -742,7 +742,7 @@
 
     invoke-static {v0, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v0
 
@@ -754,7 +754,7 @@
 
     if-eqz v0, :cond_15
 
-    invoke-virtual {v14}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v14}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v0
 
@@ -808,7 +808,7 @@
 
     invoke-direct {v5, v0}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v5, v3}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v5, v3}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v3
 
@@ -817,13 +817,13 @@
     goto/16 :goto_8
 
     :cond_17
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v5
 
     if-eqz v5, :cond_1c
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v5
 
@@ -885,7 +885,7 @@
     :cond_1b
     new-instance v5, Landroid/content/Intent;
 
-    const-class v9, Lcom/armmc/app/MainActivity;
+    const-class v9, Lcom/minehost/app/MainActivity;
 
     invoke-direct {v5, v0, v9}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
@@ -897,7 +897,7 @@
 
     move-result-object v5
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v3
 
@@ -991,9 +991,9 @@
 
     if-eqz v0, :cond_1d
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-static {v6, v14, v15}, Lu1/A1;->f(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-static {v6, v14, v15}, Lu1/A1;->f(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     goto :goto_b
 
@@ -1019,7 +1019,7 @@
     monitor-enter v2
 
     :try_start_9
-    sput-object v12, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sput-object v12, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     sput-boolean v13, Lu1/A1;->q:Z
     :try_end_9
@@ -1079,7 +1079,7 @@
 
     iget-object v2, v1, LY1/A2;->c:Landroid/content/Context;
 
-    sget-object v3, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v3, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->g()Z
 

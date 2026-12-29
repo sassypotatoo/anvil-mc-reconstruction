@@ -12,7 +12,7 @@
 
 .field public final d:I
 
-.field public final e:Lcom/armmc/app/ui/servers/TunnelStatus;
+.field public final e:Lcom/minehost/app/ui/servers/TunnelStatus;
 
 .field public final f:Ljava/lang/String;
 
@@ -42,7 +42,7 @@
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;ZILcom/armmc/app/ui/servers/TunnelStatus;Ljava/lang/String;IJJJJIIIZZZLjava/lang/String;)V
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;ZILcom/minehost/app/ui/servers/TunnelStatus;Ljava/lang/String;IJJJJIIIZZZLjava/lang/String;)V
     .locals 1
 
     const-string v0, "name"
@@ -67,7 +67,7 @@
 
     iput p4, p0, LY1/W3;->d:I
 
-    iput-object p5, p0, LY1/W3;->e:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iput-object p5, p0, LY1/W3;->e:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     iput-object p6, p0, LY1/W3;->f:Ljava/lang/String;
 
@@ -181,9 +181,9 @@
     return v2
 
     :cond_5
-    iget-object v1, p0, LY1/W3;->e:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v1, p0, LY1/W3;->e:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    iget-object v3, p1, LY1/W3;->e:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v3, p1, LY1/W3;->e:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     if-eq v1, v3, :cond_6
 
@@ -357,7 +357,7 @@
 
     move-result v0
 
-    iget-object v2, p0, LY1/W3;->e:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v2, p0, LY1/W3;->e:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v2}, Ljava/lang/Object;->hashCode()I
 
@@ -511,7 +511,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, LY1/W3;->e:Lcom/armmc/app/ui/servers/TunnelStatus;
+    iget-object v1, p0, LY1/W3;->e:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

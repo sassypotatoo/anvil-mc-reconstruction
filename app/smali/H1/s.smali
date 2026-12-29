@@ -15,7 +15,7 @@
 
     const-string v0, "[ARM-MRP] "
 
-    const-string v1, "[Anvil] "
+    const-string v1, "[MineHost] "
 
     const-string v2, "[JRE] "
 

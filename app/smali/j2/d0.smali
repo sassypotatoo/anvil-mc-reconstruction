@@ -52,7 +52,7 @@
 
     move-result v5
 
-    sget-object p1, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object p1, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     sget-object v0, Lj2/Q1;->a:Lj2/Q1;
 

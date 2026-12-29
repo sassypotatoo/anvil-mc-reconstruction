@@ -595,7 +595,7 @@
     return-object p0
 .end method
 
-.method public static J(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Lc2/g;)Ljava/lang/String;
+.method public static J(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Lc2/g;)Ljava/lang/String;
     .locals 4
 
     iget-object v0, p2, Lc2/g;->b:Lc2/b;
@@ -757,14 +757,14 @@
     :pswitch_a
     if-eqz p1, :cond_2
 
-    invoke-static {p1}, LY1/P1;->y0(Lcom/armmc/app/ui/servers/ServerData;)Ljava/lang/String;
+    invoke-static {p1}, LY1/P1;->y0(Lcom/minehost/app/ui/servers/ServerData;)Ljava/lang/String;
 
     move-result-object v1
 
     :cond_2
     if-eqz p1, :cond_4
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getSoftware()Ljava/lang/String;
 
     move-result-object p2
 
@@ -774,7 +774,7 @@
 
     if-eqz p2, :cond_3
 
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object p1
 
@@ -1007,7 +1007,7 @@
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->E0:Ljava/util/Set;
 
     invoke-interface {v0, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -1426,11 +1426,11 @@
 .method public static S(Landroid/content/Context;Ljava/io/File;)Z
     .locals 4
 
-    sget-object v0, Lcom/armmc/app/security/Armor;->INSTANCE:Lcom/armmc/app/security/Armor;
+    sget-object v0, Lcom/minehost/app/security/Armor;->INSTANCE:Lcom/minehost/app/security/Armor;
 
     const-string v1, "arm-mrp.jar.enc"
 
-    invoke-virtual {v0, p0, v1}, Lcom/armmc/app/security/Armor;->unsealAsset(Landroid/content/Context;Ljava/lang/String;)[B
+    invoke-virtual {v0, p0, v1}, Lcom/minehost/app/security/Armor;->unsealAsset(Landroid/content/Context;Ljava/lang/String;)[B
 
     move-result-object p0
 
@@ -4335,7 +4335,7 @@
     goto/16 :goto_3
 
     :cond_0
-    const-string v2, "com.armmc.app.action.START_SERVER"
+    const-string v2, "com.minehost.app.action.START_SERVER"
 
     invoke-virtual {v1, v2}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
@@ -4343,7 +4343,7 @@
 
     if-nez v3, :cond_1
 
-    const-string v3, "com.armmc.app.action.STOP_SERVER_CONFIRM"
+    const-string v3, "com.minehost.app.action.STOP_SERVER_CONFIRM"
 
     invoke-virtual {v1, v3}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
 
@@ -4354,7 +4354,7 @@
     goto/16 :goto_3
 
     :cond_1
-    const-string v3, "com.armmc.app.extra.SERVER_ID"
+    const-string v3, "com.minehost.app.extra.SERVER_ID"
 
     const/4 v4, -0x1
 
@@ -4362,7 +4362,7 @@
 
     move-result v4
 
-    const-string v5, "com.armmc.app.extra.LAUNCH_SOURCE"
+    const-string v5, "com.minehost.app.extra.LAUNCH_SOURCE"
 
     invoke-virtual {p0, v5}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
 
@@ -4382,7 +4382,7 @@
     const/4 v6, 0x0
 
     :goto_0
-    const-string v7, "com.armmc.app.widget.ServerLaunchEntry"
+    const-string v7, "com.minehost.app.widget.ServerLaunchEntry"
 
     invoke-static {v6, v7}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 

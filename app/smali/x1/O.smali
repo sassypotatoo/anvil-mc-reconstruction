@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field public final a:Lcom/armmc/app/MainActivity;
+.field public final a:Lcom/minehost/app/MainActivity;
 
 .field public final b:Lh/B;
 
@@ -42,12 +42,12 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Lh/B;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Lh/B;)V
     .locals 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     iput-object p2, p0, Lx1/O;->b:Lh/B;
 
@@ -107,9 +107,9 @@
 
     iget-object v1, v0, Lh/B;->b:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/MainActivity;
+    check-cast v1, Lcom/minehost/app/MainActivity;
 
-    iget-boolean v2, v1, Lcom/armmc/app/MainActivity;->k0:Z
+    iget-boolean v2, v1, Lcom/minehost/app/MainActivity;->k0:Z
 
     if-eqz v2, :cond_3
 
@@ -130,7 +130,7 @@
 
     if-ne v0, v2, :cond_3
 
-    iget-object v0, v1, Lcom/armmc/app/MainActivity;->T:Lf2/h;
+    iget-object v0, v1, Lcom/minehost/app/MainActivity;->T:Lf2/h;
 
     if-eqz v0, :cond_1
 
@@ -151,7 +151,7 @@
 
     if-ne v0, v2, :cond_2
 
-    invoke-virtual {v1}, Lcom/armmc/app/MainActivity;->A()Z
+    invoke-virtual {v1}, Lcom/minehost/app/MainActivity;->A()Z
 
     move-result v0
 
@@ -160,7 +160,7 @@
     goto :goto_0
 
     :cond_2
-    iget-object v0, p0, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->hasWindowFocus()Z
 
@@ -278,7 +278,7 @@
     goto :goto_0
 
     :cond_1
-    iget-object v0, p0, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     invoke-static {v0}, Landroidx/lifecycle/V;->f(Landroidx/lifecycle/u;)Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
 
@@ -433,7 +433,7 @@
 
     iput-object v14, v1, Lx1/O;->i:LJ1/a;
 
-    iget-object v0, v1, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     new-instance v2, Lx1/D;
 
@@ -476,7 +476,7 @@
 
     if-eq v12, v15, :cond_13
 
-    iget-object v12, v1, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v12, v1, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     sget-object v15, Lk2/O;->a:Lk2/O;
 
@@ -520,7 +520,7 @@
 
     invoke-static {v12, v15, v9}, LY6/t;->m0(Ljava/util/List;Ll7/l;Z)Z
 
-    iget-object v12, v1, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v12, v1, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     new-instance v13, Lx1/D;
 
@@ -904,7 +904,7 @@
 
     new-instance v4, Lk2/W;
 
-    invoke-direct {v4, v3, v9}, Lk2/W;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v4, v3, v9}, Lk2/W;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     sget-object v6, LT/L;->a:Ljava/util/WeakHashMap;
 
@@ -1342,9 +1342,9 @@
 
     iget-object v0, v0, Lh/B;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    iget-object v0, v0, Lcom/armmc/app/MainActivity;->U:LB1/x;
+    iget-object v0, v0, Lcom/minehost/app/MainActivity;->U:LB1/x;
 
     if-eqz v0, :cond_18
 
@@ -1399,7 +1399,7 @@
 
     new-instance v2, Lx1/c;
 
-    iget-object v3, v1, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v3, v1, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     new-instance v4, Lg2/z;
 
@@ -1407,7 +1407,7 @@
 
     invoke-direct {v4, v1, v5}, Lg2/z;-><init>(Ljava/lang/Object;I)V
 
-    invoke-direct {v2, v3, v0, v4}, Lx1/c;-><init>(Lcom/armmc/app/MainActivity;Lx1/b;Lg2/z;)V
+    invoke-direct {v2, v3, v0, v4}, Lx1/c;-><init>(Lcom/minehost/app/MainActivity;Lx1/b;Lg2/z;)V
 
     invoke-virtual {v2}, Landroid/app/Dialog;->show()V
 
@@ -1422,7 +1422,7 @@
 
     if-nez v0, :cond_1a
 
-    iget-object v0, v1, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, v1, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     invoke-static {v0}, Landroidx/lifecycle/V;->f(Landroidx/lifecycle/u;)Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
 
@@ -1518,7 +1518,7 @@
     goto :goto_0
 
     :cond_2
-    iget-object v0, p0, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     invoke-static {v0}, Landroidx/lifecycle/V;->f(Landroidx/lifecycle/u;)Landroidx/lifecycle/LifecycleCoroutineScopeImpl;
 

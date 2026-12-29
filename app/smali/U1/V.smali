@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
 .field public final synthetic c:Ljava/io/File;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/io/File;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/V;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iput-object p1, p0, LU1/V;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iput-object p2, p0, LU1/V;->c:Ljava/io/File;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LU1/V;
 
-    iget-object v0, p0, LU1/V;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v0, p0, LU1/V;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iget-object v1, p0, LU1/V;->c:Ljava/io/File;
 
-    invoke-direct {p1, v0, v1, p2}, LU1/V;-><init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/io/File;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LU1/V;-><init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/io/File;Lc7/f;)V
 
     return-object p1
 .end method
@@ -122,9 +122,9 @@
     :goto_0
     check-cast p1, Landroid/graphics/Bitmap;
 
-    iget-object v0, p0, LU1/V;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v0, p0, LU1/V;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v1, v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -136,7 +136,7 @@
 
     if-eqz p1, :cond_3
 
-    iget-object v1, v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v1, v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -144,7 +144,7 @@
 
     invoke-virtual {v1, p1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object p1, v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -154,7 +154,7 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object p1, v0, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -167,7 +167,7 @@
     :cond_3
     const-string p1, "Failed to load image"
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/files/FilePreviewFragment;->y0(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/files/FilePreviewFragment;->y0(Ljava/lang/String;)V
 
     :goto_1
     sget-object p1, LX6/r;->a:LX6/r;

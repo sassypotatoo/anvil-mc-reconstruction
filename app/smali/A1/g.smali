@@ -128,7 +128,7 @@
     return-object v0
 
     :pswitch_0
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->k()LI1/D;
 
@@ -137,14 +137,14 @@
     return-object v0
 
     :pswitch_1
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_2
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     const-wide/16 v0, 0x12c
 
@@ -161,7 +161,7 @@
     return-object v0
 
     :pswitch_3
-    invoke-static {}, Lcom/armmc/app/CdsDumpService;->a()V
+    invoke-static {}, Lcom/minehost/app/CdsDumpService;->a()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
@@ -170,7 +170,7 @@
     :pswitch_4
     const-string v0, "Tunnel terminated: "
 
-    sget v1, Lcom/armmc/app/ArmMCApplication;->d:I
+    sget v1, Lcom/minehost/app/ArmMCApplication;->d:I
 
     const-string v1, "ArmMCApplication"
 
@@ -263,7 +263,7 @@
     return-object v0
 
     :pswitch_6
-    sget v0, Lcom/armmc/app/worldmap/WorldMapView;->Y0:I
+    sget v0, Lcom/minehost/app/worldmap/WorldMapView;->Y0:I
 
     invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
 
@@ -371,14 +371,14 @@
     return-object v0
 
     :pswitch_c
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     sget-object v0, LX6/r;->a:LX6/r;
 
     return-object v0
 
     :pswitch_d
-    sget-object v4, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v4, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     const v4, 0x7f0a033d
 

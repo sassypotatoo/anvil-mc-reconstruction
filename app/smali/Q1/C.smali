@@ -50,9 +50,9 @@
 
     if-eqz v4, :cond_2
 
-    check-cast v3, Lcom/armmc/app/MainActivity;
+    check-cast v3, Lcom/minehost/app/MainActivity;
 
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->i0:Landroid/animation/ValueAnimator;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->i0:Landroid/animation/ValueAnimator;
 
     if-eqz v0, :cond_0
 
@@ -67,7 +67,7 @@
     goto :goto_0
 
     :cond_0
-    iget-object v0, v3, Lcom/armmc/app/MainActivity;->i0:Landroid/animation/ValueAnimator;
+    iget-object v0, v3, Lcom/minehost/app/MainActivity;->i0:Landroid/animation/ValueAnimator;
 
     if-eqz v0, :cond_1
 
@@ -76,7 +76,7 @@
     :cond_1
     const/high16 v0, -0x40800000    # -1.0f
 
-    iput v0, v3, Lcom/armmc/app/MainActivity;->j0:F
+    iput v0, v3, Lcom/minehost/app/MainActivity;->j0:F
 
     new-array v0, v2, [F
 
@@ -104,24 +104,24 @@
 
     new-instance v4, Lu1/x0;
 
-    invoke-direct {v4, v3, v2}, Lu1/x0;-><init>(Lcom/armmc/app/MainActivity;I)V
+    invoke-direct {v4, v3, v2}, Lu1/x0;-><init>(Lcom/minehost/app/MainActivity;I)V
 
     invoke-virtual {v0, v4}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->start()V
 
-    iput-object v0, v3, Lcom/armmc/app/MainActivity;->i0:Landroid/animation/ValueAnimator;
+    iput-object v0, v3, Lcom/minehost/app/MainActivity;->i0:Landroid/animation/ValueAnimator;
 
     goto :goto_0
 
     :cond_2
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     :goto_0
     return-object v1
 
     :pswitch_0
-    check-cast v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    check-cast v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
     if-eqz v4, :cond_3
 
@@ -150,9 +150,9 @@
     goto :goto_1
 
     :cond_3
-    iget-object v0, v3, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->T0:Landroidx/fragment/app/o;
+    iget-object v0, v3, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->T0:Landroidx/fragment/app/o;
 
-    invoke-static {}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->o0()[Ljava/lang/String;
+    invoke-static {}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->o0()[Ljava/lang/String;
 
     move-result-object v2
 

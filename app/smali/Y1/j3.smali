@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
     .locals 0
 
     iput p1, p0, LY1/j3;->a:I
 
-    iput-object p2, p0, LY1/j3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p2, p0, LY1/j3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -44,13 +44,13 @@
 
     sget-object v6, LX6/r;->a:LX6/r;
 
-    iget-object v7, p0, LY1/j3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v7, p0, LY1/j3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iget v8, p0, LY1/j3;->a:I
 
     packed-switch v8, :pswitch_data_0
 
-    iget-object v0, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->C2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object v0, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->C2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz v0, :cond_3
 
@@ -63,19 +63,19 @@
     goto :goto_0
 
     :cond_0
-    iget-object v0, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->C2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object v0, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->C2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz v0, :cond_2
 
     invoke-virtual {v0, v3}, Ln/N0;->setChecked(Z)V
 
-    iget-object v0, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->D2:Landroid/widget/LinearLayout;
+    iget-object v0, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->D2:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_1
 
     new-instance v2, LY1/i3;
 
-    invoke-direct {v2, v1, v7}, LY1/i3;-><init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+    invoke-direct {v2, v1, v7}, LY1/i3;-><init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
 
     const-wide/16 v3, 0x140
 
@@ -102,31 +102,31 @@
     return-object v6
 
     :pswitch_0
-    iget-object v1, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->r0:Lcom/google/android/material/button/MaterialButton;
+    iget-object v1, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->r0:Lcom/google/android/material/button/MaterialButton;
 
     if-eqz v1, :cond_7
 
-    invoke-static {v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->z0(Lcom/google/android/material/button/MaterialButton;)V
+    invoke-static {v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->z0(Lcom/google/android/material/button/MaterialButton;)V
 
-    iget-object v1, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->r0:Lcom/google/android/material/button/MaterialButton;
+    iget-object v1, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->r0:Lcom/google/android/material/button/MaterialButton;
 
     if-eqz v1, :cond_6
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setEnabled(Z)V
 
-    iput-boolean v5, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Y3:Z
+    iput-boolean v5, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Y3:Z
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->h0()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->h0()Ljava/lang/String;
 
     move-result-object v0
 
     if-eqz v0, :cond_4
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->h0()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->h0()Ljava/lang/String;
 
     move-result-object v0
 
-    iget-object v1, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->W3:Ljava/lang/String;
+    iget-object v1, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->W3:Ljava/lang/String;
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -137,9 +137,9 @@
     move v5, v3
 
     :cond_4
-    iget v0, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iget v0, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->y0()[I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->y0()[I
 
     move-result-object v1
 
@@ -151,12 +151,12 @@
 
     if-nez v5, :cond_5
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->i1()V
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->i1()V
 
     goto :goto_1
 
     :cond_5
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->L1()V
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->L1()V
 
     :goto_1
     return-object v6
@@ -172,21 +172,21 @@
     throw v4
 
     :pswitch_1
-    iget-object v1, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->r0:Lcom/google/android/material/button/MaterialButton;
+    iget-object v1, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->r0:Lcom/google/android/material/button/MaterialButton;
 
     if-eqz v1, :cond_a
 
-    invoke-static {v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->z0(Lcom/google/android/material/button/MaterialButton;)V
+    invoke-static {v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->z0(Lcom/google/android/material/button/MaterialButton;)V
 
-    iget-object v1, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->r0:Lcom/google/android/material/button/MaterialButton;
+    iget-object v1, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->r0:Lcom/google/android/material/button/MaterialButton;
 
     if-eqz v1, :cond_9
 
     invoke-virtual {v1, v3}, Landroid/view/View;->setEnabled(Z)V
 
-    iget v0, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iget v0, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->y0()[I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->y0()[I
 
     move-result-object v1
 
@@ -196,15 +196,15 @@
 
     if-ne v0, v1, :cond_8
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->i1()V
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->i1()V
 
     goto :goto_2
 
     :cond_8
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->L1()V
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->L1()V
 
     :goto_2
-    iput-boolean v5, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->R3:Z
+    iput-boolean v5, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->R3:Z
 
     return-object v6
 
@@ -240,7 +240,7 @@
 
     new-instance v3, LY1/w3;
 
-    invoke-direct {v3, v7, v0, v1}, LY1/w3;-><init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
+    invoke-direct {v3, v7, v0, v1}, LY1/w3;-><init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
 
     invoke-virtual {v2, v3}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -269,7 +269,7 @@
 
     new-instance v2, LY1/w3;
 
-    invoke-direct {v2, v7, v0, v3}, LY1/w3;-><init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
+    invoke-direct {v2, v7, v0, v3}, LY1/w3;-><init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
 
     invoke-virtual {v1, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -298,7 +298,7 @@
 
     new-instance v2, LY1/w3;
 
-    invoke-direct {v2, v7, v0, v5}, LY1/w3;-><init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
+    invoke-direct {v2, v7, v0, v5}, LY1/w3;-><init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
 
     invoke-virtual {v1, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -329,7 +329,7 @@
 
     const/4 v3, 0x3
 
-    invoke-direct {v2, v7, v0, v3}, LY1/w3;-><init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
+    invoke-direct {v2, v7, v0, v3}, LY1/w3;-><init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
 
     invoke-virtual {v1, v2}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
 
@@ -399,15 +399,15 @@
     :pswitch_9
     sget-object v0, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object v0, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->b2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object v0, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->b2:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz v0, :cond_13
 
     invoke-static {v0}, LY1/d1;->b(Landroid/view/View;)V
 
-    iput-boolean v3, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->h2:Z
+    iput-boolean v3, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->h2:Z
 
-    iget-object v0, v7, Lcom/armmc/app/ui/servers/QuickSetupFragment;->m2:LY1/I6;
+    iget-object v0, v7, Lcom/minehost/app/ui/servers/QuickSetupFragment;->m2:LY1/I6;
 
     if-eqz v0, :cond_12
 
@@ -424,7 +424,7 @@
     invoke-virtual {v0}, LY1/I6;->c()V
 
     :cond_12
-    invoke-virtual {v7, v3}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->d0(Z)V
+    invoke-virtual {v7, v3}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->d0(Z)V
 
     return-object v6
 

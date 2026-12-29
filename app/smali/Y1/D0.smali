@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic b:Ly1/E;
 
@@ -29,12 +29,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ly1/E;ILjava/lang/String;Ljava/lang/String;LY1/y;Ljava/lang/String;ILY1/E0;Z)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ly1/E;ILjava/lang/String;Ljava/lang/String;LY1/y;Ljava/lang/String;ILY1/E0;Z)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/D0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/D0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/D0;->b:Ly1/E;
 
@@ -64,9 +64,9 @@
 
     move-object/from16 v1, p0
 
-    iget-object v3, v1, LY1/D0;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v3, v1, LY1/D0;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v0, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
+    iget-object v0, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
 
     iget-object v2, v1, LY1/D0;->f:LY1/y;
 
@@ -433,7 +433,7 @@
     goto :goto_4
 
     :goto_7
-    iget-object v0, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v0, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v2, LY1/e0;
 
@@ -445,7 +445,7 @@
 
     const/4 v8, 0x1
 
-    invoke-direct/range {v2 .. v8}, LY1/e0;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;ILY1/E0;ZLjava/lang/Object;I)V
+    invoke-direct/range {v2 .. v8}, LY1/e0;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;ILY1/E0;ZLjava/lang/Object;I)V
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

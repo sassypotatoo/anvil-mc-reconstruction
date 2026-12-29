@@ -1385,7 +1385,7 @@
     return-object v0
 .end method
 
-.method public static M0(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)Ljava/lang/String;
+.method public static M0(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)Ljava/lang/String;
     .locals 9
 
     const/4 v0, 0x0
@@ -1419,7 +1419,7 @@
 
     move-result-object v3
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getJreVersion()Ljava/lang/String;
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getJreVersion()Ljava/lang/String;
 
     move-result-object v4
 
@@ -1536,7 +1536,7 @@
 
     if-eqz v4, :cond_8
 
-    const-string p0, "[Anvil] This Geyser build needs a newer Java than the server uses"
+    const-string p0, "[MineHost] This Geyser build needs a newer Java than the server uses"
 
     return-object p0
 
@@ -1545,7 +1545,7 @@
     return-object v2
 
     :cond_9
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -1557,7 +1557,7 @@
 
     invoke-static {p0, v5, v0}, LU3/b;->B0(Landroid/content/Context;Ljava/lang/String;I)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -1614,7 +1614,7 @@
 
     move-result-object p2
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -1650,7 +1650,7 @@
 
     sget-object p2, Lg2/y;->a:Ljava/util/concurrent/atomic/AtomicLong;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p1
 
@@ -1661,12 +1661,12 @@
     :cond_b
     if-eqz v4, :cond_c
 
-    const-string p0, "[Anvil] Kept the previous Geyser: the new build needs a newer Java"
+    const-string p0, "[MineHost] Kept the previous Geyser: the new build needs a newer Java"
 
     return-object p0
 
     :cond_c
-    const-string p0, "[Anvil] Kept the previous Geyser: Bedrock 26.60+ on the new build needs an Anvil-MC update"
+    const-string p0, "[MineHost] Kept the previous Geyser: Bedrock 26.60+ on the new build needs an MineHost update"
 
     return-object p0
 .end method

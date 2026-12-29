@@ -105,11 +105,11 @@
 
     move-result-object v5
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v4
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v2
 
@@ -119,9 +119,9 @@
 
     iget-object v2, v0, Ll2/X;->a:Ll2/Y;
 
-    check-cast v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget v7, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->N:I
+    iget v7, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->N:I
 
     const/high16 v8, 0x435c0000    # 220.0f
 
@@ -129,11 +129,11 @@
 
     const/16 v10, 0x60
 
-    invoke-static/range {v4 .. v10}, Ll2/k0;->l(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Typeface;IFFI)F
+    invoke-static/range {v4 .. v10}, Ll2/k0;->l(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Typeface;IFFI)F
 
     move-result v2
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v4
 
@@ -170,7 +170,7 @@
 
     add-int/lit8 v14, v9, 0x1
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v15
 
@@ -215,11 +215,11 @@
     :cond_1
     new-instance v9, Ll2/B;
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v10
 
-    invoke-direct {v9, v10, v7}, Ll2/B;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Landroid/widget/TextView;)V
+    invoke-direct {v9, v10, v7}, Ll2/B;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Landroid/widget/TextView;)V
 
     invoke-virtual {v4, v9}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -264,13 +264,13 @@
 
     new-instance v2, Landroid/view/View;
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v4
 
     invoke-direct {v2, v4}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v4
 
@@ -350,7 +350,7 @@
 
     invoke-virtual {v0, v1, v2}, Ll2/X;->z(Landroid/widget/LinearLayout;F)V
 
-    invoke-virtual {v0}, Ll2/X;->l()Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    invoke-virtual {v0}, Ll2/X;->l()Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     move-result-object v2
 
@@ -360,7 +360,7 @@
 
     const/4 v6, 0x0
 
-    invoke-virtual {v3, v2, v4, v5, v6}, Ll2/k0;->r(Lcom/armmc/app/wrapped/ui/WrappedActivity;FIZ)Landroid/widget/TextView;
+    invoke-virtual {v3, v2, v4, v5, v6}, Ll2/k0;->r(Lcom/minehost/app/wrapped/ui/WrappedActivity;FIZ)Landroid/widget/TextView;
 
     move-result-object v2
 

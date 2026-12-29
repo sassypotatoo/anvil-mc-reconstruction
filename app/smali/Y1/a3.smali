@@ -432,13 +432,13 @@
 
     iget v3, p0, LY1/a3;->A0:I
 
-    invoke-virtual {v2, v3}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v2, v3}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
     if-eqz v2, :cond_4
 
-    invoke-static {v2}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v2}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v2
 
@@ -688,13 +688,13 @@
 
     iget v2, p0, LY1/a3;->A0:I
 
-    invoke-virtual {p2, v2}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {p2, v2}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object p2
 
     if-eqz p2, :cond_c
 
-    invoke-static {p2}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p2}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object p2
 
@@ -1689,7 +1689,7 @@
 
     move-result-object v5
 
-    const-string v7, "null cannot be cast to non-null type com.armmc.app.ui.servers.PlayersBottomSheet.Filter"
+    const-string v7, "null cannot be cast to non-null type com.minehost.app.ui.servers.PlayersBottomSheet.Filter"
 
     invoke-static {v5, v7}, Lkotlin/jvm/internal/l;->c(Ljava/lang/Object;Ljava/lang/String;)V
 

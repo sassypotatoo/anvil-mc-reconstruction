@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/onboarding/OnboardingFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/onboarding/OnboardingFragment;I)V
     .locals 0
 
     iput p2, p0, LW1/k;->a:I
 
-    iput-object p1, p0, LW1/k;->b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    iput-object p1, p0, LW1/k;->b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -38,7 +38,7 @@
 
     sget-object v3, LX6/r;->a:LX6/r;
 
-    iget-object v4, p0, LW1/k;->b:Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    iget-object v4, p0, LW1/k;->b:Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
     const/4 v5, 0x0
 
@@ -52,7 +52,7 @@
 
     invoke-static {v0, v5}, Lw1/a;->f(Ljava/lang/String;Ljava/lang/String;)V
 
-    iget-object v0, v4, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
+    iget-object v0, v4, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
 
     if-eqz v0, :cond_0
 
@@ -121,7 +121,7 @@
     invoke-virtual {v1, v2, v5, v5}, LD0/I;->n(ILandroid/os/Bundle;LD0/L;)V
 
     :cond_1
-    iget-object v1, v4, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->q0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v1, v4, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->q0:Lcom/google/firebase/auth/FirebaseAuth;
 
     const-string v2, "auth"
 
@@ -147,7 +147,7 @@
     move-object v1, v5
 
     :goto_0
-    iget-object v4, v4, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->q0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v4, v4, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->q0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v4, :cond_3
 
@@ -247,7 +247,7 @@
 
     new-instance v2, LW1/u;
 
-    invoke-direct {v2, v4, v0, v5}, LW1/u;-><init>(Lcom/armmc/app/ui/onboarding/OnboardingFragment;LX/r;Lc7/f;)V
+    invoke-direct {v2, v4, v0, v5}, LW1/u;-><init>(Lcom/minehost/app/ui/onboarding/OnboardingFragment;LX/r;Lc7/f;)V
 
     const/4 v0, 0x3
 
@@ -273,7 +273,7 @@
     return-object v3
 
     :pswitch_4
-    iget-object v0, v4, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
+    iget-object v0, v4, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
 
     if-eqz v0, :cond_6
 
@@ -297,7 +297,7 @@
 
     if-eqz v6, :cond_9
 
-    iget-object v6, v4, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
+    iget-object v6, v4, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->k0:Landroidx/viewpager2/widget/ViewPager2;
 
     if-eqz v6, :cond_8
 
@@ -310,7 +310,7 @@
     move v0, v2
 
     :cond_7
-    invoke-virtual {v4, v0}, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->f0(Z)V
+    invoke-virtual {v4, v0}, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->f0(Z)V
 
     goto :goto_2
 

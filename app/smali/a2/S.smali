@@ -80,17 +80,17 @@
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p1, p1, La2/Y;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p1, p1, La2/Y;->c:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-static {p1}, La2/b0;->c(Lcom/armmc/app/ui/servers/ServerData;)Z
+    invoke-static {p1}, La2/b0;->c(Lcom/minehost/app/ui/servers/ServerData;)Z
 
     move-result v1
 
     if-eqz v1, :cond_3
 
-    sget-object v1, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v1, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {v1}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v1}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v1
 
@@ -174,7 +174,7 @@
 
     :cond_3
     :goto_1
-    invoke-static {v0, p1}, La2/b0;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/io/File;
+    invoke-static {v0, p1}, La2/b0;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/io/File;
 
     move-result-object p1
 

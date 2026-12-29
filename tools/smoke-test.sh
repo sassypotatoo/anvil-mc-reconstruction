@@ -24,20 +24,20 @@ adb shell settings put global transition_animation_scale 0 || true
 adb shell settings put global animator_duration_scale 0 || true
 adb install -r "$APK" | tee smoke-logs/install.log
 
-PKG="com.armmc.mobile"
-ACT="$PKG/com.armmc.app.MainActivity"
+PKG="com.minehost.package"
+ACT="$PKG/com.minehost.app.MainActivity"
 
 # Detect Java crashes, native crashes (DEBUG tombstone format uses
 # "Cmdline: <pkg>" / ">>> <pkg> <<<") and ANRs for the app package.
 crash_detected() {
   local dir="$1"
-  grep -qE "Process: com\\.armmc\\.mobile|Cmdline: com\\.armmc\\.mobile|>>> com\\.armmc\\.mobile <<<|Fatal signal .*\\(om\\.armmc\\.mobile\\)|ANR in com\\.armmc\\.mobile" \
+  grep -qE "Process: com\\.minehost\\.package|Cmdline: com\\.minehost\\.package|>>> com\\.minehost\\.package <<<|Fatal signal .*\\(om\\.minehost\\.package\\)|ANR in com\\.minehost\\.package" \
     "$dir/logcat.txt" "$dir/crash.txt" 2>/dev/null
 }
 
 is_resumed() {
   adb shell dumpsys activity activities 2>/dev/null \
-    | grep -qE "ResumedActivity.*$PKG/com\\.armmc\\.app\\.MainActivity|topResumedActivity.*$PKG/com\\.armmc\\.app\\.MainActivity"
+    | grep -qE "ResumedActivity.*$PKG/com\\.minehost\\.app\\.MainActivity|topResumedActivity.*$PKG/com\\.minehost\\.app\\.MainActivity"
 }
 
 LAUNCHED=0
@@ -103,7 +103,7 @@ for attempt in 1 2 3; do
 done
 
 if [ "$LAUNCHED" -ne 1 ]; then
-  echo "ERROR: com.armmc.mobile did not launch cleanly after 3 attempts" >&2
+  echo "ERROR: com.minehost.package did not launch cleanly after 3 attempts" >&2
   adb logcat -d > smoke-logs/logcat-final-failure.txt || true
   adb logcat -d -b crash > smoke-logs/crash-final-failure.txt || true
   exit 1
@@ -131,4 +131,4 @@ if crash_detected "smoke-logs"; then
   exit 1
 fi
 
-echo "Smoke test passed: com.armmc.mobile launched, onboarding/profile gates verified, no fatal crash."
+echo "Smoke test passed: com.minehost.package launched, onboarding/profile gates verified, no fatal crash."

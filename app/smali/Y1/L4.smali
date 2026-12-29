@@ -10,16 +10,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;I)V
     .locals 0
 
     iput p2, p0, LY1/L4;->a:I
 
-    iput-object p1, p0, LY1/L4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/L4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -31,7 +31,7 @@
 .method public a(Landroid/os/Bundle;Ljava/lang/String;)V
     .locals 1
 
-    sget-object p2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     const-string p2, "serverId"
 
@@ -41,19 +41,19 @@
 
     move-result p1
 
-    iget-object p2, p0, LY1/L4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p2, p0, LY1/L4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v0, p2, Lcom/armmc/app/ui/servers/ServersFragment;->E1:LY1/C4;
+    iget-object v0, p2, Lcom/minehost/app/ui/servers/ServersFragment;->E1:LY1/C4;
 
     if-eqz v0, :cond_1
 
-    invoke-virtual {v0, p1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v0, p1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object p1
 
     if-eqz p1, :cond_0
 
-    invoke-virtual {p2, p1}, Lcom/armmc/app/ui/servers/ServersFragment;->t0(Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-virtual {p2, p1}, Lcom/minehost/app/ui/servers/ServersFragment;->t0(Lcom/minehost/app/ui/servers/ServerData;)V
 
     :cond_0
     return-void
@@ -73,7 +73,7 @@
 
     const/4 v0, 0x3
 
-    iget-object v1, p0, LY1/L4;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v1, p0, LY1/L4;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     const-string v2, "<unused var>"
 
@@ -83,18 +83,18 @@
 
     check-cast p1, Le/a;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {p1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p1, v1, Lcom/armmc/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
+    iget-object p1, v1, Lcom/minehost/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
 
     if-nez p1, :cond_0
 
     goto :goto_0
 
     :cond_0
-    iget-boolean v2, v1, Lcom/armmc/app/ui/servers/ServersFragment;->j1:Z
+    iget-boolean v2, v1, Lcom/minehost/app/ui/servers/ServersFragment;->j1:Z
 
     if-eqz v2, :cond_1
 
@@ -103,7 +103,7 @@
     goto :goto_0
 
     :cond_1
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServersFragment;->x0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServersFragment;->x0()V
 
     :goto_0
     return-void
@@ -111,18 +111,18 @@
     :pswitch_0
     check-cast p1, Ljava/lang/Boolean;
 
-    sget-object v3, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v3, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {p1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p1, v1, Lcom/armmc/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
+    iget-object p1, v1, Lcom/minehost/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
 
     if-nez p1, :cond_2
 
     goto :goto_1
 
     :cond_2
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServersFragment;->E0()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServersFragment;->E0()Z
 
     move-result v2
 
@@ -135,14 +135,14 @@
     goto :goto_1
 
     :cond_3
-    iget-object p1, v1, Lcom/armmc/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
+    iget-object p1, v1, Lcom/minehost/app/ui/servers/ServersFragment;->i1:Landroid/widget/ViewFlipper;
 
     if-nez p1, :cond_4
 
     goto :goto_1
 
     :cond_4
-    iget-boolean v2, v1, Lcom/armmc/app/ui/servers/ServersFragment;->j1:Z
+    iget-boolean v2, v1, Lcom/minehost/app/ui/servers/ServersFragment;->j1:Z
 
     if-eqz v2, :cond_5
 
@@ -151,7 +151,7 @@
     goto :goto_1
 
     :cond_5
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServersFragment;->x0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServersFragment;->x0()V
 
     :goto_1
     return-void

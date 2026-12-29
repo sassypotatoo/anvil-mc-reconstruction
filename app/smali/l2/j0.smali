@@ -207,7 +207,7 @@
     :pswitch_8
     check-cast p1, LV1/s;
 
-    invoke-static {p1}, Lcom/armmc/app/LogManager;->d(LV1/s;)Ljava/lang/CharSequence;
+    invoke-static {p1}, Lcom/minehost/app/LogManager;->d(LV1/s;)Ljava/lang/CharSequence;
 
     move-result-object p1
 
@@ -216,7 +216,7 @@
     :pswitch_9
     check-cast p1, LV1/s;
 
-    invoke-static {p1}, Lcom/armmc/app/LogManager;->a(LV1/s;)Ljava/lang/CharSequence;
+    invoke-static {p1}, Lcom/minehost/app/LogManager;->a(LV1/s;)Ljava/lang/CharSequence;
 
     move-result-object p1
 
@@ -225,7 +225,7 @@
     :pswitch_a
     check-cast p1, Ljava/io/File;
 
-    sget-object v0, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v0, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     invoke-static {p1, v7}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -240,7 +240,7 @@
     :pswitch_b
     check-cast p1, Ljava/io/File;
 
-    sget v0, Lcom/armmc/app/ArmMrpService;->N:I
+    sget v0, Lcom/minehost/app/ArmMrpService;->N:I
 
     invoke-static {p1, v7}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -338,7 +338,7 @@
     :pswitch_d
     check-cast p1, Ljava/io/File;
 
-    sget v0, Lcom/armmc/app/ArmMCApplication;->d:I
+    sget v0, Lcom/minehost/app/ArmMCApplication;->d:I
 
     const-string v0, "f"
 

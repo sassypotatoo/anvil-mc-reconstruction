@@ -11,7 +11,7 @@
 
 .field public final synthetic b:Landroidx/fragment/app/T;
 
-.field public final synthetic c:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic c:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic d:Landroid/content/Context;
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public constructor <init>(Landroidx/fragment/app/T;Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/content/Context;ILc7/f;)V
+.method public constructor <init>(Landroidx/fragment/app/T;Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/content/Context;ILc7/f;)V
     .locals 0
 
     iput-object p1, p0, Lj2/v0;->b:Landroidx/fragment/app/T;
 
-    iput-object p2, p0, Lj2/v0;->c:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p2, p0, Lj2/v0;->c:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput-object p3, p0, Lj2/v0;->d:Landroid/content/Context;
 
@@ -46,7 +46,7 @@
 
     iget-object v1, p0, Lj2/v0;->b:Landroidx/fragment/app/T;
 
-    iget-object v2, p0, Lj2/v0;->c:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v2, p0, Lj2/v0;->c:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v3, p0, Lj2/v0;->d:Landroid/content/Context;
 
@@ -54,7 +54,7 @@
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, Lj2/v0;-><init>(Landroidx/fragment/app/T;Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/content/Context;ILc7/f;)V
+    invoke-direct/range {v0 .. v5}, Lj2/v0;-><init>(Landroidx/fragment/app/T;Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/content/Context;ILc7/f;)V
 
     return-object v0
 .end method
@@ -114,7 +114,7 @@
 
     new-instance v1, Lj2/u0;
 
-    iget-object v3, p0, Lj2/v0;->c:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v3, p0, Lj2/v0;->c:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v4, p0, Lj2/v0;->d:Landroid/content/Context;
 
@@ -122,7 +122,7 @@
 
     const/4 v6, 0x0
 
-    invoke-direct {v1, v5, v4, v6, v3}, Lj2/u0;-><init>(ILandroid/content/Context;Lc7/f;Lcom/armmc/app/worldmap/WorldMapFragment;)V
+    invoke-direct {v1, v5, v4, v6, v3}, Lj2/u0;-><init>(ILandroid/content/Context;Lc7/f;Lcom/minehost/app/worldmap/WorldMapFragment;)V
 
     iput v2, p0, Lj2/v0;->a:I
 

@@ -160,9 +160,9 @@
     iput-object p3, v0, Lj2/R1;->b:Lj2/O;
 
     :cond_1
-    iget-object p3, p0, LD1/k;->b0:Lcom/armmc/app/worldmap/TimeRingView;
+    iget-object p3, p0, LD1/k;->b0:Lcom/minehost/app/worldmap/TimeRingView;
 
-    invoke-virtual {p3, p1, p2}, Lcom/armmc/app/worldmap/TimeRingView;->setNow(D)V
+    invoke-virtual {p3, p1, p2}, Lcom/minehost/app/worldmap/TimeRingView;->setNow(D)V
 
     iget-object p3, p0, LD1/k;->a:Landroid/widget/FrameLayout;
 
@@ -202,7 +202,7 @@
 
     new-array v0, v0, [Landroid/view/View;
 
-    iget-object v1, p0, LD1/k;->b0:Lcom/armmc/app/worldmap/TimeRingView;
+    iget-object v1, p0, LD1/k;->b0:Lcom/minehost/app/worldmap/TimeRingView;
 
     const/4 v2, 0x0
 
@@ -262,15 +262,15 @@
 
     move-result-object v0
 
-    iget-object v1, p0, LD1/k;->b0:Lcom/armmc/app/worldmap/TimeRingView;
+    iget-object v1, p0, LD1/k;->b0:Lcom/minehost/app/worldmap/TimeRingView;
 
-    invoke-virtual {v1}, Lcom/armmc/app/worldmap/TimeRingView;->getTicks()D
+    invoke-virtual {v1}, Lcom/minehost/app/worldmap/TimeRingView;->getTicks()D
 
     move-result-wide v2
 
-    iget-object v4, p0, LD1/k;->d0:Lcom/armmc/app/worldmap/SkyDialView;
+    iget-object v4, p0, LD1/k;->d0:Lcom/minehost/app/worldmap/SkyDialView;
 
-    iget-object v5, v4, Lcom/armmc/app/worldmap/SkyDialView;->c:Landroid/animation/ValueAnimator;
+    iget-object v5, v4, Lcom/minehost/app/worldmap/SkyDialView;->c:Landroid/animation/ValueAnimator;
 
     if-eqz v5, :cond_0
 
@@ -279,9 +279,9 @@
     :cond_0
     const/4 v5, 0x1
 
-    iput-boolean v5, v4, Lcom/armmc/app/worldmap/SkyDialView;->b:Z
+    iput-boolean v5, v4, Lcom/minehost/app/worldmap/SkyDialView;->b:Z
 
-    iput-wide v2, v4, Lcom/armmc/app/worldmap/SkyDialView;->a:D
+    iput-wide v2, v4, Lcom/minehost/app/worldmap/SkyDialView;->a:D
 
     invoke-virtual {v4}, Landroid/view/View;->invalidate()V
 
@@ -296,7 +296,7 @@
     iget-object v7, v6, Lj2/R1;->a:Lj2/O;
 
     :cond_1
-    invoke-virtual {v4, v7}, Lcom/armmc/app/worldmap/SkyDialView;->setWeather(Lj2/O;)V
+    invoke-virtual {v4, v7}, Lcom/minehost/app/worldmap/SkyDialView;->setWeather(Lj2/O;)V
 
     invoke-static {v2, v3}, Lh1/F;->J(D)Lj2/a;
 
@@ -331,9 +331,9 @@
 
     :cond_3
     :goto_0
-    iget-object v8, p0, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v8, p0, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v8, v4, p1}, Lcom/armmc/app/worldmap/WorldMapView;->H(Lj2/a;Z)V
+    invoke-virtual {v8, v4, p1}, Lcom/minehost/app/worldmap/WorldMapView;->H(Lj2/a;Z)V
 
     if-nez v7, :cond_4
 
@@ -345,9 +345,9 @@
     move-object p1, v7
 
     :goto_1
-    iget-object v4, p0, LD1/k;->h0:Lcom/armmc/app/worldmap/WeatherView;
+    iget-object v4, p0, LD1/k;->h0:Lcom/minehost/app/worldmap/WeatherView;
 
-    invoke-virtual {v4, p1}, Lcom/armmc/app/worldmap/WeatherView;->setWeather(Lj2/O;)V
+    invoke-virtual {v4, p1}, Lcom/minehost/app/worldmap/WeatherView;->setWeather(Lj2/O;)V
 
     invoke-static {p0}, Lj2/S1;->b(LD1/k;)Ljava/util/List;
 
@@ -470,7 +470,7 @@
     goto :goto_2
 
     :cond_b
-    invoke-virtual {v1}, Lcom/armmc/app/worldmap/TimeRingView;->b()Z
+    invoke-virtual {v1}, Lcom/minehost/app/worldmap/TimeRingView;->b()Z
 
     move-result p1
 
@@ -663,7 +663,7 @@
 
     move-result-object p0
 
-    const-string v0, "null cannot be cast to non-null type com.armmc.app.worldmap.WorldMapTime.Sky"
+    const-string v0, "null cannot be cast to non-null type com.minehost.app.worldmap.WorldMapTime.Sky"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->c(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -791,7 +791,7 @@
 
     move-result v0
 
-    iget-object v2, p0, LD1/k;->v:Lcom/armmc/app/worldmap/SkyDialView;
+    iget-object v2, p0, LD1/k;->v:Lcom/minehost/app/worldmap/SkyDialView;
 
     invoke-static {p0, v2}, Lj2/S1;->j(LD1/k;Landroid/view/View;)LX6/g;
 
@@ -833,7 +833,7 @@
 
     int-to-float v2, v2
 
-    iget-object p0, p0, LD1/k;->d0:Lcom/armmc/app/worldmap/SkyDialView;
+    iget-object p0, p0, LD1/k;->d0:Lcom/minehost/app/worldmap/SkyDialView;
 
     invoke-virtual {p0}, Landroid/view/View;->getWidth()I
 

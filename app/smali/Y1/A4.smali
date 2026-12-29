@@ -6,11 +6,11 @@
 # instance fields
 .field public final a:LY1/W3;
 
-.field public final b:Lcom/armmc/app/ui/servers/ServerData;
+.field public final b:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
-.method public constructor <init>(LY1/W3;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public constructor <init>(LY1/W3;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 1
 
     const-string v0, "server"
@@ -25,7 +25,7 @@
 
     iput-object p1, p0, LY1/A4;->a:LY1/W3;
 
-    iput-object p2, p0, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     return-void
 .end method
@@ -66,9 +66,9 @@
     return v2
 
     :cond_2
-    iget-object v1, p0, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    iget-object p1, p1, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p1, p1, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v1, p1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -93,9 +93,9 @@
 
     mul-int/lit8 v0, v0, 0x1f
 
-    iget-object v1, p0, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->hashCode()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->hashCode()I
 
     move-result v1
 
@@ -121,7 +121,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, LY1/A4;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LY1/A4;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

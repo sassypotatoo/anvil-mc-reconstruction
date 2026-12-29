@@ -19,7 +19,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/ArmMCApplication;)V
+.method public constructor <init>(Lcom/minehost/app/ArmMCApplication;)V
     .locals 0
 
     const/4 p1, 0x3
@@ -77,13 +77,13 @@
 
     move-result v9
 
-    const-string v10, "com.armmc.app.CHUNKY_ERROR"
+    const-string v10, "com.minehost.app.CHUNKY_ERROR"
 
-    const-string v11, "com.armmc.app.BENTOBOX_DONE"
+    const-string v11, "com.minehost.app.BENTOBOX_DONE"
 
-    const-string v12, "com.armmc.app.CHUNKY_SKIPPED"
+    const-string v12, "com.minehost.app.CHUNKY_SKIPPED"
 
-    const-string v13, "com.armmc.app.ARM_MRP_DONE"
+    const-string v13, "com.minehost.app.ARM_MRP_DONE"
 
     const-string v14, "errorMessage"
 
@@ -94,7 +94,7 @@
     goto/16 :goto_1
 
     :sswitch_0
-    const-string v6, "com.armmc.app.CHUNKY_DONE"
+    const-string v6, "com.minehost.app.CHUNKY_DONE"
 
     invoke-virtual {v8, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -132,7 +132,7 @@
     goto/16 :goto_1
 
     :sswitch_4
-    const-string v5, "com.armmc.app.ARM_MRP_ERROR"
+    const-string v5, "com.minehost.app.ARM_MRP_ERROR"
 
     invoke-virtual {v8, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -149,9 +149,9 @@
 
     if-eq v5, v4, :cond_6
 
-    sget-object v4, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v4, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
-    sget-boolean v4, Lcom/armmc/app/BenchmarkService;->F:Z
+    sget-boolean v4, Lcom/minehost/app/BenchmarkService;->F:Z
 
     if-nez v4, :cond_6
 
@@ -271,7 +271,7 @@
     goto :goto_0
 
     :sswitch_6
-    const-string v5, "com.armmc.app.BENTOBOX_ERROR"
+    const-string v5, "com.minehost.app.BENTOBOX_ERROR"
 
     invoke-virtual {v8, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -589,13 +589,13 @@
 
     invoke-direct {v0, v1}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v0, v2}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v0, v2}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v4
 
     if-eqz v4, :cond_d
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v4
 
@@ -678,11 +678,11 @@
     goto :goto_c
 
     :cond_10
-    sget v0, Lcom/armmc/app/ArmMCApplication;->d:I
+    sget v0, Lcom/minehost/app/ArmMCApplication;->d:I
 
-    invoke-static {v1}, Lcom/armmc/app/ArmMCApplication;->f(Landroid/content/Context;)V
+    invoke-static {v1}, Lcom/minehost/app/ArmMCApplication;->f(Landroid/content/Context;)V
 
-    invoke-static {}, Lcom/armmc/app/ArmMCApplication;->g()V
+    invoke-static {}, Lcom/minehost/app/ArmMCApplication;->g()V
 
     :goto_c
     return-void
@@ -733,7 +733,7 @@
 
     if-eqz v1, :cond_18
 
-    sget-object v9, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v9, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v8}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -762,7 +762,7 @@
 
     sput-object v3, Lu1/A1;->M:Ljava/lang/Integer;
 
-    invoke-static {}, Lu1/A1;->j()Lcom/armmc/app/ui/servers/TunnelStatus;
+    invoke-static {}, Lu1/A1;->j()Lcom/minehost/app/ui/servers/TunnelStatus;
 
     move-result-object v12
 
@@ -796,23 +796,23 @@
 
     invoke-direct {v12, v13}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-static {}, Lu1/A1;->j()Lcom/armmc/app/ui/servers/TunnelStatus;
+    invoke-static {}, Lu1/A1;->j()Lcom/minehost/app/ui/servers/TunnelStatus;
 
     move-result-object v13
 
-    invoke-static {v12, v9, v13}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {v12, v9, v13}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
     :cond_14
-    sget-object v9, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v9, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     if-nez v9, :cond_15
 
     goto :goto_f
 
     :cond_15
-    sput-object v3, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sput-object v3, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     new-instance v12, LY1/C4;
 
@@ -824,13 +824,13 @@
 
     invoke-direct {v12, v13}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v9}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v9}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v13
 
-    sget-object v14, Lcom/armmc/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v14, Lcom/minehost/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {v12, v13, v14}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {v12, v13, v14}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
 
     new-instance v12, Landroid/os/Handler;
 
@@ -848,7 +848,7 @@
 
     invoke-virtual {v12, v13}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    invoke-virtual {v9}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v9}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v12
 
@@ -877,7 +877,7 @@
 
     sget v11, Lu1/A1;->b:I
 
-    invoke-static {v10, v9, v11}, Lu1/A1;->o(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-static {v10, v9, v11}, Lu1/A1;->o(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     goto :goto_f
 
@@ -895,7 +895,7 @@
 
     sget v11, Lu1/A1;->b:I
 
-    invoke-static {v10, v9, v11}, Lu1/A1;->f(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-static {v10, v9, v11}, Lu1/A1;->f(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     :cond_18
     :goto_f
@@ -1478,9 +1478,9 @@
     throw v0
 
     :cond_31
-    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {v0, v4}, Lcom/armmc/app/LogManager;->receiveLogsFromBroadcast(Ljava/util/List;)V
+    invoke-virtual {v0, v4}, Lcom/minehost/app/LogManager;->receiveLogsFromBroadcast(Ljava/util/List;)V
 
     :cond_32
     :goto_1c
@@ -1563,7 +1563,7 @@
     goto :goto_1d
 
     :cond_34
-    const-string v4, "com.armmc.app.ARM_MRP_DONE"
+    const-string v4, "com.minehost.app.ARM_MRP_DONE"
 
     invoke-virtual {v3, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1600,7 +1600,7 @@
     goto :goto_1d
 
     :cond_35
-    const-string v0, "com.armmc.app.ARM_MRP_ERROR"
+    const-string v0, "com.minehost.app.ARM_MRP_ERROR"
 
     invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
 .field public final synthetic b:Ljava/lang/String;
 
@@ -17,10 +17,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ljava/lang/String;LX1/p;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ljava/lang/String;LX1/p;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LX1/y;->a:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iput-object p1, p0, LX1/y;->a:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     iput-object p2, p0, LX1/y;->b:Ljava/lang/String;
 
@@ -46,13 +46,13 @@
 
     iget-object v4, p0, LX1/y;->d:LX1/p;
 
-    iget-object v1, p0, LX1/y;->a:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v1, p0, LX1/y;->a:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     iget-object v2, p0, LX1/y;->b:Ljava/lang/String;
 
     move-object v5, p2
 
-    invoke-direct/range {v0 .. v5}, LX1/y;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ljava/lang/String;LX1/p;Lc7/f;)V
+    invoke-direct/range {v0 .. v5}, LX1/y;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ljava/lang/String;LX1/p;Lc7/f;)V
 
     return-object v0
 .end method
@@ -86,9 +86,9 @@
 
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object p1, p0, LX1/y;->a:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object p1, p0, LX1/y;->a:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    iget-object p1, p1, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->m0:Ly1/W;
+    iget-object p1, p1, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->m0:Ly1/W;
 
     iget-object v0, p0, LX1/y;->d:LX1/p;
 

@@ -17,7 +17,7 @@
 
 .field public final synthetic d:Landroid/content/Context;
 
-.field public final synthetic e:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic e:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic f:LD1/k;
 
@@ -37,14 +37,14 @@
 
 
 # direct methods
-.method public constructor <init>(Lv7/u0;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;LD1/k;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/view/View;Landroid/content/Context;Lk2/h;Lc7/f;)V
+.method public constructor <init>(Lv7/u0;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;LD1/k;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/view/View;Landroid/content/Context;Lk2/h;Lc7/f;)V
     .locals 0
 
     iput-object p1, p0, Lj2/e1;->c:Lv7/u0;
 
     iput-object p2, p0, Lj2/e1;->d:Landroid/content/Context;
 
-    iput-object p3, p0, Lj2/e1;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p3, p0, Lj2/e1;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p4, p0, Lj2/e1;->f:LD1/k;
 
@@ -92,7 +92,7 @@
 
     iget-object v1, p0, Lj2/e1;->c:Lv7/u0;
 
-    iget-object v3, p0, Lj2/e1;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, p0, Lj2/e1;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v4, p0, Lj2/e1;->f:LD1/k;
 
@@ -104,7 +104,7 @@
 
     move-object/from16 v13, p2
 
-    invoke-direct/range {v0 .. v13}, Lj2/e1;-><init>(Lv7/u0;Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;LD1/k;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/view/View;Landroid/content/Context;Lk2/h;Lc7/f;)V
+    invoke-direct/range {v0 .. v13}, Lj2/e1;-><init>(Lv7/u0;Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;LD1/k;Ljava/lang/String;Landroid/widget/CompoundButton;Landroid/widget/CompoundButton;Lkotlin/jvm/internal/u;Landroid/view/View;Landroid/view/View;Landroid/content/Context;Lk2/h;Lc7/f;)V
 
     return-object v0
 .end method
@@ -197,7 +197,7 @@
     :goto_0
     iget-object v2, v0, Lj2/e1;->f:LD1/k;
 
-    iget-object v2, v2, LD1/k;->b:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v2, v2, LD1/k;->b:Lcom/minehost/app/worldmap/WorldMapView;
 
     iget-object v7, v0, Lj2/e1;->u:Landroid/widget/CompoundButton;
 
@@ -217,9 +217,9 @@
 
     iget-object v11, v0, Lj2/e1;->z:Landroid/content/Context;
 
-    iget-object v15, v0, Lj2/e1;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v15, v0, Lj2/e1;->e:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-direct {v10, v11, v15, v9}, Lj2/c1;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Lk2/h;)V
+    invoke-direct {v10, v11, v15, v9}, Lj2/c1;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Lk2/h;)V
 
     iget-object v9, v0, Lj2/e1;->d:Landroid/content/Context;
 
@@ -257,7 +257,7 @@
 
     move-result-object v13
 
-    check-cast v13, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v13, Lcom/minehost/app/worldmap/WorldMapView;
 
     move-object/from16 v16, v9
 
@@ -287,9 +287,9 @@
 
     invoke-direct/range {v9 .. v14}, Lj2/v;-><init>(Ll7/q;Lj2/b0;III)V
 
-    invoke-virtual {v4, v9}, Lcom/armmc/app/worldmap/WorldMapView;->setTiles(Lj2/v;)V
+    invoke-virtual {v4, v9}, Lcom/minehost/app/worldmap/WorldMapView;->setTiles(Lj2/v;)V
 
-    invoke-virtual {v4, v2, v7, v8}, Lcom/armmc/app/worldmap/WorldMapView;->f(Lcom/armmc/app/worldmap/WorldMapView;ZZ)V
+    invoke-virtual {v4, v2, v7, v8}, Lcom/minehost/app/worldmap/WorldMapView;->f(Lcom/minehost/app/worldmap/WorldMapView;ZZ)V
 
     invoke-virtual/range {v16 .. v16}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
@@ -327,7 +327,7 @@
 
     move-object/from16 v2, v16
 
-    invoke-static {v2, v15, v7, v8}, LY1/x4;->g(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v2, v15, v7, v8}, LY1/x4;->g(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v2
 
@@ -341,7 +341,7 @@
 
     check-cast v2, Landroid/widget/TextView;
 
-    invoke-virtual {v15}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v15}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v4
 

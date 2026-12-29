@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 .field public final synthetic c:Ls5/o;
 
 
 # direct methods
-.method public constructor <init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+.method public constructor <init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
     .locals 0
 
-    iput-object p2, p0, LX1/r0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p2, p0, LX1/r0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iput-object p3, p0, LX1/r0;->c:Ls5/o;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LX1/r0;
 
-    iget-object v0, p0, LX1/r0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/r0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v1, p0, LX1/r0;->c:Ls5/o;
 
-    invoke-direct {p1, p2, v0, v1}, LX1/r0;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+    invoke-direct {p1, p2, v0, v1}, LX1/r0;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
 
     return-object p1
 .end method
@@ -86,7 +86,7 @@
 
     const/4 v7, 0x0
 
-    iget-object v8, p0, LX1/r0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v8, p0, LX1/r0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     if-eqz v2, :cond_2
 
@@ -144,7 +144,7 @@
     :goto_0
     check-cast p1, Ljava/lang/String;
 
-    iget-object v2, v8, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v2, v8, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     if-nez v2, :cond_4
 
@@ -153,7 +153,7 @@
     :cond_4
     if-nez p1, :cond_5
 
-    invoke-static {v8}, Lcom/armmc/app/ui/profile/ProfileFragment;->d0(Lcom/armmc/app/ui/profile/ProfileFragment;)V
+    invoke-static {v8}, Lcom/minehost/app/ui/profile/ProfileFragment;->d0(Lcom/minehost/app/ui/profile/ProfileFragment;)V
 
     return-object v3
 
@@ -164,7 +164,7 @@
 
     new-instance v6, LX1/q0;
 
-    invoke-direct {v6, v8, p1, v7}, LX1/q0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Ljava/lang/String;Lc7/f;)V
+    invoke-direct {v6, v8, p1, v7}, LX1/q0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Ljava/lang/String;Lc7/f;)V
 
     iput v5, p0, LX1/r0;->a:I
 
@@ -181,7 +181,7 @@
     :goto_2
     check-cast p1, Ly1/U;
 
-    iget-object v1, v8, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v1, v8, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     if-nez v1, :cond_7
 
@@ -192,7 +192,7 @@
 
     if-nez v1, :cond_8
 
-    invoke-static {v8}, Lcom/armmc/app/ui/profile/ProfileFragment;->d0(Lcom/armmc/app/ui/profile/ProfileFragment;)V
+    invoke-static {v8}, Lcom/minehost/app/ui/profile/ProfileFragment;->d0(Lcom/minehost/app/ui/profile/ProfileFragment;)V
 
     return-object v3
 
@@ -217,7 +217,7 @@
 
     if-nez v1, :cond_9
 
-    invoke-static {v8}, Lcom/armmc/app/ui/profile/ProfileFragment;->d0(Lcom/armmc/app/ui/profile/ProfileFragment;)V
+    invoke-static {v8}, Lcom/minehost/app/ui/profile/ProfileFragment;->d0(Lcom/minehost/app/ui/profile/ProfileFragment;)V
 
     return-object v3
 
@@ -249,33 +249,33 @@
 
     invoke-direct {v0, v1, v8, p1}, LI1/i;-><init>(ILjava/lang/Object;Ljava/lang/Object;)V
 
-    invoke-virtual {v8, v2, v7, v0}, Lcom/armmc/app/ui/profile/ProfileFragment;->u0(Ljava/lang/String;Ljava/lang/String;LI1/i;)V
+    invoke-virtual {v8, v2, v7, v0}, Lcom/minehost/app/ui/profile/ProfileFragment;->u0(Ljava/lang/String;Ljava/lang/String;LI1/i;)V
 
     return-object v3
 
     :cond_b
     iget-object p1, p1, Ly1/U;->j:Ljava/lang/String;
 
-    invoke-virtual {v8, v2, p1, v7}, Lcom/armmc/app/ui/profile/ProfileFragment;->u0(Ljava/lang/String;Ljava/lang/String;LI1/i;)V
+    invoke-virtual {v8, v2, p1, v7}, Lcom/minehost/app/ui/profile/ProfileFragment;->u0(Ljava/lang/String;Ljava/lang/String;LI1/i;)V
 
     return-object v3
 
     :cond_c
-    invoke-virtual {v8}, Lcom/armmc/app/ui/profile/ProfileFragment;->v0()V
+    invoke-virtual {v8}, Lcom/minehost/app/ui/profile/ProfileFragment;->v0()V
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
 
     return-object v3
 
     :catch_0
-    iget-object p1, v8, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object p1, v8, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     if-nez p1, :cond_d
 
     goto :goto_3
 
     :cond_d
-    invoke-static {v8}, Lcom/armmc/app/ui/profile/ProfileFragment;->d0(Lcom/armmc/app/ui/profile/ProfileFragment;)V
+    invoke-static {v8}, Lcom/minehost/app/ui/profile/ProfileFragment;->d0(Lcom/minehost/app/ui/profile/ProfileFragment;)V
 
     :goto_3
     return-object v3

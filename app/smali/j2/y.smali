@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/worldmap/TimeRingView;
+.field public final synthetic a:Lcom/minehost/app/worldmap/TimeRingView;
 
 .field public final synthetic b:D
 
@@ -15,12 +15,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/TimeRingView;DD)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/TimeRingView;DD)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj2/y;->a:Lcom/armmc/app/worldmap/TimeRingView;
+    iput-object p1, p0, Lj2/y;->a:Lcom/minehost/app/worldmap/TimeRingView;
 
     iput-wide p2, p0, Lj2/y;->b:D
 
@@ -34,7 +34,7 @@
 .method public final onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .locals 4
 
-    sget v0, Lcom/armmc/app/worldmap/TimeRingView;->E:I
+    sget v0, Lcom/minehost/app/worldmap/TimeRingView;->E:I
 
     const-string v0, "it"
 
@@ -68,9 +68,9 @@
 
     rem-double/2addr v2, v0
 
-    iget-object v0, p0, Lj2/y;->a:Lcom/armmc/app/worldmap/TimeRingView;
+    iget-object v0, p0, Lj2/y;->a:Lcom/minehost/app/worldmap/TimeRingView;
 
-    invoke-virtual {v0, v2, v3}, Lcom/armmc/app/worldmap/TimeRingView;->d(D)V
+    invoke-virtual {v0, v2, v3}, Lcom/minehost/app/worldmap/TimeRingView;->d(D)V
 
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedFraction()F
 
@@ -82,13 +82,13 @@
 
     if-nez p1, :cond_0
 
-    iget-boolean p1, v0, Lcom/armmc/app/worldmap/TimeRingView;->f:Z
+    iget-boolean p1, v0, Lcom/minehost/app/worldmap/TimeRingView;->f:Z
 
     if-nez p1, :cond_0
 
-    iget-object p1, v0, Lcom/armmc/app/worldmap/TimeRingView;->b:Ll7/l;
+    iget-object p1, v0, Lcom/minehost/app/worldmap/TimeRingView;->b:Ll7/l;
 
-    iget-wide v0, v0, Lcom/armmc/app/worldmap/TimeRingView;->c:D
+    iget-wide v0, v0, Lcom/minehost/app/worldmap/TimeRingView;->c:D
 
     invoke-static {v0, v1}, Ljava/lang/Double;->valueOf(D)Ljava/lang/Double;
 

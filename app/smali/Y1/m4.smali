@@ -64,11 +64,11 @@
 
 .field public final O0:LX6/k;
 
-.field public final P:Lcom/armmc/app/ui/components/BlockTrackView;
+.field public final P:Lcom/minehost/app/ui/components/BlockTrackView;
 
 .field public P0:I
 
-.field public final Q:Lcom/armmc/app/ui/components/BlockTrackView;
+.field public final Q:Lcom/minehost/app/ui/components/BlockTrackView;
 
 .field public Q0:I
 
@@ -164,7 +164,7 @@
 
 .field public n1:I
 
-.field public final o0:Lcom/armmc/app/ui/components/BlockTrackView;
+.field public final o0:Lcom/minehost/app/ui/components/BlockTrackView;
 
 .field public o1:Ljava/lang/String;
 
@@ -198,7 +198,7 @@
 
 .field public final v:Landroid/widget/TextView;
 
-.field public final v0:Lcom/armmc/app/ui/components/SegmentedProgressView;
+.field public final v0:Lcom/minehost/app/ui/components/SegmentedProgressView;
 
 .field public v1:J
 
@@ -222,7 +222,7 @@
 
 .field public final z:Landroid/widget/TextView;
 
-.field public final z0:Lcom/armmc/app/ui/servers/SetupIconStack;
+.field public final z0:Lcom/minehost/app/ui/servers/SetupIconStack;
 
 
 # direct methods
@@ -509,9 +509,9 @@
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v0, Lcom/armmc/app/ui/components/BlockTrackView;
+    check-cast v0, Lcom/minehost/app/ui/components/BlockTrackView;
 
-    iput-object v0, p0, LY1/m4;->P:Lcom/armmc/app/ui/components/BlockTrackView;
+    iput-object v0, p0, LY1/m4;->P:Lcom/minehost/app/ui/components/BlockTrackView;
 
     const v0, 0x7f0a03a9
 
@@ -521,9 +521,9 @@
 
     invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v0, Lcom/armmc/app/ui/components/BlockTrackView;
+    check-cast v0, Lcom/minehost/app/ui/components/BlockTrackView;
 
-    iput-object v0, p0, LY1/m4;->Q:Lcom/armmc/app/ui/components/BlockTrackView;
+    iput-object v0, p0, LY1/m4;->Q:Lcom/minehost/app/ui/components/BlockTrackView;
 
     const v0, 0x7f0a03b1
 
@@ -793,19 +793,19 @@
 
     move-object v2, v0
 
-    check-cast v2, Lcom/armmc/app/ui/components/BlockTrackView;
+    check-cast v2, Lcom/minehost/app/ui/components/BlockTrackView;
 
     sget-object v3, LT1/b;->b:LT1/b;
 
-    invoke-virtual {v2, v3}, Lcom/armmc/app/ui/components/BlockTrackView;->setMode(LT1/b;)V
+    invoke-virtual {v2, v3}, Lcom/minehost/app/ui/components/BlockTrackView;->setMode(LT1/b;)V
 
     const-string v2, "apply(...)"
 
     invoke-static {v0, v2}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v0, Lcom/armmc/app/ui/components/BlockTrackView;
+    check-cast v0, Lcom/minehost/app/ui/components/BlockTrackView;
 
-    iput-object v0, p0, LY1/m4;->o0:Lcom/armmc/app/ui/components/BlockTrackView;
+    iput-object v0, p0, LY1/m4;->o0:Lcom/minehost/app/ui/components/BlockTrackView;
 
     const v0, 0x7f0a0425
 
@@ -885,9 +885,9 @@
 
     invoke-static {v2, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v2, Lcom/armmc/app/ui/components/SegmentedProgressView;
+    check-cast v2, Lcom/minehost/app/ui/components/SegmentedProgressView;
 
-    iput-object v2, p0, LY1/m4;->v0:Lcom/armmc/app/ui/components/SegmentedProgressView;
+    iput-object v2, p0, LY1/m4;->v0:Lcom/minehost/app/ui/components/SegmentedProgressView;
 
     const v2, 0x7f0a0851
 
@@ -931,9 +931,9 @@
 
     invoke-static {v2, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v2, Lcom/armmc/app/ui/servers/SetupIconStack;
+    check-cast v2, Lcom/minehost/app/ui/servers/SetupIconStack;
 
-    iput-object v2, p0, LY1/m4;->z0:Lcom/armmc/app/ui/servers/SetupIconStack;
+    iput-object v2, p0, LY1/m4;->z0:Lcom/minehost/app/ui/servers/SetupIconStack;
 
     const v2, 0x7f0a0855
 
@@ -1344,9 +1344,9 @@
 
     invoke-virtual {v1, v0}, Landroid/view/View;->setBackgroundResource(I)V
 
-    iget-object v0, p0, LY1/m4;->v0:Lcom/armmc/app/ui/components/SegmentedProgressView;
+    iget-object v0, p0, LY1/m4;->v0:Lcom/minehost/app/ui/components/SegmentedProgressView;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/components/SegmentedProgressView;->setStalled(Z)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/components/SegmentedProgressView;->setStalled(Z)V
 
     if-eqz p1, :cond_8
 
@@ -1560,7 +1560,7 @@
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    sget-object v1, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v1, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     const-wide/16 v5, 0xf
 

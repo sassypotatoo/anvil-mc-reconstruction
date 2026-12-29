@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:Ljava/util/ArrayList;
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 .field public final synthetic c:Landroid/widget/LinearLayout;
 
@@ -33,14 +33,14 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/util/ArrayList;Lcom/armmc/app/ui/files/FilesFragment;Landroid/widget/LinearLayout;Ljava/util/ArrayList;Lcom/google/android/material/button/MaterialButton;Ljava/io/File;LY1/C4;Lkotlin/jvm/internal/u;LU1/l;Landroid/widget/TextView;Landroid/content/Context;Ljava/util/Set;)V
+.method public synthetic constructor <init>(Ljava/util/ArrayList;Lcom/minehost/app/ui/files/FilesFragment;Landroid/widget/LinearLayout;Ljava/util/ArrayList;Lcom/google/android/material/button/MaterialButton;Ljava/io/File;LY1/C4;Lkotlin/jvm/internal/u;LU1/l;Landroid/widget/TextView;Landroid/content/Context;Ljava/util/Set;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, LU1/G0;->a:Ljava/util/ArrayList;
 
-    iput-object p2, p0, LU1/G0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p2, p0, LU1/G0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     iput-object p3, p0, LU1/G0;->c:Landroid/widget/LinearLayout;
 
@@ -72,7 +72,7 @@
 
     const/4 v0, 0x1
 
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     iget-object v1, p0, LU1/G0;->a:Ljava/util/ArrayList;
 
@@ -130,7 +130,7 @@
 
     iget-object v4, p0, LU1/G0;->t:LY1/C4;
 
-    invoke-virtual {v4, v2}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v4, v2}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v2
 
@@ -206,9 +206,9 @@
 
     invoke-direct {v13, v1, v4, v0}, LU1/F0;-><init>(Ljava/util/ArrayList;Lkotlin/jvm/internal/u;I)V
 
-    iget-object v8, p0, LU1/G0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v8, p0, LU1/G0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-virtual/range {v8 .. v13}, Lcom/armmc/app/ui/files/FilesFragment;->u0(Landroid/widget/LinearLayout;Ljava/util/List;ZLcom/armmc/app/ui/servers/ServerData;Ll7/l;)V
+    invoke-virtual/range {v8 .. v13}, Lcom/minehost/app/ui/files/FilesFragment;->u0(Landroid/widget/LinearLayout;Ljava/util/List;ZLcom/minehost/app/ui/servers/ServerData;Ll7/l;)V
 
     if-eqz v7, :cond_4
 

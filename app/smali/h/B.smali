@@ -590,7 +590,7 @@
 
     iget-object v0, p0, Lh/B;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
     const/4 v1, 0x0
 

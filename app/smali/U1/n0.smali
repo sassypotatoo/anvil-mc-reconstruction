@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;I)V
     .locals 0
 
     iput p2, p0, LU1/n0;->a:I
 
-    iput-object p1, p0, LU1/n0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/n0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -42,7 +42,7 @@
 
     sget-object v5, LX6/r;->a:LX6/r;
 
-    iget-object v6, p0, LU1/n0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v6, p0, LU1/n0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     iget v7, p0, LU1/n0;->a:I
 
@@ -54,7 +54,7 @@
 
     move-result p1
 
-    iget-object v0, v6, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object v0, v6, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz v0, :cond_0
 
@@ -70,35 +70,35 @@
     :pswitch_0
     check-cast p1, Ljava/util/List;
 
-    sget-object v1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     new-instance v1, LU1/C0;
 
-    invoke-direct {v1, p1, v6, v0}, LU1/C0;-><init>(Ljava/util/List;Lcom/armmc/app/ui/files/FilesFragment;I)V
+    invoke-direct {v1, p1, v6, v0}, LU1/C0;-><init>(Ljava/util/List;Lcom/minehost/app/ui/files/FilesFragment;I)V
 
-    invoke-virtual {v6, p1, v1}, Lcom/armmc/app/ui/files/FilesFragment;->e0(Ljava/util/List;Ll7/a;)V
+    invoke-virtual {v6, p1, v1}, Lcom/minehost/app/ui/files/FilesFragment;->e0(Ljava/util/List;Ll7/a;)V
 
     return-object v5
 
     :pswitch_1
     check-cast p1, Ljava/util/List;
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     invoke-static {p1, v2}, LU1/n;->b(Ljava/util/List;Z)V
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/files/FilesFragment;->j0()V
+    invoke-virtual {v6}, Lcom/minehost/app/ui/files/FilesFragment;->j0()V
 
     return-object v5
 
     :pswitch_2
     check-cast p1, Lf2/k;
 
-    sget-object v4, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v4, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     if-eqz p1, :cond_1
 
@@ -114,7 +114,7 @@
 
     if-ne p1, v4, :cond_4
 
-    iget-object p1, v6, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object p1, v6, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz p1, :cond_3
 
@@ -138,7 +138,7 @@
 
     if-le v4, p1, :cond_4
 
-    iget-object p1, v6, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object p1, v6, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz p1, :cond_2
 
@@ -163,7 +163,7 @@
     :pswitch_3
     check-cast p1, Ljava/util/List;
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -171,40 +171,40 @@
 
     new-instance v0, LU1/C0;
 
-    invoke-direct {v0, p1, v6, v2}, LU1/C0;-><init>(Ljava/util/List;Lcom/armmc/app/ui/files/FilesFragment;I)V
+    invoke-direct {v0, p1, v6, v2}, LU1/C0;-><init>(Ljava/util/List;Lcom/minehost/app/ui/files/FilesFragment;I)V
 
-    invoke-virtual {v6, p1, v0}, Lcom/armmc/app/ui/files/FilesFragment;->e0(Ljava/util/List;Ll7/a;)V
+    invoke-virtual {v6, p1, v0}, Lcom/minehost/app/ui/files/FilesFragment;->e0(Ljava/util/List;Ll7/a;)V
 
     return-object v5
 
     :pswitch_4
     check-cast p1, Ljava/util/List;
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v6, v3, p1}, Lcom/armmc/app/ui/files/FilesFragment;->l0(Ljava/lang/String;Ljava/util/List;)V
+    invoke-virtual {v6, v3, p1}, Lcom/minehost/app/ui/files/FilesFragment;->l0(Ljava/lang/String;Ljava/util/List;)V
 
     return-object v5
 
     :pswitch_5
     check-cast p1, Ljava/util/List;
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v6, p1}, Lcom/armmc/app/ui/files/FilesFragment;->d0(Ljava/util/List;)V
+    invoke-virtual {v6, p1}, Lcom/minehost/app/ui/files/FilesFragment;->d0(Ljava/util/List;)V
 
-    invoke-virtual {v6}, Lcom/armmc/app/ui/files/FilesFragment;->j0()V
+    invoke-virtual {v6}, Lcom/minehost/app/ui/files/FilesFragment;->j0()V
 
     return-object v5
 
     :pswitch_6
     check-cast p1, Ljava/util/List;
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -212,9 +212,9 @@
 
     const/4 v1, 0x2
 
-    invoke-direct {v0, v6, p1, v1}, LU1/C0;-><init>(Lcom/armmc/app/ui/files/FilesFragment;Ljava/util/List;I)V
+    invoke-direct {v0, v6, p1, v1}, LU1/C0;-><init>(Lcom/minehost/app/ui/files/FilesFragment;Ljava/util/List;I)V
 
-    invoke-virtual {v6, p1, v0}, Lcom/armmc/app/ui/files/FilesFragment;->e0(Ljava/util/List;Ll7/a;)V
+    invoke-virtual {v6, p1, v0}, Lcom/minehost/app/ui/files/FilesFragment;->e0(Ljava/util/List;Ll7/a;)V
 
     return-object v5
 

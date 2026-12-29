@@ -3,7 +3,7 @@
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
     <LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
         <View android:layout_gravity="center_horizontal" android:id="@id/handleBar" android:background="@drawable/bottom_sheet_handle" android:layout_width="40.0dp" android:layout_height="4.0dp" android:layout_marginBottom="24.0dp" />
-        <com.armmc.app.ui.WrapContentViewFlipper android:id="@id/setupFlipper" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <com.minehost.app.ui.WrapContentViewFlipper android:id="@id/setupFlipper" android:layout_width="match_parent" android:layout_height="wrap_content">
             <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
                 <FrameLayout android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp">
                     <View android:background="@drawable/bg_header_icon_accent" android:layout_width="match_parent" android:layout_height="match_parent" />
@@ -100,6 +100,6 @@
                     <View android:background="@drawable/setup_dot_active" android:layout_width="8.0dp" android:layout_height="8.0dp" android:layout_marginStart="8.0dp" />
                 </LinearLayout>
             </LinearLayout>
-        </com.armmc.app.ui.WrapContentViewFlipper>
+        </com.minehost.app.ui.WrapContentViewFlipper>
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -16,7 +16,7 @@
 
 .field public final b:Ljava/lang/String;
 
-.field public final c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final c:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final d:Ljava/lang/String;
 
@@ -66,7 +66,7 @@
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;Ljava/lang/String;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;ZLP1/D0;)V
+.method public constructor <init>(Landroid/content/Context;Ljava/lang/String;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;ZLP1/D0;)V
     .locals 1
 
     const-string v0, "app"
@@ -91,7 +91,7 @@
 
     iput-object p2, p0, LP1/w;->b:Ljava/lang/String;
 
-    iput-object p3, p0, LP1/w;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p3, p0, LP1/w;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p4, p0, LP1/w;->d:Ljava/lang/String;
 
@@ -141,7 +141,7 @@
 
     new-instance p2, LP1/C0;
 
-    invoke-virtual {p3}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p3}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p3
 
@@ -478,7 +478,7 @@
 
     iget-object v0, v2, LP1/w;->i:LP1/C0;
 
-    invoke-virtual {v0}, LP1/C0;->y()Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v0}, LP1/C0;->y()Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v0
 
@@ -1507,15 +1507,15 @@
 
     new-instance v0, LP1/l;
 
-    iget-object v1, p0, LP1/w;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LP1/w;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     move-object v2, v1
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v2
 

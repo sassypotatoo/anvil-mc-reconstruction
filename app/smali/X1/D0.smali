@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LX1/D0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p1, p0, LX1/D0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, LX1/D0;
 
-    iget-object v0, p0, LX1/D0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v0, p0, LX1/D0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    invoke-direct {p1, v0, p2}, LX1/D0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, LX1/D0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -98,11 +98,11 @@
 
     new-instance v1, LX1/y0;
 
-    iget-object v3, p0, LX1/D0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v3, p0, LX1/D0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     const/4 v4, 0x1
 
-    invoke-direct {v1, v3, v4}, LX1/y0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v1, v3, v4}, LX1/y0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     iput v2, p0, LX1/D0;->a:I
 

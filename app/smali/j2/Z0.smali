@@ -13,7 +13,7 @@
 
 .field public final synthetic c:Lj2/O;
 
-.field public final synthetic d:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic d:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic e:Ljava/lang/Long;
 
@@ -23,12 +23,12 @@
 
 
 # direct methods
-.method public constructor <init>(Lj2/O;Lcom/armmc/app/worldmap/WorldMapFragment;Ljava/lang/Long;Landroid/content/Context;ILc7/f;)V
+.method public constructor <init>(Lj2/O;Lcom/minehost/app/worldmap/WorldMapFragment;Ljava/lang/Long;Landroid/content/Context;ILc7/f;)V
     .locals 0
 
     iput-object p1, p0, Lj2/Z0;->c:Lj2/O;
 
-    iput-object p2, p0, Lj2/Z0;->d:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p2, p0, Lj2/Z0;->d:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput-object p3, p0, Lj2/Z0;->e:Ljava/lang/Long;
 
@@ -56,13 +56,13 @@
 
     iget-object v1, p0, Lj2/Z0;->c:Lj2/O;
 
-    iget-object v2, p0, Lj2/Z0;->d:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v2, p0, Lj2/Z0;->d:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v3, p0, Lj2/Z0;->e:Ljava/lang/Long;
 
     move-object v6, p2
 
-    invoke-direct/range {v0 .. v6}, Lj2/Z0;-><init>(Lj2/O;Lcom/armmc/app/worldmap/WorldMapFragment;Ljava/lang/Long;Landroid/content/Context;ILc7/f;)V
+    invoke-direct/range {v0 .. v6}, Lj2/Z0;-><init>(Lj2/O;Lcom/minehost/app/worldmap/WorldMapFragment;Ljava/lang/Long;Landroid/content/Context;ILc7/f;)V
 
     return-object v0
 .end method
@@ -116,7 +116,7 @@
 
     const/4 v12, 0x1
 
-    iget-object v13, v0, Lj2/Z0;->d:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v13, v0, Lj2/Z0;->d:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     if-eqz v2, :cond_2
 
@@ -193,9 +193,9 @@
 
     if-eqz v2, :cond_6
 
-    iput-object v8, v13, Lcom/armmc/app/worldmap/WorldMapFragment;->R0:Lj2/O;
+    iput-object v8, v13, Lcom/minehost/app/worldmap/WorldMapFragment;->R0:Lj2/O;
 
-    iput-boolean v12, v13, Lcom/armmc/app/worldmap/WorldMapFragment;->S0:Z
+    iput-boolean v12, v13, Lcom/minehost/app/worldmap/WorldMapFragment;->S0:Z
 
     invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
 
@@ -205,7 +205,7 @@
 
     add-long v14, v14, v16
 
-    iput-wide v14, v13, Lcom/armmc/app/worldmap/WorldMapFragment;->T0:J
+    iput-wide v14, v13, Lcom/minehost/app/worldmap/WorldMapFragment;->T0:J
 
     :cond_6
     if-nez v3, :cond_7
@@ -241,7 +241,7 @@
     move v2, v1
 
     :goto_5
-    iget-object v1, v13, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v1, v13, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v1, :cond_9
 
@@ -260,7 +260,7 @@
 
     move-result-wide v7
 
-    iget-object v1, v13, Lcom/armmc/app/worldmap/WorldMapFragment;->E0:Lj2/b;
+    iget-object v1, v13, Lcom/minehost/app/worldmap/WorldMapFragment;->E0:Lj2/b;
 
     invoke-virtual {v1, v5, v6, v7, v8}, Lj2/b;->a(JJ)V
 
@@ -276,13 +276,13 @@
     goto :goto_6
 
     :cond_b
-    invoke-virtual {v13}, Lcom/armmc/app/worldmap/WorldMapFragment;->k0()Z
+    invoke-virtual {v13}, Lcom/minehost/app/worldmap/WorldMapFragment;->k0()Z
 
     move-result v2
 
     if-nez v2, :cond_c
 
-    invoke-virtual {v13}, Lcom/armmc/app/worldmap/WorldMapFragment;->B0()V
+    invoke-virtual {v13}, Lcom/minehost/app/worldmap/WorldMapFragment;->B0()V
 
     :cond_c
     return-object v1
@@ -305,7 +305,7 @@
 
     invoke-virtual {v2}, Landroid/widget/Toast;->show()V
 
-    invoke-virtual {v13}, Lcom/armmc/app/worldmap/WorldMapFragment;->B0()V
+    invoke-virtual {v13}, Lcom/minehost/app/worldmap/WorldMapFragment;->B0()V
 
     return-object v1
 .end method

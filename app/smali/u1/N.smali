@@ -6,16 +6,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ChunkyPregenService;
+.field public final synthetic b:Lcom/minehost/app/ChunkyPregenService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ChunkyPregenService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ChunkyPregenService;I)V
     .locals 0
 
     iput p2, p0, Lu1/N;->a:I
 
-    iput-object p1, p0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iput-object p1, p0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
@@ -50,9 +50,9 @@
     move-result v5
 
     :cond_0
-    iget-object v4, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v4, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget v4, v4, Lcom/armmc/app/ChunkyPregenService;->c:I
+    iget v4, v4, Lcom/minehost/app/ChunkyPregenService;->c:I
 
     if-ne v5, v4, :cond_2
 
@@ -66,26 +66,26 @@
 
     if-ne v1, v3, :cond_1
 
-    iget-object v1, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v1, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iput-boolean v3, v1, Lcom/armmc/app/ChunkyPregenService;->B:Z
+    iput-boolean v3, v1, Lcom/minehost/app/ChunkyPregenService;->B:Z
 
-    iget-object v1, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v1, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget-object v1, v1, Lcom/armmc/app/ChunkyPregenService;->w:Lu1/I;
+    iget-object v1, v1, Lcom/minehost/app/ChunkyPregenService;->w:Lu1/I;
 
     invoke-virtual {v1}, Lu1/I;->a()V
 
     :cond_1
-    iget-object v1, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v1, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget-object v1, v1, Lcom/armmc/app/ChunkyPregenService;->A:Lu1/I;
+    iget-object v1, v1, Lcom/minehost/app/ChunkyPregenService;->A:Lu1/I;
 
     invoke-virtual {v1}, Lu1/I;->a()V
 
-    iget-object v1, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v1, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget-object v1, v1, Lcom/armmc/app/ChunkyPregenService;->x:Lu1/I;
+    iget-object v1, v1, Lcom/minehost/app/ChunkyPregenService;->x:Lu1/I;
 
     invoke-virtual {v1}, Lu1/I;->a()V
 
@@ -99,13 +99,13 @@
 
     move-result v1
 
-    iget-object v2, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v2, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget v3, v2, Lcom/armmc/app/ChunkyPregenService;->c:I
+    iget v3, v2, Lcom/minehost/app/ChunkyPregenService;->c:I
 
     if-ne v1, v3, :cond_3
 
-    iget-object v1, v2, Lcom/armmc/app/ChunkyPregenService;->w:Lu1/I;
+    iget-object v1, v2, Lcom/minehost/app/ChunkyPregenService;->w:Lu1/I;
 
     invoke-virtual {v1}, Lu1/I;->a()V
 
@@ -386,21 +386,21 @@
     goto/16 :goto_0
 
     :cond_c
-    iget-object v6, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v6, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget-object v6, v6, Lcom/armmc/app/ChunkyPregenService;->C:Ljava/util/concurrent/atomic/AtomicBoolean;
+    iget-object v6, v6, Lcom/minehost/app/ChunkyPregenService;->C:Ljava/util/concurrent/atomic/AtomicBoolean;
 
     invoke-virtual {v6, v3}, Ljava/util/concurrent/atomic/AtomicBoolean;->set(Z)V
 
-    sget-boolean v6, Lcom/armmc/app/ChunkyPregenService;->I:Z
+    sget-boolean v6, Lcom/minehost/app/ChunkyPregenService;->I:Z
 
-    sput-object v8, Lcom/armmc/app/ChunkyPregenService;->K:Lh2/b;
+    sput-object v8, Lcom/minehost/app/ChunkyPregenService;->K:Lh2/b;
 
-    iget-object v6, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v6, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
     new-instance v7, Landroid/content/Intent;
 
-    const-string v9, "com.armmc.app.CHUNKY_PROGRESS"
+    const-string v9, "com.minehost.app.CHUNKY_PROGRESS"
 
     invoke-direct {v7, v9}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -410,7 +410,7 @@
 
     invoke-virtual {v7, v9}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
 
-    iget v9, v6, Lcom/armmc/app/ChunkyPregenService;->c:I
+    iget v9, v6, Lcom/minehost/app/ChunkyPregenService;->c:I
 
     invoke-virtual {v7, v4, v9}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
@@ -422,7 +422,7 @@
 
     const-string v9, "totalChunks"
 
-    sget v10, Lcom/armmc/app/ChunkyPregenService;->L:I
+    sget v10, Lcom/minehost/app/ChunkyPregenService;->L:I
 
     invoke-virtual {v7, v9, v10}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
@@ -492,15 +492,15 @@
 
     invoke-static {v7, v9}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v6, v7}, Lcom/armmc/app/ChunkyPregenService;->k(Ljava/lang/String;)V
+    invoke-virtual {v6, v7}, Lcom/minehost/app/ChunkyPregenService;->k(Ljava/lang/String;)V
 
     iget-boolean v6, v8, Lh2/b;->g:Z
 
     if-eqz v6, :cond_5
 
-    iget-object v6, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v6, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget-object v6, v6, Lcom/armmc/app/ChunkyPregenService;->A:Lu1/I;
+    iget-object v6, v6, Lcom/minehost/app/ChunkyPregenService;->A:Lu1/I;
 
     invoke-virtual {v6}, Lu1/I;->a()V
 
@@ -517,9 +517,9 @@
 
     move-result v1
 
-    iget-object v2, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v2, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget v2, v2, Lcom/armmc/app/ChunkyPregenService;->c:I
+    iget v2, v2, Lcom/minehost/app/ChunkyPregenService;->c:I
 
     if-ne v1, v2, :cond_10
 
@@ -529,19 +529,19 @@
 
     invoke-static {v1, v2}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object v1, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v1, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iput-boolean v3, v1, Lcom/armmc/app/ChunkyPregenService;->b:Z
+    iput-boolean v3, v1, Lcom/minehost/app/ChunkyPregenService;->b:Z
 
-    iget-object v1, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v1, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
     const-string v2, "chunky cancel"
 
-    invoke-virtual {v1, v2}, Lcom/armmc/app/ChunkyPregenService;->h(Ljava/lang/String;)V
+    invoke-virtual {v1, v2}, Lcom/minehost/app/ChunkyPregenService;->h(Ljava/lang/String;)V
 
-    iget-object v1, v0, Lu1/N;->b:Lcom/armmc/app/ChunkyPregenService;
+    iget-object v1, v0, Lu1/N;->b:Lcom/minehost/app/ChunkyPregenService;
 
-    iget-object v1, v1, Lcom/armmc/app/ChunkyPregenService;->A:Lu1/I;
+    iget-object v1, v1, Lcom/minehost/app/ChunkyPregenService;->A:Lu1/I;
 
     invoke-virtual {v1}, Lu1/I;->a()V
 

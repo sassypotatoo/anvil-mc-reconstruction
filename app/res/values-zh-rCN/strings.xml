@@ -108,24 +108,24 @@
     <string name="anvil_cmd_world_saved">已开始保存世界。</string>
     <string name="app_update_banner_blocked_subtitle">更新后 Bedrock 玩家才能加入</string>
     <string name="app_update_banner_blocked_title">为 Bedrock 玩家更新</string>
-    <string name="app_update_banner_held_subtitle">Geyser 更新正在等待新版 Anvil-MC</string>
+    <string name="app_update_banner_held_subtitle">Geyser 更新正在等待新版 MineHost</string>
     <string name="app_update_banner_held_title">更新以保持 Geyser 为最新</string>
-    <string name="app_update_banner_subtitle_new">Anvil-MC 新版本</string>
+    <string name="app_update_banner_subtitle_new">MineHost 新版本</string>
     <string name="app_update_banner_title">有可用更新</string>
-    <string name="app_update_blocked_message">%1$s 需要新版 Anvil-MC 才能支持 Bedrock。更新之前，使用最新 Bedrock 的玩家无法加入，Java 玩家不受影响。</string>
+    <string name="app_update_blocked_message">%1$s 需要新版 MineHost 才能支持 Bedrock。更新之前，使用最新 Bedrock 的玩家无法加入，Java 玩家不受影响。</string>
     <string name="app_update_blocked_title">Bedrock 玩家无法加入</string>
     <string name="app_update_downloading">正在下载… %1$d%%</string>
     <string name="app_update_failed">更新下载失败。请检查网络连接后重试。</string>
-    <string name="app_update_held_message">%1$s 的新版 Geyser 需要新版 Anvil-MC。服务器暂时保留旧版，但 Minecraft 更新后 Bedrock 玩家将无法加入。</string>
+    <string name="app_update_held_message">%1$s 的新版 Geyser 需要新版 MineHost。服务器暂时保留旧版，但 Minecraft 更新后 Bedrock 玩家将无法加入。</string>
     <string name="app_update_held_title">Geyser 无法更新</string>
     <string name="app_update_later">稍后</string>
-    <string name="app_update_message">新版 Anvil-MC 已发布，让你的服务器继续支持最新的 Minecraft、Geyser 和 Bedrock。</string>
+    <string name="app_update_message">新版 MineHost 已发布，让你的服务器继续支持最新的 Minecraft、Geyser 和 Bedrock。</string>
     <string name="app_update_now">立即更新</string>
     <string name="app_update_open_browser">在浏览器中下载</string>
     <string name="app_update_open_play">打开 Google Play</string>
     <string name="app_update_opening_installer">正在打开安装程序…</string>
     <string name="app_update_required_hero">需要<annotation type="accent">更新</annotation></string>
-    <string name="app_update_required_message">此版本的 Anvil-MC 已无法配合最新的 Minecraft 和 Geyser 使用。请更新以保持服务器正常运行。</string>
+    <string name="app_update_required_message">此版本的 MineHost 已无法配合最新的 Minecraft 和 Geyser 使用。请更新以保持服务器正常运行。</string>
     <string name="app_update_required_server_running">你的服务器正在运行。更新前会先停止服务器，请提前告知玩家。</string>
     <string name="app_update_stopping_server">正在停止服务器…</string>
     <string name="app_update_title">有可用更新</string>
@@ -407,7 +407,7 @@
     <string name="cancel_reason_performance">服务器性能或 bug</string>
     <string name="cancel_reason_short_term">我只是暂时需要</string>
     <string name="cancel_reason_skip">跳过</string>
-    <string name="cancel_reason_subtitle">你的回答能帮助我们改进 Anvil-MC。</string>
+    <string name="cancel_reason_subtitle">你的回答能帮助我们改进 MineHost。</string>
     <string name="cancel_reason_switched_host">我换了别的服务商</string>
     <string name="cancel_reason_title">你为什么要离开？</string>
     <string name="cancel_reason_too_expensive">太贵了</string>
@@ -678,7 +678,7 @@
     <string name="conn_help_c_login_check_issue">服务器会让 Microsoft 确认每次登录，而这次确认失败了。这种情况很少见，通常下次尝试就能成功。</string>
     <string name="conn_help_c_login_check_title">服务器无法验证他们的登录</string>
     <string name="conn_help_c_maintenance_fix">稍后再试。你 Wi-Fi 里的朋友可以用标着 %1$s 的地址。</string>
-    <string name="conn_help_c_maintenance_issue">Anvil-MC 的隧道正在维护，只有你 Wi-Fi 里的人能加入。</string>
+    <string name="conn_help_c_maintenance_issue">MineHost 的隧道正在维护，只有你 Wi-Fi 里的人能加入。</string>
     <string name="conn_help_c_maintenance_title">公开地址已暂停</string>
     <string name="conn_help_c_modpack_fix">安装相同版本的同一个整合包，比如用 Modrinth App 或 Prism Launcher。</string>
     <string name="conn_help_c_modpack_issue">这个服务器使用整合包，原版 Minecraft 进不去。</string>
@@ -890,8 +890,8 @@
     <string name="copy_toast_msg">链接已复制到剪贴板</string>
     <string name="crash_pack_incomplete">它需要作者没有附带、且不在 Modrinth 上的模组：%1$s。请换一个整合包，或告知其作者。</string>
     <string name="crash_restart_channel">崩溃后重启</string>
-    <string name="crash_restart_console_gave_up">[Anvil] 服务器在 %2$d 分钟内崩溃了 %1$d 次，不再自动重启</string>
-    <string name="crash_restart_console_restarting">[Anvil] 服务器崩溃了，正在重启...</string>
+    <string name="crash_restart_console_gave_up">[MineHost] 服务器在 %2$d 分钟内崩溃了 %1$d 次，不再自动重启</string>
+    <string name="crash_restart_console_restarting">[MineHost] 服务器崩溃了，正在重启...</string>
     <string name="crash_restart_desc">运行中崩溃时自动重新启动</string>
     <string name="crash_restart_notif_gave_up">%1$s 反复崩溃</string>
     <string name="crash_restart_notif_gave_up_text">它在 %2$d 分钟内崩溃了 %1$d 次，因此保持关闭。打开应用查看原因。</string>
@@ -1131,7 +1131,7 @@
     <string name="datapack_unqueue">从队列中移除</string>
     <string name="default_error_msg">未知错误</string>
     <string name="dialog_drive_backup_btn">授权并备份</string>
-    <string name="dialog_drive_backup_permission_body">Google 将请求您允许 Anvil-MC 在您的 Drive 中创建文件。我们只能访问由我们创建的文件，无法读取您的其他 Drive 文件。</string>
+    <string name="dialog_drive_backup_permission_body">Google 将请求您允许 MineHost 在您的 Drive 中创建文件。我们只能访问由我们创建的文件，无法读取您的其他 Drive 文件。</string>
     <string name="dialog_drive_backup_permission_label">需要授权</string>
     <string name="dialog_drive_backup_subtitle">整个服务器（世界、玩家、设置和附加内容）会以 ZIP 保存到你的 Google 云端硬盘，可在任何手机上恢复。</string>
     <string name="dialog_drive_backup_title">Google Drive 备份</string>
@@ -1147,8 +1147,8 @@
     <string name="dialog_world_import_subtitle">用ZIP文件中的存档替换当前世界，现有世界数据将被清除。</string>
     <string name="dialog_world_import_warning_body">导入前，主世界、地狱和末地数据将被永久删除。如有需要，请先进行备份。</string>
     <string name="dialog_world_import_warning_label">不可撤销操作</string>
-    <string name="dialog_world_import_zip_body">Anvil-MC的备份包含主世界、地狱和末地，以单独文件夹存储在ZIP中。也支持单世界ZIP（文件位于ZIP根目录）。</string>
-    <string name="dialog_world_import_zip_body_bedrock">Anvil-MC 备份将每个维度保存为 ZIP 中的单独文件夹。也支持单个基岩版世界（.mcworld 或 ZIP）。</string>
+    <string name="dialog_world_import_zip_body">MineHost的备份包含主世界、地狱和末地，以单独文件夹存储在ZIP中。也支持单世界ZIP（文件位于ZIP根目录）。</string>
+    <string name="dialog_world_import_zip_body_bedrock">MineHost 备份将每个维度保存为 ZIP 中的单独文件夹。也支持单个基岩版世界（.mcworld 或 ZIP）。</string>
     <string name="dialog_world_import_zip_label">ZIP格式说明</string>
     <string name="drive_backup_auth_failed">Google Drive 访问被拒绝</string>
     <string name="drive_backup_authorizing">正在连接 Google Drive…</string>
@@ -1216,7 +1216,7 @@
     <string name="faq_cd_expand">展开</string>
     <string name="faq_discord_body">加入我们的 Discord，获取团队和社区的支持。</string>
     <string name="faq_join_discord">加入 Discord</string>
-    <string name="faq_q_1">Anvil-MC 可以运行什么？</string>
+    <string name="faq_q_1">MineHost 可以运行什么？</string>
     <string name="faq_q_10">“封锁盗版玩家”是什么？</string>
     <string name="faq_q_2">支持哪些 Minecraft 版本？</string>
     <string name="faq_q_3">朋友如何加入？</string>
@@ -1245,13 +1245,13 @@
     <string name="feedback_device_info_title">附带设备信息</string>
     <string name="feedback_error_network">发送失败。请检查网络后重试。</string>
     <string name="feedback_error_rate_limited">你今天已发送很多反馈，请稍后再试。</string>
-    <string name="feedback_hint_idea">怎样能让 Anvil-MC 更好用？</string>
+    <string name="feedback_hint_idea">怎样能让 MineHost 更好用？</string>
     <string name="feedback_hint_other">想说点什么？</string>
     <string name="feedback_hint_problem">发生了什么？你原本期望怎样？</string>
     <string name="feedback_prompt_accept">分享反馈</string>
     <string name="feedback_prompt_later">以后再说</string>
-    <string name="feedback_prompt_message">你已经用了 Anvil-MC 一段时间。有什么是我们应该新增或修复的？</string>
-    <string name="feedback_prompt_title">一起打造 Anvil-MC</string>
+    <string name="feedback_prompt_message">你已经用了 MineHost 一段时间。有什么是我们应该新增或修复的？</string>
+    <string name="feedback_prompt_title">一起打造 MineHost</string>
     <string name="feedback_row_subtitle">想法、问题，什么都行</string>
     <string name="feedback_row_title">发送反馈</string>
     <string name="feedback_send">发送</string>
@@ -1373,7 +1373,7 @@
     <string name="files_move_here">移动到这里</string>
     <string name="files_move_no_subfolders">这里没有文件夹</string>
     <string name="files_move_title">把 %1$s 移动到…</string>
-    <string name="files_name_reserved">这个名称由 Anvil-MC 使用</string>
+    <string name="files_name_reserved">这个名称由 MineHost 使用</string>
     <string name="files_new_file_title">新建文件</string>
     <string name="files_new_folder_title">新建文件夹</string>
     <string name="files_none_added">未添加任何文件</string>
@@ -1427,17 +1427,17 @@
     <string name="fingerprint_not_recognized">无法识别</string>
     <string name="first_join_chunks">这是首次启动。世界区块正在首次加载。你可能会遇到一些延迟，这完全正常。建议等待几分钟再开始游戏，以获得流畅体验。</string>
     <string name="first_join_dialog_close">开始吧！</string>
-    <string name="first_join_dialog_external_title">Anvil-MC：欢迎</string>
+    <string name="first_join_dialog_external_title">MineHost：欢迎</string>
     <string name="first_join_dialog_intro">你的服务器正在手机上运行</string>
     <string name="first_join_dialog_tip_address">公共域名即将过期时我们会提醒你。可在应用内续期。</string>
     <string name="first_join_dialog_tip_loading">世界仍在加载中，最初几分钟可能会有些卡顿。</string>
     <string name="first_join_dialog_tip_stats">想在游戏里看手机状态？在应用中点一下玩家，打开“%1$s”。</string>
-    <string name="first_join_dialog_title">欢迎来到 Anvil-MC！</string>
+    <string name="first_join_dialog_title">欢迎来到 MineHost！</string>
     <string name="first_join_expiry">域名到期前我们会在游戏中提醒你。您可以在应用内获取新的域名。</string>
-    <string name="first_join_premium">想要一个朋友可以随时使用的永久地址吗？在 Anvil-MC 应用中成为 Premium 用户。</string>
+    <string name="first_join_premium">想要一个朋友可以随时使用的永久地址吗？在 MineHost 应用中成为 Premium 用户。</string>
     <string name="first_join_server_live">你有一个免费的公共域名，可用 2 小时，最长延长至 5 小时。朋友们现在就可以连接。</string>
-    <string name="first_join_welcome">欢迎来到你的新 Anvil-MC 服务器！</string>
-    <string name="first_join_welcome_fun">欢迎来到你的新 Anvil-MC 服务器，祝你玩得开心！</string>
+    <string name="first_join_welcome">欢迎来到你的新 MineHost 服务器！</string>
+    <string name="first_join_welcome_fun">欢迎来到你的新 MineHost 服务器，祝你玩得开心！</string>
     <string name="first_join_welcome_tips">首次设置提示如下。</string>
     <string name="force_stop_confirm">立即停止</string>
     <string name="force_stop_keep_starting">继续启动</string>
@@ -1474,7 +1474,7 @@
     <string name="hint_password_signup">至少 8 位字符</string>
     <string name="icon_content_description">对话框图标</string>
     <string name="invite_eyebrow">来我的 Minecraft 服务器玩吧</string>
-    <string name="invite_footer">由 Anvil-MC 在手机上运行</string>
+    <string name="invite_footer">由 MineHost 在手机上运行</string>
     <string name="invite_port">端口 %1$s</string>
     <string name="invite_preview_cd">邀请图片。点按即可分享。</string>
     <string name="invite_qr_hint">Bedrock：扫码添加服务器</string>
@@ -1486,7 +1486,7 @@
     <string name="join_notif_channel_desc">有人加入开启了此功能的服务器时</string>
     <string name="join_notif_desc">应用关闭时收到通知</string>
     <string name="join_notif_first_time">%1$s 首次加入</string>
-    <string name="join_notif_permission_denied">Anvil-MC 的通知已关闭，因此此项保持关闭</string>
+    <string name="join_notif_permission_denied">MineHost 的通知已关闭，因此此项保持关闭</string>
     <string name="join_notif_section">通知</string>
     <string name="join_notif_title">有人加入</string>
     <string name="join_request_allow">允许</string>
@@ -1558,7 +1558,7 @@
     <string name="manage_sub_ends_on">将于 %1$s 结束</string>
     <string name="manage_sub_help">获取帮助</string>
     <string name="manage_sub_help_desc">在 Discord 上随时问我们</string>
-    <string name="manage_sub_plan_generic">Anvil-MC Premium</string>
+    <string name="manage_sub_plan_generic">MineHost Premium</string>
     <string name="manage_sub_plan_monthly">Premium · 按月</string>
     <string name="manage_sub_plan_yearly">Premium · 按年</string>
     <string name="manage_sub_renews_on">将于 %1$s 续订</string>
@@ -1607,7 +1607,7 @@
     <string name="missing_deps_got_it">知道了</string>
     <string name="missing_deps_install">安装 %d 个并启动</string>
     <string name="missing_deps_not_checked">未能自动找到，请自行添加</string>
-    <string name="missing_deps_not_on_modrinth">其中一些不在 Modrinth 上，因此 Anvil-MC 无法添加。请在 Mods 与插件 中自行添加，或移除需要它们的模组。</string>
+    <string name="missing_deps_not_on_modrinth">其中一些不在 Modrinth 上，因此 MineHost 无法添加。请在 Mods 与插件 中自行添加，或移除需要它们的模组。</string>
     <string name="missing_deps_pack_incomplete">它需要作者没有附带的模组，而这些模组不在 Modrinth 上，因此服务器无法启动。请换一个整合包，或告知其作者。</string>
     <string name="missing_deps_pack_incomplete_title">此整合包不完整</string>
     <string name="missing_deps_required_by">%s 需要</string>
@@ -1773,7 +1773,7 @@
     <string name="onboarding_plan_monthly">月付</string>
     <string name="onboarding_plan_yearly">年付</string>
     <string name="onboarding_premium_cancel">在此之前取消，无需付费。</string>
-    <string name="onboarding_premium_eyebrow">Anvil-MC PREMIUM</string>
+    <string name="onboarding_premium_eyebrow">MineHost PREMIUM</string>
     <string name="onboarding_premium_local_free">在自己的 Wi-Fi 上开服永远免费。</string>
     <string name="onboarding_preview_cd">运行中服务器的预览</string>
     <string name="onboarding_processing">处理中…</string>
@@ -1861,7 +1861,7 @@
     <string name="pc_transfer_remember">记住这台电脑</string>
     <string name="pc_transfer_remember_hint">下次无需询问即可连接。你可以在个人资料中移除它。</string>
     <string name="pc_transfer_remove">移除</string>
-    <string name="pc_transfer_request_text">来自 Anvil-MC 控制台。仅在你正在使用时允许。</string>
+    <string name="pc_transfer_request_text">来自 MineHost 控制台。仅在你正在使用时允许。</string>
     <string name="pc_transfer_request_title">允许 %1$s 打开 %2$s 的文件吗？</string>
     <string name="pc_transfer_sheet_heading">与电脑传输</string>
     <string name="pc_transfer_sheet_message">%1$s 想通过你的 Wi-Fi 打开 %2$s 的文件。仅在你正在使用控制台时允许。</string>
@@ -1909,7 +1909,7 @@
     <string name="phone_transfer_error_busy">请先停止服务器，并等待其备份或复制完成。</string>
     <string name="phone_transfer_error_disabled">手机间转移服务器暂不可用，请稍后再试。</string>
     <string name="phone_transfer_error_disconnected">与另一台手机的连接已断开。请让手机靠近后重试。</string>
-    <string name="phone_transfer_error_location_off">请打开位置信息以查找另一台手机。Android 仅在位置信息开启时允许搜索附近设备。Anvil-MC 从不读取你的位置。</string>
+    <string name="phone_transfer_error_location_off">请打开位置信息以查找另一台手机。Android 仅在位置信息开启时允许搜索附近设备。MineHost 从不读取你的位置。</string>
     <string name="phone_transfer_error_nearby_location">无法搜索附近的手机。请打开蓝牙、Wi-Fi 和定位后重试。</string>
     <string name="phone_transfer_error_peer_cancelled">另一台手机停止了转移。</string>
     <string name="phone_transfer_error_peer_space">另一台手机需要 %1$s 可用空间。</string>
@@ -1918,7 +1918,7 @@
     <string name="phone_transfer_error_send">无法发送服务器。请重试。</string>
     <string name="phone_transfer_error_space">本机需要 %1$s 可用空间。</string>
     <string name="phone_transfer_error_timeout">Android 暂停了转移。请打开应用后重试。</string>
-    <string name="phone_transfer_error_update">请在两台手机上更新 Anvil-MC 后重试。</string>
+    <string name="phone_transfer_error_update">请在两台手机上更新 MineHost 后重试。</string>
     <string name="phone_transfer_failed_title">转移已停止</string>
     <string name="phone_transfer_found_title">已找到 %1$s</string>
     <string name="phone_transfer_getting_ready">正在准备…</string>
@@ -1935,8 +1935,8 @@
     <string name="phone_transfer_peers_header">附近的手机</string>
     <string name="phone_transfer_percent">%1$d%%</string>
     <string name="phone_transfer_permission_allow">允许</string>
-    <string name="phone_transfer_permission_body">Anvil-MC 需要此权限来找到另一台手机。服务器直接在两台手机之间传输。</string>
-    <string name="phone_transfer_permission_location">Android 会将其显示为位置权限：Nearby 需要它通过蓝牙查找手机。Anvil-MC 从不读取你的位置。</string>
+    <string name="phone_transfer_permission_body">MineHost 需要此权限来找到另一台手机。服务器直接在两台手机之间传输。</string>
+    <string name="phone_transfer_permission_location">Android 会将其显示为位置权限：Nearby 需要它通过蓝牙查找手机。MineHost 从不读取你的位置。</string>
     <string name="phone_transfer_permission_settings">打开设置</string>
     <string name="phone_transfer_permission_title">允许附近的设备</string>
     <string name="phone_transfer_progress_bytes">%1$s / %2$s</string>
@@ -1961,8 +1961,8 @@
     <string name="phone_transfer_step_choose">然后选择</string>
     <string name="phone_transfer_step_menu">打开服务器菜单</string>
     <string name="phone_transfer_step_plus">点按 + 按钮</string>
-    <string name="phone_transfer_steps_new">在另一台手机的 Anvil-MC 中：</string>
-    <string name="phone_transfer_steps_old">在旧手机的 Anvil-MC 中：</string>
+    <string name="phone_transfer_steps_new">在另一台手机的 MineHost 中：</string>
+    <string name="phone_transfer_steps_old">在旧手机的 MineHost 中：</string>
     <string name="phone_transfer_still_missing">仍缺少：%1$s。请在服务器设置中添加。</string>
     <string name="phone_transfer_stop_body_receive">服务器仍在另一台手机上。你可以随时重试。</string>
     <string name="phone_transfer_stop_body_send">不会丢失任何内容：服务器仍在本机上。</string>
@@ -2095,7 +2095,7 @@
     <string name="privacy_settings_title">隐私设置</string>
     <string name="process_killed_fix_label">解决方法</string>
     <string name="process_killed_got_it">知道了</string>
-    <string name="process_killed_heat_fix_body">"• 高负载游玩时，让 Anvil-MC 保持在屏幕上打开。手机很少停止你正在看的应用。
+    <string name="process_killed_heat_fix_body">"• 高负载游玩时，让 MineHost 保持在屏幕上打开。手机很少停止你正在看的应用。
 • 降低视距，减少同时加载的区块。
 • 取下手机壳，把手机放在凉爽的地方。"</string>
     <string name="process_killed_heat_issue_body">加载新区块（例如飞行或探索时）会让处理器满负荷运行。手机发热后，会停止后台繁忙的应用，即使是允许自由运行的应用。</string>
@@ -2126,11 +2126,11 @@
     <string name="profile_create_free_account">创建免费账号</string>
     <string name="profile_custom_subdomain">自定义子域名</string>
     <string name="profile_delete_account">删除账号</string>
-    <string name="profile_discord_join_warning">请先加入 Anvil-MC Discord 服务器，否则身份组将不会自动分配。</string>
+    <string name="profile_discord_join_warning">请先加入 MineHost Discord 服务器，否则身份组将不会自动分配。</string>
     <string name="profile_discord_link_desc">绑定 Discord 账号，自动获得服务器中的 Premium 身份组。</string>
     <string name="profile_discord_link_error">获取 Discord 链接失败</string>
-    <string name="profile_discord_linked_desc">加入 Anvil-MC Discord 以使用 Premium 身份组。若先绑定后加入，请点击同步申领。</string>
-    <string name="profile_discord_not_in_server">你还未加入 Anvil-MC Discord，请先加入后点击同步。</string>
+    <string name="profile_discord_linked_desc">加入 MineHost Discord 以使用 Premium 身份组。若先绑定后加入，请点击同步申领。</string>
+    <string name="profile_discord_not_in_server">你还未加入 MineHost Discord，请先加入后点击同步。</string>
     <string name="profile_discord_not_linked_error">未绑定 Discord 账号，请先点击申请身份组进行绑定。</string>
     <string name="profile_discord_not_supporter">未找到有效订阅，订阅 Premium 以获取 Discord 身份组。</string>
     <string name="profile_discord_role">Discord 身份组</string>
@@ -2392,7 +2392,7 @@
     <string name="referral_lifetime_title">已解锁终身 Premium</string>
     <string name="referral_progress_count">%1$d / %2$d</string>
     <string name="referral_progress_label">终身 PREMIUM 进度</string>
-    <string name="referral_share_text">用我的邀请码 %2$s 免费获得 %1$d 天 Anvil-MC Premium：%3$s</string>
+    <string name="referral_share_text">用我的邀请码 %2$s 免费获得 %1$d 天 MineHost Premium：%3$s</string>
     <string name="referral_sheet_subtitle">每位用你的邀请码订阅 Premium 的好友可获 1 个月免费，你也同样获得。</string>
     <string name="referral_sheet_title">邀请好友</string>
     <string name="referral_show_qr">显示二维码</string>
@@ -2410,7 +2410,7 @@
     <string name="retention_offer_decline">不用了，取消订阅</string>
     <string name="retention_offer_done">完成</string>
     <string name="retention_offer_subtitle">专属于你的一次性优惠。以更低的价格享受全部 Premium 功能。</string>
-    <string name="retention_offer_success_body">感谢你继续使用 Anvil-MC。所有 Premium 功能保持不变。</string>
+    <string name="retention_offer_success_body">感谢你继续使用 MineHost。所有 Premium 功能保持不变。</string>
     <string name="retention_offer_success_title">你将继续使用 Premium</string>
     <string name="s1">保存图片</string>
     <string name="s2">允许广告将图片存储在图库中吗？</string>
@@ -2436,13 +2436,13 @@
     <string name="scheduled_action_set_weather">设置天气</string>
     <string name="scheduled_action_set_weather_desc">更改游戏内的天气。</string>
     <string name="scheduled_clear_items_warning">地上的物品将在 30 秒后被清理！</string>
-    <string name="scheduled_console_backup_done">[Anvil] 计划备份已打包，正在上传到 Google 云端硬盘</string>
-    <string name="scheduled_console_backup_failed">[Anvil] 计划备份失败，世界保存已重新开启</string>
-    <string name="scheduled_console_backup_no_drive">[Anvil] 已跳过计划备份：未连接 Google 云端硬盘</string>
-    <string name="scheduled_console_backup_unchanged">[Anvil] 已跳过计划备份：自上次以来没有变化</string>
-    <string name="scheduled_console_backup_zipping">[Anvil] 计划备份：正在打包文件…</string>
-    <string name="scheduled_console_restarting">[Anvil] 正在执行计划重启...</string>
-    <string name="scheduled_console_running">[Anvil] 计划任务：%1$s</string>
+    <string name="scheduled_console_backup_done">[MineHost] 计划备份已打包，正在上传到 Google 云端硬盘</string>
+    <string name="scheduled_console_backup_failed">[MineHost] 计划备份失败，世界保存已重新开启</string>
+    <string name="scheduled_console_backup_no_drive">[MineHost] 已跳过计划备份：未连接 Google 云端硬盘</string>
+    <string name="scheduled_console_backup_unchanged">[MineHost] 已跳过计划备份：自上次以来没有变化</string>
+    <string name="scheduled_console_backup_zipping">[MineHost] 计划备份：正在打包文件…</string>
+    <string name="scheduled_console_restarting">[MineHost] 正在执行计划重启...</string>
+    <string name="scheduled_console_running">[MineHost] 计划任务：%1$s</string>
     <string name="scheduled_daily_label">每天 %1$s</string>
     <string name="scheduled_every_label">每 %1$s</string>
     <string name="scheduled_minutes">%1$d 分钟</string>
@@ -2602,7 +2602,7 @@
     <string name="servers_video_title">看看怎么用</string>
     <string name="setup_busy_delete">请先停止设置，再删除服务器。</string>
     <string name="setup_count">%1$d / %2$d</string>
-    <string name="setup_failed_text">打开 Anvil-MC 查看原因。</string>
+    <string name="setup_failed_text">打开 MineHost 查看原因。</string>
     <string name="setup_failed_title">服务器设置未完成</string>
     <string name="setup_failed_toast">服务器设置未完成。打开“%1$s”查看原因。</string>
     <string name="setup_minutes_left">约剩 %1$d 分钟</string>
@@ -2617,17 +2617,17 @@
     <string name="setup_perm_notifications_hint">在后台运行时显示服务器状态通知。</string>
     <string name="setup_perm_step1_desc">你已创建第一台 Minecraft 服务器！开始前，我们需要几项权限以确保一切正常运行。</string>
     <string name="setup_perm_step1_title">你的第一台服务器！</string>
-    <string name="setup_perm_step2_desc">Anvil-MC 通过通知显示服务器正在运行，这样你可以关闭应用而服务器继续在后台运行。</string>
+    <string name="setup_perm_step2_desc">MineHost 通过通知显示服务器正在运行，这样你可以关闭应用而服务器继续在后台运行。</string>
     <string name="setup_perm_step2_title">允许通知</string>
     <string name="setup_perm_step2_warning">没有此权限，你将看不到通知，且离开应用后 Android 可能停止服务器。</string>
-    <string name="setup_perm_step3_desc">Android 会自动优化后台应用以节省电量。你的 Minecraft 服务器需要持续运行，因此需要将 Anvil-MC 从中排除。</string>
+    <string name="setup_perm_step3_desc">Android 会自动优化后台应用以节省电量。你的 Minecraft 服务器需要持续运行，因此需要将 MineHost 从中排除。</string>
     <string name="setup_perm_step3_title">关闭电池优化</string>
     <string name="setup_perm_step3_warning">没有此设置，Android 可能在一段时间后终止服务器，这是意外关机最常见的原因。</string>
     <string name="setup_perm_step4_desc">你的设备上有 VPN 正在运行。VPN 可能阻断或干扰服务器连接及隧道服务。</string>
     <string name="setup_perm_step4_title">检测到 VPN</string>
     <string name="setup_perm_step4_warning">服务器运行期间请保持 VPN 关闭。开启 VPN 会使延迟翻倍并干扰隧道服务。</string>
     <string name="setup_perm_vpn_hint">VPN 可能干扰服务器托管和隧道服务。</string>
-    <string name="setup_ready_text">打开 Anvil-MC 启动它。</string>
+    <string name="setup_ready_text">打开 MineHost 启动它。</string>
     <string name="setup_ready_title">服务器已设置好</string>
     <string name="setup_ready_toast">设置完成。打开“%1$s”启动它。</string>
     <string name="setup_speed">%1$s/秒</string>
@@ -2724,7 +2724,7 @@
     <string name="startup_failure_open_plugins_folder">打开Plugins文件夹</string>
     <string name="startup_failure_subtitle">服务器在启动时意外停止。以下是基于日志的可能原因。</string>
     <string name="startup_failure_title">服务器启动失败</string>
-    <string name="startup_failure_upgrade_plus">Anvil-MC Premium</string>
+    <string name="startup_failure_upgrade_plus">MineHost Premium</string>
     <string name="startup_failure_upgrade_unlimited">每天10次AI分析 · 优先模型</string>
     <string name="startup_first_start">首次启动需要更久</string>
     <string name="startup_fix_applied">设置已更改，请重新启动服务器。</string>
@@ -2798,7 +2798,7 @@
     <string name="storage_section_cleanup">清理</string>
     <string name="storage_section_servers">服务器</string>
     <string name="storage_server_busy">正在运行或忙碌，不会清理</string>
-    <string name="storage_summary">Anvil-MC 占用 %1$s · 手机剩余 %2$s</string>
+    <string name="storage_summary">MineHost 占用 %1$s · 手机剩余 %2$s</string>
     <string name="storage_title">存储空间</string>
     <string name="subscription_billed_monthly">按月计费，随时可取消。</string>
     <string name="subscription_billed_yearly">按年计费，随时可取消。</string>
@@ -2812,7 +2812,7 @@
     <string name="subscription_feature_ddos">DDoS 防护</string>
     <string name="subscription_feature_ddos_desc">即使遭受攻击，服务器依然保持在线。</string>
     <string name="subscription_feature_discord">Discord Premium 身份组</string>
-    <string name="subscription_feature_discord_desc">Anvil-MC Discord 服务器专属身份和特权。</string>
+    <string name="subscription_feature_discord_desc">MineHost Discord 服务器专属身份和特权。</string>
     <string name="subscription_feature_java">旧版 Java</string>
     <string name="subscription_feature_java_desc">访问 Java 17 LTS 及更早运行时，由我们维护和保障安全。</string>
     <string name="subscription_feature_no_ads">无广告</string>
@@ -2821,7 +2821,7 @@
     <string name="subscription_feature_priority_desc">无限次优先公网 IP 会话，无需重启即可保持域名。</string>
     <string name="subscription_feature_subdomain_desc">专属的 server.anvil-mc.app 地址，方便与好友分享。</string>
     <string name="subscription_feature_themes">Premium 主题</string>
-    <string name="subscription_feature_themes_desc">解锁专属应用主题，打造个性化 Anvil-MC 风格。</string>
+    <string name="subscription_feature_themes_desc">解锁专属应用主题，打造个性化 MineHost 风格。</string>
     <string name="subscription_globe_icon_desc">地球</string>
     <string name="subscription_google_play_unavailable">Google Play 不可用</string>
     <string name="subscription_google_play_unavailable_detail">此设备上无法使用 Google Play，请在带有 Google Play 的设备上订阅。</string>
@@ -3043,7 +3043,7 @@
     <string name="web_dash_plan_trial_body">之后控制台、数据和玩家需要 Premium。</string>
     <string name="web_dash_plan_trial_title">免费试用：剩余 %1$s</string>
     <string name="web_dash_send_link">发送链接到我的电脑</string>
-    <string name="web_dash_share_text">Anvil-MC 控制台：%1$s</string>
+    <string name="web_dash_share_text">MineHost 控制台：%1$s</string>
     <string name="web_dash_sheet_subtitle">在任何浏览器中管理服务器，电脑或另一部手机都可以。</string>
     <string name="web_dash_signin_email">用你的邮箱登录：%1$s</string>
     <string name="web_dash_signin_google">用 Google 登录：%1$s</string>
@@ -3141,7 +3141,7 @@
     <string name="world_map_home">基地</string>
     <string name="world_map_home_guessed">推测：玩家停留最久的地方</string>
     <string name="world_map_icons_desc">资源包</string>
-    <string name="world_map_icons_prompt">为此服务器在 Anvil-MC 中设置的标记点添加图标。没有它们会看到彩色方块。</string>
+    <string name="world_map_icons_prompt">为此服务器在 MineHost 中设置的标记点添加图标。没有它们会看到彩色方块。</string>
     <string name="world_map_icons_restart">下次启动后生效</string>
     <string name="world_map_in_game">显示标记点</string>
     <string name="world_map_in_game_desc">所有人都能看到，会代替经验条。</string>
@@ -3211,7 +3211,7 @@
     <string name="world_map_weather_failed">无法更改天气</string>
     <string name="wrapped_banner_cta">查看</string>
     <string name="wrapped_banner_sub">用数字回顾服务器的一年</string>
-    <string name="wrapped_channel_name">Anvil-MC Recap</string>
+    <string name="wrapped_channel_name">MineHost Recap</string>
     <string name="wrapped_close">关闭</string>
     <string name="wrapped_fact_advancements">项进度达成</string>
     <string name="wrapped_fact_bred">只动物被繁殖</string>
@@ -3230,7 +3230,7 @@
 一块一块地回顾。"</string>
     <string name="wrapped_kicker_danger">怪物与意外</string>
     <string name="wrapped_kicker_facts">你知道吗</string>
-    <string name="wrapped_kicker_intro">Anvil-MC Recap</string>
+    <string name="wrapped_kicker_intro">MineHost Recap</string>
     <string name="wrapped_kicker_mined">挖掘的方块</string>
     <string name="wrapped_kicker_moments">高光时刻</string>
     <string name="wrapped_kicker_mvp">年度玩家</string>
@@ -3286,7 +3286,7 @@
     <string name="wrapped_share">分享</string>
     <string name="wrapped_share_failed">无法分享图片</string>
     <string name="wrapped_share_slide">分享此页</string>
-    <string name="wrapped_share_text">我在 Anvil-MC 的 %1$d 年。用手机开你自己的 Minecraft 服务器：anvil-mc.com</string>
+    <string name="wrapped_share_text">我在 MineHost 的 %1$d 年。用手机开你自己的 Minecraft 服务器：anvil-mc.com</string>
     <string name="wrapped_share_title">分享你的 Recap</string>
     <string name="wrapped_sheet_body">游戏时长、年度玩家、俯瞰你的世界等等。由你的服务器生成，就在你的手机上。</string>
     <string name="wrapped_sheet_cta">查看我的 Recap</string>
@@ -3299,7 +3299,7 @@
     <string name="wrapped_style_crafter_line">只要有配方，你就做过。</string>
     <string name="wrapped_style_digger">深层挖掘者</string>
     <string name="wrapped_style_digger_line">先挖再说。</string>
-    <string name="wrapped_style_foot">基于你的服务器在 Anvil-MC 的一年</string>
+    <string name="wrapped_style_foot">基于你的服务器在 MineHost 的一年</string>
     <string name="wrapped_style_hunter">怪物猎人</string>
     <string name="wrapped_style_hunter_line">夜里生成的东西都不安全。</string>
     <string name="wrapped_style_lead">"今年，

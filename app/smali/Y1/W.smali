@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic b:Ljava/lang/String;
 
@@ -27,12 +27,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ljava/lang/String;ILjava/lang/String;LY1/y;Ljava/lang/String;ILY1/E0;Z)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/String;ILjava/lang/String;LY1/y;Ljava/lang/String;ILY1/E0;Z)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/W;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/W;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/W;->b:Ljava/lang/String;
 
@@ -58,9 +58,9 @@
 .method public final run()V
     .locals 13
 
-    iget-object v1, p0, LY1/W;->a:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v1, p0, LY1/W;->a:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v0, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
+    iget-object v0, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
 
     iget-object v2, p0, LY1/W;->e:LY1/y;
 
@@ -369,7 +369,7 @@
 
     :cond_6
     :goto_6
-    iget-object v7, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object v7, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     new-instance v0, LY1/e0;
 
@@ -381,7 +381,7 @@
 
     const/4 v6, 0x0
 
-    invoke-direct/range {v0 .. v6}, LY1/e0;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;ILY1/E0;ZLjava/lang/Object;I)V
+    invoke-direct/range {v0 .. v6}, LY1/e0;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;ILY1/E0;ZLjava/lang/Object;I)V
 
     invoke-virtual {v7, v0}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

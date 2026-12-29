@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
 .field public final synthetic c:Landroid/content/Context;
 
@@ -17,10 +17,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/b0;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iput-object p1, p0, LU1/b0;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iput-object p2, p0, LU1/b0;->c:Landroid/content/Context;
 
@@ -44,9 +44,9 @@
 
     iget-object v1, p0, LU1/b0;->d:Ljava/io/File;
 
-    iget-object v2, p0, LU1/b0;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v2, p0, LU1/b0;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LU1/b0;-><init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LU1/b0;-><init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
 
     return-object p1
 .end method
@@ -130,7 +130,7 @@
     :goto_0
     check-cast p1, Ljava/io/File;
 
-    iget-object v0, p0, LU1/b0;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v0, p0, LU1/b0;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 

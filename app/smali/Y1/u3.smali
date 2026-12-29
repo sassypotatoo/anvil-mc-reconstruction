@@ -10,16 +10,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
     .locals 0
 
     iput p1, p0, LY1/u3;->a:I
 
-    iput-object p2, p0, LY1/u3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p2, p0, LY1/u3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -39,13 +39,13 @@
 
     if-eqz p1, :cond_12
 
-    iget-object v0, p0, LY1/u3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/u3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
     move-result-object v1
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->s0(Landroid/net/Uri;)Ljava/lang/String;
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->s0(Landroid/net/Uri;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -68,7 +68,7 @@
 
     if-nez v5, :cond_1
 
-    invoke-static {v0, v7, v1, v6}, LY1/B3;->q(Lcom/armmc/app/ui/servers/QuickSetupFragment;ILandroid/content/Context;I)V
+    invoke-static {v0, v7, v1, v6}, LY1/B3;->q(Lcom/minehost/app/ui/servers/QuickSetupFragment;ILandroid/content/Context;I)V
 
     goto/16 :goto_3
 
@@ -193,7 +193,7 @@
 
     :cond_3
     :goto_1
-    invoke-static {v8}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->N0(Ljava/io/File;)LY1/C3;
+    invoke-static {v8}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->N0(Ljava/io/File;)LY1/C3;
 
     move-result-object p1
 
@@ -214,7 +214,7 @@
     goto/16 :goto_3
 
     :cond_4
-    iget-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Z3:Ljava/lang/String;
+    iget-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Z3:Ljava/lang/String;
 
     if-eqz v4, :cond_5
 
@@ -230,17 +230,17 @@
 
     invoke-static {v4, v5}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {v4}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->n0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v4}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->n0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
     if-nez v4, :cond_6
 
     :cond_5
-    iget-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->d4:Ljava/lang/String;
+    iget-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->d4:Ljava/lang/String;
 
     :cond_6
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->w0()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->w0()Ljava/lang/String;
 
     move-result-object v5
 
@@ -262,7 +262,7 @@
 
     invoke-static {p1, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v0, v2, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->H0(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v2, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->H0(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {v8}, Ljava/io/File;->delete()Z
 
@@ -293,40 +293,40 @@
 
     invoke-static {p1, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v0, v2, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->H0(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v2, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->H0(Ljava/lang/String;Ljava/lang/String;)V
 
     invoke-virtual {v8}, Ljava/io/File;->delete()Z
 
     goto/16 :goto_3
 
     :cond_8
-    iput-boolean v6, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->u4:Z
+    iput-boolean v6, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->u4:Z
 
     const/4 v4, 0x0
 
-    iput-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->l4:Ljava/lang/String;
+    iput-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->l4:Ljava/lang/String;
 
-    iput-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->m4:Ljava/lang/String;
+    iput-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->m4:Ljava/lang/String;
 
-    iput-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->n4:Ljava/lang/String;
+    iput-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->n4:Ljava/lang/String;
 
-    iput-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->o4:Ljava/lang/String;
+    iput-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->o4:Ljava/lang/String;
 
-    iput-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->p4:Ljava/lang/Integer;
+    iput-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->p4:Ljava/lang/Integer;
 
-    iput-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->q4:Ljava/lang/String;
+    iput-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->q4:Ljava/lang/String;
 
-    iput-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->r4:Ljava/lang/String;
+    iput-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->r4:Ljava/lang/String;
 
-    iput-boolean v6, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->s4:Z
+    iput-boolean v6, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->s4:Z
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->T0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->T0()V
 
     invoke-virtual {v8}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
 
     move-result-object v5
 
-    iput-object v5, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->j4:Ljava/lang/String;
+    iput-object v5, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->j4:Ljava/lang/String;
 
     iget-object p1, p1, LY1/C3;->a:Ljava/lang/String;
 
@@ -337,9 +337,9 @@
     move-result-object p1
 
     :cond_9
-    iput-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->k4:Ljava/lang/String;
+    iput-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->k4:Ljava/lang/String;
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->z3:Landroid/widget/TextView;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->z3:Landroid/widget/TextView;
 
     if-eqz p1, :cond_11
 
@@ -349,11 +349,11 @@
 
     const p1, 0x7f0400fe
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->B1(I)I
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->B1(I)I
 
     move-result p1
 
-    iget-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->w3:Landroid/widget/TextView;
+    iget-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->w3:Landroid/widget/TextView;
 
     const-string v5, "mrpackPickerText"
 
@@ -361,13 +361,13 @@
 
     invoke-virtual {v3, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v2, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->w3:Landroid/widget/TextView;
+    iget-object v2, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->w3:Landroid/widget/TextView;
 
     if-eqz v2, :cond_f
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    iget-object v2, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->y3:Landroid/widget/ImageView;
+    iget-object v2, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->y3:Landroid/widget/ImageView;
 
     if-eqz v2, :cond_e
 
@@ -377,7 +377,7 @@
 
     invoke-virtual {v2, p1}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->x3:Landroid/widget/TextView;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->x3:Landroid/widget/TextView;
 
     const-string v2, "mrpackPickerHint"
 
@@ -391,13 +391,13 @@
 
     invoke-virtual {p1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->x3:Landroid/widget/TextView;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->x3:Landroid/widget/TextView;
 
     if-eqz p1, :cond_c
 
     invoke-virtual {p1, v6}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->v3:Landroid/widget/FrameLayout;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->v3:Landroid/widget/FrameLayout;
 
     if-eqz p1, :cond_b
 
@@ -409,7 +409,7 @@
 
     invoke-virtual {p1, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    invoke-static {v8}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->N0(Ljava/io/File;)LY1/C3;
+    invoke-static {v8}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->N0(Ljava/io/File;)LY1/C3;
 
     move-result-object p1
 
@@ -422,7 +422,7 @@
 
     iget-object p1, p1, LY1/C3;->d:Ljava/lang/String;
 
-    invoke-virtual {v0, v1, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->O0(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v1, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->O0(Ljava/lang/String;Ljava/lang/String;)V
 
     goto :goto_3
 
@@ -495,27 +495,27 @@
     :pswitch_0
     if-eqz p1, :cond_23
 
-    iget-object v0, p0, LY1/u3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/u3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     const/4 v1, 0x0
 
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->b4:Ljava/lang/String;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->b4:Ljava/lang/String;
 
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->c4:Ljava/lang/String;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->c4:Ljava/lang/String;
 
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->d4:Ljava/lang/String;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->d4:Ljava/lang/String;
 
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->e4:Ljava/lang/String;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->e4:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->M1(Ljava/lang/String;)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->M1(Ljava/lang/String;)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->E1()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->E1()V
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
     move-result-object v2
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->s0(Landroid/net/Uri;)Ljava/lang/String;
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->s0(Landroid/net/Uri;)Ljava/lang/String;
 
     move-result-object v3
 
@@ -542,7 +542,7 @@
 
     if-gt v4, v5, :cond_1b
 
-    invoke-static {v3}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->n0(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v3}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->n0(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
@@ -585,9 +585,9 @@
 
     if-lt v4, v5, :cond_1b
 
-    iput-boolean v8, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->a4:Z
+    iput-boolean v8, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->a4:Z
 
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Z3:Ljava/lang/String;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Z3:Ljava/lang/String;
 
     const p1, 0x7f06038e
 
@@ -595,19 +595,19 @@
 
     move-result p1
 
-    iget-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->p1:Landroid/widget/TextView;
+    iget-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->p1:Landroid/widget/TextView;
 
     if-eqz v4, :cond_1a
 
     invoke-virtual {v4, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->p1:Landroid/widget/TextView;
+    iget-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->p1:Landroid/widget/TextView;
 
     if-eqz v3, :cond_19
 
     invoke-virtual {v3, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    iget-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->r1:Landroid/widget/ImageView;
+    iget-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->r1:Landroid/widget/ImageView;
 
     if-eqz v3, :cond_18
 
@@ -617,7 +617,7 @@
 
     invoke-virtual {v3, p1}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->q1:Landroid/widget/TextView;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->q1:Landroid/widget/TextView;
 
     if-eqz p1, :cond_17
 
@@ -629,13 +629,13 @@
 
     invoke-virtual {p1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->q1:Landroid/widget/TextView;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->q1:Landroid/widget/TextView;
 
     if-eqz p1, :cond_16
 
     invoke-virtual {p1, v9}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->o1:Landroid/widget/FrameLayout;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->o1:Landroid/widget/FrameLayout;
 
     if-eqz p1, :cond_15
 
@@ -681,7 +681,7 @@
 
     :cond_1b
     :goto_4
-    iput-boolean v9, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->a4:Z
+    iput-boolean v9, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->a4:Z
 
     new-instance v4, Ljava/io/File;
 
@@ -783,27 +783,27 @@
 
     move-result-object p1
 
-    iput-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Z3:Ljava/lang/String;
+    iput-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Z3:Ljava/lang/String;
 
     const p1, 0x7f0400fe
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->B1(I)I
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->B1(I)I
 
     move-result p1
 
-    iget-object v4, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->p1:Landroid/widget/TextView;
+    iget-object v4, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->p1:Landroid/widget/TextView;
 
     if-eqz v4, :cond_22
 
     invoke-virtual {v4, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->p1:Landroid/widget/TextView;
+    iget-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->p1:Landroid/widget/TextView;
 
     if-eqz v3, :cond_21
 
     invoke-virtual {v3, p1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    iget-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->r1:Landroid/widget/ImageView;
+    iget-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->r1:Landroid/widget/ImageView;
 
     if-eqz v3, :cond_20
 
@@ -813,7 +813,7 @@
 
     invoke-virtual {v3, p1}, Landroid/widget/ImageView;->setImageTintList(Landroid/content/res/ColorStateList;)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->q1:Landroid/widget/TextView;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->q1:Landroid/widget/TextView;
 
     if-eqz p1, :cond_1f
 
@@ -825,13 +825,13 @@
 
     invoke-virtual {p1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->q1:Landroid/widget/TextView;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->q1:Landroid/widget/TextView;
 
     if-eqz p1, :cond_1e
 
     invoke-virtual {p1, v9}, Landroid/view/View;->setVisibility(I)V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->o1:Landroid/widget/FrameLayout;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->o1:Landroid/widget/FrameLayout;
 
     if-eqz p1, :cond_1d
 
@@ -917,7 +917,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p1, p0, LY1/u3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object p1, p0, LY1/u3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->x()Z
 
@@ -930,13 +930,13 @@
     :cond_0
     const/4 v0, 0x1
 
-    iput-boolean v0, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->N4:Z
+    iput-boolean v0, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->N4:Z
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->y0()[I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->y0()[I
 
     move-result-object v0
 
-    iget v1, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iget v1, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
     aget v0, v0, v1
 
@@ -944,7 +944,7 @@
 
     if-ne v0, v1, :cond_1
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->g0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->g0()V
 
     :cond_1
     :goto_0

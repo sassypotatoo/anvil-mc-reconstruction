@@ -19,7 +19,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Ljava/lang/String;ZZLcom/armmc/app/JarServerService;)V
+.method public synthetic constructor <init>(Ljava/lang/String;ZZLcom/minehost/app/JarServerService;)V
     .locals 1
 
     .line 1
@@ -82,9 +82,9 @@
 
     iget-object v5, v1, LQ1/z;->e:Ljava/lang/Object;
 
-    check-cast v5, Lcom/armmc/app/JarServerService;
+    check-cast v5, Lcom/minehost/app/JarServerService;
 
-    sget-object v6, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v6, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     new-instance v6, Ljava/io/File;
 
@@ -223,7 +223,7 @@
 
     const-string v0, "[Geyser] Set auth-type to floodgate in Geyser config"
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     new-instance v0, Ljava/io/File;
 
@@ -276,7 +276,7 @@
     :cond_6
     const-string v0, "[Geyser] Set enforce-secure-profile=false in server.properties"
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_1
 
@@ -303,7 +303,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_7
     :goto_4
@@ -349,7 +349,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_8
     :goto_5
@@ -408,7 +408,7 @@
 
     const-string v0, "[Geyser] Warning: config.yml looks damaged after the edit, so Geyser was not reloaded"
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     goto :goto_8
 
@@ -421,11 +421,11 @@
     :goto_6
     invoke-static {v9, v10}, Ljava/lang/Thread;->sleep(J)V
 
-    sget-object v0, Lcom/armmc/app/jre/VMLauncher;->INSTANCE:Lcom/armmc/app/jre/VMLauncher;
+    sget-object v0, Lcom/minehost/app/jre/VMLauncher;->INSTANCE:Lcom/minehost/app/jre/VMLauncher;
 
     const-string v2, "geyser reload"
 
-    invoke-virtual {v0, v2}, Lcom/armmc/app/jre/VMLauncher;->nativeWriteStdin(Ljava/lang/String;)V
+    invoke-virtual {v0, v2}, Lcom/minehost/app/jre/VMLauncher;->nativeWriteStdin(Ljava/lang/String;)V
 
     const-string v13, ". "
 
@@ -455,7 +455,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
     :try_end_3
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_3
 
@@ -482,19 +482,19 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_c
     :goto_8
     if-eqz v4, :cond_d
 
-    iget-boolean v0, v5, Lcom/armmc/app/JarServerService;->N:Z
+    iget-boolean v0, v5, Lcom/minehost/app/JarServerService;->N:Z
 
     if-nez v0, :cond_d
 
     const-string v0, "[Geyser] Bedrock 26.50+ players can join over NetherNet"
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_d
     sget-object v0, LX6/r;->a:LX6/r;

@@ -10,7 +10,7 @@
 
 .field public final c:Landroid/content/Context;
 
-.field public final d:Lcom/armmc/app/ui/servers/MotdEditText;
+.field public final d:Lcom/minehost/app/ui/servers/MotdEditText;
 
 .field public final e:Landroid/widget/EditText;
 
@@ -85,9 +85,9 @@
 
     invoke-static {v4, v5}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v4, Lcom/armmc/app/ui/servers/MotdEditText;
+    check-cast v4, Lcom/minehost/app/ui/servers/MotdEditText;
 
-    iput-object v4, v0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iput-object v4, v0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     const v6, 0x7f0a050e
 
@@ -240,7 +240,7 @@
     goto :goto_0
 
     :cond_1
-    iget-object v2, v0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v2, v0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     const/high16 v12, 0x41600000    # 14.0f
 
@@ -963,7 +963,7 @@
 
     check-cast v1, [Landroid/text/InputFilter;
 
-    iget-object v2, v0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v2, v0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setFilters([Landroid/text/InputFilter;)V
 
@@ -975,7 +975,7 @@
 
     invoke-direct {v1, v0, v3}, LP1/o0;-><init>(Ljava/lang/Object;I)V
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/servers/MotdEditText;->setOnSelectionChanged(Ll7/p;)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/servers/MotdEditText;->setOnSelectionChanged(Ll7/p;)V
 
     new-instance v1, LY1/U1;
 
@@ -1295,7 +1295,7 @@
 .method public final b(Ll7/l;)V
     .locals 9
 
-    iget-object v0, p0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v0, p0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getSelectionStart()I
 
@@ -1562,7 +1562,7 @@
 
     check-cast p2, Landroid/view/inputmethod/InputMethodManager;
 
-    iget-object v0, p0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v0, p0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     invoke-virtual {v0}, Landroid/view/View;->getWindowToken()Landroid/os/IBinder;
 
@@ -1605,7 +1605,7 @@
 
     move-result-object p1
 
-    iget-object v1, p0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v1, p0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
@@ -1700,7 +1700,7 @@
 .method public final h(C)Z
     .locals 4
 
-    iget-object v0, p0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v0, p0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getSelectionStart()I
 
@@ -1792,7 +1792,7 @@
 .method public final i()LY1/Z1;
     .locals 3
 
-    iget-object v0, p0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v0, p0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getSelectionStart()I
 
@@ -1960,7 +1960,7 @@
 .method public final l()V
     .locals 6
 
-    iget-object v0, p0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v0, p0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     invoke-virtual {v0}, Landroid/widget/TextView;->getSelectionStart()I
 

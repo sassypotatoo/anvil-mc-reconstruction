@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
 .field public final synthetic c:Landroid/text/Editable;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Landroid/text/Editable;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Landroid/text/Editable;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/d0;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iput-object p1, p0, LU1/d0;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iput-object p2, p0, LU1/d0;->c:Landroid/text/Editable;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LU1/d0;
 
-    iget-object v0, p0, LU1/d0;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v0, p0, LU1/d0;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iget-object v1, p0, LU1/d0;->c:Landroid/text/Editable;
 
-    invoke-direct {p1, v0, v1, p2}, LU1/d0;-><init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Landroid/text/Editable;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LU1/d0;-><init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Landroid/text/Editable;Lc7/f;)V
 
     return-object p1
 .end method
@@ -110,15 +110,15 @@
 
     :cond_2
     :goto_0
-    iget-object p1, p0, LU1/d0;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object p1, p0, LU1/d0;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
-    iget-object v0, p1, Lcom/armmc/app/ui/files/FilePreviewFragment;->n0:Ljava/lang/String;
+    iget-object v0, p1, Lcom/minehost/app/ui/files/FilePreviewFragment;->n0:Ljava/lang/String;
 
     iget-object v1, p0, LU1/d0;->c:Landroid/text/Editable;
 
-    invoke-virtual {p1, v1, v0}, Lcom/armmc/app/ui/files/FilePreviewFragment;->e0(Landroid/text/Editable;Ljava/lang/String;)V
+    invoke-virtual {p1, v1, v0}, Lcom/minehost/app/ui/files/FilePreviewFragment;->e0(Landroid/text/Editable;Ljava/lang/String;)V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/files/FilePreviewFragment;->u0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/files/FilePreviewFragment;->u0()V
 
     sget-object p1, LX6/r;->a:LX6/r;
 

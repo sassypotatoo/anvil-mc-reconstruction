@@ -186,7 +186,7 @@
     return p1
 
     :pswitch_9
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     check-cast v0, LA1/c;
 

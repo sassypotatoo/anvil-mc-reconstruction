@@ -26,7 +26,7 @@
     return-void
 .end method
 
-.method public constructor <init>(LB1/x;Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;)V
+.method public constructor <init>(LB1/x;Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;)V
     .locals 1
 
     const/4 v0, 0x0
@@ -118,13 +118,13 @@
 
     iget-object p2, p0, LX1/J0;->b:Ljava/lang/Object;
 
-    check-cast p2, Lcom/armmc/app/ui/profile/ProfileFragment;
+    check-cast p2, Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget-object v0, p0, LX1/J0;->c:Ljava/lang/Object;
 
     check-cast v0, LB1/x;
 
-    invoke-direct {p1, v0, p3, p2}, LX1/J0;-><init>(LB1/x;Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;)V
+    invoke-direct {p1, v0, p3, p2}, LX1/J0;-><init>(LB1/x;Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;)V
 
     sget-object p2, LX6/r;->a:LX6/r;
 

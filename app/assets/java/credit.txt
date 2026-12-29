@@ -6,4 +6,4 @@ This application utilizes OpenJDK open-source software libraries for its Java Ru
 
 Technical Attribution
 
-ANVIL-MC is an independent, original implementation. It does not incorporate, bundle, or utilize proprietary code, assets, or binaries from third-party Android runtime wrappers. ANVIL-MC is not affiliated with Oracle Corporation or the OpenJDK project. In accordance with license terms, source code for the OpenJDK components used is available upon request, contact contact@undefinedcompany.com
+MINEHOST is an independent, original implementation. It does not incorporate, bundle, or utilize proprietary code, assets, or binaries from third-party Android runtime wrappers. MINEHOST is not affiliated with Oracle Corporation or the OpenJDK project. In accordance with license terms, source code for the OpenJDK components used is available upon request, contact contact@undefinedcompany.com

@@ -237,7 +237,7 @@
 
     if-eqz v4, :cond_7
 
-    iget-object p1, v5, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object p1, v5, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     const v0, 0x7f140083
 

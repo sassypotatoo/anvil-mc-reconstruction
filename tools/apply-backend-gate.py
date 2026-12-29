@@ -28,35 +28,35 @@ os.chdir(ROOT)
 
 # (smali path, keep resource id)
 R_TARGETS = [
-    ("app/smali/com/armmc/app/ui/onboarding/LoginFragment.smali", 0x7F0A00DC),
-    ("app/smali/com/armmc/app/ui/onboarding/SignUpFragment.smali", 0x7F0A00DC),
-    ("app/smali/com/armmc/app/ui/onboarding/LinkAccountFragment.smali", 0x7F0A0802),
-    ("app/smali/com/armmc/app/ui/profile/SubscriptionFragment.smali", 0x7F0A0175),
-    ("app/smali/com/armmc/app/ui/profile/ClaimAddressFragment.smali", 0x7F0A07FF),
-    ("app/smali/com/armmc/app/ui/backups/BackupsFragment.smali", 0),
+    ("app/smali/com/minehost/app/ui/onboarding/LoginFragment.smali", 0x7F0A00DC),
+    ("app/smali/com/minehost/app/ui/onboarding/SignUpFragment.smali", 0x7F0A00DC),
+    ("app/smali/com/minehost/app/ui/onboarding/LinkAccountFragment.smali", 0x7F0A0802),
+    ("app/smali/com/minehost/app/ui/profile/SubscriptionFragment.smali", 0x7F0A0175),
+    ("app/smali/com/minehost/app/ui/profile/ClaimAddressFragment.smali", 0x7F0A07FF),
+    ("app/smali/com/minehost/app/ui/backups/BackupsFragment.smali", 0),
 ]
 
 # (smali path, inflate method signature, root register, gate call, anchor text)
 G_TARGETS = [
     (
-        "app/smali/com/armmc/app/ui/profile/ChangeSubdomainFragment.smali",
+        "app/smali/com/minehost/app/ui/profile/ChangeSubdomainFragment.smali",
         ".method public final G(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;",
         "v1",
-        "Lcom/armmc/reconstruction/BackendGate;->gateChangeSubdomain(Landroid/view/View;)V",
+        "Lcom/minehost/reconstruction/BackendGate;->gateChangeSubdomain(Landroid/view/View;)V",
         'const-string v2, "getRoot(...)"',
     ),
     (
-        "app/smali/com/armmc/app/ui/profile/ProfileFragment.smali",
+        "app/smali/com/minehost/app/ui/profile/ProfileFragment.smali",
         ".method public final G(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;",
         "v0",
-        "Lcom/armmc/reconstruction/BackendGate;->gateProfile(Landroid/view/View;)V",
+        "Lcom/minehost/reconstruction/BackendGate;->gateProfile(Landroid/view/View;)V",
         'const-string v2, "getRoot(...)"',
     ),
 ]
 
 R_SIG = ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V"
-GRAY_CALL = "Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V"
-DISABLE_CALL = "Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V"
+GRAY_CALL = "Lcom/minehost/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V"
+DISABLE_CALL = "Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V"
 
 changed = []
 
@@ -206,19 +206,19 @@ AFTER_VIEW_INSERTS = [
     ),
     # Tunnel extend dialog: keep the Cancel button.
     (
-        "app/smali/com/armmc/app/MainActivity.smali",
+        "app/smali/com/minehost/app/MainActivity.smali",
         "invoke-virtual {v4, v0}, Lu4/d;->setContentView(Landroid/view/View;)V",
         ["    const v2, 0x7f0a096f\n", "    invoke-static {v0, v2}, " + GRAY_CALL + "\n"],
     ),
     # Tunnel region dialog: no kept view (dialog remains cancelable).
     (
-        "app/smali/com/armmc/app/MainActivity.smali",
+        "app/smali/com/minehost/app/MainActivity.smali",
         "invoke-virtual {v12, v1}, Lu4/d;->setContentView(Landroid/view/View;)V",
-        ["    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater0(Landroid/view/View;)V\n"],
+        ["    invoke-static {v1}, Lcom/minehost/reconstruction/BackendGate;->grayOutLater0(Landroid/view/View;)V\n"],
     ),
     # Tunnel reward dialog: keep the Skip button.
     (
-        "app/smali/com/armmc/app/MainActivity.smali",
+        "app/smali/com/minehost/app/MainActivity.smali",
         "invoke-virtual {v10, v0}, Lu4/d;->setContentView(Landroid/view/View;)V",
         ["    const v1, 0x7f0a0803\n", "    invoke-static {v0, v1}, " + GRAY_CALL + "\n"],
     ),
@@ -226,12 +226,12 @@ AFTER_VIEW_INSERTS = [
 
 HEAD_GATES = [
     (
-        "app/smali/com/armmc/app/ui/servers/ServersFragment.smali",
-        "invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateServers(Landroid/view/View;)V",
+        "app/smali/com/minehost/app/ui/servers/ServersFragment.smali",
+        "invoke-static {p1}, Lcom/minehost/reconstruction/BackendGate;->gateServers(Landroid/view/View;)V",
     ),
     (
-        "app/smali/com/armmc/app/ui/servers/QuickSetupFragment.smali",
-        "invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V",
+        "app/smali/com/minehost/app/ui/servers/QuickSetupFragment.smali",
+        "invoke-static {p1}, Lcom/minehost/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V",
     ),
 ]
 
@@ -338,25 +338,25 @@ def patch_q4_tunnel_rows():
 
 
 def patch_profile_menu_rows():
-    path = "app/smali/com/armmc/app/ui/profile/ProfileFragment.smali"
+    path = "app/smali/com/minehost/app/ui/profile/ProfileFragment.smali"
     did = False
     # Loop row: v4 = row view, p3 = LX1/M0 item.
     anchor = "invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"
     if patch_after_anchor(path, anchor, [
-        "    invoke-static {v4, p3}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V\n",
+        "    invoke-static {v4, p3}, Lcom/minehost/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V\n",
     ]):
         did = True
     # Footer row: p3 = row view, p4 = LX1/M0 item.
     anchor = "invoke-virtual {p3, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"
     if patch_after_anchor(path, anchor, [
-        "    invoke-static {p3, p4}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V\n",
+        "    invoke-static {p3, p4}, Lcom/minehost/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V\n",
     ]):
         did = True
     return did
 
 
 def patch_startup_failure_ai():
-    path = "app/smali/com/armmc/app/ui/servers/ServersFragment.smali"
+    path = "app/smali/com/minehost/app/ui/servers/ServersFragment.smali"
     with open(path, encoding="utf-8") as fh:
         lines = fh.readlines()
     hits = [i for i, l in enumerate(lines) if "invoke-direct/range {v0 .. v24}, LY1/k5;-><init>" in l]
@@ -375,11 +375,11 @@ def patch_startup_failure_ai():
 
 
 def patch_benchmark_intro():
-    path = "app/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali"
+    path = "app/smali/com/minehost/app/ui/servers/BenchmarkIntroFragment.smali"
     return patch_after_anchor(
         path,
         "invoke-virtual {v3, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
-        ["    invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V\n"],
+        ["    invoke-static {p1}, Lcom/minehost/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V\n"],
     )
 
 
@@ -440,7 +440,7 @@ def patch_wrapped_recap():
 
 def patch_dashboard_socket():
     return patch_early_return(
-        "app/smali/com/armmc/app/DashboardSocketService.smali",
+        "app/smali/com/minehost/app/DashboardSocketService.smali",
         ".method public final onStartCommand(Landroid/content/Intent;II)I",
         [
             "invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V",
@@ -453,7 +453,7 @@ def patch_dashboard_socket():
 def patch_logs_web_console():
     """Disable the Logs screen 'Web Console' button (opens
     https://dashboard.anvil-mc.com, a cloud dashboard)."""
-    path = "app/smali/com/armmc/app/ui/logs/LogsFragment.smali"
+    path = "app/smali/com/minehost/app/ui/logs/LogsFragment.smali"
     src = "".join(open(path, encoding="utf-8"))
     if "BackendGate;->gateLogs" in src:
         return False
@@ -467,7 +467,7 @@ def patch_logs_web_console():
     repl = (
         '    const-string v1, "getRoot(...)"\n\n'
         "    invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
-        "    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->gateLogs(Landroid/view/View;)V\n\n"
+        "    invoke-static {v0}, Lcom/minehost/reconstruction/BackendGate;->gateLogs(Landroid/view/View;)V\n\n"
         "    return-object v0\n"
     )
     with open(path, "w", encoding="utf-8") as fh:
@@ -492,18 +492,18 @@ if patch_q4_tunnel_rows():
 if patch_onboarding():
     changed.append("app/smali/W1/A.smali")
 if patch_profile_menu_rows():
-    changed.append("app/smali/com/armmc/app/ui/profile/ProfileFragment.smali")
+    changed.append("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali")
 if patch_startup_failure_ai():
-    changed.append("app/smali/com/armmc/app/ui/servers/ServersFragment.smali")
+    changed.append("app/smali/com/minehost/app/ui/servers/ServersFragment.smali")
 if patch_benchmark_intro():
-    changed.append("app/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali")
+    changed.append("app/smali/com/minehost/app/ui/servers/BenchmarkIntroFragment.smali")
 if patch_self_update():
     changed.append("app/smali/g2/m.smali")
 if patch_wrapped_recap():
     changed.append("app/smali/k2/f0.smali, app/smali_classes2/C5/q.smali")
 if patch_dashboard_socket():
-    changed.append("app/smali/com/armmc/app/DashboardSocketService.smali")
+    changed.append("app/smali/com/minehost/app/DashboardSocketService.smali")
 if patch_logs_web_console():
-    changed.append("app/smali/com/armmc/app/ui/logs/LogsFragment.smali")
+    changed.append("app/smali/com/minehost/app/ui/logs/LogsFragment.smali")
 
 print("patched:", ", ".join(changed) if changed else "nothing (already applied)")

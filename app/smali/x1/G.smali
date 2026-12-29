@@ -113,7 +113,7 @@
     :try_start_1
     sget-object p1, Lk2/Y;->a:Lk2/Y;
 
-    iget-object v1, v3, Lx1/O;->a:Lcom/armmc/app/MainActivity;
+    iget-object v1, v3, Lx1/O;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 

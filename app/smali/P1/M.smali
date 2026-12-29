@@ -52,7 +52,7 @@
     return-void
 
     :pswitch_0
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -77,7 +77,7 @@
     :pswitch_1
     invoke-static {p1, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v2, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v2, Lcom/minehost/app/ui/backups/BackupsFragment;
 
     invoke-virtual {v2}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 

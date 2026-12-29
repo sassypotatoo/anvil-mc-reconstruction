@@ -1955,7 +1955,7 @@
 .method public g(Landroid/view/View;LT/r0;)LT/r0;
     .locals 7
 
-    sget-object p1, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object p1, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     iget-object p1, p2, LT/r0;->a:LT/n0;
 
@@ -1967,9 +1967,9 @@
 
     iget-object v1, p0, LX5/c;->b:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v1, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v2, v1, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v2, v1, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v2, :cond_0
 
@@ -1980,7 +1980,7 @@
     invoke-static {v2, v3, v4}, Lj2/A1;->i(LD1/k;II)V
 
     :cond_0
-    iget-object v1, v1, Lcom/armmc/app/worldmap/WorldMapFragment;->L0:Lj2/a0;
+    iget-object v1, v1, Lcom/minehost/app/worldmap/WorldMapFragment;->L0:Lj2/a0;
 
     if-eqz v1, :cond_2
 
@@ -3245,7 +3245,7 @@
 
     sparse-switch v1, :sswitch_data_0
 
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     check-cast v0, Lu1/p0;
 

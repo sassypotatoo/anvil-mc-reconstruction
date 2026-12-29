@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 .field public final synthetic c:Ljava/lang/Long;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ljava/lang/Long;I)V
     .locals 0
 
     iput p3, p0, LY1/w3;->a:I
 
-    iput-object p1, p0, LY1/w3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p1, p0, LY1/w3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iput-object p2, p0, LY1/w3;->c:Ljava/lang/Long;
 
@@ -38,7 +38,7 @@
 
     packed-switch v0, :pswitch_data_0
 
-    iget-object v0, p0, LY1/w3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/w3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -49,7 +49,7 @@
     goto :goto_1
 
     :cond_0
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Y2:Landroid/widget/TextView;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Y2:Landroid/widget/TextView;
 
     const/4 v2, 0x0
 
@@ -85,7 +85,7 @@
 
     if-eqz v4, :cond_3
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Y2:Landroid/widget/TextView;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Y2:Landroid/widget/TextView;
 
     if-eqz v1, :cond_2
 
@@ -93,7 +93,7 @@
 
     move-result-wide v2
 
-    invoke-virtual {v0, v2, v3}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->P0(J)I
+    invoke-virtual {v0, v2, v3}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->P0(J)I
 
     move-result v0
 
@@ -116,7 +116,7 @@
     throw v2
 
     :pswitch_0
-    iget-object v0, p0, LY1/w3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/w3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -127,7 +127,7 @@
     goto :goto_3
 
     :cond_5
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->b3:Landroid/widget/TextView;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->b3:Landroid/widget/TextView;
 
     const/4 v2, 0x0
 
@@ -163,7 +163,7 @@
 
     if-eqz v4, :cond_8
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->b3:Landroid/widget/TextView;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->b3:Landroid/widget/TextView;
 
     if-eqz v1, :cond_7
 
@@ -171,7 +171,7 @@
 
     move-result-wide v2
 
-    invoke-virtual {v0, v2, v3}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->P0(J)I
+    invoke-virtual {v0, v2, v3}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->P0(J)I
 
     move-result v0
 
@@ -194,7 +194,7 @@
     throw v2
 
     :pswitch_1
-    iget-object v0, p0, LY1/w3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/w3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -205,7 +205,7 @@
     goto :goto_5
 
     :cond_a
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->a3:Landroid/widget/TextView;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->a3:Landroid/widget/TextView;
 
     const/4 v2, 0x0
 
@@ -241,7 +241,7 @@
 
     if-eqz v4, :cond_d
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->a3:Landroid/widget/TextView;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->a3:Landroid/widget/TextView;
 
     if-eqz v1, :cond_c
 
@@ -249,7 +249,7 @@
 
     move-result-wide v2
 
-    invoke-virtual {v0, v2, v3}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->P0(J)I
+    invoke-virtual {v0, v2, v3}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->P0(J)I
 
     move-result v0
 
@@ -272,7 +272,7 @@
     throw v2
 
     :pswitch_2
-    iget-object v0, p0, LY1/w3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/w3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -283,7 +283,7 @@
     goto :goto_7
 
     :cond_f
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Z2:Landroid/widget/TextView;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Z2:Landroid/widget/TextView;
 
     const/4 v2, 0x0
 
@@ -319,7 +319,7 @@
 
     if-eqz v4, :cond_12
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->Z2:Landroid/widget/TextView;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->Z2:Landroid/widget/TextView;
 
     if-eqz v1, :cond_11
 
@@ -327,7 +327,7 @@
 
     move-result-wide v2
 
-    invoke-virtual {v0, v2, v3}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->P0(J)I
+    invoke-virtual {v0, v2, v3}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->P0(J)I
 
     move-result v0
 

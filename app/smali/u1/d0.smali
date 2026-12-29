@@ -11,11 +11,11 @@
 
 .field public final synthetic b:Z
 
-.field public final synthetic c:Lcom/armmc/app/JarServerService;
+.field public final synthetic c:Lcom/minehost/app/JarServerService;
 
 
 # direct methods
-.method public synthetic constructor <init>(ZZLcom/armmc/app/JarServerService;)V
+.method public synthetic constructor <init>(ZZLcom/minehost/app/JarServerService;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -24,7 +24,7 @@
 
     iput-boolean p2, p0, Lu1/d0;->b:Z
 
-    iput-object p3, p0, Lu1/d0;->c:Lcom/armmc/app/JarServerService;
+    iput-object p3, p0, Lu1/d0;->c:Lcom/minehost/app/JarServerService;
 
     return-void
 .end method
@@ -38,9 +38,9 @@
 
     iget-boolean v1, p0, Lu1/d0;->b:Z
 
-    iget-object v2, p0, Lu1/d0;->c:Lcom/armmc/app/JarServerService;
+    iget-object v2, p0, Lu1/d0;->c:Lcom/minehost/app/JarServerService;
 
-    sget-object v3, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v3, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     const-string v3, "JarServerService"
 
@@ -48,7 +48,7 @@
 
     if-eqz v1, :cond_0
 
-    iget-object v0, v2, Lcom/armmc/app/JarServerService;->H:LG1/c;
+    iget-object v0, v2, Lcom/minehost/app/JarServerService;->H:LG1/c;
 
     iget-boolean v0, v0, LG1/c;->j:Z
 
@@ -66,7 +66,7 @@
 
     const-string v4, "127.0.0.1"
 
-    iget v5, v2, Lcom/armmc/app/JarServerService;->X:I
+    iget v5, v2, Lcom/minehost/app/JarServerService;->X:I
 
     invoke-direct {v1, v4, v5}, Ljava/net/InetSocketAddress;-><init>(Ljava/lang/String;I)V
 
@@ -111,13 +111,13 @@
 
     const-string v0, "[JRE] Stopped while starting"
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     new-instance v0, Lu1/c0;
 
     const/4 v1, 0x2
 
-    invoke-direct {v0, v2, v1}, Lu1/c0;-><init>(Lcom/armmc/app/JarServerService;I)V
+    invoke-direct {v0, v2, v1}, Lu1/c0;-><init>(Lcom/minehost/app/JarServerService;I)V
 
     const-string v1, "StartupForceStop"
 
@@ -135,7 +135,7 @@
 
     const/4 v0, 0x0
 
-    invoke-virtual {v2, v0}, Lcom/armmc/app/JarServerService;->o(Z)V
+    invoke-virtual {v2, v0}, Lcom/minehost/app/JarServerService;->o(Z)V
 
     :goto_1
     sget-object v0, LX6/r;->a:LX6/r;

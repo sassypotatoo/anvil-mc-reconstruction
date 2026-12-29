@@ -7,16 +7,16 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/JarServerService;
+.field public final synthetic a:Lcom/minehost/app/JarServerService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/JarServerService;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/JarServerService;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/f0;->a:Lcom/armmc/app/JarServerService;
+    iput-object p1, p0, Lu1/f0;->a:Lcom/minehost/app/JarServerService;
 
     return-void
 .end method
@@ -26,20 +26,20 @@
 .method public final onThermalStatusChanged(I)V
     .locals 4
 
-    iget-object v0, p0, Lu1/f0;->a:Lcom/armmc/app/JarServerService;
+    iget-object v0, p0, Lu1/f0;->a:Lcom/minehost/app/JarServerService;
 
-    iget v1, v0, Lcom/armmc/app/JarServerService;->g0:I
+    iget v1, v0, Lcom/minehost/app/JarServerService;->g0:I
 
     if-eq p1, v1, :cond_3
 
-    iget-boolean v2, v0, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v2, v0, Lcom/minehost/app/JarServerService;->f:Z
 
     if-nez v2, :cond_0
 
     goto :goto_1
 
     :cond_0
-    iput p1, v0, Lcom/armmc/app/JarServerService;->g0:I
+    iput p1, v0, Lcom/minehost/app/JarServerService;->g0:I
 
     packed-switch p1, :pswitch_data_0
 
@@ -103,7 +103,7 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     return-void
 
@@ -126,7 +126,7 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     return-void
 
@@ -149,7 +149,7 @@
 
     move-result-object p1
 
-    invoke-static {p1}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {p1}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_3
     :goto_1

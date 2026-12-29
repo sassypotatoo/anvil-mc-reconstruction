@@ -193,7 +193,7 @@
     invoke-virtual {v0, v1}, Ly7/i0;->j(Ljava/lang/Object;)V
 
     :cond_5
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     iget-object v0, v13, LU1/t1;->e:Landroid/content/Context;
 

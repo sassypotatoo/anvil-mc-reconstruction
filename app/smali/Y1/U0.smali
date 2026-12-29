@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public constructor <init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public constructor <init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput p1, p0, LY1/U0;->a:I
 
-    iput-object p2, p0, LY1/U0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/U0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     return-void
 .end method
@@ -34,7 +34,7 @@
 
     if-ne p3, p1, :cond_1
 
-    iget-object p1, p0, LY1/U0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object p1, p0, LY1/U0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -46,7 +46,7 @@
 
     invoke-virtual {p2, p3, p4, p4}, LD0/I;->n(ILandroid/os/Bundle;LD0/L;)V
 
-    iget-object p1, p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->e4:Landroid/widget/Spinner;
+    iget-object p1, p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->e4:Landroid/widget/Spinner;
 
     if-eqz p1, :cond_0
 

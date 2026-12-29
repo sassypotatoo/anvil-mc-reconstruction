@@ -1,8 +1,11 @@
 # NOTICE — Third-Party Components and Licensing
 
 This repository is an independent reconstruction of the Anvil MC Android
-application (`com.armmc.mobile` 2.4.2) for interoperability and preservation.
-It is not affiliated with or endorsed by the Anvil MC authors.
+application (v2.4.2) for interoperability and preservation, shipped under the
+MineHost identity (application ID `com.minehost.package`, launcher label
+MineHost). The original app package was `com.armmc.mobile`; technical backend
+domains and internal identifiers from the original application are retained.
+It is not affiliated with or endorsed by the Anvil MC authors or by MineHost.
 
 Bundled or referenced components and their licenses:
 

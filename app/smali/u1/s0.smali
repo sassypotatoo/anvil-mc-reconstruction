@@ -13,9 +13,9 @@
 
 .field public final synthetic c:J
 
-.field public final synthetic d:Lcom/armmc/app/MainActivity;
+.field public final synthetic d:Lcom/minehost/app/MainActivity;
 
-.field public final synthetic e:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic e:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic f:I
 
@@ -27,7 +27,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(IJLandroid/content/Context;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/armmc/app/MainActivity;Lcom/armmc/app/ui/servers/ServerData;Lu4/d;)V
+.method public synthetic constructor <init>(IJLandroid/content/Context;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/minehost/app/MainActivity;Lcom/minehost/app/ui/servers/ServerData;Lu4/d;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -38,9 +38,9 @@
 
     iput-wide p2, p0, Lu1/s0;->c:J
 
-    iput-object p8, p0, Lu1/s0;->d:Lcom/armmc/app/MainActivity;
+    iput-object p8, p0, Lu1/s0;->d:Lcom/minehost/app/MainActivity;
 
-    iput-object p9, p0, Lu1/s0;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p9, p0, Lu1/s0;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iput p1, p0, Lu1/s0;->f:I
 
@@ -58,7 +58,7 @@
 .method public final invoke()Ljava/lang/Object;
     .locals 12
 
-    sget-object v0, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     iget-object v11, p0, Lu1/s0;->a:Lu4/d;
 
@@ -70,9 +70,9 @@
 
     iget-wide v3, p0, Lu1/s0;->c:J
 
-    iget-object v9, p0, Lu1/s0;->d:Lcom/armmc/app/MainActivity;
+    iget-object v9, p0, Lu1/s0;->d:Lcom/minehost/app/MainActivity;
 
-    iget-object v10, p0, Lu1/s0;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v10, p0, Lu1/s0;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iget v2, p0, Lu1/s0;->f:I
 
@@ -86,14 +86,14 @@
 
     iget-object v7, p0, Lu1/s0;->t:Landroid/widget/TextView;
 
-    invoke-direct/range {v1 .. v11}, Lu1/A0;-><init>(IJLandroid/content/Context;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/armmc/app/MainActivity;Lcom/armmc/app/ui/servers/ServerData;Lu4/d;)V
+    invoke-direct/range {v1 .. v11}, Lu1/A0;-><init>(IJLandroid/content/Context;Landroid/view/View;Landroid/widget/TextView;Landroid/widget/TextView;Lcom/minehost/app/MainActivity;Lcom/minehost/app/ui/servers/ServerData;Lu4/d;)V
 
     invoke-static {v5, v1}, Lu1/g;->e(Landroid/content/Context;Ll7/l;)V
 
     goto :goto_0
 
     :cond_0
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v3, v4}, Lu1/A1;->h(J)Z
 
@@ -118,7 +118,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    invoke-static {v5, v10, v2}, Lu1/A1;->o(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-static {v5, v10, v2}, Lu1/A1;->o(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     :goto_0
     sget-object v0, LX6/r;->a:LX6/r;

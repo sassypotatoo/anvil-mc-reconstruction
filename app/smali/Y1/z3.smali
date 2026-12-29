@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 .field public final synthetic b:Ljava/lang/String;
 
@@ -23,12 +23,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/QuickSetupFragment;Ljava/lang/String;Ly1/E;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/QuickSetupFragment;Ljava/lang/String;Ly1/E;Ljava/lang/String;ZLjava/util/List;Ljava/lang/String;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/z3;->a:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p1, p0, LY1/z3;->a:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iput-object p2, p0, LY1/z3;->b:Ljava/lang/String;
 
@@ -50,7 +50,7 @@
 .method public final run()V
     .locals 5
 
-    iget-object v0, p0, LY1/z3;->a:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object v0, p0, LY1/z3;->a:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -61,7 +61,7 @@
     goto/16 :goto_0
 
     :cond_0
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->V3:Ljava/lang/String;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->V3:Ljava/lang/String;
 
     iget-object v2, p0, LY1/z3;->b:Ljava/lang/String;
 
@@ -73,12 +73,12 @@
 
     if-eqz v1, :cond_1
 
-    iput-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->V3:Ljava/lang/String;
+    iput-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->V3:Ljava/lang/String;
 
     :cond_1
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->O3:LY1/D3;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->O3:LY1/D3;
 
-    invoke-static {v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->l1(LY1/D3;)Ly1/E;
+    invoke-static {v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->l1(LY1/D3;)Ly1/E;
 
     move-result-object v1
 
@@ -86,7 +86,7 @@
 
     if-ne v1, v4, :cond_6
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->m0()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->m0()Ljava/lang/String;
 
     move-result-object v1
 
@@ -105,21 +105,21 @@
 
     if-eqz v1, :cond_4
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->q0()Z
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->q0()Z
 
     move-result v1
 
     if-eqz v1, :cond_4
 
-    iput-object v2, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->W3:Ljava/lang/String;
+    iput-object v2, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->W3:Ljava/lang/String;
 
     const/4 v1, 0x0
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->d0(Z)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->d0(Z)V
 
-    iget v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iget v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->y0()[I
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->y0()[I
 
     move-result-object v2
 
@@ -129,31 +129,31 @@
 
     if-ne v1, v2, :cond_3
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->X0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->X0()V
 
     :cond_3
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->X3:LY1/j3;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->X3:LY1/j3;
 
     if-eqz v1, :cond_6
 
-    iput-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->X3:LY1/j3;
+    iput-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->X3:LY1/j3;
 
     invoke-virtual {v1}, LY1/j3;->invoke()Ljava/lang/Object;
 
     return-void
 
     :cond_4
-    iput-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->W3:Ljava/lang/String;
+    iput-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->W3:Ljava/lang/String;
 
-    iput-object v2, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->j2:Ljava/lang/String;
+    iput-object v2, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->j2:Ljava/lang/String;
 
     iget-object v1, p0, LY1/z3;->f:Ljava/lang/Object;
 
-    iput-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->k2:Ljava/lang/Object;
+    iput-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->k2:Ljava/lang/Object;
 
     iget-object v2, p0, LY1/z3;->t:Ljava/lang/String;
 
-    iput-object v2, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->l2:Ljava/lang/String;
+    iput-object v2, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->l2:Ljava/lang/String;
 
     invoke-interface {v1}, Ljava/util/Collection;->isEmpty()Z
 
@@ -161,11 +161,11 @@
 
     xor-int/lit8 v1, v1, 0x1
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->d0(Z)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->d0(Z)V
 
-    iget v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->K3:I
+    iget v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->K3:I
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->y0()[I
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->y0()[I
 
     move-result-object v2
 
@@ -175,14 +175,14 @@
 
     if-ne v1, v2, :cond_5
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->X0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->X0()V
 
     :cond_5
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->X3:LY1/j3;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->X3:LY1/j3;
 
     if-eqz v1, :cond_6
 
-    iput-object v3, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->X3:LY1/j3;
+    iput-object v3, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->X3:LY1/j3;
 
     invoke-virtual {v1}, LY1/j3;->invoke()Ljava/lang/Object;
 

@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/X5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/X5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, LY1/X5;
 
-    iget-object v0, p0, LY1/X5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v0, p0, LY1/X5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-direct {p1, v0, p2}, LY1/X5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, LY1/X5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -102,7 +102,7 @@
 
     new-instance v2, LQ1/U;
 
-    iget-object v5, p0, LY1/X5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v5, p0, LY1/X5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-direct {v2, v5, v0}, LQ1/U;-><init>(Ljava/lang/Object;I)V
 

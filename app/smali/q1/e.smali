@@ -131,7 +131,7 @@
     return-void
 .end method
 
-.method public constructor <init>(Lcom/armmc/app/MainActivity;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;)V
     .locals 1
 
     .line 18
@@ -4168,7 +4168,7 @@
 
     iget-object v0, p0, Lq1/e;->a:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
     const v1, 0x1020002
 

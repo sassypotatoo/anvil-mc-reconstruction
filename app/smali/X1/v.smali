@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
 .field public final synthetic c:Ljava/lang/String;
 
@@ -17,10 +17,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ls5/o;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ls5/o;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LX1/v;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iput-object p1, p0, LX1/v;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     iput-object p2, p0, LX1/v;->c:Ljava/lang/String;
 
@@ -44,9 +44,9 @@
 
     iget-object v1, p0, LX1/v;->d:Ls5/o;
 
-    iget-object v2, p0, LX1/v;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v2, p0, LX1/v;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
-    invoke-direct {p1, v2, v0, v1, p2}, LX1/v;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ls5/o;Lc7/f;)V
+    invoke-direct {p1, v2, v0, v1, p2}, LX1/v;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ls5/o;Lc7/f;)V
 
     return-object p1
 .end method
@@ -92,7 +92,7 @@
 
     iget-object v7, p0, LX1/v;->c:Ljava/lang/String;
 
-    iget-object v8, p0, LX1/v;->b:Lcom/armmc/app/ui/profile/ClaimAddressFragment;
+    iget-object v8, p0, LX1/v;->b:Lcom/minehost/app/ui/profile/ClaimAddressFragment;
 
     if-eqz v1, :cond_2
 
@@ -152,11 +152,11 @@
     :goto_0
     check-cast p1, Ljava/lang/String;
 
-    iget-object v1, v8, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
+    iget-object v1, v8, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
 
     if-eqz v1, :cond_9
 
-    iget-object v1, v8, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
+    iget-object v1, v8, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
 
     invoke-static {v7, v1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -179,7 +179,7 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v8, p1, v0}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
+    invoke-virtual {v8, p1, v0}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
 
     return-object v2
 
@@ -190,7 +190,7 @@
 
     new-instance v5, LX1/u;
 
-    invoke-direct {v5, v8, p1, v7, v3}, LX1/u;-><init>(Lcom/armmc/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
+    invoke-direct {v5, v8, p1, v7, v3}, LX1/u;-><init>(Lcom/minehost/app/ui/profile/ClaimAddressFragment;Ljava/lang/String;Ljava/lang/String;Lc7/f;)V
 
     iput v4, p0, LX1/v;->a:I
 
@@ -207,11 +207,11 @@
     :goto_2
     check-cast p1, Ly1/S;
 
-    iget-object v0, v8, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
+    iget-object v0, v8, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
 
     if-eqz v0, :cond_9
 
-    iget-object v0, v8, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
+    iget-object v0, v8, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
 
     invoke-static {v7, v0}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -240,7 +240,7 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v8, p1, v0}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
+    invoke-virtual {v8, p1, v0}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
 
     return-object v2
 
@@ -255,18 +255,18 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v8, p1, v0}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
+    invoke-virtual {v8, p1, v0}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
     :try_end_2
     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
 
     return-object v2
 
     :catch_0
-    iget-object p1, v8, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
+    iget-object p1, v8, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->k0:LD1/d;
 
     if-eqz p1, :cond_9
 
-    iget-object p1, v8, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
+    iget-object p1, v8, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->q0:Ljava/lang/String;
 
     invoke-static {v7, p1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -284,7 +284,7 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v8, p1, v0}, Lcom/armmc/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
+    invoke-virtual {v8, p1, v0}, Lcom/minehost/app/ui/profile/ClaimAddressFragment;->g0(LX1/o;Ljava/lang/String;)V
 
     :cond_9
     :goto_3

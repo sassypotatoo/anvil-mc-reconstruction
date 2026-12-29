@@ -407,7 +407,7 @@
     :cond_2
     iget-object v0, p0, LD0/m;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/files/FilePreviewFragment;
+    check-cast v0, Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->c()Landroidx/lifecycle/d0;
 

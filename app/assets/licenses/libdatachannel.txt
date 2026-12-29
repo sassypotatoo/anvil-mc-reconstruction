@@ -2,7 +2,7 @@ NetherNet native library (libdatachannel-java-<interface>.so)
 
 Bedrock Edition 26.60 and newer join over NetherNet (WebRTC). The native library that Geyser and
 PowerNukkitX use for it is built from public source, unmodified, for Android. It is not
-Anvil-MC's code and is not covered by Anvil-MC's copyright. It contains:
+MineHost's code and is not covered by MineHost's copyright. It contains:
 
 - libdatachannel-java (Mozilla Public License 2.0)
   https://github.com/opencollab-incubator/libdatachannel-java

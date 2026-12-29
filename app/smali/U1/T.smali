@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/files/FilePreviewFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/files/FilePreviewFragment;I)V
     .locals 0
 
     iput p2, p0, LU1/T;->a:I
 
-    iput-object p1, p0, LU1/T;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iput-object p1, p0, LU1/T;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,31 +34,31 @@
 
     const/4 v0, 0x0
 
-    iget-object v1, p0, LU1/T;->b:Lcom/armmc/app/ui/files/FilePreviewFragment;
+    iget-object v1, p0, LU1/T;->b:Lcom/minehost/app/ui/files/FilePreviewFragment;
 
     iget v2, p0, LU1/T;->a:I
 
     packed-switch v2, :pswitch_data_0
 
-    sget-object p1, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
     const/4 p1, 0x1
 
-    invoke-virtual {v1, p1}, Lcom/armmc/app/ui/files/FilePreviewFragment;->m0(I)V
+    invoke-virtual {v1, p1}, Lcom/minehost/app/ui/files/FilePreviewFragment;->m0(I)V
 
     return-void
 
     :pswitch_0
-    sget-object p1, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
     const/4 p1, -0x1
 
-    invoke-virtual {v1, p1}, Lcom/armmc/app/ui/files/FilePreviewFragment;->m0(I)V
+    invoke-virtual {v1, p1}, Lcom/minehost/app/ui/files/FilePreviewFragment;->m0(I)V
 
     return-void
 
     :pswitch_1
-    iget-object v2, v1, Lcom/armmc/app/ui/files/FilePreviewFragment;->l0:Ljava/io/File;
+    iget-object v2, v1, Lcom/minehost/app/ui/files/FilePreviewFragment;->l0:Ljava/io/File;
 
     if-nez v2, :cond_0
 
@@ -83,7 +83,7 @@
 
     new-instance v5, LU1/b0;
 
-    invoke-direct {v5, v1, v3, v2, v0}, LU1/b0;-><init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
+    invoke-direct {v5, v1, v3, v2, v0}, LU1/b0;-><init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Landroid/content/Context;Ljava/io/File;Lc7/f;)V
 
     invoke-static {v4, v0, v0, v5, p1}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
@@ -91,14 +91,14 @@
     return-void
 
     :pswitch_2
-    iget-object v2, v1, Lcom/armmc/app/ui/files/FilePreviewFragment;->l0:Ljava/io/File;
+    iget-object v2, v1, Lcom/minehost/app/ui/files/FilePreviewFragment;->l0:Ljava/io/File;
 
     if-nez v2, :cond_1
 
     goto :goto_1
 
     :cond_1
-    iget-object v3, v1, Lcom/armmc/app/ui/files/FilePreviewFragment;->k0:LD1/e;
+    iget-object v3, v1, Lcom/minehost/app/ui/files/FilePreviewFragment;->k0:LD1/e;
 
     invoke-static {v3}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -120,9 +120,9 @@
 
     move-result-object v4
 
-    new-instance v5, Lcom/armmc/app/ui/files/a;
+    new-instance v5, Lcom/minehost/app/ui/files/a;
 
-    invoke-direct {v5, v1, v3, v2, v0}, Lcom/armmc/app/ui/files/a;-><init>(Lcom/armmc/app/ui/files/FilePreviewFragment;Ljava/lang/String;Ljava/io/File;Lc7/f;)V
+    invoke-direct {v5, v1, v3, v2, v0}, Lcom/minehost/app/ui/files/a;-><init>(Lcom/minehost/app/ui/files/FilePreviewFragment;Ljava/lang/String;Ljava/io/File;Lc7/f;)V
 
     invoke-static {v4, v0, v0, v5, p1}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
@@ -130,9 +130,9 @@
     return-void
 
     :pswitch_3
-    sget-object p1, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/files/FilePreviewFragment;->t0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/files/FilePreviewFragment;->t0()V
 
     return-void
 

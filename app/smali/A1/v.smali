@@ -10,7 +10,7 @@
     return-void
 .end method
 
-.method public static a(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;LA1/K;Ljava/lang/String;JJ)LA1/k;
+.method public static a(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;LA1/K;Ljava/lang/String;JJ)LA1/k;
     .locals 77
 
     move-object/from16 v0, p1
@@ -23,7 +23,7 @@
 
     invoke-static {v6, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v5
 
@@ -55,7 +55,7 @@
     move-object v7, v2
 
     :goto_0
-    invoke-static/range {p0 .. p0}, LY1/P1;->x(Lcom/armmc/app/ui/servers/ServerData;)LY1/y4;
+    invoke-static/range {p0 .. p0}, LY1/P1;->x(Lcom/minehost/app/ui/servers/ServerData;)LY1/y4;
 
     move-result-object v3
 
@@ -63,17 +63,17 @@
 
     move-result-object v11
 
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
 
     move-result-object v12
 
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v13
 
     sget-object v3, LA1/j;->a:Ljava/util/List;
 
-    invoke-static/range {p0 .. p0}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static/range {p0 .. p0}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v3
 
@@ -92,7 +92,7 @@
     goto/16 :goto_8
 
     :cond_1
-    invoke-static/range {p0 .. p0}, LY1/P1;->x(Lcom/armmc/app/ui/servers/ServerData;)LY1/y4;
+    invoke-static/range {p0 .. p0}, LY1/P1;->x(Lcom/minehost/app/ui/servers/ServerData;)LY1/y4;
 
     move-result-object v3
 
@@ -102,7 +102,7 @@
 
     new-instance v3, LA1/c0;
 
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v8
 
@@ -119,7 +119,7 @@
     goto/16 :goto_8
 
     :cond_2
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object v3
 
@@ -316,7 +316,7 @@
 
     if-nez v8, :cond_9
 
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v8
 
@@ -330,7 +330,7 @@
     goto :goto_8
 
     :cond_a
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
 
     move-result-object v1
 
@@ -368,7 +368,7 @@
 
     :cond_e
     :goto_5
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v8
 
@@ -412,7 +412,7 @@
     move-object v14, v2
 
     :goto_8
-    invoke-virtual/range {p0 .. p0}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual/range {p0 .. p0}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object v1
 
@@ -603,7 +603,7 @@
 
     sget-object v0, LY1/x4;->a:Landroid/util/LruCache;
 
-    invoke-static/range {p0 .. p0}, LY1/x4;->h(Lcom/armmc/app/ui/servers/ServerData;)I
+    invoke-static/range {p0 .. p0}, LY1/x4;->h(Lcom/minehost/app/ui/servers/ServerData;)I
 
     move-result v0
 
@@ -731,11 +731,11 @@
 
     move-object/from16 v16, p0
 
-    invoke-static/range {v16 .. v76}, Lcom/armmc/app/ui/servers/ServerData;->copy$default(Lcom/armmc/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/Boolean;ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;IILjava/lang/Object;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static/range {v16 .. v76}, Lcom/minehost/app/ui/servers/ServerData;->copy$default(Lcom/minehost/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/Boolean;ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;IILjava/lang/Object;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v0
 
-    invoke-static {v0}, LA1/u;->r(Lcom/armmc/app/ui/servers/ServerData;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static {v0}, LA1/u;->r(Lcom/minehost/app/ui/servers/ServerData;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v18
 
@@ -749,7 +749,7 @@
 
     move-wide/from16 v16, p7
 
-    invoke-direct/range {v3 .. v18}, LA1/k;-><init>(Ljava/lang/String;Ljava/lang/String;LA1/K;Ljava/lang/String;JILjava/lang/String;Ljava/lang/String;Ljava/lang/String;LA1/c0;Ljava/util/List;JLcom/armmc/app/ui/servers/ServerData;)V
+    invoke-direct/range {v3 .. v18}, LA1/k;-><init>(Ljava/lang/String;Ljava/lang/String;LA1/K;Ljava/lang/String;JILjava/lang/String;Ljava/lang/String;Ljava/lang/String;LA1/c0;Ljava/util/List;JLcom/minehost/app/ui/servers/ServerData;)V
 
     return-object v3
 .end method
@@ -809,7 +809,7 @@
 
     invoke-direct {v9, v0}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v9, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v9, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v13
 
@@ -824,7 +824,7 @@
     goto/16 :goto_2
 
     :cond_2
-    invoke-virtual {v13}, Lcom/armmc/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
+    invoke-virtual {v13}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object v11
 
@@ -963,11 +963,11 @@
 
     move-object/from16 v65, v11
 
-    invoke-static/range {v13 .. v73}, Lcom/armmc/app/ui/servers/ServerData;->copy$default(Lcom/armmc/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/Boolean;ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;IILjava/lang/Object;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static/range {v13 .. v73}, Lcom/minehost/app/ui/servers/ServerData;->copy$default(Lcom/minehost/app/ui/servers/ServerData;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZLjava/lang/Boolean;ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/Integer;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;IILjava/lang/Object;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v11
 
-    invoke-virtual {v9, v11}, LY1/C4;->B(Lcom/armmc/app/ui/servers/ServerData;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v9, v11}, LY1/C4;->B(Lcom/minehost/app/ui/servers/ServerData;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-object/from16 v11, v65
 
@@ -979,7 +979,7 @@
     goto :goto_3
 
     :cond_4
-    invoke-virtual {v9, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v9, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v14
 
@@ -1007,13 +1007,13 @@
     if-nez v3, :cond_7
 
     :try_start_0
-    invoke-virtual {v9, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v9, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v3
 
     if-eqz v3, :cond_8
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v3
     :try_end_0
@@ -1338,7 +1338,7 @@
 
     move-object/from16 v4, v22
 
-    invoke-static/range {v9 .. v17}, LA1/v;->a(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;LA1/K;Ljava/lang/String;JJ)LA1/k;
+    invoke-static/range {v9 .. v17}, LA1/v;->a(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;Ljava/lang/String;LA1/K;Ljava/lang/String;JJ)LA1/k;
 
     move-result-object v10
 
@@ -1461,7 +1461,7 @@
 
     const-string v6, "driveName"
 
-    invoke-virtual/range {p3 .. p3}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual/range {p3 .. p3}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v7
 
@@ -1826,7 +1826,7 @@
 
     new-instance v1, LC5/q;
 
-    const-class v2, Lcom/armmc/app/backup/BackupSnapshotWorker;
+    const-class v2, Lcom/minehost/app/backup/BackupSnapshotWorker;
 
     invoke-direct {v1, v2}, LC5/q;-><init>(Ljava/lang/Class;)V
 
@@ -1992,7 +1992,7 @@
     :goto_0
     new-instance v3, LC5/q;
 
-    const-class v6, Lcom/armmc/app/backup/BackupUploadWorker;
+    const-class v6, Lcom/minehost/app/backup/BackupUploadWorker;
 
     invoke-direct {v3, v6}, LC5/q;-><init>(Ljava/lang/Class;)V
 

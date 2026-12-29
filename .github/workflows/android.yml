@@ -72,13 +72,13 @@ jobs:
           java -Xmx6G -jar tools/apktool_3.0.3.jar b app \
             --aapt "$AAPT2" \
             -j 4 \
-            -o dist/anvil-mc-2.4.2-reconstruction-unsigned.apk
+            -o dist/minehost-2.4.2-reconstruction-unsigned.apk
 
       - name: Zipalign
         run: |
           zipalign -f -p 4 \
-            dist/anvil-mc-2.4.2-reconstruction-unsigned.apk \
-            dist/anvil-mc-2.4.2-reconstruction-aligned.apk
+            dist/minehost-2.4.2-reconstruction-unsigned.apk \
+            dist/minehost-2.4.2-reconstruction-aligned.apk
 
       - name: Sign APK (reconstruction keystore)
         run: |
@@ -88,14 +88,14 @@ jobs:
             --ks-pass pass:anvil-reconstruction \
             --key-pass pass:anvil-reconstruction \
             --ks-key-alias anvil \
-            --out dist/anvil-mc-2.4.2-reconstruction.apk \
-            dist/anvil-mc-2.4.2-reconstruction-aligned.apk
+            --out dist/minehost-2.4.2-reconstruction.apk \
+            dist/minehost-2.4.2-reconstruction-aligned.apk
 
       - name: Verify signature and alignment
         run: |
-          apksigner verify --verbose --print-certs dist/anvil-mc-2.4.2-reconstruction.apk
-          zipalign -c -p 4 dist/anvil-mc-2.4.2-reconstruction.apk
-          rm -f dist/anvil-mc-2.4.2-reconstruction-unsigned.apk dist/anvil-mc-2.4.2-reconstruction-aligned.apk
+          apksigner verify --verbose --print-certs dist/minehost-2.4.2-reconstruction.apk
+          zipalign -c -p 4 dist/minehost-2.4.2-reconstruction.apk
+          rm -f dist/minehost-2.4.2-reconstruction-unsigned.apk dist/minehost-2.4.2-reconstruction-aligned.apk
 
       - name: Collect artifact metadata
         run: |
@@ -107,9 +107,9 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: anvil-mc-2.4.2-reconstruction-apk
+          name: minehost-2.4.2-reconstruction-apk
           path: |
-            dist/anvil-mc-2.4.2-reconstruction.apk
+            dist/minehost-2.4.2-reconstruction.apk
             dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
@@ -132,7 +132,7 @@ jobs:
       - name: Download APK artifact
         uses: actions/download-artifact@v4
         with:
-          name: anvil-mc-2.4.2-reconstruction-apk
+          name: minehost-2.4.2-reconstruction-apk
           path: dist
 
       - name: Enable KVM

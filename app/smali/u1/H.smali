@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/BenchmarkService;
+.field public final synthetic b:Lcom/minehost/app/BenchmarkService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/BenchmarkService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/BenchmarkService;I)V
     .locals 0
 
     iput p2, p0, Lu1/H;->a:I
 
-    iput-object p1, p0, Lu1/H;->b:Lcom/armmc/app/BenchmarkService;
+    iput-object p1, p0, Lu1/H;->b:Lcom/minehost/app/BenchmarkService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -50,13 +50,13 @@
 
     packed-switch v0, :pswitch_data_0
 
-    iget-object v0, v1, Lu1/H;->b:Lcom/armmc/app/BenchmarkService;
+    iget-object v0, v1, Lu1/H;->b:Lcom/minehost/app/BenchmarkService;
 
-    sget-object v10, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v10, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
     new-instance v10, Ljava/io/File;
 
-    iget-object v11, v0, Lcom/armmc/app/BenchmarkService;->b:Ljava/lang/String;
+    iget-object v11, v0, Lcom/minehost/app/BenchmarkService;->b:Ljava/lang/String;
 
     const-string v12, "plugins/HostBenchmark/exports"
 
@@ -65,7 +65,7 @@
     move v11, v8
 
     :goto_0
-    iget-object v12, v0, Lcom/armmc/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
+    iget-object v12, v0, Lcom/minehost/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v12}, Ljava/util/concurrent/CountDownLatch;->getCount()J
 
@@ -77,11 +77,11 @@
 
     if-lez v12, :cond_f
 
-    iget-boolean v12, v0, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v12, v0, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-nez v12, :cond_f
 
-    iget-boolean v12, v0, Lcom/armmc/app/BenchmarkService;->f:Z
+    iget-boolean v12, v0, Lcom/minehost/app/BenchmarkService;->f:Z
 
     if-nez v12, :cond_f
 
@@ -90,7 +90,7 @@
     :try_end_0
     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_1
 
-    iget-object v12, v0, Lcom/armmc/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
+    iget-object v12, v0, Lcom/minehost/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v12}, Ljava/util/concurrent/CountDownLatch;->getCount()J
 
@@ -100,11 +100,11 @@
 
     if-eqz v12, :cond_f
 
-    iget-boolean v12, v0, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v12, v0, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-nez v12, :cond_f
 
-    iget-boolean v12, v0, Lcom/armmc/app/BenchmarkService;->f:Z
+    iget-boolean v12, v0, Lcom/minehost/app/BenchmarkService;->f:Z
 
     if-eqz v12, :cond_0
 
@@ -196,9 +196,9 @@
 
     move-result-object v2
 
-    iput-object v2, v0, Lcom/armmc/app/BenchmarkService;->e:Ljava/lang/String;
+    iput-object v2, v0, Lcom/minehost/app/BenchmarkService;->e:Ljava/lang/String;
 
-    iget-object v0, v0, Lcom/armmc/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
+    iget-object v0, v0, Lcom/minehost/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
@@ -276,7 +276,7 @@
 
     if-lt v11, v5, :cond_c
 
-    iget-object v2, v0, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v2, v0, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-nez v2, :cond_b
 
@@ -287,9 +287,9 @@
     invoke-static {v2, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_b
-    iput-object v2, v0, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iput-object v2, v0, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
-    iget-object v0, v0, Lcom/armmc/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
+    iget-object v0, v0, Lcom/minehost/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
@@ -304,7 +304,7 @@
 
     move-result-wide v5
 
-    iget-wide v12, v0, Lcom/armmc/app/BenchmarkService;->v:J
+    iget-wide v12, v0, Lcom/minehost/app/BenchmarkService;->v:J
 
     sub-long/2addr v5, v12
 
@@ -314,7 +314,7 @@
 
     if-lez v5, :cond_e
 
-    iget-object v3, v0, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v3, v0, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-nez v3, :cond_d
 
@@ -325,9 +325,9 @@
     invoke-static {v3, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_d
-    iput-object v3, v0, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iput-object v3, v0, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
-    iget-object v0, v0, Lcom/armmc/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
+    iget-object v0, v0, Lcom/minehost/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0}, Ljava/util/concurrent/CountDownLatch;->countDown()V
 
@@ -346,9 +346,9 @@
     return-object v0
 
     :pswitch_0
-    iget-object v0, v1, Lu1/H;->b:Lcom/armmc/app/BenchmarkService;
+    iget-object v0, v1, Lu1/H;->b:Lcom/minehost/app/BenchmarkService;
 
-    sget-object v2, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v2, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
     :goto_7
     const/4 v2, 0x5
@@ -366,7 +366,7 @@
     :try_start_3
     new-instance v2, Ljava/io/File;
 
-    iget-object v3, v0, Lcom/armmc/app/BenchmarkService;->b:Ljava/lang/String;
+    iget-object v3, v0, Lcom/minehost/app/BenchmarkService;->b:Ljava/lang/String;
 
     invoke-direct {v2, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
@@ -377,7 +377,7 @@
     :catch_3
     new-instance v2, Ljava/io/File;
 
-    iget-object v3, v0, Lcom/armmc/app/BenchmarkService;->b:Ljava/lang/String;
+    iget-object v3, v0, Lcom/minehost/app/BenchmarkService;->b:Ljava/lang/String;
 
     invoke-direct {v2, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
@@ -401,12 +401,12 @@
     return-object v0
 
     :pswitch_1
-    iget-object v0, v1, Lu1/H;->b:Lcom/armmc/app/BenchmarkService;
+    iget-object v0, v1, Lu1/H;->b:Lcom/minehost/app/BenchmarkService;
 
-    sget-object v2, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v2, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
     :try_start_4
-    iget-object v2, v0, Lcom/armmc/app/BenchmarkService;->y:Ljava/util/concurrent/CountDownLatch;
+    iget-object v2, v0, Lcom/minehost/app/BenchmarkService;->y:Ljava/util/concurrent/CountDownLatch;
 
     sget-object v3, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
 
@@ -417,7 +417,7 @@
     .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_4
 
     :catch_4
-    invoke-virtual {v0}, Lcom/armmc/app/BenchmarkService;->d()V
+    invoke-virtual {v0}, Lcom/minehost/app/BenchmarkService;->d()V
 
     sget-object v0, LX6/r;->a:LX6/r;
 
@@ -430,9 +430,9 @@
 
     const-string v6, "BenchmarkService"
 
-    iget-object v10, v1, Lu1/H;->b:Lcom/armmc/app/BenchmarkService;
+    iget-object v10, v1, Lu1/H;->b:Lcom/minehost/app/BenchmarkService;
 
-    sget-object v0, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sget-object v0, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
     const v11, 0x7f140116
 
@@ -441,9 +441,9 @@
 
     invoke-direct {v12, v10}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    iget v0, v10, Lcom/armmc/app/BenchmarkService;->a:I
+    iget v0, v10, Lcom/minehost/app/BenchmarkService;->a:I
 
-    invoke-virtual {v12, v0}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v12, v0}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v13
 
@@ -455,7 +455,7 @@
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v10, v0}, Lcom/armmc/app/BenchmarkService;->e(Ljava/lang/String;)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/BenchmarkService;->e(Ljava/lang/String;)V
     :try_end_5
     .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_5} :catch_5
     .catchall {:try_start_5 .. :try_end_5} :catchall_0
@@ -477,9 +477,9 @@
 
     :cond_12
     :try_start_6
-    invoke-virtual {v10, v8}, Lcom/armmc/app/BenchmarkService;->b(I)V
+    invoke-virtual {v10, v8}, Lcom/minehost/app/BenchmarkService;->b(I)V
 
-    invoke-virtual {v13}, Lcom/armmc/app/ui/servers/ServerData;->getJreVersion()Ljava/lang/String;
+    invoke-virtual {v13}, Lcom/minehost/app/ui/servers/ServerData;->getJreVersion()Ljava/lang/String;
 
     move-result-object v0
 
@@ -490,19 +490,19 @@
     :cond_13
     new-instance v14, Landroid/content/Intent;
 
-    const-class v15, Lcom/armmc/app/ArmMrpService;
+    const-class v15, Lcom/minehost/app/ArmMrpService;
 
     invoke-direct {v14, v10, v15}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     const-string v15, "serverId"
 
-    iget v11, v10, Lcom/armmc/app/BenchmarkService;->a:I
+    iget v11, v10, Lcom/minehost/app/BenchmarkService;->a:I
 
     invoke-virtual {v14, v15, v11}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
     const-string v11, "serverPath"
 
-    iget-object v15, v10, Lcom/armmc/app/BenchmarkService;->b:Ljava/lang/String;
+    iget-object v15, v10, Lcom/minehost/app/BenchmarkService;->b:Ljava/lang/String;
 
     invoke-virtual {v14, v11, v15}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
 
@@ -528,7 +528,7 @@
     invoke-static {v6, v5, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     :goto_a
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->w:Ljava/util/concurrent/CountDownLatch;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->w:Ljava/util/concurrent/CountDownLatch;
 
     sget-object v11, Ljava/util/concurrent/TimeUnit;->MINUTES:Ljava/util/concurrent/TimeUnit;
 
@@ -542,29 +542,29 @@
 
     if-eqz v0, :cond_26
 
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-eqz v0, :cond_14
 
     goto/16 :goto_f
 
     :cond_14
-    iget-boolean v0, v10, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v0, v10, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-eqz v0, :cond_15
 
     goto :goto_9
 
     :cond_15
-    invoke-virtual {v10, v9}, Lcom/armmc/app/BenchmarkService;->b(I)V
+    invoke-virtual {v10, v9}, Lcom/minehost/app/BenchmarkService;->b(I)V
 
-    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {v0}, Lcom/armmc/app/LogManager;->clearLogs()V
+    invoke-virtual {v0}, Lcom/minehost/app/LogManager;->clearLogs()V
 
-    iget v0, v10, Lcom/armmc/app/BenchmarkService;->a:I
+    iget v0, v10, Lcom/minehost/app/BenchmarkService;->a:I
 
-    invoke-virtual {v12, v0}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v12, v0}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v0
 
@@ -576,7 +576,7 @@
     move-object v13, v0
 
     :goto_b
-    invoke-static {v10, v13, v4}, LY1/l;->s(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;)Landroid/content/Intent;
+    invoke-static {v10, v13, v4}, LY1/l;->s(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;)Landroid/content/Intent;
 
     move-result-object v0
 
@@ -588,7 +588,7 @@
 
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v10, v0}, Lcom/armmc/app/BenchmarkService;->e(Ljava/lang/String;)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/BenchmarkService;->e(Ljava/lang/String;)V
 
     goto :goto_9
 
@@ -611,7 +611,7 @@
 
     invoke-virtual {v0, v3, v8}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Z)Landroid/content/Intent;
 
-    iget-boolean v3, v10, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v3, v10, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-eqz v3, :cond_18
 
@@ -620,7 +620,7 @@
     :cond_18
     invoke-static {v10}, Lu1/g;->b(Landroid/content/Context;)Z
 
-    iget-boolean v3, v10, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v3, v10, Lcom/minehost/app/BenchmarkService;->t:Z
     :try_end_8
     .catch Ljava/lang/Exception; {:try_start_8 .. :try_end_8} :catch_5
     .catchall {:try_start_8 .. :try_end_8} :catchall_0
@@ -645,16 +645,16 @@
     invoke-static {v6, v5, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
     :goto_c
-    iget-boolean v0, v10, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v0, v10, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-eqz v0, :cond_1a
 
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->f()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->f()V
 
     goto/16 :goto_9
 
     :cond_1a
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->x:Ljava/util/concurrent/CountDownLatch;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->x:Ljava/util/concurrent/CountDownLatch;
 
     const-wide/16 v3, 0x4
 
@@ -664,31 +664,31 @@
 
     if-eqz v0, :cond_23
 
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-eqz v0, :cond_1b
 
     goto/16 :goto_e
 
     :cond_1b
-    iget-boolean v0, v10, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v0, v10, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-eqz v0, :cond_1c
 
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->f()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->f()V
 
     goto/16 :goto_9
 
     :cond_1c
     invoke-static/range {v17 .. v18}, Ljava/lang/Thread;->sleep(J)V
 
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->h()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->h()V
 
     new-instance v0, Lu1/H;
 
     const/4 v3, 0x3
 
-    invoke-direct {v0, v10, v3}, Lu1/H;-><init>(Lcom/armmc/app/BenchmarkService;I)V
+    invoke-direct {v0, v10, v3}, Lu1/H;-><init>(Lcom/minehost/app/BenchmarkService;I)V
 
     const-string v3, "BenchmarkHealthWatcher"
 
@@ -696,7 +696,7 @@
 
     invoke-static {v3, v0, v4}, LD5/u0;->k0(Ljava/lang/String;Ll7/a;I)Lb7/a;
 
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->z:Ljava/util/concurrent/CountDownLatch;
 
     invoke-virtual {v0, v14, v15, v11}, Ljava/util/concurrent/CountDownLatch;->await(JLjava/util/concurrent/TimeUnit;)Z
 
@@ -704,11 +704,11 @@
 
     if-eqz v0, :cond_21
 
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-nez v0, :cond_21
 
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->e:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->e:Ljava/lang/String;
 
     if-nez v0, :cond_1d
 
@@ -717,17 +717,17 @@
     :cond_1d
     const/4 v0, 0x6
 
-    invoke-virtual {v10, v0}, Lcom/armmc/app/BenchmarkService;->b(I)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/BenchmarkService;->b(I)V
 
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->g()Ly1/b;
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->g()Ly1/b;
 
     move-result-object v0
 
     if-nez v0, :cond_1f
 
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->i()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->i()V
 
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-nez v0, :cond_1e
 
@@ -740,27 +740,27 @@
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_1e
-    invoke-virtual {v10, v0}, Lcom/armmc/app/BenchmarkService;->e(Ljava/lang/String;)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/BenchmarkService;->e(Ljava/lang/String;)V
 
     goto/16 :goto_9
 
     :cond_1f
-    iget-boolean v2, v10, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v2, v10, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-eqz v2, :cond_20
 
     goto/16 :goto_9
 
     :cond_20
-    sput-object v0, Lcom/armmc/app/BenchmarkService;->C:Ly1/b;
+    sput-object v0, Lcom/minehost/app/BenchmarkService;->C:Ly1/b;
 
-    iput-boolean v9, v10, Lcom/armmc/app/BenchmarkService;->f:Z
+    iput-boolean v9, v10, Lcom/minehost/app/BenchmarkService;->f:Z
 
-    sput-boolean v8, Lcom/armmc/app/BenchmarkService;->F:Z
+    sput-boolean v8, Lcom/minehost/app/BenchmarkService;->F:Z
 
     new-instance v0, Landroid/content/Intent;
 
-    const-string v2, "com.armmc.app.BENCHMARK_DONE"
+    const-string v2, "com.minehost.app.BENCHMARK_DONE"
 
     invoke-direct {v0, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
 
@@ -774,13 +774,13 @@
 
     invoke-virtual {v10, v0}, Landroid/content/Context;->sendBroadcast(Landroid/content/Intent;)V
 
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->f()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->f()V
 
     const-string v0, "BenchmarkCleanup"
 
     new-instance v2, Lu1/H;
 
-    invoke-direct {v2, v10, v9}, Lu1/H;-><init>(Lcom/armmc/app/BenchmarkService;I)V
+    invoke-direct {v2, v10, v9}, Lu1/H;-><init>(Lcom/minehost/app/BenchmarkService;I)V
 
     const/16 v3, 0x17
 
@@ -790,9 +790,9 @@
 
     :cond_21
     :goto_d
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->i()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->i()V
 
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-nez v0, :cond_22
 
@@ -803,24 +803,24 @@
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_22
-    invoke-virtual {v10, v0}, Lcom/armmc/app/BenchmarkService;->e(Ljava/lang/String;)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/BenchmarkService;->e(Ljava/lang/String;)V
 
     goto/16 :goto_9
 
     :cond_23
     :goto_e
-    iget-boolean v0, v10, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v0, v10, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-eqz v0, :cond_24
 
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->f()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->f()V
 
     goto/16 :goto_9
 
     :cond_24
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->i()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->i()V
 
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-nez v0, :cond_25
 
@@ -833,20 +833,20 @@
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_25
-    invoke-virtual {v10, v0}, Lcom/armmc/app/BenchmarkService;->e(Ljava/lang/String;)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/BenchmarkService;->e(Ljava/lang/String;)V
 
     goto/16 :goto_9
 
     :cond_26
     :goto_f
-    iget-boolean v0, v10, Lcom/armmc/app/BenchmarkService;->t:Z
+    iget-boolean v0, v10, Lcom/minehost/app/BenchmarkService;->t:Z
 
     if-eqz v0, :cond_27
 
     goto/16 :goto_9
 
     :cond_27
-    iget-object v0, v10, Lcom/armmc/app/BenchmarkService;->A:Ljava/lang/String;
+    iget-object v0, v10, Lcom/minehost/app/BenchmarkService;->A:Ljava/lang/String;
 
     if-nez v0, :cond_28
 
@@ -857,7 +857,7 @@
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_28
-    invoke-virtual {v10, v0}, Lcom/armmc/app/BenchmarkService;->e(Ljava/lang/String;)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/BenchmarkService;->e(Ljava/lang/String;)V
     :try_end_a
     .catch Ljava/lang/Exception; {:try_start_a .. :try_end_a} :catch_5
     .catchall {:try_start_a .. :try_end_a} :catchall_0
@@ -870,7 +870,7 @@
 
     invoke-static {v6, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    invoke-virtual {v10}, Lcom/armmc/app/BenchmarkService;->i()V
+    invoke-virtual {v10}, Lcom/minehost/app/BenchmarkService;->i()V
 
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
@@ -887,7 +887,7 @@
     invoke-static {v0, v7}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_29
-    invoke-virtual {v10, v0}, Lcom/armmc/app/BenchmarkService;->e(Ljava/lang/String;)V
+    invoke-virtual {v10, v0}, Lcom/minehost/app/BenchmarkService;->e(Ljava/lang/String;)V
     :try_end_b
     .catchall {:try_start_b .. :try_end_b} :catchall_0
 

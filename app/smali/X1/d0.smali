@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
     .locals 0
 
     iput p2, p0, LX1/d0;->a:I
 
-    iput-object p1, p0, LX1/d0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p1, p0, LX1/d0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -58,7 +58,7 @@
 
     const/4 v3, 0x0
 
-    iget-object v11, v0, LX1/d0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v11, v0, LX1/d0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     iget v12, v0, LX1/d0;->a:I
 
@@ -95,9 +95,9 @@
     return-void
 
     :pswitch_2
-    iput-boolean v2, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->r0:Z
+    iput-boolean v2, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->r0:Z
 
-    invoke-virtual {v11}, Lcom/armmc/app/ui/profile/ProfileFragment;->g0()V
+    invoke-virtual {v11}, Lcom/minehost/app/ui/profile/ProfileFragment;->g0()V
 
     return-void
 
@@ -118,31 +118,31 @@
     return-void
 
     :pswitch_5
-    iput-boolean v2, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->s0:Z
+    iput-boolean v2, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->s0:Z
 
-    invoke-virtual {v11}, Lcom/armmc/app/ui/profile/ProfileFragment;->f0()V
+    invoke-virtual {v11}, Lcom/minehost/app/ui/profile/ProfileFragment;->f0()V
 
     return-void
 
     :pswitch_6
-    invoke-virtual {v11}, Lcom/armmc/app/ui/profile/ProfileFragment;->o0()V
+    invoke-virtual {v11}, Lcom/minehost/app/ui/profile/ProfileFragment;->o0()V
 
     return-void
 
     :pswitch_7
     invoke-virtual {v11}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-virtual {v11}, Lcom/armmc/app/ui/profile/ProfileFragment;->m0()V
+    invoke-virtual {v11}, Lcom/minehost/app/ui/profile/ProfileFragment;->m0()V
 
     return-void
 
     :pswitch_8
-    invoke-virtual {v11, v8}, Lcom/armmc/app/ui/profile/ProfileFragment;->l0(Ljava/lang/String;)V
+    invoke-virtual {v11, v8}, Lcom/minehost/app/ui/profile/ProfileFragment;->l0(Ljava/lang/String;)V
 
     return-void
 
     :pswitch_9
-    invoke-virtual {v11}, Lcom/armmc/app/ui/profile/ProfileFragment;->i0()V
+    invoke-virtual {v11}, Lcom/minehost/app/ui/profile/ProfileFragment;->i0()V
 
     return-void
 
@@ -247,11 +247,11 @@
 
     new-instance v4, LX1/f0;
 
-    invoke-direct {v4, v11, v1}, LX1/f0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v4, v11, v1}, LX1/f0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     new-instance v1, LX1/f0;
 
-    invoke-direct {v1, v11, v10}, LX1/f0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v1, v11, v10}, LX1/f0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     invoke-static {v2, v3, v8, v4, v1}, LX1/m1;->a(Landroidx/fragment/app/x;Landroidx/lifecycle/LifecycleCoroutineScopeImpl;Ljava/lang/String;Ll7/a;Ll7/a;)V
 
@@ -262,7 +262,7 @@
 
     move-result-wide v4
 
-    iget-wide v7, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->t0:J
+    iget-wide v7, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->t0:J
 
     const-wide/16 v12, 0x0
 
@@ -317,9 +317,9 @@
     goto :goto_0
 
     :cond_0
-    iput-wide v4, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->t0:J
+    iput-wide v4, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->t0:J
 
-    iget-object v1, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v1, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v1, :cond_2
 
@@ -330,7 +330,7 @@
     goto :goto_0
 
     :cond_1
-    iget-object v4, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v4, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     invoke-static {v4}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -348,7 +348,7 @@
 
     new-instance v4, LX1/H0;
 
-    invoke-direct {v4, v3, v11, v1}, LX1/H0;-><init>(Lc7/f;Lcom/armmc/app/ui/profile/ProfileFragment;Ls5/o;)V
+    invoke-direct {v4, v3, v11, v1}, LX1/H0;-><init>(Lc7/f;Lcom/minehost/app/ui/profile/ProfileFragment;Ls5/o;)V
 
     invoke-static {v2, v3, v3, v4, v10}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
@@ -361,7 +361,7 @@
     throw v3
 
     :pswitch_e
-    invoke-virtual {v11}, Lcom/armmc/app/ui/profile/ProfileFragment;->i0()V
+    invoke-virtual {v11}, Lcom/minehost/app/ui/profile/ProfileFragment;->i0()V
 
     return-void
 
@@ -386,7 +386,7 @@
 
     new-instance v6, LX1/e0;
 
-    invoke-direct {v6, v11, v5}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v6, v11, v5}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v22, 0x7f08020a
 
@@ -400,7 +400,7 @@
 
     invoke-direct/range {v21 .. v26}, LX1/M0;-><init>(ILjava/lang/String;Ljava/lang/String;Ll7/l;I)V
 
-    iget-object v2, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->B0:Lx1/i;
+    iget-object v2, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->B0:Lx1/i;
 
     if-eqz v2, :cond_3
 
@@ -454,7 +454,7 @@
 
     new-instance v8, LX1/e0;
 
-    invoke-direct {v8, v11, v10}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v8, v11, v10}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v5, 0x7f080210
 
@@ -508,7 +508,7 @@
 
     const/4 v2, 0x4
 
-    invoke-direct {v8, v11, v2}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v8, v11, v2}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v5, 0x7f08020f
 
@@ -530,7 +530,7 @@
 
     new-instance v9, LX1/e0;
 
-    invoke-direct {v9, v11, v14}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v9, v11, v14}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v6, 0x7f0801fc
 
@@ -554,7 +554,7 @@
 
     const/4 v7, 0x6
 
-    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v25, 0x7f08020c
 
@@ -584,7 +584,7 @@
 
     const-string v4, "v2.4.2"
 
-    invoke-virtual {v11, v1, v4, v2, v3}, Lcom/armmc/app/ui/profile/ProfileFragment;->n0(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;LX1/M0;)V
+    invoke-virtual {v11, v1, v4, v2, v3}, Lcom/minehost/app/ui/profile/ProfileFragment;->n0(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;LX1/M0;)V
 
     return-void
 
@@ -617,7 +617,7 @@
 
     new-instance v9, LX1/e0;
 
-    invoke-direct {v9, v11, v4}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v9, v11, v4}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v6, 0x7f080208
 
@@ -641,7 +641,7 @@
 
     const/16 v7, 0xc
 
-    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v15, 0x7f0801e1
 
@@ -669,7 +669,7 @@
 
     const/16 v7, 0xd
 
-    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v16, 0x7f0801bc
 
@@ -703,7 +703,7 @@
 
     const/16 v7, 0xe
 
-    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v17, 0x7f0801b6
 
@@ -725,7 +725,7 @@
 
     move-result-object v4
 
-    invoke-virtual {v11, v1, v2, v4, v3}, Lcom/armmc/app/ui/profile/ProfileFragment;->n0(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;LX1/M0;)V
+    invoke-virtual {v11, v1, v2, v4, v3}, Lcom/minehost/app/ui/profile/ProfileFragment;->n0(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;LX1/M0;)V
 
     return-void
 
@@ -1783,7 +1783,7 @@
 
     iget v5, v9, Landroid/util/TypedValue;->data:I
 
-    iget-boolean v7, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->q0:Z
+    iget-boolean v7, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->q0:Z
 
     if-eqz v7, :cond_12
 
@@ -1994,7 +1994,7 @@
 
     const/4 v5, 0x0
 
-    invoke-direct {v0, v11, v1, v5}, LX1/g0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;I)V
+    invoke-direct {v0, v11, v1, v5}, LX1/g0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;I)V
 
     invoke-virtual {v3, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2002,7 +2002,7 @@
 
     const/4 v8, 0x1
 
-    invoke-direct {v0, v11, v1, v8}, LX1/g0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;I)V
+    invoke-direct {v0, v11, v1, v8}, LX1/g0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;I)V
 
     invoke-virtual {v4, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2010,7 +2010,7 @@
 
     const/4 v3, 0x2
 
-    invoke-direct {v0, v11, v1, v3}, LX1/g0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;I)V
+    invoke-direct {v0, v11, v1, v3}, LX1/g0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;I)V
 
     invoke-virtual {v6, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2018,7 +2018,7 @@
 
     const/4 v3, 0x3
 
-    invoke-direct {v0, v11, v1, v3}, LX1/g0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;I)V
+    invoke-direct {v0, v11, v1, v3}, LX1/g0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;I)V
 
     invoke-virtual {v9, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2026,7 +2026,7 @@
 
     const/4 v8, 0x4
 
-    invoke-direct {v0, v11, v1, v8}, LX1/g0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;I)V
+    invoke-direct {v0, v11, v1, v8}, LX1/g0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;I)V
 
     invoke-virtual {v12, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2034,7 +2034,7 @@
 
     const/4 v3, 0x5
 
-    invoke-direct {v0, v11, v1, v3}, LX1/g0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;I)V
+    invoke-direct {v0, v11, v1, v3}, LX1/g0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;I)V
 
     invoke-virtual {v14, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2042,7 +2042,7 @@
 
     const/4 v7, 0x6
 
-    invoke-direct {v0, v11, v1, v7}, LX1/g0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;I)V
+    invoke-direct {v0, v11, v1, v7}, LX1/g0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;I)V
 
     invoke-virtual {v2, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -2066,7 +2066,7 @@
 
     move v5, v2
 
-    iget-object v0, v11, Lcom/armmc/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v0, v11, Lcom/minehost/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v0, :cond_23
 
@@ -2131,7 +2131,7 @@
     move v1, v8
 
     :goto_e
-    invoke-virtual {v11, v0}, Lcom/armmc/app/ui/profile/ProfileFragment;->e0(Ls5/o;)Ljava/lang/String;
+    invoke-virtual {v11, v0}, Lcom/minehost/app/ui/profile/ProfileFragment;->e0(Ls5/o;)Ljava/lang/String;
 
     move-result-object v2
 
@@ -2176,7 +2176,7 @@
 
     const/4 v8, 0x7
 
-    invoke-direct {v6, v11, v8}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v6, v11, v8}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v18, 0x7f080215
 
@@ -2309,7 +2309,7 @@
 
     const/16 v8, 0x8
 
-    invoke-direct {v5, v11, v8}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v5, v11, v8}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v15, 0x7f080221
 
@@ -2335,7 +2335,7 @@
 
     const/16 v8, 0x9
 
-    invoke-direct {v6, v11, v8}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v6, v11, v8}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v16, 0x7f080204
 
@@ -2369,7 +2369,7 @@
 
     new-instance v6, LX1/e0;
 
-    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v6, v11, v7}, LX1/e0;-><init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     const v15, 0x7f080268
 
@@ -2392,7 +2392,7 @@
     move-object v3, v14
 
     :cond_22
-    invoke-virtual {v11, v2, v1, v4, v3}, Lcom/armmc/app/ui/profile/ProfileFragment;->n0(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;LX1/M0;)V
+    invoke-virtual {v11, v2, v1, v4, v3}, Lcom/minehost/app/ui/profile/ProfileFragment;->n0(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;LX1/M0;)V
 
     :goto_14
     return-void

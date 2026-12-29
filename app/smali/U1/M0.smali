@@ -9,13 +9,13 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 .field public final synthetic c:Landroid/content/Context;
 
 .field public final synthetic d:Ljava/io/File;
 
-.field public final synthetic e:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic e:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic f:I
 
@@ -27,16 +27,16 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;Landroid/content/Context;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;ILjava/io/File;LY1/r4;Ljava/lang/String;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;Landroid/content/Context;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;ILjava/io/File;LY1/r4;Ljava/lang/String;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/M0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/M0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     iput-object p2, p0, LU1/M0;->c:Landroid/content/Context;
 
     iput-object p3, p0, LU1/M0;->d:Ljava/io/File;
 
-    iput-object p4, p0, LU1/M0;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p4, p0, LU1/M0;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iput p5, p0, LU1/M0;->f:I
 
@@ -64,13 +64,13 @@
 
     iget-object v8, p0, LU1/M0;->v:Ljava/lang/String;
 
-    iget-object v1, p0, LU1/M0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/M0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     iget-object v2, p0, LU1/M0;->c:Landroid/content/Context;
 
     iget-object v3, p0, LU1/M0;->d:Ljava/io/File;
 
-    iget-object v4, p0, LU1/M0;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, p0, LU1/M0;->e:Lcom/minehost/app/ui/servers/ServerData;
 
     iget v5, p0, LU1/M0;->f:I
 
@@ -78,7 +78,7 @@
 
     move-object v9, p2
 
-    invoke-direct/range {v0 .. v9}, LU1/M0;-><init>(Lcom/armmc/app/ui/files/FilesFragment;Landroid/content/Context;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;ILjava/io/File;LY1/r4;Ljava/lang/String;Lc7/f;)V
+    invoke-direct/range {v0 .. v9}, LU1/M0;-><init>(Lcom/minehost/app/ui/files/FilesFragment;Landroid/content/Context;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;ILjava/io/File;LY1/r4;Ljava/lang/String;Lc7/f;)V
 
     return-object v0
 .end method
@@ -168,7 +168,7 @@
 
     move-result p1
 
-    iget-object v4, p0, LU1/M0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v4, p0, LU1/M0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     invoke-virtual {v4}, Landroidx/fragment/app/u;->x()Z
 
@@ -178,7 +178,7 @@
 
     if-eqz v0, :cond_5
 
-    iget-object v0, v4, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object v0, v4, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     if-nez v0, :cond_3
 
@@ -210,9 +210,9 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v0, p0, LU1/M0;->e:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v0, p0, LU1/M0;->e:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v0
 
@@ -242,7 +242,7 @@
 
     const v3, 0x7f140545
 
-    invoke-virtual {v4, v2, v3, p1, v0}, Lcom/armmc/app/ui/files/FilesFragment;->f0(IILjava/lang/String;Ljava/lang/String;)LX6/g;
+    invoke-virtual {v4, v2, v3, p1, v0}, Lcom/minehost/app/ui/files/FilesFragment;->f0(IILjava/lang/String;Ljava/lang/String;)LX6/g;
 
     move-result-object p1
 
@@ -268,7 +268,7 @@
 
     iget v6, p0, LU1/M0;->f:I
 
-    invoke-direct/range {v2 .. v8}, LU1/y0;-><init>(Lu4/d;Lcom/armmc/app/ui/files/FilesFragment;Ljava/io/File;ILjava/io/File;LY1/r4;)V
+    invoke-direct/range {v2 .. v8}, LU1/y0;-><init>(Lu4/d;Lcom/minehost/app/ui/files/FilesFragment;Ljava/io/File;ILjava/io/File;LY1/r4;)V
 
     invoke-virtual {p1, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 

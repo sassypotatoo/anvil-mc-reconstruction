@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/Y5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/Y5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, LY1/Y5;
 
-    iget-object v0, p0, LY1/Y5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v0, p0, LY1/Y5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-direct {p1, v0, p2}, LY1/Y5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, LY1/Y5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lc7/f;)V
 
     return-object p1
 .end method
@@ -90,7 +90,7 @@
     :cond_1
     invoke-static {p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object p1, p0, LY1/Y5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p1, p0, LY1/Y5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->u()Landroidx/fragment/app/T;
 
@@ -102,7 +102,7 @@
 
     const/4 v5, 0x0
 
-    invoke-direct {v4, p1, v5}, LY1/X5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lc7/f;)V
+    invoke-direct {v4, p1, v5}, LY1/X5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lc7/f;)V
 
     iput v2, p0, LY1/Y5;->a:I
 

@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic c:Ljava/io/File;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Ljava/io/File;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Ljava/io/File;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/T5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/T5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-object p2, p0, LY1/T5;->c:Ljava/io/File;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LY1/T5;
 
-    iget-object v0, p0, LY1/T5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v0, p0, LY1/T5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget-object v1, p0, LY1/T5;->c:Ljava/io/File;
 
-    invoke-direct {p1, v0, v1, p2}, LY1/T5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Ljava/io/File;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LY1/T5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Ljava/io/File;Lc7/f;)V
 
     return-object p1
 .end method
@@ -132,15 +132,15 @@
 
     if-lez p1, :cond_3
 
-    iget-object p1, p0, LY1/T5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object p1, p0, LY1/T5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v2, p1, Lcom/armmc/app/ui/servers/ServersFragment;->Z0:Lc2/i;
+    iget-object v2, p1, Lcom/minehost/app/ui/servers/ServersFragment;->Z0:Lc2/i;
 
     invoke-static {v2, v0, v1}, Lc2/i;->a(Lc2/i;J)Lc2/i;
 
     move-result-object v0
 
-    iput-object v0, p1, Lcom/armmc/app/ui/servers/ServersFragment;->Z0:Lc2/i;
+    iput-object v0, p1, Lcom/minehost/app/ui/servers/ServersFragment;->Z0:Lc2/i;
 
     :cond_3
     sget-object p1, LX6/r;->a:LX6/r;

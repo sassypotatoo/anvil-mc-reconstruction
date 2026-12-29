@@ -47,7 +47,7 @@
 
     const/4 v0, 0x0
 
-    invoke-virtual {p1, v0, v0, p0}, LJ1/l;->c(Lcom/armmc/app/MainActivity;LB1/x;Le7/c;)Ljava/lang/Enum;
+    invoke-virtual {p1, v0, v0, p0}, LJ1/l;->c(Lcom/minehost/app/MainActivity;LB1/x;Le7/c;)Ljava/lang/Enum;
 
     move-result-object p1
 

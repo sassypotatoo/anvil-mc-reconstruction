@@ -106,9 +106,9 @@
 
     move-result v1
 
-    sget-object v2, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    check-cast v5, Lcom/armmc/app/MainActivity;
+    check-cast v5, Lcom/minehost/app/MainActivity;
 
     if-eqz v1, :cond_0
 
@@ -161,7 +161,7 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
-    invoke-virtual {v5}, Lcom/armmc/app/MainActivity;->y()V
+    invoke-virtual {v5}, Lcom/minehost/app/MainActivity;->y()V
 
     :goto_0
     return-object v7
@@ -171,7 +171,7 @@
 
     check-cast v1, Ljava/lang/Boolean;
 
-    sget v2, Lcom/armmc/app/ArmMCMessagingService;->u:I
+    sget v2, Lcom/minehost/app/ArmMCMessagingService;->u:I
 
     check-cast v10, Ljava/lang/String;
 
@@ -247,9 +247,9 @@
 
     check-cast v8, Ljava/lang/String;
 
-    check-cast v5, Lcom/armmc/app/ArmMCMessagingService;
+    check-cast v5, Lcom/minehost/app/ArmMCMessagingService;
 
-    invoke-virtual {v5, v9, v8, v1, v3}, Lcom/armmc/app/ArmMCMessagingService;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v5, v9, v8, v1, v3}, Lcom/minehost/app/ArmMCMessagingService;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     :cond_4
     return-object v7
@@ -263,7 +263,7 @@
 
     move-result v1
 
-    sget-object v2, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v2, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     if-nez v1, :cond_5
 
@@ -280,15 +280,15 @@
 
     sget-object v1, Lj2/h;->a:Lt7/i;
 
-    check-cast v10, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v10, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
-    sget-object v2, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v2, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
-    invoke-virtual {v2}, Lcom/armmc/app/LogManager;->getLogs()Landroidx/lifecycle/B;
+    invoke-virtual {v2}, Lcom/minehost/app/LogManager;->getLogs()Landroidx/lifecycle/B;
 
     move-result-object v2
 
@@ -355,9 +355,9 @@
     move-object v3, v2
 
     :cond_8
-    check-cast v8, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v8, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v1, v8, Lcom/armmc/app/worldmap/WorldMapFragment;->L0:Lj2/a0;
+    iget-object v1, v8, Lcom/minehost/app/worldmap/WorldMapFragment;->L0:Lj2/a0;
 
     check-cast v11, Lj2/a0;
 

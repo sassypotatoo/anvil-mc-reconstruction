@@ -4,16 +4,16 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/MainActivity;
+.field public final synthetic a:Lcom/minehost/app/MainActivity;
 
 .field public final synthetic b:I
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;I)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;I)V
     .locals 0
 
-    iput-object p1, p0, Lu1/E0;->a:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/E0;->a:Lcom/minehost/app/MainActivity;
 
     iput p2, p0, Lu1/E0;->b:I
 
@@ -31,11 +31,11 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p1, p0, Lu1/E0;->a:Lcom/armmc/app/MainActivity;
+    iget-object p1, p0, Lu1/E0;->a:Lcom/minehost/app/MainActivity;
 
     iget v0, p0, Lu1/E0;->b:I
 
-    iput v0, p1, Lcom/armmc/app/MainActivity;->o0:I
+    iput v0, p1, Lcom/minehost/app/MainActivity;->o0:I
 
     return-void
 .end method

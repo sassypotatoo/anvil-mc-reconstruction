@@ -108,24 +108,24 @@
     <string name="anvil_cmd_world_saved">ワールドの保存を開始しました。</string>
     <string name="app_update_banner_blocked_subtitle">更新するまで Bedrock のプレイヤーは参加できません</string>
     <string name="app_update_banner_blocked_title">Bedrock プレイヤー向けの更新</string>
-    <string name="app_update_banner_held_subtitle">Geyser の更新は新しい Anvil-MC 待ちです</string>
+    <string name="app_update_banner_held_subtitle">Geyser の更新は新しい MineHost 待ちです</string>
     <string name="app_update_banner_held_title">Geyser を最新に保つための更新</string>
-    <string name="app_update_banner_subtitle_new">Anvil-MC の新しいバージョン</string>
+    <string name="app_update_banner_subtitle_new">MineHost の新しいバージョン</string>
     <string name="app_update_banner_title">アップデートあり</string>
-    <string name="app_update_blocked_message">%1$s で Bedrock を使うには新しい Anvil-MC が必要です。更新するまで、最新の Bedrock のプレイヤーは参加できません。Java のプレイヤーは参加できます。</string>
+    <string name="app_update_blocked_message">%1$s で Bedrock を使うには新しい MineHost が必要です。更新するまで、最新の Bedrock のプレイヤーは参加できません。Java のプレイヤーは参加できます。</string>
     <string name="app_update_blocked_title">Bedrock のプレイヤーが参加できません</string>
     <string name="app_update_downloading">ダウンロード中… %1$d%%</string>
     <string name="app_update_failed">アップデートをダウンロードできませんでした。接続を確認してもう一度お試しください。</string>
-    <string name="app_update_held_message">%1$s の新しい Geyser には新しい Anvil-MC が必要です。今は古い Geyser のままですが、Minecraft が更新されると Bedrock のプレイヤーは参加できなくなります。</string>
+    <string name="app_update_held_message">%1$s の新しい Geyser には新しい MineHost が必要です。今は古い Geyser のままですが、Minecraft が更新されると Bedrock のプレイヤーは参加できなくなります。</string>
     <string name="app_update_held_title">Geyser を更新できません</string>
     <string name="app_update_later">あとで</string>
-    <string name="app_update_message">新しい Anvil-MC が出ました。最新の Minecraft、Geyser、Bedrock でもサーバーが動き続けます。</string>
+    <string name="app_update_message">新しい MineHost が出ました。最新の Minecraft、Geyser、Bedrock でもサーバーが動き続けます。</string>
     <string name="app_update_now">今すぐ更新</string>
     <string name="app_update_open_browser">ブラウザでダウンロード</string>
     <string name="app_update_open_play">Google Play を開く</string>
     <string name="app_update_opening_installer">インストーラーを開いています…</string>
     <string name="app_update_required_hero"><annotation type="accent">アップデート</annotation>が必要です</string>
-    <string name="app_update_required_message">このバージョンの Anvil-MC は最新の Minecraft と Geyser に対応していません。サーバーを動かし続けるには更新してください。</string>
+    <string name="app_update_required_message">このバージョンの MineHost は最新の Minecraft と Geyser に対応していません。サーバーを動かし続けるには更新してください。</string>
     <string name="app_update_required_server_running">サーバーが起動中です。更新の前にサーバーを停止するので、プレイヤーに知らせてください。</string>
     <string name="app_update_stopping_server">サーバーを停止しています…</string>
     <string name="app_update_title">アップデートあり</string>
@@ -407,7 +407,7 @@
     <string name="cancel_reason_performance">サーバーの性能や不具合</string>
     <string name="cancel_reason_short_term">少しの間だけ必要だった</string>
     <string name="cancel_reason_skip">スキップ</string>
-    <string name="cancel_reason_subtitle">回答はAnvil-MCの改善に役立てます。</string>
+    <string name="cancel_reason_subtitle">回答はMineHostの改善に役立てます。</string>
     <string name="cancel_reason_switched_host">別のホストに乗り換えた</string>
     <string name="cancel_reason_title">解約の理由を教えてください</string>
     <string name="cancel_reason_too_expensive">料金が高すぎる</string>
@@ -679,7 +679,7 @@
     <string name="conn_help_c_login_check_issue">サーバーはログインごとに Microsoft に確認しますが、その確認に失敗しました。まれで、たいてい次の試行でうまくいきます。</string>
     <string name="conn_help_c_login_check_title">サーバーがログインを確認できませんでした</string>
     <string name="conn_help_c_maintenance_fix">しばらくしてからお試しください。同じ Wi-Fi の友達は %1$s のアドレスを使えます。</string>
-    <string name="conn_help_c_maintenance_issue">Anvil-MC のトンネルがメンテナンス中のため、あなたの Wi-Fi にいる人しか参加できません。</string>
+    <string name="conn_help_c_maintenance_issue">MineHost のトンネルがメンテナンス中のため、あなたの Wi-Fi にいる人しか参加できません。</string>
     <string name="conn_help_c_maintenance_title">公開アドレスは一時停止中</string>
     <string name="conn_help_c_modpack_fix">同じ Modpack を同じバージョンで入れてください。Modrinth App や Prism Launcher が便利です。</string>
     <string name="conn_help_c_modpack_issue">このサーバーは Modpack を使っているため、通常の Minecraft では参加できません。</string>
@@ -891,8 +891,8 @@
     <string name="copy_toast_msg">リンクをクリップボードにコピーしました</string>
     <string name="crash_pack_incomplete">作者が同梱しておらず、Modrinthにもない Mod が必要です: %1$s。別のModパックを試すか、作者に知らせてください。</string>
     <string name="crash_restart_channel">クラッシュ後の再起動</string>
-    <string name="crash_restart_console_gave_up">[Anvil] サーバーが%2$d分間に%1$d回クラッシュしたため、これ以上再起動しません</string>
-    <string name="crash_restart_console_restarting">[Anvil] サーバーがクラッシュしました。再起動しています...</string>
+    <string name="crash_restart_console_gave_up">[MineHost] サーバーが%2$d分間に%1$d回クラッシュしたため、これ以上再起動しません</string>
+    <string name="crash_restart_console_restarting">[MineHost] サーバーがクラッシュしました。再起動しています...</string>
     <string name="crash_restart_desc">稼働中にクラッシュしたら再び起動します</string>
     <string name="crash_restart_notif_gave_up">%1$sがクラッシュを繰り返しています</string>
     <string name="crash_restart_notif_gave_up_text">%2$d分間に%1$d回クラッシュしたため停止したままです。アプリを開いて原因を確認してください。</string>
@@ -1132,7 +1132,7 @@
     <string name="datapack_unqueue">キューから削除</string>
     <string name="default_error_msg">不明なエラーです</string>
     <string name="dialog_drive_backup_btn">接続してバックアップ</string>
-    <string name="dialog_drive_backup_permission_body">GoogleがAnvil-MCのDriveへのファイル作成を許可するか確認します。アクセスできるのは当アプリが作成したファイルのみで、他のファイルには触れません。</string>
+    <string name="dialog_drive_backup_permission_body">GoogleがMineHostのDriveへのファイル作成を許可するか確認します。アクセスできるのは当アプリが作成したファイルのみで、他のファイルには触れません。</string>
     <string name="dialog_drive_backup_permission_label">権限が必要</string>
     <string name="dialog_drive_backup_subtitle">サーバー全体（ワールド、プレイヤー、設定、アドオン）が ZIP として Google ドライブに保存され、どのスマホでも復元できます。</string>
     <string name="dialog_drive_backup_title">Google Driveバックアップ</string>
@@ -1148,8 +1148,8 @@
     <string name="dialog_world_import_subtitle">ZIPファイルからワールドをインポートし、現在のワールドと置き換えます。既存のデータは削除されます。</string>
     <string name="dialog_world_import_warning_body">インポート前にオーバーワールド、ネザー、エンドのデータが完全に削除されます。必要に応じてまずバックアップを取ってください。</string>
     <string name="dialog_world_import_warning_label">元に戻せません</string>
-    <string name="dialog_world_import_zip_body">Anvil-MCのバックアップにはオーバーワールド、ネザー、エンドがZIP内に別々のフォルダとして含まれています。単一ワールドZIP（ルートにファイルがある形式）も対応しています。</string>
-    <string name="dialog_world_import_zip_body_bedrock">Anvil-MCのバックアップは各ディメンションをZIP内の個別フォルダとして保存します。Bedrockのワールド単体（.mcworldまたはZIP）も使えます。</string>
+    <string name="dialog_world_import_zip_body">MineHostのバックアップにはオーバーワールド、ネザー、エンドがZIP内に別々のフォルダとして含まれています。単一ワールドZIP（ルートにファイルがある形式）も対応しています。</string>
+    <string name="dialog_world_import_zip_body_bedrock">MineHostのバックアップは各ディメンションをZIP内の個別フォルダとして保存します。Bedrockのワールド単体（.mcworldまたはZIP）も使えます。</string>
     <string name="dialog_world_import_zip_label">ZIPフォーマット</string>
     <string name="drive_backup_auth_failed">Google Driveへのアクセスが拒否されました</string>
     <string name="drive_backup_authorizing">Google Driveに接続中…</string>
@@ -1217,7 +1217,7 @@
     <string name="faq_cd_expand">展開</string>
     <string name="faq_discord_body">Discordに参加してチームやコミュニティのサポートを受けましょう。</string>
     <string name="faq_join_discord">Discordに参加</string>
-    <string name="faq_q_1">Anvil-MCで何を動かせますか？</string>
+    <string name="faq_q_1">MineHostで何を動かせますか？</string>
     <string name="faq_q_10">「非正規プレイヤーをブロック」とは何ですか？</string>
     <string name="faq_q_2">対応しているMinecraftのバージョンは？</string>
     <string name="faq_q_3">友達はどうやって参加しますか？</string>
@@ -1246,13 +1246,13 @@
     <string name="feedback_device_info_title">端末情報を含める</string>
     <string name="feedback_error_network">送信できませんでした。接続を確認してもう一度お試しください。</string>
     <string name="feedback_error_rate_limited">本日は多くのフィードバックが送信されました。後でもう一度お試しください。</string>
-    <string name="feedback_hint_idea">Anvil-MC がもっと良くなるには？</string>
+    <string name="feedback_hint_idea">MineHost がもっと良くなるには？</string>
     <string name="feedback_hint_other">伝えたいことをどうぞ</string>
     <string name="feedback_hint_problem">何が起きて、どうなるはずでしたか？</string>
     <string name="feedback_prompt_accept">フィードバックを送る</string>
     <string name="feedback_prompt_later">後で</string>
-    <string name="feedback_prompt_message">Anvil-MC をしばらくお使いいただいています。追加や修正をしてほしいことはありますか？</string>
-    <string name="feedback_prompt_title">Anvil-MC づくりにご協力を</string>
+    <string name="feedback_prompt_message">MineHost をしばらくお使いいただいています。追加や修正をしてほしいことはありますか？</string>
+    <string name="feedback_prompt_title">MineHost づくりにご協力を</string>
     <string name="feedback_row_subtitle">アイデア、不具合、なんでも</string>
     <string name="feedback_row_title">フィードバックを送る</string>
     <string name="feedback_send">送信</string>
@@ -1374,7 +1374,7 @@
     <string name="files_move_here">ここに移動</string>
     <string name="files_move_no_subfolders">フォルダがありません</string>
     <string name="files_move_title">%1$s の移動先</string>
-    <string name="files_name_reserved">この名前は Anvil-MC が使用しています</string>
+    <string name="files_name_reserved">この名前は MineHost が使用しています</string>
     <string name="files_new_file_title">新しいファイル</string>
     <string name="files_new_folder_title">新しいフォルダ</string>
     <string name="files_none_added">追加されたファイルはありません</string>
@@ -1428,17 +1428,17 @@
     <string name="fingerprint_not_recognized">認識されませんでした</string>
     <string name="first_join_chunks">初回起動のため、ワールドのチャンクを初めて読み込んでいます。ラグが発生することがありますが、これは正常です。プレイ前に数分お待ちいただくことをおすすめします。</string>
     <string name="first_join_dialog_close">はじめる！</string>
-    <string name="first_join_dialog_external_title">Anvil-MC：ようこそ</string>
+    <string name="first_join_dialog_external_title">MineHost：ようこそ</string>
     <string name="first_join_dialog_intro">サーバーはスマホで動いています</string>
     <string name="first_join_dialog_tip_address">公開ドメインの期限が近づくとお知らせします。アプリで延長できます。</string>
     <string name="first_join_dialog_tip_loading">ワールドを読み込み中です。最初の数分は少しラグがあるかもしれません。</string>
     <string name="first_join_dialog_tip_stats">ゲーム内でスマホ情報を見たい？アプリでプレイヤーをタップして「%1$s」をオンにしてね。</string>
-    <string name="first_join_dialog_title">Anvil-MC へようこそ！</string>
+    <string name="first_join_dialog_title">MineHost へようこそ！</string>
     <string name="first_join_expiry">ドメインの有効期限が近づいたらゲーム内でお知らせします。アプリ内で新しいものを取得できます。</string>
-    <string name="first_join_premium">友達がいつでも使える固定アドレスが欲しいですか？Anvil-MCアプリでPremiumになりましょう。</string>
+    <string name="first_join_premium">友達がいつでも使える固定アドレスが欲しいですか？MineHostアプリでPremiumになりましょう。</string>
     <string name="first_join_server_live">2時間無料のパブリックドメイン（最大5時間まで延長可）で、友達が今すぐ接続できます。</string>
-    <string name="first_join_welcome">新しいAnvil-MCサーバーへようこそ！</string>
-    <string name="first_join_welcome_fun">新しいAnvil-MCサーバーへようこそ！楽しんでください！</string>
+    <string name="first_join_welcome">新しいMineHostサーバーへようこそ！</string>
+    <string name="first_join_welcome_fun">新しいMineHostサーバーへようこそ！楽しんでください！</string>
     <string name="first_join_welcome_tips">初回セットアップのヒントは以下をご覧ください。</string>
     <string name="force_stop_confirm">今すぐ停止</string>
     <string name="force_stop_keep_starting">起動を続ける</string>
@@ -1477,7 +1477,7 @@
     <string name="hint_password_signup">8文字以上</string>
     <string name="icon_content_description">ダイアログ アイコン</string>
     <string name="invite_eyebrow">私のMinecraftサーバーに来てね</string>
-    <string name="invite_footer">Anvil-MCでスマホからホスト中</string>
+    <string name="invite_footer">MineHostでスマホからホスト中</string>
     <string name="invite_port">ポート %1$s</string>
     <string name="invite_preview_cd">招待画像。タップして共有。</string>
     <string name="invite_qr_hint">Bedrock: スキャンしてサーバーを追加</string>
@@ -1489,7 +1489,7 @@
     <string name="join_notif_channel_desc">この設定をオンにしたサーバーに誰かが参加したとき</string>
     <string name="join_notif_desc">アプリを閉じているときに通知します</string>
     <string name="join_notif_first_time">%1$s が初めて参加しました</string>
-    <string name="join_notif_permission_denied">Anvil-MC の通知がオフのため、この設定はオフのままです</string>
+    <string name="join_notif_permission_denied">MineHost の通知がオフのため、この設定はオフのままです</string>
     <string name="join_notif_section">通知</string>
     <string name="join_notif_title">誰かが参加したとき</string>
     <string name="join_request_allow">許可</string>
@@ -1561,7 +1561,7 @@
     <string name="manage_sub_ends_on">%1$sに終了</string>
     <string name="manage_sub_help">ヘルプ</string>
     <string name="manage_sub_help_desc">Discordで何でも質問してください</string>
-    <string name="manage_sub_plan_generic">Anvil-MC プレミアム</string>
+    <string name="manage_sub_plan_generic">MineHost プレミアム</string>
     <string name="manage_sub_plan_monthly">プレミアム・月額</string>
     <string name="manage_sub_plan_yearly">プレミアム・年額</string>
     <string name="manage_sub_renews_on">%1$sに更新</string>
@@ -1610,7 +1610,7 @@
     <string name="missing_deps_got_it">OK</string>
     <string name="missing_deps_install">%d 個をインストールして起動</string>
     <string name="missing_deps_not_checked">自動では見つかりません。手動で追加してください</string>
-    <string name="missing_deps_not_on_modrinth">一部はModrinthにないため、Anvil-MCでは追加できません。Mods &amp; プラグインで自分で追加するか、それを必要とするModを削除してください。</string>
+    <string name="missing_deps_not_on_modrinth">一部はModrinthにないため、MineHostでは追加できません。Mods &amp; プラグインで自分で追加するか、それを必要とするModを削除してください。</string>
     <string name="missing_deps_pack_incomplete">作者が同梱していないModが必要で、それらはModrinthにもないため、サーバーを起動できません。別のModパックを試すか、作者に知らせてください。</string>
     <string name="missing_deps_pack_incomplete_title">このModパックは不完全です</string>
     <string name="missing_deps_required_by">%s に必要</string>
@@ -1776,7 +1776,7 @@
     <string name="onboarding_plan_monthly">月額</string>
     <string name="onboarding_plan_yearly">年額</string>
     <string name="onboarding_premium_cancel">それまでに解約すれば料金はかからないよ。</string>
-    <string name="onboarding_premium_eyebrow">Anvil-MC プレミアム</string>
+    <string name="onboarding_premium_eyebrow">MineHost プレミアム</string>
     <string name="onboarding_premium_local_free">自分のWi-Fiでのホストはずっと無料。</string>
     <string name="onboarding_preview_cd">稼働中サーバーのプレビュー</string>
     <string name="onboarding_processing">処理中…</string>
@@ -1864,7 +1864,7 @@
     <string name="pc_transfer_remember">このコンピューターを記憶</string>
     <string name="pc_transfer_remember_hint">次回からは確認なしで接続されます。プロフィールでいつでも削除できます。</string>
     <string name="pc_transfer_remove">削除</string>
-    <string name="pc_transfer_request_text">Anvil-MCダッシュボードからの要求です。今あなたが使っている場合のみ許可してください。</string>
+    <string name="pc_transfer_request_text">MineHostダッシュボードからの要求です。今あなたが使っている場合のみ許可してください。</string>
     <string name="pc_transfer_request_title">%1$sに%2$sのファイルを開くことを許可しますか？</string>
     <string name="pc_transfer_sheet_heading">PCと転送</string>
     <string name="pc_transfer_sheet_message">%1$sがWi-Fi経由で%2$sのファイルを開こうとしています。今ダッシュボードを使っている場合のみ許可してください。</string>
@@ -1912,7 +1912,7 @@
     <string name="phone_transfer_error_busy">先にサーバーを停止し、バックアップやコピーが終わるまで待ってください。</string>
     <string name="phone_transfer_error_disabled">スマホ間のサーバー移行は現在利用できません。後でもう一度お試しください。</string>
     <string name="phone_transfer_error_disconnected">もう一台との接続が切れました。2台を近づけて再試行してください。</string>
-    <string name="phone_transfer_error_location_off">もう一台のスマホを探すには位置情報をオンにしてください。Androidでは位置情報がオンのときだけ付近の検索ができます。Anvil-MCが現在地を読み取ることはありません。</string>
+    <string name="phone_transfer_error_location_off">もう一台のスマホを探すには位置情報をオンにしてください。Androidでは位置情報がオンのときだけ付近の検索ができます。MineHostが現在地を読み取ることはありません。</string>
     <string name="phone_transfer_error_nearby_location">近くのスマホを探せませんでした。Bluetooth、Wi-Fi、位置情報をオンにして再試行してください。</string>
     <string name="phone_transfer_error_peer_cancelled">もう一台のスマホが移行を止めました。</string>
     <string name="phone_transfer_error_peer_space">もう一台のスマホに%1$sの空き容量が必要です。</string>
@@ -1921,7 +1921,7 @@
     <string name="phone_transfer_error_send">サーバーを送信できませんでした。再試行してください。</string>
     <string name="phone_transfer_error_space">このスマホに%1$sの空き容量が必要です。</string>
     <string name="phone_transfer_error_timeout">Androidが移行を一時停止しました。アプリを開いて再試行してください。</string>
-    <string name="phone_transfer_error_update">両方のスマホでAnvil-MCを更新してから再試行してください。</string>
+    <string name="phone_transfer_error_update">両方のスマホでMineHostを更新してから再試行してください。</string>
     <string name="phone_transfer_failed_title">移行が止まりました</string>
     <string name="phone_transfer_found_title">%1$sが見つかりました</string>
     <string name="phone_transfer_getting_ready">準備中…</string>
@@ -1939,7 +1939,7 @@
     <string name="phone_transfer_percent">%1$d%%</string>
     <string name="phone_transfer_permission_allow">許可</string>
     <string name="phone_transfer_permission_body">もう一台のスマホを見つけるためにこの権限が必要です。サーバーはスマホ間で直接送られます。</string>
-    <string name="phone_transfer_permission_location">Androidでは位置情報として表示されます。NearbyがBluetoothでスマホを探すために必要です。Anvil-MCが現在地を読み取ることはありません。</string>
+    <string name="phone_transfer_permission_location">Androidでは位置情報として表示されます。NearbyがBluetoothでスマホを探すために必要です。MineHostが現在地を読み取ることはありません。</string>
     <string name="phone_transfer_permission_settings">設定を開く</string>
     <string name="phone_transfer_permission_title">付近のデバイスを許可</string>
     <string name="phone_transfer_progress_bytes">%1$s / %2$s</string>
@@ -1964,8 +1964,8 @@
     <string name="phone_transfer_step_choose">次にこれを選ぶ</string>
     <string name="phone_transfer_step_menu">サーバーのメニューを開く</string>
     <string name="phone_transfer_step_plus">+ボタンをタップ</string>
-    <string name="phone_transfer_steps_new">もう一台のスマホのAnvil-MCで：</string>
-    <string name="phone_transfer_steps_old">古いスマホのAnvil-MCで：</string>
+    <string name="phone_transfer_steps_new">もう一台のスマホのMineHostで：</string>
+    <string name="phone_transfer_steps_old">古いスマホのMineHostで：</string>
     <string name="phone_transfer_still_missing">まだ不足: %1$s。サーバー設定で追加してください。</string>
     <string name="phone_transfer_stop_body_receive">サーバーはもう一台のスマホに残ります。いつでも再試行できます。</string>
     <string name="phone_transfer_stop_body_send">何も失われません。サーバーはこのスマホに残ります。</string>
@@ -2098,7 +2098,7 @@
     <string name="privacy_settings_title">プライバシー設定</string>
     <string name="process_killed_fix_label">対処法</string>
     <string name="process_killed_got_it">OK</string>
-    <string name="process_killed_heat_fix_body">"• 負荷の高いプレイ中はAnvil-MCを画面に表示したままにしてください。表示中のアプリはほとんど停止されません。
+    <string name="process_killed_heat_fix_body">"• 負荷の高いプレイ中はMineHostを画面に表示したままにしてください。表示中のアプリはほとんど停止されません。
 • 描画距離を下げて、一度に読み込むチャンクを減らしてください。
 • ケースを外し、涼しい場所に置いてください。"</string>
     <string name="process_killed_heat_issue_body">飛行や探索で新しいチャンクを読み込むと、プロセッサがフル稼働します。スマホが熱くなると、自由な実行を許可したアプリでも、バックグラウンドで負荷の高いアプリを停止します。</string>
@@ -2129,11 +2129,11 @@
     <string name="profile_create_free_account">無料アカウントを作成</string>
     <string name="profile_custom_subdomain">カスタムサブドメイン</string>
     <string name="profile_delete_account">アカウントを削除</string>
-    <string name="profile_discord_join_warning">Anvil-MC Discordサーバーに参加してから連携してください。そうしないとロールが自動で付与されません。</string>
+    <string name="profile_discord_join_warning">MineHost Discordサーバーに参加してから連携してください。そうしないとロールが自動で付与されません。</string>
     <string name="profile_discord_link_desc">Discordアカウントを連携してサーバーでプレミアムロールを自動取得しましょう。</string>
     <string name="profile_discord_link_error">Discord連携URLの取得に失敗しました</string>
-    <string name="profile_discord_linked_desc">Anvil-MC Discordに参加してプレミアムロールを使用してください。先に連携した場合は「同期」をタップしてください。</string>
-    <string name="profile_discord_not_in_server">Anvil-MC Discordサーバーに未参加です。参加してから同期してください。</string>
+    <string name="profile_discord_linked_desc">MineHost Discordに参加してプレミアムロールを使用してください。先に連携した場合は「同期」をタップしてください。</string>
+    <string name="profile_discord_not_in_server">MineHost Discordサーバーに未参加です。参加してから同期してください。</string>
     <string name="profile_discord_not_linked_error">Discordアカウントが連携されていません。先にランク取得ボタンでアカウントを連携してください。</string>
     <string name="profile_discord_not_supporter">有効なサブスクリプションが見つかりません。プレミアムに登録してDiscordロールを取得してください。</string>
     <string name="profile_discord_role">Discordロール</string>
@@ -2400,7 +2400,7 @@
     <string name="referral_lifetime_title">永久Premiumを獲得</string>
     <string name="referral_progress_count">%1$d / %2$d</string>
     <string name="referral_progress_label">永久PREMIUMまでの進捗</string>
-    <string name="referral_share_text">私のコード %2$s でAnvil-MC Premiumを%1$d日間無料で: %3$s</string>
+    <string name="referral_share_text">私のコード %2$s でMineHost Premiumを%1$d日間無料で: %3$s</string>
     <string name="referral_sheet_subtitle">あなたのコードでPremiumに加入した友達は1か月無料。あなたも同じく1か月無料です。</string>
     <string name="referral_sheet_title">友達を招待</string>
     <string name="referral_show_qr">QRコードを表示</string>
@@ -2418,7 +2418,7 @@
     <string name="retention_offer_decline">解約する</string>
     <string name="retention_offer_done">完了</string>
     <string name="retention_offer_subtitle">あなただけの1回限りの特典です。すべてのプレミアム機能をお得に。</string>
-    <string name="retention_offer_success_body">Anvil-MCを続けていただきありがとうございます。プレミアム機能はすべてそのまま使えます。</string>
+    <string name="retention_offer_success_body">MineHostを続けていただきありがとうございます。プレミアム機能はすべてそのまま使えます。</string>
     <string name="retention_offer_success_title">プレミアムを続けます</string>
     <string name="s1">画像の保存</string>
     <string name="s2">広告が画像ギャラリーに画像を保存することを許可しますか？</string>
@@ -2444,13 +2444,13 @@
     <string name="scheduled_action_set_weather">天気を設定</string>
     <string name="scheduled_action_set_weather_desc">ゲーム内の天気を変更します。</string>
     <string name="scheduled_clear_items_warning">地面のアイテムは30秒後に消去されます！</string>
-    <string name="scheduled_console_backup_done">[Anvil] 予定バックアップの準備完了、Google ドライブへアップロード中</string>
-    <string name="scheduled_console_backup_failed">[Anvil] 予定バックアップに失敗、ワールドの保存は再開済み</string>
-    <string name="scheduled_console_backup_no_drive">[Anvil] 予定バックアップをスキップ: Google ドライブ未接続</string>
-    <string name="scheduled_console_backup_unchanged">[Anvil] 予定バックアップをスキップ: 前回から変更なし</string>
-    <string name="scheduled_console_backup_zipping">[Anvil] 予定バックアップ: ファイルをまとめています…</string>
-    <string name="scheduled_console_restarting">[Anvil] スケジュール再起動を実行中...</string>
-    <string name="scheduled_console_running">[Anvil] スケジュールタスク: %1$s</string>
+    <string name="scheduled_console_backup_done">[MineHost] 予定バックアップの準備完了、Google ドライブへアップロード中</string>
+    <string name="scheduled_console_backup_failed">[MineHost] 予定バックアップに失敗、ワールドの保存は再開済み</string>
+    <string name="scheduled_console_backup_no_drive">[MineHost] 予定バックアップをスキップ: Google ドライブ未接続</string>
+    <string name="scheduled_console_backup_unchanged">[MineHost] 予定バックアップをスキップ: 前回から変更なし</string>
+    <string name="scheduled_console_backup_zipping">[MineHost] 予定バックアップ: ファイルをまとめています…</string>
+    <string name="scheduled_console_restarting">[MineHost] スケジュール再起動を実行中...</string>
+    <string name="scheduled_console_running">[MineHost] スケジュールタスク: %1$s</string>
     <string name="scheduled_daily_label">毎日 %1$s</string>
     <string name="scheduled_every_label">%1$sごと</string>
     <string name="scheduled_minutes">%1$d分</string>
@@ -2610,7 +2610,7 @@
     <string name="servers_video_title">使い方を見る</string>
     <string name="setup_busy_delete">先に設定を停止してから、サーバーを削除してください。</string>
     <string name="setup_count">%1$d / %2$d</string>
-    <string name="setup_failed_text">Anvil-MCを開いて理由を確認してください。</string>
+    <string name="setup_failed_text">MineHostを開いて理由を確認してください。</string>
     <string name="setup_failed_title">サーバーの設定が完了しませんでした</string>
     <string name="setup_failed_toast">設定が完了しませんでした。%1$sで理由を確認してください。</string>
     <string name="setup_minutes_left">残り約%1$d分</string>
@@ -2625,17 +2625,17 @@
     <string name="setup_perm_notifications_hint">サーバーがバックグラウンドで動作中であることを表示します。</string>
     <string name="setup_perm_step1_desc">最初のMinecraftサーバーを設定しました！開始前に、スムーズに動作するためいくつかの権限が必要です。</string>
     <string name="setup_perm_step1_title">最初のサーバー！</string>
-    <string name="setup_perm_step2_desc">Anvil-MCはサーバーが動作中であることを通知で表示します。これによりアプリを閉じてもサーバーがバックグラウンドで稼働し続けます。</string>
+    <string name="setup_perm_step2_desc">MineHostはサーバーが動作中であることを通知で表示します。これによりアプリを閉じてもサーバーがバックグラウンドで稼働し続けます。</string>
     <string name="setup_perm_step2_title">通知を許可</string>
     <string name="setup_perm_step2_warning">この権限がないと、サーバー稼働時に通知が表示されず、アプリを離れるとAndroidがサーバーを停止する可能性があります。</string>
-    <string name="setup_perm_step3_desc">Androidはバックグラウンドアプリを閉じることでバッテリーを節約します。Minecraftサーバーを稼働させるために、Anvil-MCをこの対象から除外する必要があります。</string>
+    <string name="setup_perm_step3_desc">Androidはバックグラウンドアプリを閉じることでバッテリーを節約します。Minecraftサーバーを稼働させるために、MineHostをこの対象から除外する必要があります。</string>
     <string name="setup_perm_step3_title">バッテリー最適化を無効化</string>
     <string name="setup_perm_step3_warning">これがないとAndroidがサーバーを停止する可能性があります。これは予期しないサーバー停止の最も一般的な原因です。</string>
     <string name="setup_perm_step4_desc">デバイスでVPNが有効です。VPNはサーバー接続とトンネリングサービスをブロックまたは妨害する可能性があります。</string>
     <string name="setup_perm_step4_title">VPNを検出しました</string>
     <string name="setup_perm_step4_warning">サーバー稼働中はVPNを無効にしてください。VPNが有効だとpingが倍になり、トンネリングサービスが妨害されます。</string>
     <string name="setup_perm_vpn_hint">VPNはサーバーホスティングとトンネリングに干渉する可能性があります。</string>
-    <string name="setup_ready_text">Anvil-MCを開いて起動してください。</string>
+    <string name="setup_ready_text">MineHostを開いて起動してください。</string>
     <string name="setup_ready_title">サーバーの準備ができました</string>
     <string name="setup_ready_toast">設定完了。%1$sを開いて起動してください。</string>
     <string name="setup_speed">%1$s/秒</string>
@@ -2732,7 +2732,7 @@
     <string name="startup_failure_open_plugins_folder">Pluginsフォルダを開く</string>
     <string name="startup_failure_subtitle">起動中にサーバーが予期せず終了しました。ログに基づく考えられる原因。</string>
     <string name="startup_failure_title">サーバーが起動できませんでした</string>
-    <string name="startup_failure_upgrade_plus">Anvil-MC Premium</string>
+    <string name="startup_failure_upgrade_plus">MineHost Premium</string>
     <string name="startup_failure_upgrade_unlimited">1日10回のAI分析 · 優先モデル</string>
     <string name="startup_first_start">初回の起動は時間がかかります</string>
     <string name="startup_fix_applied">設定を変更しました。サーバーを再起動してください。</string>
@@ -2806,7 +2806,7 @@
     <string name="storage_section_cleanup">整理</string>
     <string name="storage_section_servers">サーバー</string>
     <string name="storage_server_busy">実行中または処理中のため整理しません</string>
-    <string name="storage_summary">Anvil-MC の使用量 %1$s ・ 空き %2$s</string>
+    <string name="storage_summary">MineHost の使用量 %1$s ・ 空き %2$s</string>
     <string name="storage_title">ストレージ</string>
     <string name="subscription_billed_monthly">月額請求。いつでもキャンセル可能。</string>
     <string name="subscription_billed_yearly">年額請求。いつでもキャンセル可能。</string>
@@ -2820,7 +2820,7 @@
     <string name="subscription_feature_ddos">DDoS対策</string>
     <string name="subscription_feature_ddos_desc">攻撃を受けてもサーバーは稼働し続けます。</string>
     <string name="subscription_feature_discord">Discordプレミアムロール</string>
-    <string name="subscription_feature_discord_desc">Anvil-MC Discordサーバーの限定ロールと特典。</string>
+    <string name="subscription_feature_discord_desc">MineHost Discordサーバーの限定ロールと特典。</string>
     <string name="subscription_feature_java">旧Javaバージョン</string>
     <string name="subscription_feature_java_desc">Java 17 LTS以前のランタイム（当社でメンテナンス・セキュリティ管理）。</string>
     <string name="subscription_feature_no_ads">広告なし</string>
@@ -2829,7 +2829,7 @@
     <string name="subscription_feature_priority_desc">無制限の優先パブリックIPセッション、新しいドメインに再起動不要。</string>
     <string name="subscription_feature_subdomain_desc">友達と共有できる独自のserver.anvil-mc.appアドレス。</string>
     <string name="subscription_feature_themes">プレミアムテーマ</string>
-    <string name="subscription_feature_themes_desc">限定アプリテーマを解除してAnvil-MCをカスタマイズ。</string>
+    <string name="subscription_feature_themes_desc">限定アプリテーマを解除してMineHostをカスタマイズ。</string>
     <string name="subscription_globe_icon_desc">地球</string>
     <string name="subscription_google_play_unavailable">Google Playが利用できません</string>
     <string name="subscription_google_play_unavailable_detail">このデバイスではGoogle Playが利用できません。Google Playがあるデバイスで登録してください。</string>
@@ -3050,7 +3050,7 @@
     <string name="web_dash_plan_trial_body">その後、コンソール・統計・プレイヤーはPremiumが必要です。</string>
     <string name="web_dash_plan_trial_title">無料お試し：残り%1$s</string>
     <string name="web_dash_send_link">PCにリンクを送る</string>
-    <string name="web_dash_share_text">Anvil-MCダッシュボード：%1$s</string>
+    <string name="web_dash_share_text">MineHostダッシュボード：%1$s</string>
     <string name="web_dash_sheet_subtitle">どのブラウザからでもサーバーを管理できます。PCでも別のスマホでもOK。</string>
     <string name="web_dash_signin_email">メールでログイン：%1$s</string>
     <string name="web_dash_signin_google">Googleでログイン：%1$s</string>
@@ -3148,7 +3148,7 @@
     <string name="world_map_home">拠点</string>
     <string name="world_map_home_guessed">推定：プレイヤーが最も長くいる場所</string>
     <string name="world_map_icons_desc">リソースパック</string>
-    <string name="world_map_icons_prompt">Anvil-MCで設定された、このサーバーのマーカー用アイコンを追加します。入れない場合は色付きの四角が表示されます。</string>
+    <string name="world_map_icons_prompt">MineHostで設定された、このサーバーのマーカー用アイコンを追加します。入れない場合は色付きの四角が表示されます。</string>
     <string name="world_map_icons_restart">次回の起動から</string>
     <string name="world_map_in_game">マーカーを表示</string>
     <string name="world_map_in_game_desc">経験値バーの代わりに全員に表示されます。</string>
@@ -3218,7 +3218,7 @@
     <string name="world_map_weather_failed">天気を変更できませんでした</string>
     <string name="wrapped_banner_cta">見る</string>
     <string name="wrapped_banner_sub">サーバーの1年を数字で</string>
-    <string name="wrapped_channel_name">Anvil-MC Recap</string>
+    <string name="wrapped_channel_name">MineHost Recap</string>
     <string name="wrapped_close">閉じる</string>
     <string name="wrapped_fact_advancements">個の進捗を達成</string>
     <string name="wrapped_fact_bred">匹の動物を繁殖</string>
@@ -3237,7 +3237,7 @@
 ブロックごとに。"</string>
     <string name="wrapped_kicker_danger">モンスターとハプニング</string>
     <string name="wrapped_kicker_facts">知ってた?</string>
-    <string name="wrapped_kicker_intro">Anvil-MC Recap</string>
+    <string name="wrapped_kicker_intro">MineHost Recap</string>
     <string name="wrapped_kicker_mined">掘ったブロック</string>
     <string name="wrapped_kicker_moments">大きな瞬間</string>
     <string name="wrapped_kicker_mvp">今年のプレイヤー</string>
@@ -3293,7 +3293,7 @@
     <string name="wrapped_share">共有</string>
     <string name="wrapped_share_failed">画像を共有できませんでした</string>
     <string name="wrapped_share_slide">このページを共有</string>
-    <string name="wrapped_share_text">Anvil-MC での私の %1$d 年。スマホで自分の Minecraft サーバーを: anvil-mc.com</string>
+    <string name="wrapped_share_text">MineHost での私の %1$d 年。スマホで自分の Minecraft サーバーを: anvil-mc.com</string>
     <string name="wrapped_share_title">Recapをシェア</string>
     <string name="wrapped_sheet_body">プレイ時間、今年のプレイヤー、上から見たワールドなど。あなたのサーバーから、スマホの中で作られます。</string>
     <string name="wrapped_sheet_cta">Recapを見る</string>
@@ -3306,7 +3306,7 @@
     <string name="wrapped_style_crafter_line">レシピがあるなら、もう作ってある。</string>
     <string name="wrapped_style_digger">ディープ・ディガー</string>
     <string name="wrapped_style_digger_line">まず掘る。考えるのはそのあと。</string>
-    <string name="wrapped_style_foot">Anvil-MC でのサーバーの1年にもとづく</string>
+    <string name="wrapped_style_foot">MineHost でのサーバーの1年にもとづく</string>
     <string name="wrapped_style_hunter">モンスターハンター</string>
     <string name="wrapped_style_hunter_line">夜に湧くものに安全はない。</string>
     <string name="wrapped_style_lead">今年のあなたは…</string>

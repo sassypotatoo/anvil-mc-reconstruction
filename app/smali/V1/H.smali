@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/logs/LogsFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/logs/LogsFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/logs/LogsFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/logs/LogsFragment;I)V
     .locals 0
 
     iput p2, p0, LV1/H;->a:I
 
-    iput-object p1, p0, LV1/H;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iput-object p1, p0, LV1/H;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -85,13 +85,13 @@
     const-string p1, ""
 
     :cond_1
-    iget-object v0, p0, LV1/H;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v0, p0, LV1/H;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iput-object p1, v0, Lcom/armmc/app/ui/logs/LogsFragment;->x0:Ljava/lang/String;
+    iput-object p1, v0, Lcom/minehost/app/ui/logs/LogsFragment;->x0:Ljava/lang/String;
 
-    iget-object p1, v0, Lcom/armmc/app/ui/logs/LogsFragment;->y0:Landroid/os/Handler;
+    iget-object p1, v0, Lcom/minehost/app/ui/logs/LogsFragment;->y0:Landroid/os/Handler;
 
-    iget-object v0, v0, Lcom/armmc/app/ui/logs/LogsFragment;->z0:LV1/y;
+    iget-object v0, v0, Lcom/minehost/app/ui/logs/LogsFragment;->z0:LV1/y;
 
     invoke-virtual {p1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
@@ -102,22 +102,22 @@
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LV1/H;->b:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object p1, p0, LV1/H;->b:Lcom/minehost/app/ui/logs/LogsFragment;
 
-    iget-boolean v0, p1, Lcom/armmc/app/ui/logs/LogsFragment;->B0:Z
+    iget-boolean v0, p1, Lcom/minehost/app/ui/logs/LogsFragment;->B0:Z
 
     if-nez v0, :cond_2
 
     const/4 v0, 0x0
 
-    iput-object v0, p1, Lcom/armmc/app/ui/logs/LogsFragment;->A0:LI/d;
+    iput-object v0, p1, Lcom/minehost/app/ui/logs/LogsFragment;->A0:LI/d;
 
     :cond_2
-    invoke-virtual {p1}, Lcom/armmc/app/ui/logs/LogsFragment;->w0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/logs/LogsFragment;->w0()V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/logs/LogsFragment;->s0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/logs/LogsFragment;->s0()V
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/logs/LogsFragment;->q0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/logs/LogsFragment;->q0()V
 
     return-void
 

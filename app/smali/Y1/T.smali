@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 .field public final synthetic c:Ly1/E;
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ly1/E;Ljava/lang/String;Ljava/lang/String;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ly1/E;Ljava/lang/String;Ljava/lang/String;I)V
     .locals 0
 
     iput p5, p0, LY1/T;->a:I
 
-    iput-object p1, p0, LY1/T;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/T;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iput-object p2, p0, LY1/T;->c:Ly1/E;
 
@@ -48,13 +48,13 @@
 
     packed-switch v1, :pswitch_data_0
 
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     sget-object v1, LY1/i6;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    iget-object v3, v0, LY1/T;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v3, v0, LY1/T;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
+    iget-object v1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
 
     iget-object v4, v0, LY1/T;->c:Ly1/E;
 
@@ -84,13 +84,13 @@
     return-void
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     sget-object v1, LY1/l6;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    iget-object v3, v0, LY1/T;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v3, v0, LY1/T;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
+    iget-object v1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->f5:Ly1/F;
 
     const-string v2, "modrinth"
 

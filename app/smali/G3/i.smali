@@ -1135,7 +1135,7 @@
 
     iget-object v0, p0, LG3/i;->a:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-static {v0}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -1315,9 +1315,9 @@
 
     iget-object v0, p0, LG3/i;->a:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iget-boolean v0, v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;->h2:Z
+    iget-boolean v0, v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;->h2:Z
 
     return v0
 .end method
@@ -1327,7 +1327,7 @@
 
     iget-object v0, p0, LG3/i;->a:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-static {v0}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -1425,11 +1425,11 @@
 
     iget-object v1, p0, LG3/i;->a:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v1, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    iput-boolean v0, v1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->h2:Z
+    iput-boolean v0, v1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->h2:Z
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->q0()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->q0()Z
 
     move-result v0
 
@@ -1437,12 +1437,12 @@
 
     sget-object v0, LY1/v2;->d:LY1/v2;
 
-    iput-object v0, v1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->S3:LY1/v2;
+    iput-object v0, v1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->S3:LY1/v2;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->R0()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->R0()V
 
     :cond_0
-    iget-object v0, v1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->k2:Ljava/lang/Object;
+    iget-object v0, v1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->k2:Ljava/lang/Object;
 
     invoke-interface {v0}, Ljava/util/Collection;->isEmpty()Z
 
@@ -1450,7 +1450,7 @@
 
     xor-int/lit8 v0, v0, 0x1
 
-    invoke-virtual {v1, v0}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->d0(Z)V
+    invoke-virtual {v1, v0}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->d0(Z)V
 
     return-void
 .end method

@@ -9,16 +9,16 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
 .field public final synthetic c:LX/r;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/onboarding/LoginFragment;LX/r;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/onboarding/LoginFragment;LX/r;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LW1/i;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iput-object p1, p0, LW1/i;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
     iput-object p2, p0, LW1/i;->c:LX/r;
 
@@ -36,11 +36,11 @@
 
     new-instance p1, LW1/i;
 
-    iget-object v0, p0, LW1/i;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iget-object v0, p0, LW1/i;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
     iget-object v1, p0, LW1/i;->c:LX/r;
 
-    invoke-direct {p1, v0, v1, p2}, LW1/i;-><init>(Lcom/armmc/app/ui/onboarding/LoginFragment;LX/r;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LW1/i;-><init>(Lcom/minehost/app/ui/onboarding/LoginFragment;LX/r;Lc7/f;)V
 
     return-object p1
 .end method
@@ -76,7 +76,7 @@
 
     const/4 v2, 0x1
 
-    iget-object v3, p0, LW1/i;->b:Lcom/armmc/app/ui/onboarding/LoginFragment;
+    iget-object v3, p0, LW1/i;->b:Lcom/minehost/app/ui/onboarding/LoginFragment;
 
     if-eqz v1, :cond_1
 
@@ -129,7 +129,7 @@
     :goto_0
     check-cast p1, LX/s;
 
-    invoke-static {v3, p1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->c0(Lcom/armmc/app/ui/onboarding/LoginFragment;LX/s;)V
+    invoke-static {v3, p1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->c0(Lcom/minehost/app/ui/onboarding/LoginFragment;LX/s;)V
     :try_end_1
     .catch LY/e; {:try_start_1 .. :try_end_1} :catch_0
 
@@ -150,7 +150,7 @@
 
     const/4 v0, 0x0
 
-    invoke-virtual {v3, v0}, Lcom/armmc/app/ui/onboarding/LoginFragment;->e0(Z)V
+    invoke-virtual {v3, v0}, Lcom/minehost/app/ui/onboarding/LoginFragment;->e0(Z)V
 
     invoke-virtual {p1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
@@ -170,7 +170,7 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3, p1}, Lcom/armmc/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
+    invoke-virtual {v3, p1}, Lcom/minehost/app/ui/onboarding/LoginFragment;->f0(Ljava/lang/String;)V
 
     :cond_3
     :goto_2

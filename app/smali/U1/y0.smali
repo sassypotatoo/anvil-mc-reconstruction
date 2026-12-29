@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:Lu4/d;
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 .field public final synthetic c:Ljava/io/File;
 
@@ -21,14 +21,14 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lu4/d;Lcom/armmc/app/ui/files/FilesFragment;Ljava/io/File;ILjava/io/File;LY1/r4;)V
+.method public synthetic constructor <init>(Lu4/d;Lcom/minehost/app/ui/files/FilesFragment;Ljava/io/File;ILjava/io/File;LY1/r4;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, LU1/y0;->a:Lu4/d;
 
-    iput-object p2, p0, LU1/y0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p2, p0, LU1/y0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     iput-object p3, p0, LU1/y0;->c:Ljava/io/File;
 
@@ -46,13 +46,13 @@
 .method public final onClick(Landroid/view/View;)V
     .locals 8
 
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     iget-object p1, p0, LU1/y0;->a:Lu4/d;
 
     invoke-virtual {p1}, Lh/v;->dismiss()V
 
-    iget-object p1, p0, LU1/y0;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object p1, p0, LU1/y0;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 

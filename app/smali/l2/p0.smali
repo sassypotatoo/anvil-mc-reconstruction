@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+.field public final synthetic b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;I)V
     .locals 0
 
     iput p2, p0, Ll2/p0;->a:I
 
-    iput-object p1, p0, Ll2/p0;->b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iput-object p1, p0, Ll2/p0;->b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,22 +34,22 @@
 
     sget-object v1, LX6/r;->a:LX6/r;
 
-    iget-object v2, p0, Ll2/p0;->b:Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    iget-object v2, p0, Ll2/p0;->b:Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
     iget v3, p0, Ll2/p0;->a:I
 
     packed-switch v3, :pswitch_data_0
 
-    sget v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
-    invoke-virtual {v2}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->w()V
+    invoke-virtual {v2}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->w()V
 
     return-object v1
 
     :pswitch_0
-    iget-object v3, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->b0:Ljava/lang/Object;
+    iget-object v3, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->b0:Ljava/lang/Object;
 
-    iget v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->c0:I
+    iget v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->c0:I
 
     invoke-static {v4, v3}, LY6/m;->C0(ILjava/util/List;)Ljava/lang/Object;
 
@@ -66,12 +66,12 @@
 
     if-eqz v4, :cond_1
 
-    invoke-virtual {v2}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->w()V
+    invoke-virtual {v2}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->w()V
 
     goto/16 :goto_7
 
     :cond_1
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
 
     const/4 v5, 0x0
 
@@ -85,7 +85,7 @@
 
     if-lez v4, :cond_1a
 
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
 
     if-eqz v4, :cond_19
 
@@ -98,14 +98,14 @@
     goto/16 :goto_7
 
     :cond_2
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->f0:Landroid/animation/ValueAnimator;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->f0:Landroid/animation/ValueAnimator;
 
     if-eqz v4, :cond_3
 
     invoke-virtual {v4}, Landroid/animation/ValueAnimator;->pause()V
 
     :cond_3
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->a0:Ljava/util/List;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->a0:Ljava/util/List;
 
     const-string v7, "chrome"
 
@@ -135,7 +135,7 @@
     goto :goto_0
 
     :cond_4
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
 
     const-string v8, "backdrop"
 
@@ -146,7 +146,7 @@
     invoke-virtual {v4, v9}, Ll2/a;->setFrozen(Z)V
 
     :try_start_0
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
 
     if-eqz v4, :cond_a
 
@@ -154,7 +154,7 @@
 
     move-result v4
 
-    iget-object v9, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
+    iget-object v9, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
 
     if-eqz v9, :cond_9
 
@@ -168,7 +168,7 @@
 
     move-result-object v4
 
-    iget-object v9, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
+    iget-object v9, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->R:Landroid/widget/FrameLayout;
 
     if-eqz v9, :cond_8
 
@@ -180,19 +180,19 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    iget-object v6, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
+    iget-object v6, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
 
     if-eqz v6, :cond_7
 
     invoke-virtual {v6, v0}, Ll2/a;->setFrozen(Z)V
 
-    iget-object v6, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
+    iget-object v6, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
 
     if-eqz v6, :cond_6
 
     invoke-virtual {v6}, Landroid/view/View;->invalidate()V
 
-    iget-object v6, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->a0:Ljava/util/List;
+    iget-object v6, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->a0:Ljava/util/List;
 
     if-eqz v6, :cond_5
 
@@ -285,19 +285,19 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
 
     if-eqz v4, :cond_12
 
     invoke-virtual {v4, v0}, Ll2/a;->setFrozen(Z)V
 
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
 
     if-eqz v4, :cond_11
 
     invoke-virtual {v4}, Landroid/view/View;->invalidate()V
 
-    iget-object v4, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->a0:Ljava/util/List;
+    iget-object v4, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->a0:Ljava/util/List;
 
     if-eqz v4, :cond_10
 
@@ -357,7 +357,7 @@
 
     new-instance v7, Ll2/y0;
 
-    invoke-direct {v7, v2, v0, v4, v5}, Ll2/y0;-><init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Bitmap;Lc7/f;)V
+    invoke-direct {v7, v2, v0, v4, v5}, Ll2/y0;-><init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;Ljava/lang/String;Landroid/graphics/Bitmap;Lc7/f;)V
 
     const/4 v0, 0x3
 
@@ -365,7 +365,7 @@
 
     sget-object v0, Lw1/a;->a:Lcom/google/firebase/analytics/FirebaseAnalytics;
 
-    iget-object v0, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->h0:Ljava/lang/String;
+    iget-object v0, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->h0:Ljava/lang/String;
 
     invoke-virtual {v3}, Ll2/X;->o()Ljava/lang/String;
 
@@ -393,19 +393,19 @@
     throw v5
 
     :goto_5
-    iget-object v3, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
+    iget-object v3, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
 
     if-eqz v3, :cond_16
 
     invoke-virtual {v3, v0}, Ll2/a;->setFrozen(Z)V
 
-    iget-object v3, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
+    iget-object v3, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->S:Ll2/a;
 
     if-eqz v3, :cond_15
 
     invoke-virtual {v3}, Landroid/view/View;->invalidate()V
 
-    iget-object v2, v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->a0:Ljava/util/List;
+    iget-object v2, v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->a0:Ljava/util/List;
 
     if-eqz v2, :cond_14
 
@@ -473,12 +473,12 @@
     throw v5
 
     :pswitch_1
-    invoke-static {v2, v0}, Lcom/armmc/app/wrapped/ui/WrappedActivity;->x(Lcom/armmc/app/wrapped/ui/WrappedActivity;I)V
+    invoke-static {v2, v0}, Lcom/minehost/app/wrapped/ui/WrappedActivity;->x(Lcom/minehost/app/wrapped/ui/WrappedActivity;I)V
 
     return-object v1
 
     :pswitch_2
-    sget v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     invoke-virtual {v2}, Landroid/app/Activity;->finish()V
 

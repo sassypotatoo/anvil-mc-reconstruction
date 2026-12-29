@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/JarServerService;
+.field public final synthetic a:Lcom/minehost/app/JarServerService;
 
 .field public final synthetic b:Ljava/lang/String;
 
@@ -29,12 +29,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/JarServerService;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
+.method public synthetic constructor <init>(Lcom/minehost/app/JarServerService;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/h0;->a:Lcom/armmc/app/JarServerService;
+    iput-object p1, p0, Lu1/h0;->a:Lcom/minehost/app/JarServerService;
 
     iput-object p2, p0, Lu1/h0;->b:Ljava/lang/String;
 
@@ -62,7 +62,7 @@
 .method public final invoke()Ljava/lang/Object;
     .locals 11
 
-    iget-object v0, p0, Lu1/h0;->a:Lcom/armmc/app/JarServerService;
+    iget-object v0, p0, Lu1/h0;->a:Lcom/minehost/app/JarServerService;
 
     iget-object v1, p0, Lu1/h0;->b:Ljava/lang/String;
 
@@ -82,15 +82,15 @@
 
     iget-boolean v9, p0, Lu1/h0;->w:Z
 
-    sget-object v10, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v10, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     invoke-static {v2}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
     invoke-static {v5}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    iget-object v10, v0, Lcom/armmc/app/JarServerService;->H:LG1/c;
+    iget-object v10, v0, Lcom/minehost/app/JarServerService;->H:LG1/c;
 
-    invoke-virtual/range {v0 .. v10}, Lcom/armmc/app/JarServerService;->m(Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLG1/c;)V
+    invoke-virtual/range {v0 .. v10}, Lcom/minehost/app/JarServerService;->m(Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLG1/c;)V
 
     sget-object v0, LX6/r;->a:LX6/r;
 

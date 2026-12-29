@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/QuickSetupFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/QuickSetupFragment;)V
     .locals 0
 
     iput p1, p0, LY1/I3;->a:I
 
-    iput-object p2, p0, LY1/I3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iput-object p2, p0, LY1/I3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -54,13 +54,13 @@
 .method public final onProgressChanged(Landroid/widget/SeekBar;IZ)V
     .locals 0
 
-    iget-object p1, p0, LY1/I3;->b:Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    iget-object p1, p0, LY1/I3;->b:Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     iget p3, p0, LY1/I3;->a:I
 
     packed-switch p3, :pswitch_data_0
 
-    invoke-virtual {p1, p2}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->J1(I)V
+    invoke-virtual {p1, p2}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->J1(I)V
 
     return-void
 
@@ -71,9 +71,9 @@
 
     add-int/lit16 p2, p2, 0xfa
 
-    iput p2, p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;->A2:I
+    iput p2, p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;->A2:I
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->I1()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->I1()V
 
     return-void
 

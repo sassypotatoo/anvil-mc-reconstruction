@@ -190,7 +190,7 @@
     :goto_1
     check-cast p1, LU1/I;
 
-    sget-object v0, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     const v0, 0x7f1405b8
 

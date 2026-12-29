@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:LQ/e;
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public constructor <init>(LQ/e;Lcom/armmc/app/MainActivity;)V
+.method public constructor <init>(LQ/e;Lcom/minehost/app/MainActivity;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, LQ/d;->a:LQ/e;
 
-    iput-object p2, p0, LQ/d;->b:Lcom/armmc/app/MainActivity;
+    iput-object p2, p0, LQ/d;->b:Lcom/minehost/app/MainActivity;
 
     return-void
 .end method
@@ -98,7 +98,7 @@
     :goto_1
     iput-boolean p1, p2, LQ/e;->h:Z
 
-    iget-object p1, p0, LQ/d;->b:Lcom/armmc/app/MainActivity;
+    iget-object p1, p0, LQ/d;->b:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {p1}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
 

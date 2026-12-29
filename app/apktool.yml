@@ -1,5 +1,5 @@
 version: 3.0.3
-apkFileName: anvil-mc_2.4.2.apk
+apkFileName: minehost_2.4.2.apk
 usesFramework:
   ids:
   - 1

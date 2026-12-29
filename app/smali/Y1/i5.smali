@@ -9,18 +9,18 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic c:Ll7/a;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Ll7/a;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Ll7/a;I)V
     .locals 0
 
     iput p3, p0, LY1/i5;->a:I
 
-    iput-object p1, p0, LY1/i5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/i5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-object p2, p0, LY1/i5;->c:Ll7/a;
 
@@ -36,13 +36,13 @@
 
     iget-object v0, p0, LY1/i5;->c:Ll7/a;
 
-    iget-object v1, p0, LY1/i5;->b:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v1, p0, LY1/i5;->b:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget v2, p0, LY1/i5;->a:I
 
     packed-switch v2, :pswitch_data_0
 
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->x()Z
 
@@ -56,7 +56,7 @@
     return-void
 
     :pswitch_0
-    sget-object v2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->x()Z
 

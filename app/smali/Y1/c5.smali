@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/servers/ServersFragment;
 
 .field public final synthetic b:J
 
@@ -19,12 +19,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;JIILjava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;JIILjava/lang/String;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LY1/c5;->a:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/c5;->a:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iput-wide p2, p0, LY1/c5;->b:J
 
@@ -42,7 +42,7 @@
 .method public final run()V
     .locals 8
 
-    iget-object v0, p0, LY1/c5;->a:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v0, p0, LY1/c5;->a:Lcom/minehost/app/ui/servers/ServersFragment;
 
     iget-wide v1, p0, LY1/c5;->b:J
 
@@ -52,13 +52,13 @@
 
     iget-object v5, p0, LY1/c5;->e:Ljava/lang/String;
 
-    iget-wide v6, v0, Lcom/armmc/app/ui/servers/ServersFragment;->C0:J
+    iget-wide v6, v0, Lcom/minehost/app/ui/servers/ServersFragment;->C0:J
 
     cmp-long v1, v6, v1
 
     if-nez v1, :cond_1
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/ServersFragment;->m0:Ljava/lang/Integer;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/ServersFragment;->m0:Ljava/lang/Integer;
 
     if-nez v1, :cond_0
 
@@ -91,7 +91,7 @@
 
     invoke-static {v2, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v0, v5}, Lcom/armmc/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
+    invoke-virtual {v0, v5}, Lcom/minehost/app/ui/servers/ServersFragment;->h1(Ljava/lang/String;)V
 
     invoke-virtual {v0}, Landroidx/fragment/app/u;->x()Z
 
@@ -99,7 +99,7 @@
 
     if-eqz v1, :cond_1
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServersFragment;->H0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServersFragment;->H0()V
 
     :cond_1
     :goto_0

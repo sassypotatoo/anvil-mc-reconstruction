@@ -7,16 +7,16 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/logs/LogsFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/logs/LogsFragment;
 
 .field public final synthetic b:Landroid/content/Context;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LV1/J;->a:Lcom/armmc/app/ui/logs/LogsFragment;
+    iput-object p1, p0, LV1/J;->a:Lcom/minehost/app/ui/logs/LogsFragment;
 
     iput-object p2, p0, LV1/J;->b:Landroid/content/Context;
 
@@ -34,11 +34,11 @@
 
     new-instance p1, LV1/J;
 
-    iget-object v0, p0, LV1/J;->a:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v0, p0, LV1/J;->a:Lcom/minehost/app/ui/logs/LogsFragment;
 
     iget-object v1, p0, LV1/J;->b:Landroid/content/Context;
 
-    invoke-direct {p1, v0, v1, p2}, LV1/J;-><init>(Lcom/armmc/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
+    invoke-direct {p1, v0, v1, p2}, LV1/J;-><init>(Lcom/minehost/app/ui/logs/LogsFragment;Landroid/content/Context;Lc7/f;)V
 
     return-object p1
 .end method
@@ -76,7 +76,7 @@
 
     invoke-static {p1}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
-    iget-object v0, p0, LV1/J;->a:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v0, p0, LV1/J;->a:Lcom/minehost/app/ui/logs/LogsFragment;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -84,13 +84,13 @@
 
     move-result-object v0
 
-    invoke-static {p1, v0}, Li2/g;->b(Landroid/content/Context;Ljava/util/ArrayList;)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-static {p1, v0}, Li2/g;->b(Landroid/content/Context;Ljava/util/ArrayList;)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v0
 
     if-eqz v0, :cond_0
 
-    invoke-static {p1, v0}, Li2/g;->e(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Li2/e;
+    invoke-static {p1, v0}, Li2/g;->e(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Li2/e;
 
     move-result-object p1
 

@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 0
 
     iput p1, p0, LY1/U;->a:I
 
-    iput-object p2, p0, LY1/U;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/U;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -38,7 +38,7 @@
 
     const/4 v2, 0x1
 
-    iget-object v3, p0, LY1/U;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v3, p0, LY1/U;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     const/4 v4, 0x0
 
@@ -50,16 +50,16 @@
 
     if-ne p2, v5, :cond_3
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->V2:LY1/r0;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->V2:LY1/r0;
 
     if-eqz p1, :cond_0
 
-    iget-object p2, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object p2, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     invoke-virtual {p2, p1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
     :cond_0
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->F2:Landroid/widget/EditText;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->F2:Landroid/widget/EditText;
 
     const-string p2, "datapacksSearchInput"
 
@@ -73,9 +73,9 @@
 
     move-result-object p1
 
-    iput-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->T2:Ljava/lang/String;
+    iput-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->T2:Ljava/lang/String;
 
-    invoke-virtual {v3, v2}, Lcom/armmc/app/ui/servers/CreateServerFragment;->I0(Z)V
+    invoke-virtual {v3, v2}, Lcom/minehost/app/ui/servers/CreateServerFragment;->I0(Z)V
 
     invoke-virtual {v3}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -89,7 +89,7 @@
 
     check-cast p1, Landroid/view/inputmethod/InputMethodManager;
 
-    iget-object v0, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->F2:Landroid/widget/EditText;
+    iget-object v0, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->F2:Landroid/widget/EditText;
 
     if-eqz v0, :cond_1
 
@@ -112,7 +112,7 @@
     throw p3
 
     :cond_3
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     move v2, v4
 
@@ -122,16 +122,16 @@
     :pswitch_0
     if-ne p2, v5, :cond_7
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->j5:LY1/r0;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->j5:LY1/r0;
 
     if-eqz p1, :cond_4
 
-    iget-object p2, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
+    iget-object p2, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i5:Landroid/os/Handler;
 
     invoke-virtual {p2, p1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
     :cond_4
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->r2:Landroid/widget/EditText;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->r2:Landroid/widget/EditText;
 
     const-string p2, "modsSearchInput"
 
@@ -145,9 +145,9 @@
 
     move-result-object p1
 
-    iput-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->h5:Ljava/lang/String;
+    iput-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->h5:Ljava/lang/String;
 
-    invoke-virtual {v3, v2}, Lcom/armmc/app/ui/servers/CreateServerFragment;->J0(Z)V
+    invoke-virtual {v3, v2}, Lcom/minehost/app/ui/servers/CreateServerFragment;->J0(Z)V
 
     invoke-virtual {v3}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -161,7 +161,7 @@
 
     check-cast p1, Landroid/view/inputmethod/InputMethodManager;
 
-    iget-object v0, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->r2:Landroid/widget/EditText;
+    iget-object v0, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->r2:Landroid/widget/EditText;
 
     if-eqz v0, :cond_5
 
@@ -184,7 +184,7 @@
     throw p3
 
     :cond_7
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     move v2, v4
 
@@ -192,7 +192,7 @@
     return v2
 
     :pswitch_1
-    sget-object p3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     if-eq p2, v5, :cond_8
 

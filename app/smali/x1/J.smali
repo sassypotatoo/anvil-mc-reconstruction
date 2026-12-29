@@ -98,7 +98,7 @@
 
     iget-object p1, p1, Lh/B;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/MainActivity;
+    check-cast p1, Lcom/minehost/app/MainActivity;
 
     const-string v3, "onboarding_prefs"
 

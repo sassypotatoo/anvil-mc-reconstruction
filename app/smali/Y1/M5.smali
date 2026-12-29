@@ -7,13 +7,13 @@
 
 
 # instance fields
-.field public a:Lcom/armmc/app/ui/servers/ServerData;
+.field public a:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public b:I
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ServersFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ServersFragment;
 
-.field public final synthetic d:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic d:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic e:Ljava/lang/String;
 
@@ -23,12 +23,12 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;ZLc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;ZLc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LY1/M5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iput-object p1, p0, LY1/M5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iput-object p2, p0, LY1/M5;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/M5;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-object p3, p0, LY1/M5;->e:Ljava/lang/String;
 
@@ -54,15 +54,15 @@
 
     iget-boolean v5, p0, LY1/M5;->t:Z
 
-    iget-object v1, p0, LY1/M5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v1, p0, LY1/M5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
-    iget-object v2, p0, LY1/M5;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, LY1/M5;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     iget-object v3, p0, LY1/M5;->e:Ljava/lang/String;
 
     move-object v6, p2
 
-    invoke-direct/range {v0 .. v6}, LY1/M5;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;ZLc7/f;)V
+    invoke-direct/range {v0 .. v6}, LY1/M5;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;Landroid/content/Context;ZLc7/f;)V
 
     return-object v0
 .end method
@@ -104,13 +104,13 @@
 
     const/4 v5, 0x0
 
-    iget-object v6, v0, LY1/M5;->c:Lcom/armmc/app/ui/servers/ServersFragment;
+    iget-object v6, v0, LY1/M5;->c:Lcom/minehost/app/ui/servers/ServersFragment;
 
     if-eqz v4, :cond_1
 
     if-ne v4, v2, :cond_0
 
-    iget-object v3, v0, LY1/M5;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, v0, LY1/M5;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static/range {p1 .. p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
@@ -132,17 +132,17 @@
     :cond_1
     invoke-static/range {p1 .. p1}, Lcom/bumptech/glide/d;->K(Ljava/lang/Object;)V
 
-    iget-object v4, v6, Lcom/armmc/app/ui/servers/ServersFragment;->E1:LY1/C4;
+    iget-object v4, v6, Lcom/minehost/app/ui/servers/ServersFragment;->E1:LY1/C4;
 
     if-eqz v4, :cond_f
 
-    iget-object v7, v0, LY1/M5;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v7, v0, LY1/M5;->d:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v8
 
-    invoke-virtual {v4, v8}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v4, v8}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v4
 
@@ -161,9 +161,9 @@
 
     iget-boolean v10, v0, LY1/M5;->t:Z
 
-    invoke-direct {v8, v9, v4, v10, v5}, LY1/L5;-><init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;ZLc7/f;)V
+    invoke-direct {v8, v9, v4, v10, v5}, LY1/L5;-><init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;ZLc7/f;)V
 
-    iput-object v4, v0, LY1/M5;->a:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object v4, v0, LY1/M5;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     iput v2, v0, LY1/M5;->b:I
 
@@ -191,7 +191,7 @@
 
     if-eqz v3, :cond_e
 
-    iget-object v3, v6, Lcom/armmc/app/ui/servers/ServersFragment;->G1:Lu4/d;
+    iget-object v3, v6, Lcom/minehost/app/ui/servers/ServersFragment;->G1:Lu4/d;
 
     if-eqz v3, :cond_4
 
@@ -222,7 +222,7 @@
 
     const/4 v3, 0x4
 
-    invoke-direct {v14, v6, v11, v3}, LY1/V4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v14, v6, v11, v3}, LY1/V4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     const-string v3, "facts"
 
@@ -236,7 +236,7 @@
 
     new-instance v8, La2/Y;
 
-    invoke-direct/range {v8 .. v14}, La2/Y;-><init>(Landroid/content/Context;La2/j;Lcom/armmc/app/ui/servers/ServerData;Landroidx/lifecycle/LifecycleCoroutineScopeImpl;Ljava/lang/String;LY1/V4;)V
+    invoke-direct/range {v8 .. v14}, La2/Y;-><init>(Landroid/content/Context;La2/j;Lcom/minehost/app/ui/servers/ServerData;Landroidx/lifecycle/LifecycleCoroutineScopeImpl;Ljava/lang/String;LY1/V4;)V
 
     iget-object v3, v8, La2/Y;->g:Lu4/d;
 
@@ -490,7 +490,7 @@
 
     invoke-virtual {v3}, Landroid/app/Dialog;->show()V
 
-    iput-object v3, v6, Lcom/armmc/app/ui/servers/ServersFragment;->G1:Lu4/d;
+    iput-object v3, v6, Lcom/minehost/app/ui/servers/ServersFragment;->G1:Lu4/d;
 
     :cond_e
     :goto_4

@@ -53,7 +53,7 @@
     return-void
 
     :pswitch_0
-    sget p1, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->U:I
+    sget p1, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->U:I
 
     check-cast v2, Lf2/h;
 
@@ -76,11 +76,11 @@
     throw v0
 
     :pswitch_3
-    sget p1, Lcom/armmc/app/ui/servers/empty/BlockPhoneView;->L:I
+    sget p1, Lcom/minehost/app/ui/servers/empty/BlockPhoneView;->L:I
 
-    check-cast v2, Lcom/armmc/app/ui/servers/empty/BlockPhoneView;
+    check-cast v2, Lcom/minehost/app/ui/servers/empty/BlockPhoneView;
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/empty/BlockPhoneView;->c()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/empty/BlockPhoneView;->c()V
 
     return-void
 
@@ -92,7 +92,7 @@
     return-void
 
     :pswitch_5
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     check-cast v2, LP1/k;
 
@@ -540,7 +540,7 @@
     return-void
 
     :pswitch_d
-    check-cast v2, Lcom/armmc/app/ui/servers/BenchmarkResultFragment;
+    check-cast v2, Lcom/minehost/app/ui/servers/BenchmarkResultFragment;
 
     invoke-static {v2}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -615,9 +615,9 @@
     return-void
 
     :pswitch_11
-    check-cast v2, Lcom/armmc/app/ui/onboarding/OnboardingFragment;
+    check-cast v2, Lcom/minehost/app/ui/onboarding/OnboardingFragment;
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/onboarding/OnboardingFragment;->d0()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/onboarding/OnboardingFragment;->d0()V
 
     return-void
 
@@ -636,7 +636,7 @@
     return-void
 
     :pswitch_14
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     check-cast v2, LP1/j;
 
@@ -659,13 +659,13 @@
     return-void
 
     :pswitch_17
-    check-cast v2, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v2, Lcom/minehost/app/ui/backups/BackupsFragment;
 
-    iget-object v3, v2, Lcom/armmc/app/ui/backups/BackupsFragment;->l0:LC2/b;
+    iget-object v3, v2, Lcom/minehost/app/ui/backups/BackupsFragment;->l0:LC2/b;
 
     new-instance v4, LS1/h;
 
-    invoke-direct {v4, v2, p1}, LS1/h;-><init>(Lcom/armmc/app/ui/backups/BackupsFragment;I)V
+    invoke-direct {v4, v2, p1}, LS1/h;-><init>(Lcom/minehost/app/ui/backups/BackupsFragment;I)V
 
     invoke-virtual {v3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 

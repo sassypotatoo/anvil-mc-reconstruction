@@ -34,7 +34,7 @@
 
     packed-switch p1, :pswitch_data_0
 
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -43,7 +43,7 @@
     return-void
 
     :pswitch_0
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -52,7 +52,7 @@
     return-void
 
     :pswitch_1
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -96,7 +96,7 @@
     return-void
 
     :pswitch_7
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -105,7 +105,7 @@
     return-void
 
     :pswitch_8
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -114,7 +114,7 @@
     return-void
 
     :pswitch_9
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -123,7 +123,7 @@
     return-void
 
     :pswitch_a
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -132,7 +132,7 @@
     return-void
 
     :pswitch_b
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -141,7 +141,7 @@
     return-void
 
     :pswitch_c
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -150,7 +150,7 @@
     return-void
 
     :pswitch_d
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -159,7 +159,7 @@
     return-void
 
     :pswitch_e
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -168,7 +168,7 @@
     return-void
 
     :pswitch_f
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -177,7 +177,7 @@
     return-void
 
     :pswitch_10
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -221,7 +221,7 @@
     return-void
 
     :pswitch_16
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -230,7 +230,7 @@
     return-void
 
     :pswitch_17
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -239,7 +239,7 @@
     return-void
 
     :pswitch_18
-    sget-object p1, Lcom/armmc/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilesFragment;->E0:Ljava/util/Set;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 
@@ -248,7 +248,7 @@
     return-void
 
     :pswitch_19
-    sget-object p1, Lcom/armmc/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/files/FilePreviewFragment;->D0:Ljava/util/Set;
 
     iget-object p1, p0, LP1/J;->b:Lu4/d;
 

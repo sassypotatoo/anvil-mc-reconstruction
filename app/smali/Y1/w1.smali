@@ -49,9 +49,9 @@
     :pswitch_1
     iget-object p1, p0, LY1/w1;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/servers/MapViewerFragment;
+    check-cast p1, Lcom/minehost/app/ui/servers/MapViewerFragment;
 
-    iget-object p1, p1, Lcom/armmc/app/ui/servers/MapViewerFragment;->l0:Landroid/widget/ProgressBar;
+    iget-object p1, p1, Lcom/minehost/app/ui/servers/MapViewerFragment;->l0:Landroid/widget/ProgressBar;
 
     if-eqz p1, :cond_0
 
@@ -175,7 +175,7 @@
 
     iget-object p2, p0, LY1/w1;->b:Ljava/lang/Object;
 
-    check-cast p2, Lcom/armmc/app/ui/servers/MapViewerFragment;
+    check-cast p2, Lcom/minehost/app/ui/servers/MapViewerFragment;
 
     invoke-virtual {p2, p1}, Landroidx/fragment/app/u;->s(I)Ljava/lang/String;
 
@@ -185,7 +185,7 @@
 
     invoke-static {p1, p3}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p2, p1}, Lcom/armmc/app/ui/servers/MapViewerFragment;->d0(Ljava/lang/String;)V
+    invoke-virtual {p2, p1}, Lcom/minehost/app/ui/servers/MapViewerFragment;->d0(Ljava/lang/String;)V
 
     :cond_3
     return-void

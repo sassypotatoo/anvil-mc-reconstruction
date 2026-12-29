@@ -20,7 +20,7 @@
 
 .field public final c:LY1/r4;
 
-.field public final d:Lcom/armmc/app/ui/servers/ScheduledTask;
+.field public final d:Lcom/minehost/app/ui/servers/ScheduledTask;
 
 .field public final e:LY1/O;
 
@@ -68,7 +68,7 @@
 
 
 # direct methods
-.method public constructor <init>(Landroid/content/Context;Landroidx/fragment/app/K;LY1/r4;Lcom/armmc/app/ui/servers/ScheduledTask;LY1/O;)V
+.method public constructor <init>(Landroid/content/Context;Landroidx/fragment/app/K;LY1/r4;Lcom/minehost/app/ui/servers/ScheduledTask;LY1/O;)V
     .locals 1
 
     const-string v0, "caps"
@@ -83,7 +83,7 @@
 
     iput-object p3, p0, LY1/V3;->c:LY1/r4;
 
-    iput-object p4, p0, LY1/V3;->d:Lcom/armmc/app/ui/servers/ScheduledTask;
+    iput-object p4, p0, LY1/V3;->d:Lcom/minehost/app/ui/servers/ScheduledTask;
 
     iput-object p5, p0, LY1/V3;->e:LY1/O;
 
@@ -134,11 +134,11 @@
     :cond_1
     iput-object p2, p0, LY1/V3;->f:Ljava/util/ArrayList;
 
-    sget-object p1, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object p1, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getEVERY_MINUTE_OPTIONS$cp()[I
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getEVERY_MINUTE_OPTIONS$cp()[I
 
     move-result-object p1
 
@@ -363,11 +363,11 @@
     goto :goto_5
 
     :cond_7
-    sget-object v0, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v0, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getWEATHER_PRESETS$cp()Ljava/util/List;
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getWEATHER_PRESETS$cp()Ljava/util/List;
 
     move-result-object v0
 
@@ -396,7 +396,7 @@
 
     check-cast v7, Ljava/lang/String;
 
-    sget-object v8, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v8, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v8}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -409,11 +409,11 @@
     goto :goto_3
 
     :cond_8
-    sget-object v0, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v0, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getTIME_PRESETS$cp()Ljava/util/List;
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getTIME_PRESETS$cp()Ljava/util/List;
 
     move-result-object v0
 
@@ -442,7 +442,7 @@
 
     check-cast v7, Ljava/lang/String;
 
-    sget-object v8, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v8, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     invoke-virtual {v8}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -730,7 +730,7 @@
 
     if-eqz v0, :cond_0
 
-    sget-object v1, Lcom/armmc/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
+    sget-object v1, Lcom/minehost/app/ui/servers/ScheduledTask;->Companion:LY1/P3;
 
     iget-object v2, p0, LY1/V3;->a:Landroid/content/Context;
 

@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:Lkotlin/jvm/internal/t;
 
-.field public final synthetic b:Lcom/armmc/app/backup/BackupSnapshotWorker;
+.field public final synthetic b:Lcom/minehost/app/backup/BackupSnapshotWorker;
 
 .field public final synthetic c:Landroid/content/Context;
 
@@ -21,14 +21,14 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lkotlin/jvm/internal/t;Lcom/armmc/app/backup/BackupSnapshotWorker;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)V
+.method public synthetic constructor <init>(Lkotlin/jvm/internal/t;Lcom/minehost/app/backup/BackupSnapshotWorker;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;I)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, LA1/F;->a:Lkotlin/jvm/internal/t;
 
-    iput-object p2, p0, LA1/F;->b:Lcom/armmc/app/backup/BackupSnapshotWorker;
+    iput-object p2, p0, LA1/F;->b:Lcom/minehost/app/backup/BackupSnapshotWorker;
 
     iput-object p3, p0, LA1/F;->c:Landroid/content/Context;
 
@@ -90,7 +90,7 @@
 
     move-result-object p1
 
-    iget-object p2, p0, LA1/F;->b:Lcom/armmc/app/backup/BackupSnapshotWorker;
+    iget-object p2, p0, LA1/F;->b:Lcom/minehost/app/backup/BackupSnapshotWorker;
 
     invoke-virtual {p2, p1}, Lh1/u;->setForegroundAsync(Lh1/m;)Lg5/b;
 

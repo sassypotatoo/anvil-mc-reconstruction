@@ -146,9 +146,9 @@
     return-void
 
     :pswitch_5
-    check-cast v1, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v1, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-object v2, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->g6:Lu4/d;
+    iget-object v2, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->g6:Lu4/d;
 
     check-cast v0, Lu4/d;
 
@@ -157,13 +157,13 @@
     goto :goto_0
 
     :cond_4
-    iput-object p1, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->g6:Lu4/d;
+    iput-object p1, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->g6:Lu4/d;
 
     const/4 p1, 0x0
 
-    iput-boolean p1, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->f6:Z
+    iput-boolean p1, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->f6:Z
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->X1()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->X1()V
 
     :goto_0
     return-void

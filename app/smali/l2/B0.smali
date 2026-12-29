@@ -14,7 +14,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/wrapped/ui/WrappedActivity;IFLl2/O;)V
+.method public constructor <init>(Lcom/minehost/app/wrapped/ui/WrappedActivity;IFLl2/O;)V
     .locals 0
 
     iput p3, p0, Ll2/B0;->c:F

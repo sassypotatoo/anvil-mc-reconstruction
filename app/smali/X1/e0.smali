@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/profile/ProfileFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/ProfileFragment;I)V
     .locals 0
 
     iput p2, p0, LX1/e0;->a:I
 
-    iput-object p1, p0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iput-object p1, p0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -54,7 +54,7 @@
 
     invoke-static {v1, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->V()Landroidx/fragment/app/x;
 
@@ -76,7 +76,7 @@
 
     move-result-object v3
 
-    check-cast v3, Lcom/armmc/app/MainActivity;
+    check-cast v3, Lcom/minehost/app/MainActivity;
 
     sget-object v6, Lf2/j;->b:Lf2/j;
 
@@ -150,7 +150,7 @@
 
     if-eqz v1, :cond_1
 
-    invoke-virtual {v3}, Lcom/armmc/app/MainActivity;->G()V
+    invoke-virtual {v3}, Lcom/minehost/app/MainActivity;->G()V
 
     :cond_1
     sget-object v1, LX6/r;->a:LX6/r;
@@ -166,7 +166,7 @@
 
     const-string v1, "https://discord.gg/3gQW23CXkM"
 
-    iget-object v2, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v2, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v2, v1}, Lg8/b;->y(Landroidx/fragment/app/u;Ljava/lang/String;)V
 
@@ -181,7 +181,7 @@
 
     invoke-static {v1, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -202,7 +202,7 @@
 
     invoke-static {v1, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->l()Landroidx/fragment/app/x;
 
@@ -240,7 +240,7 @@
 
     const-string v1, "https://anvil-mc.com/delete-account"
 
-    iget-object v2, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v2, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v2, v1}, Lg8/b;->y(Landroidx/fragment/app/u;Ljava/lang/String;)V
 
@@ -255,9 +255,9 @@
 
     invoke-static {v7, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v6, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v6, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    iget-object v7, v6, Lcom/armmc/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v7, v6, Lcom/minehost/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     const-string v8, "auth"
 
@@ -295,7 +295,7 @@
 
     invoke-virtual {v1, v3}, Lu4/d;->setContentView(Landroid/view/View;)V
 
-    iget-boolean v4, v6, Lcom/armmc/app/ui/profile/ProfileFragment;->q0:Z
+    iget-boolean v4, v6, Lcom/minehost/app/ui/profile/ProfileFragment;->q0:Z
 
     const v5, 0x7f0a0458
 
@@ -375,7 +375,7 @@
 
     const/4 v7, 0x7
 
-    invoke-direct {v5, v1, v6, v7}, LX1/g0;-><init>(Lu4/d;Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v5, v1, v6, v7}, LX1/g0;-><init>(Lu4/d;Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -389,7 +389,7 @@
 
     new-instance v5, LX1/g0;
 
-    invoke-direct {v5, v1, v6, v2}, LX1/g0;-><init>(Lu4/d;Lcom/armmc/app/ui/profile/ProfileFragment;I)V
+    invoke-direct {v5, v1, v6, v2}, LX1/g0;-><init>(Lu4/d;Lcom/minehost/app/ui/profile/ProfileFragment;I)V
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -422,7 +422,7 @@
     :cond_5
     if-eqz v7, :cond_8
 
-    sget v2, Lcom/armmc/app/ArmMCMessagingService;->u:I
+    sget v2, Lcom/minehost/app/ArmMCMessagingService;->u:I
 
     check-cast v7, Lt5/e;
 
@@ -491,7 +491,7 @@
 
     invoke-static {v2, v5, v5, v7, v1}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
-    iget-object v1, v6, Lcom/armmc/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object v1, v6, Lcom/minehost/app/ui/profile/ProfileFragment;->l0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz v1, :cond_7
 
@@ -557,7 +557,7 @@
 
     invoke-static {v1, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
@@ -582,7 +582,7 @@
 
     invoke-static {v1, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -603,7 +603,7 @@
 
     invoke-static {v1, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -626,7 +626,7 @@
 
     const-string v1, "https://anvil-mc.com/terms-of-service"
 
-    iget-object v2, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v2, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v2, v1}, Lg8/b;->y(Landroidx/fragment/app/u;Ljava/lang/String;)V
 
@@ -643,7 +643,7 @@
 
     const-string v1, "https://anvil-mc.com/privacy-policy"
 
-    iget-object v2, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v2, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v2, v1}, Lg8/b;->y(Landroidx/fragment/app/u;Ljava/lang/String;)V
 
@@ -658,7 +658,7 @@
 
     invoke-static {v1, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v1, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->l()Landroidx/fragment/app/x;
 
@@ -711,17 +711,17 @@
 
     invoke-static {v2, v6}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object v3, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v3, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-virtual {v3}, Landroidx/fragment/app/u;->l()Landroidx/fragment/app/x;
 
     move-result-object v6
 
-    instance-of v7, v6, Lcom/armmc/app/MainActivity;
+    instance-of v7, v6, Lcom/minehost/app/MainActivity;
 
     if-eqz v7, :cond_b
 
-    check-cast v6, Lcom/armmc/app/MainActivity;
+    check-cast v6, Lcom/minehost/app/MainActivity;
 
     goto :goto_6
 
@@ -731,11 +731,11 @@
     :goto_6
     if-eqz v6, :cond_c
 
-    invoke-virtual {v6}, Lcom/armmc/app/MainActivity;->z()Lg2/m;
+    invoke-virtual {v6}, Lcom/minehost/app/MainActivity;->z()Lg2/m;
 
     move-result-object v6
 
-    iget-object v7, v3, Lcom/armmc/app/ui/profile/ProfileFragment;->C0:Lu4/d;
+    iget-object v7, v3, Lcom/minehost/app/ui/profile/ProfileFragment;->C0:Lu4/d;
 
     invoke-virtual {v2, v4}, Landroid/view/View;->setEnabled(Z)V
 
@@ -767,7 +767,7 @@
 
     new-instance v4, LX1/o0;
 
-    invoke-direct {v4, v6, v3, v7, v5}, LX1/o0;-><init>(Lg2/m;Lcom/armmc/app/ui/profile/ProfileFragment;Lu4/d;Lc7/f;)V
+    invoke-direct {v4, v6, v3, v7, v5}, LX1/o0;-><init>(Lg2/m;Lcom/minehost/app/ui/profile/ProfileFragment;Lu4/d;Lc7/f;)V
 
     invoke-static {v2, v5, v5, v4, v1}, Lv7/B;->u(Lv7/z;Lv7/x;Lv7/A;Ll7/p;I)Lv7/u0;
 
@@ -792,7 +792,7 @@
     goto :goto_7
 
     :cond_d
-    iget-object v1, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v1, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
     invoke-static {v1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 
@@ -858,13 +858,13 @@
 
     check-cast v2, Landroid/view/ViewGroup;
 
-    new-instance v4, Lcom/armmc/app/ui/servers/ConfettiView;
+    new-instance v4, Lcom/minehost/app/ui/servers/ConfettiView;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->W()Landroid/content/Context;
 
     move-result-object v1
 
-    invoke-direct {v4, v1, v5}, Lcom/armmc/app/ui/servers/ConfettiView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    invoke-direct {v4, v1, v5}, Lcom/minehost/app/ui/servers/ConfettiView;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
 
     new-instance v1, Landroid/view/ViewGroup$LayoutParams;
 
@@ -876,13 +876,13 @@
 
     invoke-virtual {v2, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ConfettiView;->d()V
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ConfettiView;->d()V
 
     new-instance v1, LX1/l;
 
-    invoke-direct {v1, v2, v4, v3}, LX1/l;-><init>(Landroid/view/ViewGroup;Lcom/armmc/app/ui/servers/ConfettiView;I)V
+    invoke-direct {v1, v2, v4, v3}, LX1/l;-><init>(Landroid/view/ViewGroup;Lcom/minehost/app/ui/servers/ConfettiView;I)V
 
-    iput-object v1, v4, Lcom/armmc/app/ui/servers/ConfettiView;->t:Ll7/a;
+    iput-object v1, v4, Lcom/minehost/app/ui/servers/ConfettiView;->t:Ll7/a;
 
     :goto_7
     sget-object v1, LX6/r;->a:LX6/r;
@@ -898,15 +898,15 @@
 
     move-result v1
 
-    iget-object v2, v0, LX1/e0;->b:Lcom/armmc/app/ui/profile/ProfileFragment;
+    iget-object v2, v0, LX1/e0;->b:Lcom/minehost/app/ui/profile/ProfileFragment;
 
-    iget-object v4, v2, Lcom/armmc/app/ui/profile/ProfileFragment;->k0:LD1/i;
+    iget-object v4, v2, Lcom/minehost/app/ui/profile/ProfileFragment;->k0:LD1/i;
 
     if-eqz v4, :cond_10
 
-    iput-boolean v3, v2, Lcom/armmc/app/ui/profile/ProfileFragment;->w0:Z
+    iput-boolean v3, v2, Lcom/minehost/app/ui/profile/ProfileFragment;->w0:Z
 
-    invoke-virtual {v2, v1}, Lcom/armmc/app/ui/profile/ProfileFragment;->x0(Z)V
+    invoke-virtual {v2, v1}, Lcom/minehost/app/ui/profile/ProfileFragment;->x0(Z)V
 
     :cond_10
     sget-object v1, LX6/r;->a:LX6/r;

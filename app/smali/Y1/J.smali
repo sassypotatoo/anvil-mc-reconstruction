@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 0
 
     iput p1, p0, LY1/J;->a:I
 
-    iput-object p2, p0, LY1/J;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/J;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,7 +36,7 @@
 
     const/4 v2, 0x0
 
-    iget-object v3, p0, LY1/J;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v3, p0, LY1/J;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     const-string v4, "<unused var>"
 
@@ -44,19 +44,19 @@
 
     packed-switch v5, :pswitch_data_0
 
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i3:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i3:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_4
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->q3:Landroid/view/View;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->q3:Landroid/view/View;
 
     if-eqz p1, :cond_3
 
@@ -73,9 +73,9 @@
 
     const/4 p2, 0x3
 
-    invoke-direct {p1, p2, v3}, LY1/O;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+    invoke-direct {p1, p2, v3}, LY1/O;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
 
-    iget-object p2, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->F5:LC2/b;
+    iget-object p2, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->F5:LC2/b;
 
     invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -109,7 +109,7 @@
     goto :goto_0
 
     :cond_2
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->k2()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->k2()V
 
     :goto_0
     return-void
@@ -129,19 +129,19 @@
     throw v2
 
     :pswitch_0
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->i1:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->i1:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_7
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->j1:Landroid/view/View;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->j1:Landroid/view/View;
 
     if-eqz p1, :cond_6
 
@@ -152,7 +152,7 @@
     :cond_5
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->t2()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->t2()V
 
     return-void
 
@@ -171,19 +171,19 @@
     throw v2
 
     :pswitch_1
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->s0:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->s0:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_a
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->t0:Landroid/view/View;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->t0:Landroid/view/View;
 
     if-eqz p1, :cond_9
 
@@ -194,7 +194,7 @@
     :cond_8
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->M1()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->M1()V
 
     return-void
 
@@ -213,25 +213,25 @@
     throw v2
 
     :pswitch_2
-    sget-object p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->Q0:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->Q0:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_c
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->t2()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->t2()V
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->m1:Landroid/widget/TextView;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->m1:Landroid/widget/TextView;
 
     if-eqz p1, :cond_b
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->z2()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->z2()V
 
     :cond_b
     return-void
@@ -244,21 +244,21 @@
     throw v2
 
     :pswitch_3
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->M4:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->M4:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_f
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iput-boolean p2, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->P4:Z
+    iput-boolean p2, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->P4:Z
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->N4:Landroid/view/View;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->N4:Landroid/view/View;
 
     if-eqz p1, :cond_e
 
@@ -286,13 +286,13 @@
     throw v2
 
     :pswitch_4
-    sget-object v5, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v5, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->y4:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->y4:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     const-string v4, "geyserSwitch"
 
@@ -302,7 +302,7 @@
 
     if-eqz p2, :cond_11
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->J4:LY1/I6;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->J4:LY1/I6;
 
     if-eqz p1, :cond_11
 
@@ -314,7 +314,7 @@
 
     if-ne p1, v5, :cond_11
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->y4:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->y4:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_10
 
@@ -340,7 +340,7 @@
 
     new-instance p2, LY1/p0;
 
-    invoke-direct {p2, v1, v3}, LY1/p0;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+    invoke-direct {p2, v1, v3}, LY1/p0;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
 
     const v1, 0x7f1405fc
 
@@ -354,9 +354,9 @@
     throw v2
 
     :cond_11
-    iput-boolean p2, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->D4:Z
+    iput-boolean p2, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->D4:Z
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->z4:Landroid/view/View;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->z4:Landroid/view/View;
 
     if-eqz p1, :cond_14
 
@@ -367,9 +367,9 @@
     :cond_12
     invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->o2()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->o2()V
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->J4:LY1/I6;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->J4:LY1/I6;
 
     if-eqz p1, :cond_13
 
@@ -408,21 +408,21 @@
     throw v2
 
     :pswitch_5
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     sget-object p1, LY1/d1;->a:Ljava/util/Set;
 
-    iget-object p1, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->V4:Lcom/google/android/material/switchmaterial/SwitchMaterial;
+    iget-object p1, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->V4:Lcom/google/android/material/switchmaterial/SwitchMaterial;
 
     if-eqz p1, :cond_16
 
     invoke-static {p1}, LY1/d1;->b(Landroid/view/View;)V
 
-    iput-boolean p2, v3, Lcom/armmc/app/ui/servers/CreateServerFragment;->Y4:Z
+    iput-boolean p2, v3, Lcom/minehost/app/ui/servers/CreateServerFragment;->Y4:Z
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->q1()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->q1()V
 
     return-void
 
@@ -434,11 +434,11 @@
     throw v2
 
     :pswitch_6
-    sget-object p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->n2()V
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->n2()V
 
     return-void
 

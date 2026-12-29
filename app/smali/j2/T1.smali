@@ -7,7 +7,7 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/worldmap/WorldMapView;
+.field public final synthetic a:Lcom/minehost/app/worldmap/WorldMapView;
 
 .field public final synthetic b:Lj2/X1;
 
@@ -17,12 +17,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapView;Lj2/X1;DD)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapView;Lj2/X1;DD)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lj2/T1;->a:Lcom/armmc/app/worldmap/WorldMapView;
+    iput-object p1, p0, Lj2/T1;->a:Lcom/minehost/app/worldmap/WorldMapView;
 
     iput-object p2, p0, Lj2/T1;->b:Lj2/X1;
 
@@ -38,9 +38,9 @@
 .method public final run()V
     .locals 6
 
-    iget-object v0, p0, Lj2/T1;->a:Lcom/armmc/app/worldmap/WorldMapView;
+    iget-object v0, p0, Lj2/T1;->a:Lcom/minehost/app/worldmap/WorldMapView;
 
-    iget-object v1, v0, Lcom/armmc/app/worldmap/WorldMapView;->O0:Ljava/lang/String;
+    iget-object v1, v0, Lcom/minehost/app/worldmap/WorldMapView;->O0:Ljava/lang/String;
 
     iget-object v2, p0, Lj2/T1;->b:Lj2/X1;
 
@@ -52,13 +52,13 @@
 
     if-eqz v1, :cond_0
 
-    iget v1, v0, Lcom/armmc/app/worldmap/WorldMapView;->O:F
+    iget v1, v0, Lcom/minehost/app/worldmap/WorldMapView;->O:F
 
     iget-wide v2, p0, Lj2/T1;->c:D
 
     iget-wide v4, p0, Lj2/T1;->d:D
 
-    invoke-virtual/range {v0 .. v5}, Lcom/armmc/app/worldmap/WorldMapView;->b(FDD)V
+    invoke-virtual/range {v0 .. v5}, Lcom/minehost/app/worldmap/WorldMapView;->b(FDD)V
 
     :cond_0
     return-void

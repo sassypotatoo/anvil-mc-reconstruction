@@ -6,16 +6,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/DashboardSocketService;
+.field public final synthetic b:Lcom/minehost/app/DashboardSocketService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/DashboardSocketService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/DashboardSocketService;I)V
     .locals 0
 
     iput p2, p0, Lu1/W;->a:I
 
-    iput-object p1, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iput-object p1, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
@@ -57,11 +57,11 @@
 
     invoke-static {v4, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-boolean p1, Lcom/armmc/app/DashboardSocketService;->P:Z
+    sget-boolean p1, Lcom/minehost/app/DashboardSocketService;->P:Z
 
-    iget-object p1, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p1, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
-    invoke-virtual {p1}, Lcom/armmc/app/DashboardSocketService;->a()V
+    invoke-virtual {p1}, Lcom/minehost/app/DashboardSocketService;->a()V
 
     invoke-virtual {p1}, Landroid/app/Service;->stopSelf()V
 
@@ -92,25 +92,25 @@
 
     if-eq p1, v2, :cond_0
 
-    iget-object p2, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p2, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
-    iput p1, p2, Lcom/armmc/app/DashboardSocketService;->v:I
+    iput p1, p2, Lcom/minehost/app/DashboardSocketService;->v:I
 
     :cond_0
-    iget-object p2, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p2, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
-    iput-wide v2, p2, Lcom/armmc/app/DashboardSocketService;->w:J
+    iput-wide v2, p2, Lcom/minehost/app/DashboardSocketService;->w:J
 
-    iget-object p2, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p2, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
-    invoke-virtual {p2}, Lcom/armmc/app/DashboardSocketService;->e()Z
+    invoke-virtual {p2}, Lcom/minehost/app/DashboardSocketService;->e()Z
 
     :try_start_0
-    iget-object p2, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p2, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
     const-class v0, Landroid/app/NotificationManager;
 
@@ -129,21 +129,21 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
-    iget-object p2, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p2, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
-    iget-object v0, p2, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object v0, p2, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz v0, :cond_2
 
     new-instance v2, Lu1/V;
 
-    invoke-direct {v2, p2, p1, v1}, Lu1/V;-><init>(Lcom/armmc/app/DashboardSocketService;II)V
+    invoke-direct {v2, p2, p1, v1}, Lu1/V;-><init>(Lcom/minehost/app/DashboardSocketService;II)V
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    iget-object p1, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p1, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
-    iget-object p1, p1, Lcom/armmc/app/DashboardSocketService;->y:LO1/k;
+    iget-object p1, p1, Lcom/minehost/app/DashboardSocketService;->y:LO1/k;
 
     if-eqz p1, :cond_1
 
@@ -169,9 +169,9 @@
     goto/16 :goto_5
 
     :cond_3
-    iget-object p2, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p2, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
-    iget-object p2, p2, Lcom/armmc/app/DashboardSocketService;->y:LO1/k;
+    iget-object p2, p2, Lcom/minehost/app/DashboardSocketService;->y:LO1/k;
 
     if-eqz p2, :cond_7
 
@@ -353,9 +353,9 @@
     goto :goto_5
 
     :cond_e
-    iget-object p1, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p1, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
-    iget-object v0, p1, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object v0, p1, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz v0, :cond_f
 
@@ -382,15 +382,15 @@
 
     if-eq p1, v2, :cond_11
 
-    iget-object p2, p0, Lu1/W;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object p2, p0, Lu1/W;->b:Lcom/minehost/app/DashboardSocketService;
 
-    iget-object v1, p2, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object v1, p2, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz v1, :cond_10
 
     new-instance v2, Lu1/V;
 
-    invoke-direct {v2, p2, p1, v0}, Lu1/V;-><init>(Lcom/armmc/app/DashboardSocketService;II)V
+    invoke-direct {v2, p2, p1, v0}, Lu1/V;-><init>(Lcom/minehost/app/DashboardSocketService;II)V
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 

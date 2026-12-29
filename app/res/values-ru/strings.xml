@@ -108,24 +108,24 @@
     <string name="anvil_cmd_world_saved">Сохранение мира запущено.</string>
     <string name="app_update_banner_blocked_subtitle">Игроки Bedrock смогут зайти только после обновления</string>
     <string name="app_update_banner_blocked_title">Обновление для игроков Bedrock</string>
-    <string name="app_update_banner_held_subtitle">Обновления Geyser ждут новый Anvil-MC</string>
+    <string name="app_update_banner_held_subtitle">Обновления Geyser ждут новый MineHost</string>
     <string name="app_update_banner_held_title">Обнови, чтобы Geyser оставался актуальным</string>
-    <string name="app_update_banner_subtitle_new">Новая версия Anvil-MC</string>
+    <string name="app_update_banner_subtitle_new">Новая версия MineHost</string>
     <string name="app_update_banner_title">Доступно обновление</string>
-    <string name="app_update_blocked_message">Серверу %1$s нужен новый Anvil-MC для Bedrock. Пока ты не обновишься, игроки с последней версией Bedrock не смогут зайти. Игроки Java смогут.</string>
+    <string name="app_update_blocked_message">Серверу %1$s нужен новый MineHost для Bedrock. Пока ты не обновишься, игроки с последней версией Bedrock не смогут зайти. Игроки Java смогут.</string>
     <string name="app_update_blocked_title">Игроки Bedrock не могут зайти</string>
     <string name="app_update_downloading">Загрузка… %1$d%%</string>
     <string name="app_update_failed">Не удалось загрузить обновление. Проверь подключение и попробуй снова.</string>
-    <string name="app_update_held_message">Новому Geyser для %1$s нужен новый Anvil-MC. Пока сервер оставляет старый, но игроки Bedrock не смогут зайти, как только выйдет обновление Minecraft.</string>
+    <string name="app_update_held_message">Новому Geyser для %1$s нужен новый MineHost. Пока сервер оставляет старый, но игроки Bedrock не смогут зайти, как только выйдет обновление Minecraft.</string>
     <string name="app_update_held_title">Geyser не может обновиться</string>
     <string name="app_update_later">Позже</string>
-    <string name="app_update_message">Новый Anvil-MC готов. С ним твои серверы работают с последними версиями Minecraft, Geyser и Bedrock.</string>
+    <string name="app_update_message">Новый MineHost готов. С ним твои серверы работают с последними версиями Minecraft, Geyser и Bedrock.</string>
     <string name="app_update_now">Обновить сейчас</string>
     <string name="app_update_open_browser">Скачать в браузере</string>
     <string name="app_update_open_play">Открыть Google Play</string>
     <string name="app_update_opening_installer">Открываем установщик…</string>
     <string name="app_update_required_hero">Требуется <annotation type="accent">обновление</annotation></string>
-    <string name="app_update_required_message">Эта версия Anvil-MC больше не работает с последними версиями Minecraft и Geyser. Обновись, чтобы твои серверы продолжали работать.</string>
+    <string name="app_update_required_message">Эта версия MineHost больше не работает с последними версиями Minecraft и Geyser. Обновись, чтобы твои серверы продолжали работать.</string>
     <string name="app_update_required_server_running">Твой сервер запущен. Обновление сначала остановит его, так что предупреди игроков.</string>
     <string name="app_update_stopping_server">Останавливаем сервер…</string>
     <string name="app_update_title">Доступно обновление</string>
@@ -407,7 +407,7 @@
     <string name="cancel_reason_performance">Производительность сервера или ошибки</string>
     <string name="cancel_reason_short_term">Мне это было нужно ненадолго</string>
     <string name="cancel_reason_skip">Пропустить</string>
-    <string name="cancel_reason_subtitle">Ваш ответ поможет нам улучшить Anvil-MC.</string>
+    <string name="cancel_reason_subtitle">Ваш ответ поможет нам улучшить MineHost.</string>
     <string name="cancel_reason_switched_host">Я перешёл к другому хостингу</string>
     <string name="cancel_reason_title">Почему вы уходите?</string>
     <string name="cancel_reason_too_expensive">Слишком дорого</string>
@@ -679,7 +679,7 @@
     <string name="conn_help_c_login_check_issue">Сервер подтверждает каждый вход через Microsoft, и эта проверка не прошла. Такое бывает редко и обычно проходит со следующей попытки.</string>
     <string name="conn_help_c_login_check_title">Сервер не смог проверить их вход</string>
     <string name="conn_help_c_maintenance_fix">Попробуй позже. Друзья в твоей сети Wi-Fi могут использовать адрес с меткой %1$s.</string>
-    <string name="conn_help_c_maintenance_issue">Туннели Anvil-MC на обслуживании, поэтому зайти могут только люди в твоей сети Wi-Fi.</string>
+    <string name="conn_help_c_maintenance_issue">Туннели MineHost на обслуживании, поэтому зайти могут только люди в твоей сети Wi-Fi.</string>
     <string name="conn_help_c_maintenance_title">Публичные адреса на паузе</string>
     <string name="conn_help_c_modpack_fix">Установите ту же сборку той же версии, например через Modrinth App или Prism Launcher.</string>
     <string name="conn_help_c_modpack_issue">На сервере стоит сборка модов, и обычный Minecraft не может зайти.</string>
@@ -891,8 +891,8 @@
     <string name="copy_toast_msg">Ссылка скопирована в буфер обмена.</string>
     <string name="crash_pack_incomplete">Ему нужны моды, которые автор не включил и которых нет на Modrinth: %1$s. Попробуйте другой модпак или сообщите автору.</string>
     <string name="crash_restart_channel">Перезапуски после сбоя</string>
-    <string name="crash_restart_console_gave_up">[Anvil] Сервер упал %1$d раз за %2$d мин, больше он не перезапускается</string>
-    <string name="crash_restart_console_restarting">[Anvil] Сервер упал. Перезапуск...</string>
+    <string name="crash_restart_console_gave_up">[MineHost] Сервер упал %1$d раз за %2$d мин, больше он не перезапускается</string>
+    <string name="crash_restart_console_restarting">[MineHost] Сервер упал. Перезапуск...</string>
     <string name="crash_restart_desc">Снова запускает сервер, если он упал во время работы</string>
     <string name="crash_restart_notif_gave_up">%1$s постоянно падает</string>
     <string name="crash_restart_notif_gave_up_text">Он упал %1$d раз за %2$d минут, поэтому остался выключенным. Открой приложение, чтобы узнать причину.</string>
@@ -1132,7 +1132,7 @@
     <string name="datapack_unqueue">Убрать из очереди</string>
     <string name="default_error_msg">Неизвестная ошибка</string>
     <string name="dialog_drive_backup_btn">Подключить и сохранить</string>
-    <string name="dialog_drive_backup_permission_body">Google попросит разрешить Anvil-MC создавать файлы на вашем Drive. Мы имеем доступ только к файлам, которые создаём сами, не к остальным.</string>
+    <string name="dialog_drive_backup_permission_body">Google попросит разрешить MineHost создавать файлы на вашем Drive. Мы имеем доступ только к файлам, которые создаём сами, не к остальным.</string>
     <string name="dialog_drive_backup_permission_label">ТРЕБУЕТСЯ РАЗРЕШЕНИЕ</string>
     <string name="dialog_drive_backup_subtitle">Весь сервер (мир, игроки, настройки и дополнения) сохраняется как ZIP в вашем Google Диске, и его можно восстановить на любом телефоне.</string>
     <string name="dialog_drive_backup_title">Резервная копия на Google Drive</string>
@@ -1148,8 +1148,8 @@
     <string name="dialog_world_import_subtitle">Заменяет текущий мир миром из ZIP-файла. Существующие данные мира будут удалены.</string>
     <string name="dialog_world_import_warning_body">Данные Верхнего мира, Незера и Края будут безвозвратно удалены перед импортом. Сначала сделайте резервную копию, если нужно.</string>
     <string name="dialog_world_import_warning_label">НЕОБРАТИМОЕ ДЕЙСТВИЕ</string>
-    <string name="dialog_world_import_zip_body">Резервные копии Anvil-MC содержат Верхний мир, Незер и Край как отдельные папки в ZIP. Также поддерживаются ZIP с одним миром (файлы в корне архива).</string>
-    <string name="dialog_world_import_zip_body_bedrock">Резервные копии Anvil-MC хранят каждое измерение как отдельную папку в ZIP. Также подойдёт один мир Bedrock (.mcworld или ZIP).</string>
+    <string name="dialog_world_import_zip_body">Резервные копии MineHost содержат Верхний мир, Незер и Край как отдельные папки в ZIP. Также поддерживаются ZIP с одним миром (файлы в корне архива).</string>
+    <string name="dialog_world_import_zip_body_bedrock">Резервные копии MineHost хранят каждое измерение как отдельную папку в ZIP. Также подойдёт один мир Bedrock (.mcworld или ZIP).</string>
     <string name="dialog_world_import_zip_label">ФОРМАТ ZIP</string>
     <string name="drive_backup_auth_failed">Доступ к Google Drive отклонён</string>
     <string name="drive_backup_authorizing">Подключение к Google Drive…</string>
@@ -1217,7 +1217,7 @@
     <string name="faq_cd_expand">Развернуть</string>
     <string name="faq_discord_body">Заходите в наш Discord за поддержкой команды и сообщества.</string>
     <string name="faq_join_discord">Перейти в Discord</string>
-    <string name="faq_q_1">Что умеет запускать Anvil-MC?</string>
+    <string name="faq_q_1">Что умеет запускать MineHost?</string>
     <string name="faq_q_10">Что делает \"Блокировать пиратов\"?</string>
     <string name="faq_q_2">Какие версии Minecraft поддерживаются?</string>
     <string name="faq_q_3">Как друзьям зайти на сервер?</string>
@@ -1246,13 +1246,13 @@
     <string name="feedback_device_info_title">Добавить данные устройства</string>
     <string name="feedback_error_network">Не удалось отправить. Проверьте подключение и попробуйте снова.</string>
     <string name="feedback_error_rate_limited">Сегодня вы отправили много отзывов. Попробуйте позже.</string>
-    <string name="feedback_hint_idea">Что сделало бы Anvil-MC лучше для вас?</string>
+    <string name="feedback_hint_idea">Что сделало бы MineHost лучше для вас?</string>
     <string name="feedback_hint_other">О чём хотите рассказать?</string>
     <string name="feedback_hint_problem">Что произошло и чего вы ожидали?</string>
     <string name="feedback_prompt_accept">Оставить отзыв</string>
     <string name="feedback_prompt_later">Не сейчас</string>
-    <string name="feedback_prompt_message">Вы уже давно пользуетесь Anvil-MC. Что нам стоит добавить или исправить?</string>
-    <string name="feedback_prompt_title">Помогите улучшить Anvil-MC</string>
+    <string name="feedback_prompt_message">Вы уже давно пользуетесь MineHost. Что нам стоит добавить или исправить?</string>
+    <string name="feedback_prompt_title">Помогите улучшить MineHost</string>
     <string name="feedback_row_subtitle">Идеи, проблемы, что угодно</string>
     <string name="feedback_row_title">Отправить отзыв</string>
     <string name="feedback_send">Отправить</string>
@@ -1374,7 +1374,7 @@
     <string name="files_move_here">Переместить сюда</string>
     <string name="files_move_no_subfolders">Здесь нет папок</string>
     <string name="files_move_title">Переместить %1$s в…</string>
-    <string name="files_name_reserved">Это имя использует сам Anvil-MC</string>
+    <string name="files_name_reserved">Это имя использует сам MineHost</string>
     <string name="files_new_file_title">Новый файл</string>
     <string name="files_new_folder_title">Новая папка</string>
     <string name="files_none_added">Файлы не добавлены</string>
@@ -1428,17 +1428,17 @@
     <string name="fingerprint_not_recognized">Не распознано</string>
     <string name="first_join_chunks">Это первый запуск. Чанки мира загружаются впервые. Возможны временные лаги. Это абсолютно нормально. Рекомендуем подождать несколько минут перед игрой.</string>
     <string name="first_join_dialog_close">Поехали!</string>
-    <string name="first_join_dialog_external_title">Anvil-MC: Приветствие</string>
+    <string name="first_join_dialog_external_title">MineHost: Приветствие</string>
     <string name="first_join_dialog_intro">Твой сервер работает на телефоне</string>
     <string name="first_join_dialog_tip_address">Мы напомним, когда твой публичный домен будет истекать. Продлить его можно в приложении.</string>
     <string name="first_join_dialog_tip_loading">Мир ещё загружается. В первые минуты возможны лаги.</string>
     <string name="first_join_dialog_tip_stats">Нужны статы телефона в игре? В приложении нажми на игрока и включи «%1$s».</string>
-    <string name="first_join_dialog_title">Добро пожаловать в Anvil-MC!</string>
+    <string name="first_join_dialog_title">Добро пожаловать в MineHost!</string>
     <string name="first_join_expiry">Мы предупредим тебя в игре до истечения срока домена. Новый можно получить в приложении.</string>
-    <string name="first_join_premium">Хочешь постоянный адрес, которым твои друзья всегда смогут пользоваться? Стань Premium в приложении Anvil-MC.</string>
+    <string name="first_join_premium">Хочешь постоянный адрес, которым твои друзья всегда смогут пользоваться? Стань Premium в приложении MineHost.</string>
     <string name="first_join_server_live">У тебя есть бесплатный публичный домен на 2 часа с продлением до 5. Друзья могут подключаться прямо сейчас.</string>
-    <string name="first_join_welcome">Добро пожаловать на твой новый Anvil-MC сервер!</string>
-    <string name="first_join_welcome_fun">Добро пожаловать на твой новый Anvil-MC сервер, приятной игры!</string>
+    <string name="first_join_welcome">Добро пожаловать на твой новый MineHost сервер!</string>
+    <string name="first_join_welcome_fun">Добро пожаловать на твой новый MineHost сервер, приятной игры!</string>
     <string name="first_join_welcome_tips">Советы по первоначальной настройке ниже.</string>
     <string name="force_stop_confirm">Остановить</string>
     <string name="force_stop_keep_starting">Продолжить</string>
@@ -1477,7 +1477,7 @@
     <string name="hint_password_signup">Мин. 8 символов</string>
     <string name="icon_content_description">Значок диалогового окна</string>
     <string name="invite_eyebrow">Заходи на мой сервер Minecraft</string>
-    <string name="invite_footer">Работает на телефоне через Anvil-MC</string>
+    <string name="invite_footer">Работает на телефоне через MineHost</string>
     <string name="invite_port">Порт %1$s</string>
     <string name="invite_preview_cd">Картинка-приглашение. Нажми, чтобы поделиться.</string>
     <string name="invite_qr_hint">Bedrock: отсканируй, чтобы добавить сервер</string>
@@ -1489,7 +1489,7 @@
     <string name="join_notif_channel_desc">Когда кто-то заходит на сервер, где это включено</string>
     <string name="join_notif_desc">Уведомление, пока приложение закрыто</string>
     <string name="join_notif_first_time">%1$s зашёл впервые</string>
-    <string name="join_notif_permission_denied">Уведомления Anvil-MC выключены, поэтому это останется выключенным</string>
+    <string name="join_notif_permission_denied">Уведомления MineHost выключены, поэтому это останется выключенным</string>
     <string name="join_notif_section">УВЕДОМЛЕНИЯ</string>
     <string name="join_notif_title">Кто-то зашёл</string>
     <string name="join_request_allow">Разрешить</string>
@@ -1561,7 +1561,7 @@
     <string name="manage_sub_ends_on">Закончится %1$s</string>
     <string name="manage_sub_help">Получить помощь</string>
     <string name="manage_sub_help_desc">Спросите нас о чём угодно в Discord</string>
-    <string name="manage_sub_plan_generic">Anvil-MC Premium</string>
+    <string name="manage_sub_plan_generic">MineHost Premium</string>
     <string name="manage_sub_plan_monthly">Premium · Ежемесячно</string>
     <string name="manage_sub_plan_yearly">Premium · Ежегодно</string>
     <string name="manage_sub_renews_on">Продлится %1$s</string>
@@ -1610,7 +1610,7 @@
     <string name="missing_deps_got_it">Понятно</string>
     <string name="missing_deps_install">Установить %d и запустить</string>
     <string name="missing_deps_not_checked">Не найдено автоматически, добавьте файл сами</string>
-    <string name="missing_deps_not_on_modrinth">Некоторых из них нет на Modrinth, поэтому Anvil-MC не может их добавить. Добавьте их сами в разделе «Моды и плагины» или удалите моды, которым они нужны.</string>
+    <string name="missing_deps_not_on_modrinth">Некоторых из них нет на Modrinth, поэтому MineHost не может их добавить. Добавьте их сами в разделе «Моды и плагины» или удалите моды, которым они нужны.</string>
     <string name="missing_deps_pack_incomplete">Ему нужны моды, которые автор не включил и которых нет на Modrinth, поэтому сервер не запустится. Попробуйте другой модпак или сообщите автору.</string>
     <string name="missing_deps_pack_incomplete_title">Этот модпак неполный</string>
     <string name="missing_deps_required_by">Нужно для %s</string>
@@ -1776,7 +1776,7 @@
     <string name="onboarding_plan_monthly">ЕЖЕМЕСЯЧНО</string>
     <string name="onboarding_plan_yearly">ЕЖЕГОДНО</string>
     <string name="onboarding_premium_cancel">Отмени до этого дня и не плати ничего.</string>
-    <string name="onboarding_premium_eyebrow">Anvil-MC PREMIUM</string>
+    <string name="onboarding_premium_eyebrow">MineHost PREMIUM</string>
     <string name="onboarding_premium_local_free">Сервер в своей сети Wi-Fi всегда бесплатный.</string>
     <string name="onboarding_preview_cd">Превью работающего сервера</string>
     <string name="onboarding_processing">Обработка…</string>
@@ -1864,7 +1864,7 @@
     <string name="pc_transfer_remember">Запомнить этот компьютер</string>
     <string name="pc_transfer_remember_hint">В следующий раз он подключится без вопроса. Удалить его можно в Профиле.</string>
     <string name="pc_transfer_remove">Удалить</string>
-    <string name="pc_transfer_request_text">С панели Anvil-MC. Разрешай, только если сейчас пользуешься ей сам.</string>
+    <string name="pc_transfer_request_text">С панели MineHost. Разрешай, только если сейчас пользуешься ей сам.</string>
     <string name="pc_transfer_request_title">Разрешить %1$s открыть файлы %2$s?</string>
     <string name="pc_transfer_sheet_heading">Передача с ПК</string>
     <string name="pc_transfer_sheet_message">%1$s хочет открыть файлы %2$s через твой Wi-Fi. Разрешай, только если сейчас пользуешься панелью.</string>
@@ -1912,7 +1912,7 @@
     <string name="phone_transfer_error_busy">Сначала остановите сервер и дождитесь конца резервного копирования или копирования.</string>
     <string name="phone_transfer_error_disabled">Перенос серверов между телефонами сейчас недоступен. Попробуйте позже.</string>
     <string name="phone_transfer_error_disconnected">Связь с другим телефоном прервалась. Держите телефоны рядом и попробуйте снова.</string>
-    <string name="phone_transfer_error_location_off">Включите геолокацию, чтобы найти другой телефон. Android разрешает поиск рядом только с ней. Anvil-MC никогда не узнаёт, где вы находитесь.</string>
+    <string name="phone_transfer_error_location_off">Включите геолокацию, чтобы найти другой телефон. Android разрешает поиск рядом только с ней. MineHost никогда не узнаёт, где вы находитесь.</string>
     <string name="phone_transfer_error_nearby_location">Не удалось найти телефоны рядом. Включите Bluetooth, Wi-Fi и геолокацию и попробуйте снова.</string>
     <string name="phone_transfer_error_peer_cancelled">Другой телефон остановил перенос.</string>
     <string name="phone_transfer_error_peer_space">Другому телефону нужно %1$s свободного места.</string>
@@ -1921,7 +1921,7 @@
     <string name="phone_transfer_error_send">Не удалось отправить сервер. Попробуйте снова.</string>
     <string name="phone_transfer_error_space">Этому телефону нужно %1$s свободного места.</string>
     <string name="phone_transfer_error_timeout">Android приостановил перенос. Откройте приложение и попробуйте снова.</string>
-    <string name="phone_transfer_error_update">Обновите Anvil-MC на обоих телефонах и попробуйте снова.</string>
+    <string name="phone_transfer_error_update">Обновите MineHost на обоих телефонах и попробуйте снова.</string>
     <string name="phone_transfer_failed_title">Перенос остановлен</string>
     <string name="phone_transfer_found_title">Найден %1$s</string>
     <string name="phone_transfer_getting_ready">Подготовка…</string>
@@ -1938,8 +1938,8 @@
     <string name="phone_transfer_peers_header">Телефоны рядом</string>
     <string name="phone_transfer_percent">%1$d %%</string>
     <string name="phone_transfer_permission_allow">Разрешить</string>
-    <string name="phone_transfer_permission_body">Anvil-MC нужно это разрешение, чтобы найти другой телефон. Сервер идёт напрямую с телефона на телефон.</string>
-    <string name="phone_transfer_permission_location">Android называет это геолокацией: она нужна Nearby, чтобы найти телефоны по Bluetooth. Anvil-MC никогда не узнаёт, где вы находитесь.</string>
+    <string name="phone_transfer_permission_body">MineHost нужно это разрешение, чтобы найти другой телефон. Сервер идёт напрямую с телефона на телефон.</string>
+    <string name="phone_transfer_permission_location">Android называет это геолокацией: она нужна Nearby, чтобы найти телефоны по Bluetooth. MineHost никогда не узнаёт, где вы находитесь.</string>
     <string name="phone_transfer_permission_settings">Открыть настройки</string>
     <string name="phone_transfer_permission_title">Разрешите устройства поблизости</string>
     <string name="phone_transfer_progress_bytes">%1$s из %2$s</string>
@@ -1964,8 +1964,8 @@
     <string name="phone_transfer_step_choose">Затем выберите</string>
     <string name="phone_transfer_step_menu">Откройте меню сервера</string>
     <string name="phone_transfer_step_plus">Нажмите кнопку +</string>
-    <string name="phone_transfer_steps_new">На другом телефоне, в Anvil-MC:</string>
-    <string name="phone_transfer_steps_old">На старом телефоне, в Anvil-MC:</string>
+    <string name="phone_transfer_steps_new">На другом телефоне, в MineHost:</string>
+    <string name="phone_transfer_steps_old">На старом телефоне, в MineHost:</string>
     <string name="phone_transfer_still_missing">Ещё не хватает: %1$s. Добавьте их в настройках сервера.</string>
     <string name="phone_transfer_stop_body_receive">Сервер останется на другом телефоне. Можно попробовать снова в любой момент.</string>
     <string name="phone_transfer_stop_body_send">Ничего не потеряется: сервер останется на этом телефоне.</string>
@@ -2098,7 +2098,7 @@
     <string name="privacy_settings_title">Конфиденциальность</string>
     <string name="process_killed_fix_label">Решение</string>
     <string name="process_killed_got_it">Понятно</string>
-    <string name="process_killed_heat_fix_body">"• Держите Anvil-MC открытым на экране во время тяжёлой игры. Телефон редко останавливает приложение, которое вы видите.
+    <string name="process_killed_heat_fix_body">"• Держите MineHost открытым на экране во время тяжёлой игры. Телефон редко останавливает приложение, которое вы видите.
 • Уменьшите дальность прорисовки, чтобы за раз грузилось меньше чанков.
 • Снимите чехол и держите телефон в прохладном месте."</string>
     <string name="process_killed_heat_issue_body">Загрузка новых чанков, например при полёте или исследовании, полностью нагружает процессор. Когда телефон нагревается, он останавливает активные фоновые приложения, даже те, которым разрешено работать свободно.</string>
@@ -2129,11 +2129,11 @@
     <string name="profile_create_free_account">Создать бесплатный аккаунт</string>
     <string name="profile_custom_subdomain">Личный поддомен</string>
     <string name="profile_delete_account">Удалить аккаунт</string>
-    <string name="profile_discord_join_warning">Войдите на Discord-сервер Anvil-MC до привязки, иначе роль не будет назначена автоматически.</string>
+    <string name="profile_discord_join_warning">Войдите на Discord-сервер MineHost до привязки, иначе роль не будет назначена автоматически.</string>
     <string name="profile_discord_link_desc">Привяжите Discord-аккаунт, чтобы автоматически получить роль Premium на нашем сервере.</string>
     <string name="profile_discord_link_error">Не удалось получить ссылку Discord</string>
-    <string name="profile_discord_linked_desc">Зайдите на Discord-сервер Anvil-MC, чтобы использовать роль Premium. Если привязка была до вступления, нажмите «Синхронизировать».</string>
-    <string name="profile_discord_not_in_server">Вы не на Discord-сервере Anvil-MC. Сначала вступите, затем нажмите «Синхронизировать».</string>
+    <string name="profile_discord_linked_desc">Зайдите на Discord-сервер MineHost, чтобы использовать роль Premium. Если привязка была до вступления, нажмите «Синхронизировать».</string>
+    <string name="profile_discord_not_in_server">Вы не на Discord-сервере MineHost. Сначала вступите, затем нажмите «Синхронизировать».</string>
     <string name="profile_discord_not_linked_error">Discord-аккаунт не привязан. Сначала нажмите «Получить роль» для привязки.</string>
     <string name="profile_discord_not_supporter">Активная подписка не найдена. Оформите Premium для получения роли Discord.</string>
     <string name="profile_discord_role">Роль Discord</string>
@@ -2400,7 +2400,7 @@
     <string name="referral_lifetime_title">Premium навсегда открыт</string>
     <string name="referral_progress_count">%1$d / %2$d</string>
     <string name="referral_progress_label">ПРОГРЕСС ДО PREMIUM НАВСЕГДА</string>
-    <string name="referral_share_text">Получи %1$d дней Anvil-MC Premium бесплатно по моему коду %2$s: %3$s</string>
+    <string name="referral_share_text">Получи %1$d дней MineHost Premium бесплатно по моему коду %2$s: %3$s</string>
     <string name="referral_sheet_subtitle">Каждый друг, оформивший Premium по вашему коду, получает 1 месяц бесплатно, и вы тоже.</string>
     <string name="referral_sheet_title">Пригласить друзей</string>
     <string name="referral_show_qr">Показать QR-код</string>
@@ -2418,7 +2418,7 @@
     <string name="retention_offer_decline">Нет, спасибо, отменить</string>
     <string name="retention_offer_done">Готово</string>
     <string name="retention_offer_subtitle">Разовое предложение только для вас. Все функции Premium дешевле.</string>
-    <string name="retention_offer_success_body">Спасибо, что остаётесь с Anvil-MC. Все функции Premium остаются с вами.</string>
+    <string name="retention_offer_success_body">Спасибо, что остаётесь с MineHost. Все функции Premium остаются с вами.</string>
     <string name="retention_offer_success_title">Вы остаётесь с Premium</string>
     <string name="s1">Сохранить изображение</string>
     <string name="s2">Разрешить объявлению сохранить изображение в галерее?</string>
@@ -2444,13 +2444,13 @@
     <string name="scheduled_action_set_weather">Установить погоду</string>
     <string name="scheduled_action_set_weather_desc">Меняет погоду в игре.</string>
     <string name="scheduled_clear_items_warning">Предметы на земле будут удалены через 30 секунд!</string>
-    <string name="scheduled_console_backup_done">[Anvil] Плановая копия упакована, загрузка в Google Диск</string>
-    <string name="scheduled_console_backup_failed">[Anvil] Плановая копия не удалась, сохранение мира снова включено</string>
-    <string name="scheduled_console_backup_no_drive">[Anvil] Плановая копия пропущена: Google Диск не подключён</string>
-    <string name="scheduled_console_backup_unchanged">[Anvil] Плановая копия пропущена: с прошлой ничего не изменилось</string>
-    <string name="scheduled_console_backup_zipping">[Anvil] Плановая копия: упаковка файлов…</string>
-    <string name="scheduled_console_restarting">[Anvil] Идёт перезапуск по расписанию...</string>
-    <string name="scheduled_console_running">[Anvil] Задача по расписанию: %1$s</string>
+    <string name="scheduled_console_backup_done">[MineHost] Плановая копия упакована, загрузка в Google Диск</string>
+    <string name="scheduled_console_backup_failed">[MineHost] Плановая копия не удалась, сохранение мира снова включено</string>
+    <string name="scheduled_console_backup_no_drive">[MineHost] Плановая копия пропущена: Google Диск не подключён</string>
+    <string name="scheduled_console_backup_unchanged">[MineHost] Плановая копия пропущена: с прошлой ничего не изменилось</string>
+    <string name="scheduled_console_backup_zipping">[MineHost] Плановая копия: упаковка файлов…</string>
+    <string name="scheduled_console_restarting">[MineHost] Идёт перезапуск по расписанию...</string>
+    <string name="scheduled_console_running">[MineHost] Задача по расписанию: %1$s</string>
     <string name="scheduled_daily_label">Ежедневно в %1$s</string>
     <string name="scheduled_every_label">Каждые %1$s</string>
     <string name="scheduled_minutes">%1$d мин</string>
@@ -2610,7 +2610,7 @@
     <string name="servers_video_title">Смотри, как это работает</string>
     <string name="setup_busy_delete">Сначала остановите настройку, затем удалите сервер.</string>
     <string name="setup_count">%1$d из %2$d</string>
-    <string name="setup_failed_text">Откройте Anvil-MC, чтобы узнать причину.</string>
+    <string name="setup_failed_text">Откройте MineHost, чтобы узнать причину.</string>
     <string name="setup_failed_title">Настройка сервера не завершилась</string>
     <string name="setup_failed_toast">Настройка не завершилась. Откройте «%1$s», чтобы узнать причину.</string>
     <string name="setup_minutes_left">Осталось ~%1$d мин</string>
@@ -2625,17 +2625,17 @@
     <string name="setup_perm_notifications_hint">Показывает, что сервер работает в фоне.</string>
     <string name="setup_perm_step1_desc">Вы настроили первый Minecraft сервер! Прежде чем начать, нам нужны несколько разрешений для стабильной работы.</string>
     <string name="setup_perm_step1_title">Ваш первый сервер!</string>
-    <string name="setup_perm_step2_desc">Anvil-MC использует уведомление, чтобы показать, что сервер работает. Это позволяет закрыть приложение, пока сервер продолжает работу в фоне.</string>
+    <string name="setup_perm_step2_desc">MineHost использует уведомление, чтобы показать, что сервер работает. Это позволяет закрыть приложение, пока сервер продолжает работу в фоне.</string>
     <string name="setup_perm_step2_title">Разрешить уведомления</string>
     <string name="setup_perm_step2_warning">Без этого разрешения уведомления не будет, и Android может остановить сервер при выходе из приложения.</string>
-    <string name="setup_perm_step3_desc">Android закрывает фоновые приложения для экономии батареи. Minecraft сервер должен работать постоянно, поэтому Anvil-MC нужно исключить из оптимизации.</string>
+    <string name="setup_perm_step3_desc">Android закрывает фоновые приложения для экономии батареи. Minecraft сервер должен работать постоянно, поэтому MineHost нужно исключить из оптимизации.</string>
     <string name="setup_perm_step3_title">Отключить оптимизацию батареи</string>
     <string name="setup_perm_step3_warning">Без этого Android может остановить сервер для экономии батареи. Это самая частая причина неожиданных остановок.</string>
     <string name="setup_perm_step4_desc">На устройстве активен VPN. VPN может блокировать или мешать подключениям сервера и туннельному сервису.</string>
     <string name="setup_perm_step4_title">Обнаружен VPN</string>
     <string name="setup_perm_step4_warning">Держите VPN отключённым при работе сервера. Активный VPN удваивает пинг и нарушает работу туннеля.</string>
     <string name="setup_perm_vpn_hint">VPN может мешать хостингу и туннелю.</string>
-    <string name="setup_ready_text">Откройте Anvil-MC, чтобы запустить его.</string>
+    <string name="setup_ready_text">Откройте MineHost, чтобы запустить его.</string>
     <string name="setup_ready_title">Сервер настроен</string>
     <string name="setup_ready_toast">Настройка готова. Откройте «%1$s», чтобы запустить.</string>
     <string name="setup_speed">%1$s/с</string>
@@ -2732,7 +2732,7 @@
     <string name="startup_failure_open_plugins_folder">Открыть папку Plugins</string>
     <string name="startup_failure_subtitle">Сервер неожиданно завершил работу при запуске. Возможные причины по логам.</string>
     <string name="startup_failure_title">Сервер не запустился</string>
-    <string name="startup_failure_upgrade_plus">Anvil-MC Premium</string>
+    <string name="startup_failure_upgrade_plus">MineHost Premium</string>
     <string name="startup_failure_upgrade_unlimited">10 ИИ-анализов в день · приоритетные модели</string>
     <string name="startup_first_start">Первый запуск дольше</string>
     <string name="startup_fix_applied">Настройка изменена. Запустите сервер снова.</string>
@@ -2806,7 +2806,7 @@
     <string name="storage_section_cleanup">Очистка</string>
     <string name="storage_section_servers">Серверы</string>
     <string name="storage_server_busy">Запущен или занят, здесь ничего не удаляется</string>
-    <string name="storage_summary">Anvil-MC занимает %1$s · свободно %2$s</string>
+    <string name="storage_summary">MineHost занимает %1$s · свободно %2$s</string>
     <string name="storage_title">Память</string>
     <string name="subscription_billed_monthly">Ежемесячная оплата. Отмена в любой момент.</string>
     <string name="subscription_billed_yearly">Ежегодная оплата. Отмена в любой момент.</string>
@@ -2820,7 +2820,7 @@
     <string name="subscription_feature_ddos">Защита от DDoS</string>
     <string name="subscription_feature_ddos_desc">Сервер работает даже под атакой.</string>
     <string name="subscription_feature_discord">Роль Discord Premium</string>
-    <string name="subscription_feature_discord_desc">Эксклюзивная роль на Discord-сервере Anvil-MC.</string>
+    <string name="subscription_feature_discord_desc">Эксклюзивная роль на Discord-сервере MineHost.</string>
     <string name="subscription_feature_java">Legacy Java</string>
     <string name="subscription_feature_java_desc">Доступ к Java 17 LTS и более старым версиям, поддерживаемым нами.</string>
     <string name="subscription_feature_no_ads">Без рекламы</string>
@@ -2829,7 +2829,7 @@
     <string name="subscription_feature_priority_desc">Безлимитные приоритетные IP-сессии без перезапуска для нового домена.</string>
     <string name="subscription_feature_subdomain_desc">Ваш персональный адрес server.anvil-mc.app для друзей.</string>
     <string name="subscription_feature_themes">Premium-темы</string>
-    <string name="subscription_feature_themes_desc">Эксклюзивные темы для персонализации Anvil-MC.</string>
+    <string name="subscription_feature_themes_desc">Эксклюзивные темы для персонализации MineHost.</string>
     <string name="subscription_globe_icon_desc">Глобус</string>
     <string name="subscription_google_play_unavailable">Google Play недоступен на этом устройстве</string>
     <string name="subscription_google_play_unavailable_detail">Google Play недоступен на этом устройстве. Используйте устройство с Google Play для оформления подписки.</string>
@@ -3050,7 +3050,7 @@
     <string name="web_dash_plan_trial_body">Потом консоль, статистика и игроки доступны с Premium.</string>
     <string name="web_dash_plan_trial_title">Пробный доступ: осталось %1$s</string>
     <string name="web_dash_send_link">Отправить ссылку на компьютер</string>
-    <string name="web_dash_share_text">Панель Anvil-MC: %1$s</string>
+    <string name="web_dash_share_text">Панель MineHost: %1$s</string>
     <string name="web_dash_sheet_subtitle">Управляй сервером из любого браузера, на компьютере или другом телефоне.</string>
     <string name="web_dash_signin_email">Войди по e-mail: %1$s</string>
     <string name="web_dash_signin_google">Войди через Google: %1$s</string>
@@ -3148,7 +3148,7 @@
     <string name="world_map_home">База</string>
     <string name="world_map_home_guessed">Предположение: здесь игроки бывают чаще всего</string>
     <string name="world_map_icons_desc">Набор ресурсов</string>
-    <string name="world_map_icons_prompt">Добавляет значки для меток этого сервера, заданных в Anvil-MC. Без них вы увидите цветные квадраты.</string>
+    <string name="world_map_icons_prompt">Добавляет значки для меток этого сервера, заданных в MineHost. Без них вы увидите цветные квадраты.</string>
     <string name="world_map_icons_restart">Со следующего запуска</string>
     <string name="world_map_in_game">Показывать метки</string>
     <string name="world_map_in_game_desc">Их видят все вместо полосы опыта.</string>
@@ -3218,7 +3218,7 @@
     <string name="world_map_weather_failed">Не удалось изменить погоду</string>
     <string name="wrapped_banner_cta">Смотреть</string>
     <string name="wrapped_banner_sub">Год ваших серверов в цифрах</string>
-    <string name="wrapped_channel_name">Anvil-MC Recap</string>
+    <string name="wrapped_channel_name">MineHost Recap</string>
     <string name="wrapped_close">Закрыть</string>
     <string name="wrapped_fact_advancements">достижений получено</string>
     <string name="wrapped_fact_bred">животных выведено</string>
@@ -3237,7 +3237,7 @@
 блок за блоком."</string>
     <string name="wrapped_kicker_danger">Монстры и неудачи</string>
     <string name="wrapped_kicker_facts">А вы знали</string>
-    <string name="wrapped_kicker_intro">Anvil-MC Recap</string>
+    <string name="wrapped_kicker_intro">MineHost Recap</string>
     <string name="wrapped_kicker_mined">Добыто блоков</string>
     <string name="wrapped_kicker_moments">Большие моменты</string>
     <string name="wrapped_kicker_mvp">Игрок года</string>
@@ -3293,7 +3293,7 @@
     <string name="wrapped_share">Поделиться</string>
     <string name="wrapped_share_failed">Не удалось поделиться изображением</string>
     <string name="wrapped_share_slide">Поделиться этой страницей</string>
-    <string name="wrapped_share_text">Мой %1$d в Anvil-MC. Запусти свой сервер Minecraft на телефоне: anvil-mc.com</string>
+    <string name="wrapped_share_text">Мой %1$d в MineHost. Запусти свой сервер Minecraft на телефоне: anvil-mc.com</string>
     <string name="wrapped_share_title">Поделиться Recap</string>
     <string name="wrapped_sheet_body">Часы в игре, игрок года, ваш мир сверху и многое другое. Создано из ваших серверов прямо на телефоне.</string>
     <string name="wrapped_sheet_cta">Смотреть мой Recap</string>
@@ -3306,7 +3306,7 @@
     <string name="wrapped_style_crafter_line">Если есть рецепт, вы это уже сделали.</string>
     <string name="wrapped_style_digger">Глубинный копатель</string>
     <string name="wrapped_style_digger_line">Сначала копать, потом задавать вопросы.</string>
-    <string name="wrapped_style_foot">По году ваших серверов в Anvil-MC</string>
+    <string name="wrapped_style_foot">По году ваших серверов в MineHost</string>
     <string name="wrapped_style_hunter">Охотник на монстров</string>
     <string name="wrapped_style_hunter_line">Ничто, что появляется ночью, не в безопасности.</string>
     <string name="wrapped_style_lead">"В этом году

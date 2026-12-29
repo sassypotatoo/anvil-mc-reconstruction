@@ -150,20 +150,20 @@
     return-void
 .end method
 
-.method public static c(Lcom/armmc/app/ui/servers/ServerData;)Z
+.method public static c(Lcom/minehost/app/ui/servers/ServerData;)Z
     .locals 2
 
     const-string v0, "server"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v0
 
     if-nez v0, :cond_1
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v0
 
@@ -177,7 +177,7 @@
 
     sget-object v0, LA1/J;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result p0
 
@@ -389,9 +389,9 @@
 
     move-result-object v1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getJreVersion()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getJreVersion()Ljava/lang/String;
 
     move-result-object v1
 

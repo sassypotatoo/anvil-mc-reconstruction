@@ -93,7 +93,7 @@
 
     move-result-object p1
 
-    iget-object v2, v0, LY1/Y1;->d:Lcom/armmc/app/ui/servers/MotdEditText;
+    iget-object v2, v0, LY1/Y1;->d:Lcom/minehost/app/ui/servers/MotdEditText;
 
     invoke-virtual {v2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 

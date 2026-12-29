@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;I)V
     .locals 0
 
     iput p2, p0, LY1/q;->a:I
 
-    iput-object p1, p0, LY1/q;->b:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+    iput-object p1, p0, LY1/q;->b:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,7 +34,7 @@
 
     packed-switch p1, :pswitch_data_0
 
-    iget-object p1, p0, LY1/q;->b:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+    iget-object p1, p0, LY1/q;->b:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -49,11 +49,11 @@
 
     move-result-object v2
 
-    const-class v3, Lcom/armmc/app/BenchmarkService;
+    const-class v3, Lcom/minehost/app/BenchmarkService;
 
     invoke-direct {v1, v2, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v2, "com.armmc.app.BENCHMARK_CANCEL"
+    const-string v2, "com.minehost.app.BENCHMARK_CANCEL"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 
@@ -84,7 +84,7 @@
     return-void
 
     :pswitch_0
-    iget-object p1, p0, LY1/q;->b:Lcom/armmc/app/ui/servers/BenchmarkProgressFragment;
+    iget-object p1, p0, LY1/q;->b:Lcom/minehost/app/ui/servers/BenchmarkProgressFragment;
 
     invoke-static {p1}, Lcom/bumptech/glide/c;->x(Landroidx/fragment/app/u;)LD0/I;
 

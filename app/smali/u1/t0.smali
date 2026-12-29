@@ -7,28 +7,28 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/MainActivity;
+.field public final synthetic a:Lcom/minehost/app/MainActivity;
 
 .field public final synthetic b:J
 
 .field public final synthetic c:Landroid/content/Context;
 
-.field public final synthetic d:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic d:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/MainActivity;JLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/MainActivity;JLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/t0;->a:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/t0;->a:Lcom/minehost/app/MainActivity;
 
     iput-wide p2, p0, Lu1/t0;->b:J
 
     iput-object p4, p0, Lu1/t0;->c:Landroid/content/Context;
 
-    iput-object p5, p0, Lu1/t0;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p5, p0, Lu1/t0;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     return-void
 .end method
@@ -38,15 +38,15 @@
 .method public final invoke()Ljava/lang/Object;
     .locals 7
 
-    iget-object v0, p0, Lu1/t0;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lu1/t0;->a:Lcom/minehost/app/MainActivity;
 
     iget-wide v1, p0, Lu1/t0;->b:J
 
     iget-object v3, p0, Lu1/t0;->c:Landroid/content/Context;
 
-    iget-object v4, p0, Lu1/t0;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v4, p0, Lu1/t0;->d:Lcom/minehost/app/ui/servers/ServerData;
 
-    sget-object v5, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v5, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     const v5, 0x7f140c26
 
@@ -62,7 +62,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v1, v2}, Lu1/A1;->h(J)Z
 
@@ -74,13 +74,13 @@
 
     invoke-direct {v0, v3}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
-    sget-object v2, Lcom/armmc/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v2, Lcom/minehost/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {v0, v1, v2}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {v0, v1, v2}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
 
     sget-object v0, Lu1/A1;->D:LY1/O4;
 

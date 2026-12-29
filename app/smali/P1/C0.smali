@@ -485,7 +485,7 @@
 .method public final A()LP1/p0;
     .locals 5
 
-    invoke-virtual {p0}, LP1/C0;->y()Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {p0}, LP1/C0;->y()Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v0
 
@@ -504,7 +504,7 @@
     return-object v0
 
     :cond_0
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v3
 
@@ -525,7 +525,7 @@
     return-object v0
 
     :cond_1
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->isPaused()Ljava/lang/Boolean;
 
     move-result-object v3
 
@@ -544,7 +544,7 @@
     return-object v0
 
     :cond_2
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v0
 
@@ -3014,7 +3014,7 @@
 
     move-result-object v6
 
-    invoke-virtual {p0}, LP1/C0;->y()Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {p0}, LP1/C0;->y()Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v7
 
@@ -3022,7 +3022,7 @@
 
     if-eqz v7, :cond_6
 
-    invoke-static {v7}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v7}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v8
 
@@ -3120,7 +3120,7 @@
     move-object v5, p0
 
     :try_start_3
-    invoke-direct/range {v4 .. v11}, LP1/z0;-><init>(LP1/C0;Ljava/io/File;Lcom/armmc/app/ui/servers/ServerData;LY1/r4;LN6/P;Lkotlin/jvm/internal/r;Lc7/f;)V
+    invoke-direct/range {v4 .. v11}, LP1/z0;-><init>(LP1/C0;Ljava/io/File;Lcom/minehost/app/ui/servers/ServerData;LY1/r4;LN6/P;Lkotlin/jvm/internal/r;Lc7/f;)V
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 
@@ -3197,7 +3197,7 @@
     throw p2
 .end method
 
-.method public final y()Lcom/armmc/app/ui/servers/ServerData;
+.method public final y()Lcom/minehost/app/ui/servers/ServerData;
     .locals 2
 
     new-instance v0, LY1/C4;
@@ -3208,7 +3208,7 @@
 
     iget v1, p0, LP1/C0;->b:I
 
-    invoke-virtual {v0, v1}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v0, v1}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v0
 

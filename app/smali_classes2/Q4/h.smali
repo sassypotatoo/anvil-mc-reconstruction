@@ -88,13 +88,13 @@
     return-void
 
     :pswitch_1
-    sget v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     invoke-static {p1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    check-cast v3, Lcom/armmc/app/wrapped/ui/WrappedActivity;
+    check-cast v3, Lcom/minehost/app/wrapped/ui/WrappedActivity;
 
-    iget-object v0, v3, Lcom/armmc/app/wrapped/ui/WrappedActivity;->U:Ll2/b0;
+    iget-object v0, v3, Lcom/minehost/app/wrapped/ui/WrappedActivity;->U:Ll2/b0;
 
     if-eqz v0, :cond_0
 
@@ -156,7 +156,7 @@
     return-void
 
     :pswitch_4
-    sget v0, Lcom/armmc/app/ui/tutorial/SpotlightScrimView;->z:I
+    sget v0, Lcom/minehost/app/ui/tutorial/SpotlightScrimView;->z:I
 
     invoke-static {p1, v2, v1}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -168,9 +168,9 @@
 
     move-result p1
 
-    check-cast v3, Lcom/armmc/app/ui/tutorial/SpotlightScrimView;
+    check-cast v3, Lcom/minehost/app/ui/tutorial/SpotlightScrimView;
 
-    iput p1, v3, Lcom/armmc/app/ui/tutorial/SpotlightScrimView;->w:F
+    iput p1, v3, Lcom/minehost/app/ui/tutorial/SpotlightScrimView;->w:F
 
     invoke-virtual {v3}, Landroid/view/View;->invalidate()V
 
@@ -213,7 +213,7 @@
     return-void
 
     :pswitch_7
-    sget-object v1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {p1, v2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -256,7 +256,7 @@
     return-void
 
     :pswitch_9
-    sget v0, Lcom/armmc/app/ui/servers/AiCardBorderView;->t:I
+    sget v0, Lcom/minehost/app/ui/servers/AiCardBorderView;->t:I
 
     invoke-static {p1, v2, v1}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -268,16 +268,16 @@
 
     move-result p1
 
-    check-cast v3, Lcom/armmc/app/ui/servers/AiCardBorderView;
+    check-cast v3, Lcom/minehost/app/ui/servers/AiCardBorderView;
 
-    iput p1, v3, Lcom/armmc/app/ui/servers/AiCardBorderView;->e:F
+    iput p1, v3, Lcom/minehost/app/ui/servers/AiCardBorderView;->e:F
 
     invoke-virtual {v3}, Landroid/view/View;->invalidate()V
 
     return-void
 
     :pswitch_a
-    sget v0, Lcom/armmc/app/ui/components/LineRevealTextView;->w:I
+    sget v0, Lcom/minehost/app/ui/components/LineRevealTextView;->w:I
 
     invoke-static {p1, v2, v1}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -285,16 +285,16 @@
 
     check-cast p1, Ljava/lang/Float;
 
-    check-cast v3, Lcom/armmc/app/ui/components/LineRevealTextView;
+    check-cast v3, Lcom/minehost/app/ui/components/LineRevealTextView;
 
-    iput-object p1, v3, Lcom/armmc/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
+    iput-object p1, v3, Lcom/minehost/app/ui/components/LineRevealTextView;->u:Ljava/lang/Float;
 
     invoke-virtual {v3}, Landroid/view/View;->invalidate()V
 
     return-void
 
     :pswitch_b
-    sget v0, Lcom/armmc/app/ui/components/HistoryChartView;->U:I
+    sget v0, Lcom/minehost/app/ui/components/HistoryChartView;->U:I
 
     invoke-static {p1, v2, v1}, Lh1/w;->f(Landroid/animation/ValueAnimator;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
 
@@ -306,9 +306,9 @@
 
     move-result p1
 
-    check-cast v3, Lcom/armmc/app/ui/components/HistoryChartView;
+    check-cast v3, Lcom/minehost/app/ui/components/HistoryChartView;
 
-    iput p1, v3, Lcom/armmc/app/ui/components/HistoryChartView;->L:F
+    iput p1, v3, Lcom/minehost/app/ui/components/HistoryChartView;->L:F
 
     invoke-virtual {v3}, Landroid/view/View;->invalidate()V
 

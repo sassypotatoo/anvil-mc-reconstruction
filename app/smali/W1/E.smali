@@ -10,16 +10,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/onboarding/SignUpFragment;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/onboarding/SignUpFragment;I)V
     .locals 0
 
     iput p2, p0, LW1/E;->a:I
 
-    iput-object p1, p0, LW1/E;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iput-object p1, p0, LW1/E;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -43,7 +43,7 @@
 
     int-to-float v0, v0
 
-    iget-object v1, p0, LW1/E;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object v1, p0, LW1/E;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
     invoke-virtual {v1}, Landroidx/fragment/app/u;->r()Landroid/content/res/Resources;
 
@@ -101,7 +101,7 @@
 
     const/4 v10, 0x0
 
-    iget-object v11, p0, LW1/E;->b:Lcom/armmc/app/ui/onboarding/SignUpFragment;
+    iget-object v11, p0, LW1/E;->b:Lcom/minehost/app/ui/onboarding/SignUpFragment;
 
     const-string v12, "task"
 
@@ -124,7 +124,7 @@
     goto/16 :goto_0
 
     :cond_0
-    invoke-virtual {v11, v10}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->i0(Z)V
+    invoke-virtual {v11, v10}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->i0(Z)V
 
     invoke-virtual {p1}, Lcom/google/android/gms/tasks/Task;->isSuccessful()Z
 
@@ -136,7 +136,7 @@
 
     invoke-static {v6, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget-object p1, v11, Lcom/armmc/app/ui/onboarding/SignUpFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object p1, v11, Lcom/minehost/app/ui/onboarding/SignUpFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz p1, :cond_2
 
@@ -252,7 +252,7 @@
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v11, p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {v11, p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     :goto_0
     return-void
@@ -269,7 +269,7 @@
     goto/16 :goto_1
 
     :cond_5
-    invoke-virtual {v11, v10}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->i0(Z)V
+    invoke-virtual {v11, v10}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->i0(Z)V
 
     invoke-virtual {p1}, Lcom/google/android/gms/tasks/Task;->isSuccessful()Z
 
@@ -340,7 +340,7 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    invoke-virtual {v11}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->g0()V
+    invoke-virtual {v11}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->g0()V
 
     goto :goto_1
 
@@ -369,7 +369,7 @@
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v11, p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {v11, p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     goto :goto_1
 
@@ -397,7 +397,7 @@
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v11, p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {v11, p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     :goto_1
     return-void
@@ -418,7 +418,7 @@
     goto :goto_2
 
     :cond_a
-    invoke-virtual {v11, v10}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->i0(Z)V
+    invoke-virtual {v11, v10}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->i0(Z)V
 
     invoke-virtual {p1}, Lcom/google/android/gms/tasks/Task;->isSuccessful()Z
 
@@ -426,7 +426,7 @@
 
     if-eqz v0, :cond_d
 
-    iget-object p1, v11, Lcom/armmc/app/ui/onboarding/SignUpFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
+    iget-object p1, v11, Lcom/minehost/app/ui/onboarding/SignUpFragment;->k0:Lcom/google/firebase/auth/FirebaseAuth;
 
     if-eqz p1, :cond_c
 
@@ -515,7 +515,7 @@
 
     move-result-object p1
 
-    invoke-virtual {v11, p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->e0(Ljava/lang/Exception;)V
+    invoke-virtual {v11, p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->e0(Ljava/lang/Exception;)V
 
     :goto_2
     return-void
@@ -532,7 +532,7 @@
     goto :goto_3
 
     :cond_e
-    invoke-virtual {v11, v10}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->i0(Z)V
+    invoke-virtual {v11, v10}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->i0(Z)V
 
     invoke-virtual {p1}, Lcom/google/android/gms/tasks/Task;->isSuccessful()Z
 
@@ -603,7 +603,7 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    invoke-virtual {v11}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->g0()V
+    invoke-virtual {v11}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->g0()V
 
     goto :goto_3
 
@@ -624,12 +624,12 @@
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v11, p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
+    invoke-virtual {v11, p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->j0(Ljava/lang/String;)V
 
     goto :goto_3
 
     :cond_11
-    invoke-virtual {v11, p1}, Lcom/armmc/app/ui/onboarding/SignUpFragment;->e0(Ljava/lang/Exception;)V
+    invoke-virtual {v11, p1}, Lcom/minehost/app/ui/onboarding/SignUpFragment;->e0(Ljava/lang/Exception;)V
 
     :goto_3
     return-void

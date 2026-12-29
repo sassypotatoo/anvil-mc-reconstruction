@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic a:Landroid/content/Context;
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final synthetic c:J
 
@@ -17,14 +17,14 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;JLY1/d4;)V
+.method public synthetic constructor <init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;JLY1/d4;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, LY1/e7;->a:Landroid/content/Context;
 
-    iput-object p2, p0, LY1/e7;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p2, p0, LY1/e7;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     iput-wide p3, p0, LY1/e7;->c:J
 
@@ -40,7 +40,7 @@
 
     iget-object v0, p0, LY1/e7;->a:Landroid/content/Context;
 
-    iget-object v1, p0, LY1/e7;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LY1/e7;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     const-string v2, "server_"
 
@@ -53,7 +53,7 @@
 
     move-result-object v0
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -71,7 +71,7 @@
 
     sget-object v0, LY1/h7;->a:Ljava/util/List;
 
-    invoke-static {v1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {v1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -172,7 +172,7 @@
     :catch_0
     sget-object v0, LY1/g7;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -196,7 +196,7 @@
 
     invoke-virtual {v0, v2, v7}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 

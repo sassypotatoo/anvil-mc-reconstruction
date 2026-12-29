@@ -49,7 +49,7 @@
     return-object v0
 
     :pswitch_0
-    sget v2, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget v2, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     invoke-virtual {v1, p1}, Ll2/z;->setProgress(F)V
 

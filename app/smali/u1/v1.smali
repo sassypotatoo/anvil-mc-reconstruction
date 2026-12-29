@@ -250,7 +250,7 @@
 
     invoke-static {v0, v3}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     const-string v0, "Connection was stable for "
 
@@ -499,13 +499,13 @@
 
     iget-object v6, v3, Lu1/y1;->g:Ljava/lang/String;
 
-    sget-object v7, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v7, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     const/4 v9, 0x0
 
     const/4 v8, 0x3
 
-    invoke-virtual/range {v4 .. v9}, LY1/C4;->L(ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
+    invoke-virtual/range {v4 .. v9}, LY1/C4;->L(ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -549,13 +549,13 @@
 
     iget-object v6, v3, Lu1/y1;->g:Ljava/lang/String;
 
-    sget-object v7, Lcom/armmc/app/ui/servers/TunnelStatus;->RECONNECTING:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v7, Lcom/minehost/app/ui/servers/TunnelStatus;->RECONNECTING:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     iget v8, v14, Lkotlin/jvm/internal/s;->a:I
 
     const/4 v9, 0x0
 
-    invoke-virtual/range {v4 .. v9}, LY1/C4;->L(ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
+    invoke-virtual/range {v4 .. v9}, LY1/C4;->L(ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -589,11 +589,11 @@
     monitor-exit v11
 
     :try_start_9
-    sget-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     if-eqz v0, :cond_10
 
-    invoke-virtual {v0, v12}, Lcom/armmc/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
+    invoke-virtual {v0, v12}, Lcom/minehost/app/frp/FRPClient;->setStatusListener(Ll7/p;)V
 
     goto :goto_3
 
@@ -604,11 +604,11 @@
 
     :cond_10
     :goto_3
-    sget-object v0, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sget-object v0, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     if-eqz v0, :cond_11
 
-    invoke-virtual {v0}, Lcom/armmc/app/frp/FRPClient;->stop()Z
+    invoke-virtual {v0}, Lcom/minehost/app/frp/FRPClient;->stop()Z
     :try_end_9
     .catch Ljava/lang/Exception; {:try_start_9 .. :try_end_9} :catch_0
 
@@ -628,7 +628,7 @@
     monitor-enter v2
 
     :try_start_a
-    sput-object v12, Lu1/A1;->d:Lcom/armmc/app/frp/FRPClient;
+    sput-object v12, Lu1/A1;->d:Lcom/minehost/app/frp/FRPClient;
 
     sput-boolean p1, Lu1/A1;->q:Z
     :try_end_a
@@ -698,9 +698,9 @@
 
     invoke-direct {v0, v10}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    sget-object v2, Lcom/armmc/app/ui/servers/TunnelStatus;->FAILED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v2, Lcom/minehost/app/ui/servers/TunnelStatus;->FAILED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {v0, v5, v2}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {v0, v5, v2}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -771,13 +771,13 @@
 
     invoke-direct {v4, v10}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    sget-object v7, Lcom/armmc/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v7, Lcom/minehost/app/ui/servers/TunnelStatus;->CONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
     const/4 v8, 0x0
 
-    invoke-virtual/range {v4 .. v9}, LY1/C4;->L(ILjava/lang/String;Lcom/armmc/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
+    invoke-virtual/range {v4 .. v9}, LY1/C4;->L(ILjava/lang/String;Lcom/minehost/app/ui/servers/TunnelStatus;ILjava/lang/String;)V
 
-    sget-object v4, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v4, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->m()V
 
@@ -791,11 +791,11 @@
 
     if-eqz v9, :cond_16
 
-    sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
+    sget-object v0, Lcom/minehost/app/LogManager;->INSTANCE:Lcom/minehost/app/LogManager;
 
     new-instance v4, Ljava/lang/StringBuilder;
 
-    const-string v6, "[Anvil] Bedrock 26.50+ players join on "
+    const-string v6, "[MineHost] Bedrock 26.50+ players join on "
 
     invoke-direct {v4, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -809,7 +809,7 @@
 
     move-result-object v4
 
-    invoke-virtual {v0, v4}, Lcom/armmc/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
+    invoke-virtual {v0, v4}, Lcom/minehost/app/LogManager;->receiveLogFromBroadcast(Ljava/lang/String;)V
 
     :cond_16
     :try_start_d
@@ -843,13 +843,13 @@
 
     invoke-direct {v4, v0}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v4, v5}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v4, v5}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v4
 
     if-eqz v4, :cond_19
 
-    invoke-virtual {v4}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v4}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v4
 
@@ -857,11 +857,11 @@
 
     new-instance v4, Landroid/content/Intent;
 
-    const-class v6, Lcom/armmc/app/JarServerService;
+    const-class v6, Lcom/minehost/app/JarServerService;
 
     invoke-direct {v4, v0, v6}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v6, "com.armmc.app.JAR_ACTION_EXECUTE_COMMAND"
+    const-string v6, "com.minehost.app.JAR_ACTION_EXECUTE_COMMAND"
 
     invoke-virtual {v4, v6}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 

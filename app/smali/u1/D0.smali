@@ -6,7 +6,7 @@
 # instance fields
 .field public final a:Landroid/content/Context;
 
-.field public final b:Lcom/armmc/app/ui/servers/ServerData;
+.field public final b:Lcom/minehost/app/ui/servers/ServerData;
 
 .field public final c:I
 
@@ -14,7 +14,7 @@
 
 
 # direct methods
-.method public constructor <init>(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public constructor <init>(IJLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 1
 
     const-string v0, "context"
@@ -29,7 +29,7 @@
 
     iput-object p4, p0, Lu1/D0;->a:Landroid/content/Context;
 
-    iput-object p5, p0, Lu1/D0;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p5, p0, Lu1/D0;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     iput p1, p0, Lu1/D0;->c:I
 
@@ -74,9 +74,9 @@
     return v2
 
     :cond_2
-    iget-object v1, p0, Lu1/D0;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, Lu1/D0;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    iget-object v3, p1, Lu1/D0;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, p1, Lu1/D0;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v1, v3}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -123,9 +123,9 @@
 
     mul-int/2addr v0, v1
 
-    iget-object v2, p0, Lu1/D0;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v2, p0, Lu1/D0;->b:Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->hashCode()I
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->hashCode()I
 
     move-result v2
 
@@ -167,7 +167,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, Lu1/D0;->b:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, Lu1/D0;->b:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

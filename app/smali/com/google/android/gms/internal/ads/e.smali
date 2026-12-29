@@ -184,7 +184,7 @@
     return-void
 .end method
 
-.method public static bridge synthetic o(Lcom/armmc/app/ArmMrpService;ILandroid/app/Notification;)V
+.method public static bridge synthetic o(Lcom/minehost/app/ArmMrpService;ILandroid/app/Notification;)V
     .locals 1
 
     const/high16 v0, 0x40000000    # 2.0f
@@ -194,7 +194,7 @@
     return-void
 .end method
 
-.method public static bridge synthetic p(Lcom/armmc/app/ArmMrpService;Landroid/app/Notification;)V
+.method public static bridge synthetic p(Lcom/minehost/app/ArmMrpService;Landroid/app/Notification;)V
     .locals 2
 
     const/4 v0, 0x4
@@ -206,7 +206,7 @@
     return-void
 .end method
 
-.method public static bridge synthetic q(Lcom/armmc/app/BenchmarkService;Landroid/app/Notification;)V
+.method public static bridge synthetic q(Lcom/minehost/app/BenchmarkService;Landroid/app/Notification;)V
     .locals 2
 
     const/16 v0, 0x9

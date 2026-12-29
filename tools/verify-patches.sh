@@ -65,18 +65,18 @@ check(os.path.exists("reference/stock-2.4.2/smali/X1/y0.smali") and
       "stock X1/y0 snapshot preserved")
 
 # --- BackendGate helper classes -----------------------------------------
-bg_path = "app/smali/com/armmc/reconstruction/BackendGate.smali"
+bg_path = "app/smali/com/minehost/reconstruction/BackendGate.smali"
 check(os.path.exists(bg_path), "BackendGate helper class exists")
 bg_src = read(bg_path) if os.path.exists(bg_path) else ""
-check(os.path.exists("app/smali/com/armmc/reconstruction/BackendGate$GrayOut.smali"),
+check(os.path.exists("app/smali/com/minehost/reconstruction/BackendGate$GrayOut.smali"),
       "BackendGate$GrayOut runnable exists")
-check("Lcom/armmc/reconstruction/BackendGate$GrayOut;-><init>(Landroid/view/View;I)V" in bg_src,
+check("Lcom/minehost/reconstruction/BackendGate$GrayOut;-><init>(Landroid/view/View;I)V" in bg_src,
       "BackendGate.grayOutLater constructs the posted runnable")
 check("Landroid/view/View;->setEnabled(Z)V" in bg_src and "Landroid/view/View;->setAlpha(F)V" in bg_src,
       "BackendGate.disable disables and dims views")
 check("Landroid/view/View;->post(Ljava/lang/Runnable;)Z" in bg_src,
       "BackendGate.grayOutLater posts after view setup")
-check(os.path.exists("app/smali/com/armmc/reconstruction/BackendGate$ProfileGate.smali"),
+check(os.path.exists("app/smali/com/minehost/reconstruction/BackendGate$ProfileGate.smali"),
       "BackendGate$ProfileGate runnable exists")
 check(".method public static gateProfile(Landroid/view/View;)V" in bg_src and
       ".method public static gateChangeSubdomain(Landroid/view/View;)V" in bg_src and
@@ -84,14 +84,14 @@ check(".method public static gateProfile(Landroid/view/View;)V" in bg_src and
       "BackendGate exposes profile, subdomain and row helpers")
 
 # --- Backend/auth screen gray-out (phase 2) ------------------------------
-GRAY_CALL = "Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V"
+GRAY_CALL = "Lcom/minehost/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V"
 r_targets = [
-    ("app/smali/com/armmc/app/ui/onboarding/LoginFragment.smali", "0x7f0a00dc"),
-    ("app/smali/com/armmc/app/ui/onboarding/SignUpFragment.smali", "0x7f0a00dc"),
-    ("app/smali/com/armmc/app/ui/onboarding/LinkAccountFragment.smali", "0x7f0a0802"),
-    ("app/smali/com/armmc/app/ui/profile/SubscriptionFragment.smali", "0x7f0a0175"),
-    ("app/smali/com/armmc/app/ui/profile/ClaimAddressFragment.smali", "0x7f0a07ff"),
-    ("app/smali/com/armmc/app/ui/backups/BackupsFragment.smali", "0x00000000"),
+    ("app/smali/com/minehost/app/ui/onboarding/LoginFragment.smali", "0x7f0a00dc"),
+    ("app/smali/com/minehost/app/ui/onboarding/SignUpFragment.smali", "0x7f0a00dc"),
+    ("app/smali/com/minehost/app/ui/onboarding/LinkAccountFragment.smali", "0x7f0a0802"),
+    ("app/smali/com/minehost/app/ui/profile/SubscriptionFragment.smali", "0x7f0a0175"),
+    ("app/smali/com/minehost/app/ui/profile/ClaimAddressFragment.smali", "0x7f0a07ff"),
+    ("app/smali/com/minehost/app/ui/backups/BackupsFragment.smali", "0x00000000"),
 ]
 for path, keep_id in r_targets:
     src = read(path)
@@ -101,17 +101,17 @@ for path, keep_id in r_targets:
 
 G_SIG = ".method public final G(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;"
 g_targets = [
-    ("app/smali/com/armmc/app/ui/profile/ProfileFragment.smali", "v0",
-     "Lcom/armmc/reconstruction/BackendGate;->gateProfile(Landroid/view/View;)V"),
-    ("app/smali/com/armmc/app/ui/profile/ChangeSubdomainFragment.smali", "v1",
-     "Lcom/armmc/reconstruction/BackendGate;->gateChangeSubdomain(Landroid/view/View;)V"),
+    ("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali", "v0",
+     "Lcom/minehost/reconstruction/BackendGate;->gateProfile(Landroid/view/View;)V"),
+    ("app/smali/com/minehost/app/ui/profile/ChangeSubdomainFragment.smali", "v1",
+     "Lcom/minehost/reconstruction/BackendGate;->gateChangeSubdomain(Landroid/view/View;)V"),
 ]
 for path, reg, call in g_targets:
     body = method_body(read(path), G_SIG)
     check(f"invoke-static {{{reg}}}, {call}" in body,
           f"{os.path.basename(path)} inflate() applies backend gate")
 
-pg_src = read("app/smali/com/armmc/reconstruction/BackendGate$ProfileGate.smali")
+pg_src = read("app/smali/com/minehost/reconstruction/BackendGate$ProfileGate.smali")
 pg_body = method_body(pg_src, ".method public final run()V")
 for rid in ("0x7f0a0107", "0x7f0a01ee", "0x7f0a0232", "0x7f0a08cd", "0x7f0a0466",
             "0x7f0a06c8", "0x7f0a06ec", "0x7f0a07eb", "0x7f0a07ed", "0x7f0a088f",
@@ -129,7 +129,7 @@ else:
 check(rid is None, "ProfileGate leaves local rows (theme, language, help, about, storage) enabled")
 
 onb = read("app/smali/W1/A.smali")
-check(onb.count("Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 4,
+check(onb.count("Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 4,
       "onboarding W1/A disables sign-up-email, continue-Google, log-in link and purchase button")
 
 # --- Phase 2 batch 3: sheets, tunnel dialogs, banners, card rows --------
@@ -142,7 +142,7 @@ for cls, ids in (
     ("ServersGate", ("0x7f0a01ea", "0x7f0a0960", "0x7f0a0965", "0x7f0a0996", "0x7f0a0681", "0x7f0a0aa6")),
     ("QuickSetupGate", ("0x7f0a0961", "0x7f0a0959", "0x7f0a097d", "0x7f0a095c")),
 ):
-    p = "app/smali/com/armmc/reconstruction/BackendGate$" + cls + ".smali"
+    p = "app/smali/com/minehost/reconstruction/BackendGate$" + cls + ".smali"
     ok = os.path.exists(p)
     if ok:
         src = read(p)
@@ -152,14 +152,14 @@ for cls, ids in (
             ok = ok and "0x7f0a0977" not in body
     check(ok, "BackendGate$" + cls + " runnable disables the expected backend views")
 
-ma = read("app/smali/com/armmc/app/MainActivity.smali")
+ma = read("app/smali/com/minehost/app/MainActivity.smali")
 l_body = method_body(ma, ".method public final L()V")
 check("const v2, 0x7f0a096f" in l_body and GRAY_CALL in l_body,
       "MainActivity L() (tunnel extend) grays out dialog, keeps Cancel")
 m_body = method_body(ma, ".method public final M(LY1/O4;)V")
-check("Lcom/armmc/reconstruction/BackendGate;->grayOutLater0(Landroid/view/View;)V" in m_body,
+check("Lcom/minehost/reconstruction/BackendGate;->grayOutLater0(Landroid/view/View;)V" in m_body,
       "MainActivity M() (tunnel region) grays out dialog")
-q_body = method_body(ma, ".method public final Q(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V")
+q_body = method_body(ma, ".method public final Q(IJLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V")
 check("const v1, 0x7f0a0803" in q_body and GRAY_CALL in q_body,
       "MainActivity Q() (tunnel reward) grays out dialog, keeps Skip")
 
@@ -170,17 +170,17 @@ m1_sheet = method_body(read("app/smali/X1/m1.smali"), ".method public static a("
 check("const/4 v5, 0x0" in m1_sheet and GRAY_CALL in m1_sheet,
       "X1/m1 web dashboard sheet grays out backend UI")
 
-sf = read("app/smali/com/armmc/app/ui/servers/ServersFragment.smali")
-check("invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->gateServers(Landroid/view/View;)V"
+sf = read("app/smali/com/minehost/app/ui/servers/ServersFragment.smali")
+check("invoke-static {v1}, Lcom/minehost/reconstruction/BackendGate;->gateServers(Landroid/view/View;)V"
       in method_body(sf, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V"),
       "ServersFragment R() gates backend banners")
-qs = read("app/smali/com/armmc/app/ui/servers/QuickSetupFragment.smali")
-check("invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V"
+qs = read("app/smali/com/minehost/app/ui/servers/QuickSetupFragment.smali")
+check("invoke-static {v0}, Lcom/minehost/reconstruction/BackendGate;->gateQuickSetup(Landroid/view/View;)V"
       in method_body(qs, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V"),
       "QuickSetupFragment R() gates tunnel region options")
 
 q4 = read("app/smali/Y1/q4.smali")
-check(q4.count("Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 6,
+check(q4.count("Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V") == 6,
       "Y1/q4 disables exactly the 6 server-card tunnel rows")
 for reg, listener in (
     ("v0", "invoke-virtual {v0, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"),
@@ -188,7 +188,7 @@ for reg, listener in (
     ("v4", "invoke-virtual {v4, v1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"),
     ("v3", "invoke-virtual {v3, p1}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"),
 ):
-    pat = re.escape(listener) + r"\s*(?:\.line \d+\s*)?invoke-static \{" + reg + r"\}, Lcom/armmc/reconstruction/BackendGate;->disable\(Landroid/view/View;\)V"
+    pat = re.escape(listener) + r"\s*(?:\.line \d+\s*)?invoke-static \{" + reg + r"\}, Lcom/minehost/reconstruction/BackendGate;->disable\(Landroid/view/View;\)V"
     expected = 2 if reg in ("v0", "v1") else 1
     n = len(re.findall(pat, q4))
     check(n == expected, "Y1/q4 " + reg + " tunnel-row listener is followed by disable (" + str(n) + "/" + str(expected) + ")")
@@ -207,22 +207,22 @@ check("0x7f0a0841" in gb_body and "0x7f0a09c8" in gb_body and
       gb_body.count("BackendGate;->disable(Landroid/view/View;)V") == 2,
       "gateBenchmarkIntro disables start and view-last buttons")
 
-pf = read("app/smali/com/armmc/app/ui/profile/ProfileFragment.smali")
+pf = read("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali")
 n0_body = method_body(pf, ".method public final n0(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;LX1/M0;)V")
-check("invoke-static {v4, p3}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V" in n0_body,
+check("invoke-static {v4, p3}, Lcom/minehost/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V" in n0_body,
       "ProfileFragment n0 gates loop menu rows")
-check("invoke-static {p3, p4}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V" in n0_body,
+check("invoke-static {p3, p4}, Lcom/minehost/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V" in n0_body,
       "ProfileFragment n0 gates footer menu row")
 
-sf_src = read("app/smali/com/armmc/app/ui/servers/ServersFragment.smali")
-t0_body = method_body(sf_src, ".method public final T0(LY1/r6;Ljava/util/ArrayList;Lcom/armmc/app/ui/servers/ServerData;Z)V")
-ai_pat = re.escape("invoke-virtual {v2, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V") + r"\s*(?:\.line \d+\s*)?invoke-static \{v2\}, Lcom/armmc/reconstruction/BackendGate;->disable\(Landroid/view/View;\)V"
+sf_src = read("app/smali/com/minehost/app/ui/servers/ServersFragment.smali")
+t0_body = method_body(sf_src, ".method public final T0(LY1/r6;Ljava/util/ArrayList;Lcom/minehost/app/ui/servers/ServerData;Z)V")
+ai_pat = re.escape("invoke-virtual {v2, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V") + r"\s*(?:\.line \d+\s*)?invoke-static \{v2\}, Lcom/minehost/reconstruction/BackendGate;->disable\(Landroid/view/View;\)V"
 check(len(re.findall(ai_pat, t0_body)) == 1 and "LY1/k5;-><init>" in t0_body,
       "ServersFragment T0 disables the AI crash-analysis button")
 
-bi_src = read("app/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali")
+bi_src = read("app/smali/com/minehost/app/ui/servers/BenchmarkIntroFragment.smali")
 bi_r = method_body(bi_src, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V")
-check("invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V" in bi_r,
+check("invoke-static {p1}, Lcom/minehost/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V" in bi_r,
       "BenchmarkIntroFragment R() gates backend benchmark actions")
 check(os.path.exists("reference/stock-2.4.2/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali"),
       "stock snapshot exists for BenchmarkIntroFragment")
@@ -266,15 +266,16 @@ c5_src = read("app/smali_classes2/C5/q.smali")
 check(leading_instructions(method_body(c5_src, ".method public u()V"), 1) == ["return-void"],
       "C5/q.u() returns immediately (wrapped home banner never rendered)")
 
-ds_src = read("app/smali/com/armmc/app/DashboardSocketService.smali")
+ds_src = read("app/smali/com/minehost/app/DashboardSocketService.smali")
 check(leading_instructions(method_body(ds_src, ".method public final onStartCommand(Landroid/content/Intent;II)I"), 3) ==
       ["invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V", "const/4 p3, 0x2", "return p3"],
       "DashboardSocketService.onStartCommand stops before connecting")
 
 for rel in ("app/smali/g2/m.smali", "app/smali/k2/f0.smali",
             "app/smali_classes2/C5/q.smali",
-            "app/smali/com/armmc/app/DashboardSocketService.smali"):
-    stock = "reference/stock-2.4.2/" + rel[len("app/"):]
+            "app/smali/com/minehost/app/DashboardSocketService.smali"):
+    stock_rel = rel.replace("app/smali/com/minehost/", "app/smali/com/armmc/")
+    stock = "reference/stock-2.4.2/" + stock_rel[len("app/"):]
     check(os.path.exists(stock) and "batch5 backend disabled" not in read(stock),
           "stock snapshot exists and is unpatched: " + stock)
 
@@ -284,9 +285,9 @@ check(".method public static gateLogs(Landroid/view/View;)V" in bg_src,
 gl_body = method_body(bg_src, ".method public static gateLogs(Landroid/view/View;)V")
 check("0x7f0a09fe" in gl_body and "BackendGate;->disableById(Landroid/view/View;I)V" in gl_body,
       "gateLogs disables webConsoleButton via disableById")
-lf_src = read("app/smali/com/armmc/app/ui/logs/LogsFragment.smali")
+lf_src = read("app/smali/com/minehost/app/ui/logs/LogsFragment.smali")
 lf_g = method_body(lf_src, ".method public final G(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;")
-check("invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->gateLogs(Landroid/view/View;)V" in lf_g,
+check("invoke-static {v0}, Lcom/minehost/reconstruction/BackendGate;->gateLogs(Landroid/view/View;)V" in lf_g,
       "LogsFragment G() applies gateLogs to the Logs root view")
 stock_lf = "reference/stock-2.4.2/smali/com/armmc/app/ui/logs/LogsFragment.smali"
 check(os.path.exists(stock_lf) and "gateLogs" not in read(stock_lf),
@@ -306,6 +307,70 @@ for arch in ("arm64-v8a", "x86_64"):
           f"no leftover xz archive to package: {so}.xz")
     check(os.path.exists(f"native/{arch}/libpumpkin.so.xz"),
           f"native archive present outside app/: native/{arch}/libpumpkin.so.xz")
+
+# --- MineHost identity and branding --------------------------------------
+manifest = read("app/AndroidManifest.xml")
+check('package="com.minehost.package"' in manifest,
+      "manifest package is com.minehost.package")
+check("com.armmc" not in manifest, "no legacy com.armmc identifiers remain in manifest")
+check(os.path.isdir("app/smali/com/minehost") and not os.path.isdir("app/smali/com/armmc"),
+      "smali app classes live under com/minehost")
+check("apkFileName: minehost_2.4.2.apk" in read("app/apktool.yml"),
+      "apktool output name is minehost_2.4.2.apk")
+
+legacy_hits = []
+for root in ("app/res", "app/smali", "app/smali_classes2"):
+    for dp, _, fns in os.walk(root):
+        for fn in fns:
+            if not fn.endswith((".xml", ".smali")):
+                continue
+            p = os.path.join(dp, fn)
+            src = read(p)
+            if "com.armmc" in src or "Lcom/armmc" in src:
+                legacy_hits.append(p)
+check(not legacy_hits,
+      "no legacy com.armmc references remain in res/smali (found: %s)" % ", ".join(legacy_hits[:5]))
+
+def strings_xml():
+    out = {}
+    for dp, _, fns in os.walk("app/res"):
+        for fn in fns:
+            if fn == "strings.xml" and os.path.basename(dp).startswith("values"):
+                out[os.path.join(dp, fn)] = read(os.path.join(dp, fn))
+    return out
+
+app_name_ok = False
+brand_hits = []
+for p, src in strings_xml().items():
+    if re.search(r'<string name="app_name">MineHost</string>', src):
+        app_name_ok = True
+    for bad in ("Anvil-MC", "[Anvil]", "Anvil MC"):
+        if bad in src:
+            brand_hits.append((p, bad))
+check(app_name_ok, "app_name string is MineHost")
+check(not brand_hits, "no legacy Anvil-MC branding remains in string resources")
+
+smali_brand_hits = []
+for root in ("app/smali", "app/smali_classes2"):
+    for dp, _, fns in os.walk(root):
+        for fn in fns:
+            if not fn.endswith(".smali"):
+                continue
+            p = os.path.join(dp, fn)
+            src = read(p)
+            for bad in ("Anvil-MC", "[Anvil]"):
+                if bad in src:
+                    smali_brand_hits.append((p, bad))
+check(not smali_brand_hits,
+      "no legacy Anvil-MC branding strings remain in smali (%s)" % smali_brand_hits[:5])
+
+check('PKG = "com.minehost.package"' in read("tools/runtime-check.py"),
+      "runtime-check.py targets com.minehost.package")
+smoke = read("tools/smoke-test.sh")
+check('PKG="com.minehost.package"' in smoke and
+      'com.minehost.app.MainActivity' in smoke and
+      "com.armmc" not in smoke,
+      "smoke-test.sh installs/launches com.minehost.package/com.minehost.app.MainActivity")
 
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)

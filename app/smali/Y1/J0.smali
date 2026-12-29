@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+.method public synthetic constructor <init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
     .locals 0
 
     iput p1, p0, LY1/J0;->a:I
 
-    iput-object p2, p0, LY1/J0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/J0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -94,13 +94,13 @@
 
     const/4 v0, 0x0
 
-    iget-object v1, p0, LY1/J0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v1, p0, LY1/J0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget v2, p0, LY1/J0;->a:I
 
     packed-switch v2, :pswitch_data_0
 
-    iget-object p1, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->J0:Landroid/widget/TextView;
+    iget-object p1, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->J0:Landroid/widget/TextView;
 
     if-eqz p1, :cond_0
 
@@ -130,7 +130,7 @@
     throw v0
 
     :pswitch_0
-    iget-object p1, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->F0:Landroid/widget/TextView;
+    iget-object p1, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->F0:Landroid/widget/TextView;
 
     if-eqz p1, :cond_1
 
@@ -148,7 +148,7 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->m2()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->m2()V
 
     return-void
 
@@ -160,7 +160,7 @@
     throw v0
 
     :pswitch_1
-    iget-object p1, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->D0:Landroid/widget/TextView;
+    iget-object p1, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->D0:Landroid/widget/TextView;
 
     if-eqz p1, :cond_2
 
@@ -178,7 +178,7 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->m2()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->m2()V
 
     return-void
 
@@ -196,7 +196,7 @@
 
     mul-double/2addr v4, v2
 
-    iget-object p3, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->x0:Landroid/widget/TextView;
+    iget-object p3, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->x0:Landroid/widget/TextView;
 
     if-eqz p3, :cond_5
 
@@ -222,7 +222,7 @@
 
     invoke-virtual {p3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object p3, v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->J1:Lcom/google/android/material/card/MaterialCardView;
+    iget-object p3, v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->J1:Lcom/google/android/material/card/MaterialCardView;
 
     if-eqz p3, :cond_4
 
@@ -252,7 +252,7 @@
     :goto_0
     invoke-virtual {p3, p1}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v1, p2}, Lcom/armmc/app/ui/servers/CreateServerFragment;->q2(I)V
+    invoke-virtual {v1, p2}, Lcom/minehost/app/ui/servers/CreateServerFragment;->q2(I)V
 
     return-void
 
@@ -271,9 +271,9 @@
     throw v0
 
     :pswitch_3
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->x2()V
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->x2()V
 
     return-void
 

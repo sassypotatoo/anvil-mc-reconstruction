@@ -9,14 +9,14 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/transfer/PcTransferService;
+.field public final synthetic b:Lcom/minehost/app/transfer/PcTransferService;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/transfer/PcTransferService;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/transfer/PcTransferService;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LP1/h;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iput-object p1, p0, LP1/h;->b:Lcom/minehost/app/transfer/PcTransferService;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance p1, LP1/h;
 
-    iget-object v0, p0, LP1/h;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iget-object v0, p0, LP1/h;->b:Lcom/minehost/app/transfer/PcTransferService;
 
-    invoke-direct {p1, v0, p2}, LP1/h;-><init>(Lcom/armmc/app/transfer/PcTransferService;Lc7/f;)V
+    invoke-direct {p1, v0, p2}, LP1/h;-><init>(Lcom/minehost/app/transfer/PcTransferService;Lc7/f;)V
 
     return-object p1
 .end method
@@ -94,11 +94,11 @@
 
     new-instance v1, LP1/g;
 
-    iget-object v3, p0, LP1/h;->b:Lcom/armmc/app/transfer/PcTransferService;
+    iget-object v3, p0, LP1/h;->b:Lcom/minehost/app/transfer/PcTransferService;
 
     const/4 v4, 0x0
 
-    invoke-direct {v1, v3, v4}, LP1/g;-><init>(Lcom/armmc/app/transfer/PcTransferService;Lc7/f;)V
+    invoke-direct {v1, v3, v4}, LP1/g;-><init>(Lcom/minehost/app/transfer/PcTransferService;Lc7/f;)V
 
     iput v2, p0, LP1/h;->a:I
 

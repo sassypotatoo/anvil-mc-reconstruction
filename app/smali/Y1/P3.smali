@@ -71,7 +71,7 @@
 
     new-array v2, v2, [Ljava/lang/reflect/Type;
 
-    const-class v3, Lcom/armmc/app/ui/servers/ScheduledTask;
+    const-class v3, Lcom/minehost/app/ui/servers/ScheduledTask;
 
     const/4 v4, 0x0
 
@@ -85,7 +85,7 @@
 
     move-result-object v1
 
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getGson$cp()Lcom/google/gson/k;
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getGson$cp()Lcom/google/gson/k;
 
     move-result-object v2
 
@@ -125,9 +125,9 @@
 
     move-object v3, v2
 
-    check-cast v3, Lcom/armmc/app/ui/servers/ScheduledTask;
+    check-cast v3, Lcom/minehost/app/ui/servers/ScheduledTask;
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/ScheduledTask;->getActionEnum()LY1/N3;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/ScheduledTask;->getActionEnum()LY1/N3;
 
     move-result-object v3
 
@@ -270,7 +270,7 @@
     return-object p0
 
     :cond_0
-    invoke-static {}, Lcom/armmc/app/ui/servers/ScheduledTask;->access$getGson$cp()Lcom/google/gson/k;
+    invoke-static {}, Lcom/minehost/app/ui/servers/ScheduledTask;->access$getGson$cp()Lcom/google/gson/k;
 
     move-result-object v0
 

@@ -140,7 +140,7 @@
 
     check-cast v6, Ljava/lang/String;
 
-    sget-object v0, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     const-string v0, "text"
 
@@ -158,9 +158,9 @@
 
     move-object v5, v0
 
-    check-cast v5, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v5, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -174,7 +174,7 @@
 
     iget-object v7, v1, LY1/s0;->d:Ljava/lang/Object;
 
-    check-cast v7, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v7, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     const/4 v9, 0x3
 
@@ -213,7 +213,7 @@
 
     if-nez v4, :cond_2
 
-    iget-object v4, v3, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v4, v3, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v4}, Landroid/app/Activity;->isFinishing()Z
 
@@ -634,7 +634,7 @@
 
     iget-object v4, v1, LY1/s0;->b:Ljava/lang/Object;
 
-    check-cast v4, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v4, Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {v4}, Landroidx/fragment/app/u;->x()Z
 
@@ -692,7 +692,7 @@
 
     check-cast v3, Lu4/d;
 
-    invoke-direct {v0, v3, v4, v2}, LY1/Z4;-><init>(Lu4/d;Lcom/armmc/app/ui/servers/ServersFragment;I)V
+    invoke-direct {v0, v3, v4, v2}, LY1/Z4;-><init>(Lu4/d;Lcom/minehost/app/ui/servers/ServersFragment;I)V
 
     invoke-virtual {v6, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
@@ -706,7 +706,7 @@
 
     check-cast v5, Ljava/lang/String;
 
-    sget-object v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     const-string v0, "version"
 
@@ -728,11 +728,11 @@
 
     move-object v3, v0
 
-    check-cast v3, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast v3, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    invoke-virtual {v3, v8}, Lcom/armmc/app/ui/servers/CreateServerFragment;->Q1(Lcom/google/android/material/button/MaterialButton;)V
+    invoke-virtual {v3, v8}, Lcom/minehost/app/ui/servers/CreateServerFragment;->Q1(Lcom/google/android/material/button/MaterialButton;)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/ui/servers/CreateServerFragment;->L0()LI1/f;
+    invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->L0()LI1/f;
 
     move-result-object v7
 
@@ -744,7 +744,7 @@
 
     check-cast v6, Ly1/E;
 
-    invoke-direct/range {v2 .. v8}, LY1/c0;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Ly1/z;Ljava/lang/String;Ly1/E;LI1/f;Lcom/google/android/material/button/MaterialButton;)V
+    invoke-direct/range {v2 .. v8}, LY1/c0;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ly1/z;Ljava/lang/String;Ly1/E;LI1/f;Lcom/google/android/material/button/MaterialButton;)V
 
     invoke-direct {v0, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 

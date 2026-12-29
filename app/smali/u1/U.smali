@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/DashboardSocketService;
+.field public final synthetic b:Lcom/minehost/app/DashboardSocketService;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/DashboardSocketService;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/DashboardSocketService;I)V
     .locals 0
 
     iput p2, p0, Lu1/U;->a:I
 
-    iput-object p1, p0, Lu1/U;->b:Lcom/armmc/app/DashboardSocketService;
+    iput-object p1, p0, Lu1/U;->b:Lcom/minehost/app/DashboardSocketService;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -52,7 +52,7 @@
 
     packed-switch v10, :pswitch_data_0
 
-    sget-boolean v10, Lcom/armmc/app/DashboardSocketService;->P:Z
+    sget-boolean v10, Lcom/minehost/app/DashboardSocketService;->P:Z
 
     invoke-static {p1, v9}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -60,7 +60,7 @@
 
     move-result v9
 
-    iget-object v10, p0, Lu1/U;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object v10, p0, Lu1/U;->b:Lcom/minehost/app/DashboardSocketService;
 
     if-nez v9, :cond_0
 
@@ -124,7 +124,7 @@
 
     iput-boolean v5, v9, Lio/socket/client/IO$Options;->forceNew:Z
 
-    iput-object v9, v10, Lcom/armmc/app/DashboardSocketService;->d:Lio/socket/client/IO$Options;
+    iput-object v9, v10, Lcom/minehost/app/DashboardSocketService;->d:Lio/socket/client/IO$Options;
 
     :try_start_0
     const-string p1, "wss://api.anvil-mc.com/device"
@@ -133,7 +133,7 @@
 
     move-result-object p1
 
-    iput-object p1, v10, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iput-object p1, v10, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
@@ -143,13 +143,13 @@
 
     const/4 v8, 0x3
 
-    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/armmc/app/DashboardSocketService;I)V
+    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/minehost/app/DashboardSocketService;I)V
 
     const-string v8, "connect"
 
     invoke-virtual {p1, v8, v6}, Lio/socket/emitter/Emitter;->on(Ljava/lang/String;Lio/socket/emitter/Emitter$Listener;)Lio/socket/emitter/Emitter;
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_c
 
@@ -157,13 +157,13 @@
 
     const/4 v8, 0x4
 
-    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/armmc/app/DashboardSocketService;I)V
+    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/minehost/app/DashboardSocketService;I)V
 
     const-string v8, "execute_command"
 
     invoke-virtual {p1, v8, v6}, Lio/socket/emitter/Emitter;->on(Ljava/lang/String;Lio/socket/emitter/Emitter$Listener;)Lio/socket/emitter/Emitter;
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_b
 
@@ -171,13 +171,13 @@
 
     const/4 v8, 0x5
 
-    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/armmc/app/DashboardSocketService;I)V
+    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/minehost/app/DashboardSocketService;I)V
 
     const-string v8, "pause_server"
 
     invoke-virtual {p1, v8, v6}, Lio/socket/emitter/Emitter;->on(Ljava/lang/String;Lio/socket/emitter/Emitter$Listener;)Lio/socket/emitter/Emitter;
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_a
 
@@ -185,13 +185,13 @@
 
     const/4 v8, 0x6
 
-    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/armmc/app/DashboardSocketService;I)V
+    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/minehost/app/DashboardSocketService;I)V
 
     const-string v8, "stop_server"
 
     invoke-virtual {p1, v8, v6}, Lio/socket/emitter/Emitter;->on(Ljava/lang/String;Lio/socket/emitter/Emitter$Listener;)Lio/socket/emitter/Emitter;
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_9
 
@@ -199,25 +199,25 @@
 
     const/4 v8, 0x0
 
-    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/armmc/app/DashboardSocketService;I)V
+    invoke-direct {v6, v10, v8}, Lu1/P;-><init>(Lcom/minehost/app/DashboardSocketService;I)V
 
     const-string v8, "resume_server"
 
     invoke-virtual {p1, v8, v6}, Lio/socket/emitter/Emitter;->on(Ljava/lang/String;Lio/socket/emitter/Emitter$Listener;)Lio/socket/emitter/Emitter;
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_8
 
     new-instance v6, Lu1/P;
 
-    invoke-direct {v6, v10, v5}, Lu1/P;-><init>(Lcom/armmc/app/DashboardSocketService;I)V
+    invoke-direct {v6, v10, v5}, Lu1/P;-><init>(Lcom/minehost/app/DashboardSocketService;I)V
 
     const-string v5, "subscribe_stats"
 
     invoke-virtual {p1, v5, v6}, Lio/socket/emitter/Emitter;->on(Ljava/lang/String;Lio/socket/emitter/Emitter$Listener;)Lio/socket/emitter/Emitter;
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_7
 
@@ -225,31 +225,31 @@
 
     const/4 v6, 0x2
 
-    invoke-direct {v5, v10, v6}, Lu1/P;-><init>(Lcom/armmc/app/DashboardSocketService;I)V
+    invoke-direct {v5, v10, v6}, Lu1/P;-><init>(Lcom/minehost/app/DashboardSocketService;I)V
 
     const-string v6, "unsubscribe_stats"
 
     invoke-virtual {p1, v6, v5}, Lio/socket/emitter/Emitter;->on(Ljava/lang/String;Lio/socket/emitter/Emitter$Listener;)Lio/socket/emitter/Emitter;
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_6
 
     invoke-virtual {p1}, Lio/socket/client/Socket;->connect()Lio/socket/client/Socket;
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz p1, :cond_5
 
-    iget-object v4, v10, Lcom/armmc/app/DashboardSocketService;->K:Lu1/X;
+    iget-object v4, v10, Lcom/minehost/app/DashboardSocketService;->K:Lu1/X;
 
     invoke-virtual {p1, v4}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    iget-object p1, v10, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object p1, v10, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz p1, :cond_4
 
-    iget-object v3, v10, Lcom/armmc/app/DashboardSocketService;->L:Lu1/Q;
+    iget-object v3, v10, Lcom/minehost/app/DashboardSocketService;->L:Lu1/Q;
 
     if-eqz v3, :cond_3
 
@@ -325,13 +325,13 @@
     return-void
 
     :pswitch_0
-    iget-object v5, p0, Lu1/U;->b:Lcom/armmc/app/DashboardSocketService;
+    iget-object v5, p0, Lu1/U;->b:Lcom/minehost/app/DashboardSocketService;
 
-    sget-boolean v10, Lcom/armmc/app/DashboardSocketService;->P:Z
+    sget-boolean v10, Lcom/minehost/app/DashboardSocketService;->P:Z
 
     invoke-static {p1, v9}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-boolean v9, v5, Lcom/armmc/app/DashboardSocketService;->u:Z
+    iget-boolean v9, v5, Lcom/minehost/app/DashboardSocketService;->u:Z
 
     if-eqz v9, :cond_e
 
@@ -362,7 +362,7 @@
     :goto_2
     if-eqz p1, :cond_14
 
-    iget-object v9, v5, Lcom/armmc/app/DashboardSocketService;->d:Lio/socket/client/IO$Options;
+    iget-object v9, v5, Lcom/minehost/app/DashboardSocketService;->d:Lio/socket/client/IO$Options;
 
     if-eqz v9, :cond_14
 
@@ -396,7 +396,7 @@
     check-cast p1, Ljava/lang/String;
 
     :cond_12
-    iget-object p1, v5, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v5, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_14
 
@@ -407,7 +407,7 @@
     if-nez p1, :cond_14
 
     :try_start_1
-    iget-object p1, v5, Lcom/armmc/app/DashboardSocketService;->e:Lio/socket/client/Socket;
+    iget-object p1, v5, Lcom/minehost/app/DashboardSocketService;->e:Lio/socket/client/Socket;
 
     if-eqz p1, :cond_13
 
@@ -434,11 +434,11 @@
 
     :cond_14
     :goto_5
-    iget-object p1, v5, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object p1, v5, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz p1, :cond_16
 
-    iget-object v3, v5, Lcom/armmc/app/DashboardSocketService;->L:Lu1/Q;
+    iget-object v3, v5, Lcom/minehost/app/DashboardSocketService;->L:Lu1/Q;
 
     if-eqz v3, :cond_15
 
@@ -465,11 +465,11 @@
 
     invoke-static {v8, v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    iget-object p1, v5, Lcom/armmc/app/DashboardSocketService;->c:Landroid/os/Handler;
+    iget-object p1, v5, Lcom/minehost/app/DashboardSocketService;->c:Landroid/os/Handler;
 
     if-eqz p1, :cond_19
 
-    iget-object v1, v5, Lcom/armmc/app/DashboardSocketService;->L:Lu1/Q;
+    iget-object v1, v5, Lcom/minehost/app/DashboardSocketService;->L:Lu1/Q;
 
     if-eqz v1, :cond_18
 

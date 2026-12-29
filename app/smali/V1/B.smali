@@ -7,16 +7,16 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/logs/LogsFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/logs/LogsFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/logs/LogsFragment;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/logs/LogsFragment;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LV1/B;->a:Lcom/armmc/app/ui/logs/LogsFragment;
+    iput-object p1, p0, LV1/B;->a:Lcom/minehost/app/ui/logs/LogsFragment;
 
     return-void
 .end method
@@ -43,7 +43,7 @@
 
     const/4 p3, 0x0
 
-    iget-object v0, p0, LV1/B;->a:Lcom/armmc/app/ui/logs/LogsFragment;
+    iget-object v0, p0, LV1/B;->a:Lcom/minehost/app/ui/logs/LogsFragment;
 
     const/16 v1, 0x13
 
@@ -62,7 +62,7 @@
     goto :goto_0
 
     :cond_1
-    iget-object p1, v0, Lcom/armmc/app/ui/logs/LogsFragment;->D0:Ljava/util/List;
+    iget-object p1, v0, Lcom/minehost/app/ui/logs/LogsFragment;->D0:Ljava/util/List;
 
     if-eqz p1, :cond_5
 
@@ -77,7 +77,7 @@
     goto :goto_0
 
     :cond_2
-    iget-object p2, v0, Lcom/armmc/app/ui/logs/LogsFragment;->k0:LD1/g;
+    iget-object p2, v0, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 
     if-nez p2, :cond_3
 
@@ -101,7 +101,7 @@
     return v2
 
     :cond_4
-    iget-object p1, v0, Lcom/armmc/app/ui/logs/LogsFragment;->A0:LI/d;
+    iget-object p1, v0, Lcom/minehost/app/ui/logs/LogsFragment;->A0:LI/d;
 
     if-nez p1, :cond_6
 
@@ -159,18 +159,18 @@
     :goto_1
     if-eqz p3, :cond_f
 
-    invoke-virtual {v0, p3}, Lcom/armmc/app/ui/logs/LogsFragment;->n0(Ljava/lang/String;)V
+    invoke-virtual {v0, p3}, Lcom/minehost/app/ui/logs/LogsFragment;->n0(Ljava/lang/String;)V
 
     return v2
 
     :cond_9
-    iget-object p2, v0, Lcom/armmc/app/ui/logs/LogsFragment;->A0:LI/d;
+    iget-object p2, v0, Lcom/minehost/app/ui/logs/LogsFragment;->A0:LI/d;
 
     if-nez p2, :cond_b
 
     new-instance p2, LI/d;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/logs/LogsFragment;->n0:LA5/n;
+    iget-object v1, v0, Lcom/minehost/app/ui/logs/LogsFragment;->n0:LA5/n;
 
     if-eqz v1, :cond_a
 
@@ -180,7 +180,7 @@
 
     invoke-direct {p2, v1}, LI/d;-><init>(Ljava/util/List;)V
 
-    iput-object p2, v0, Lcom/armmc/app/ui/logs/LogsFragment;->A0:LI/d;
+    iput-object p2, v0, Lcom/minehost/app/ui/logs/LogsFragment;->A0:LI/d;
 
     goto :goto_2
 
@@ -249,7 +249,7 @@
     :goto_3
     if-eqz p3, :cond_f
 
-    invoke-virtual {v0, p3}, Lcom/armmc/app/ui/logs/LogsFragment;->n0(Ljava/lang/String;)V
+    invoke-virtual {v0, p3}, Lcom/minehost/app/ui/logs/LogsFragment;->n0(Ljava/lang/String;)V
 
     :cond_f
     :goto_4

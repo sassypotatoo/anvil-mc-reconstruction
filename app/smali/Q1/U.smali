@@ -224,7 +224,7 @@
 
     move-result-wide p1
 
-    iget-object v0, v4, Lg2/m;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, v4, Lg2/m;->a:Lcom/minehost/app/MainActivity;
 
     const-string v2, "need"
 
@@ -332,24 +332,24 @@
     :pswitch_3
     check-cast p1, LX6/r;
 
-    sget-object p1, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p1, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    check-cast v2, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v2, Lcom/minehost/app/ui/servers/ServersFragment;
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServersFragment;->a1()V
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServersFragment;->a1()V
 
     return-object v1
 
     :pswitch_4
     check-cast p1, LQ1/s;
 
-    check-cast v2, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;
+    check-cast v2, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;
 
-    iget-boolean p2, v2, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->K0:Z
+    iget-boolean p2, v2, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->K0:Z
 
     if-nez p2, :cond_e
 
-    iget-boolean p2, v2, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->G0:Z
+    iget-boolean p2, v2, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->G0:Z
 
     if-nez p2, :cond_e
 
@@ -357,12 +357,12 @@
 
     if-eqz p2, :cond_d
 
-    iget-boolean p2, v2, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->J0:Z
+    iget-boolean p2, v2, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->J0:Z
 
     if-nez p2, :cond_e
 
     :cond_d
-    invoke-virtual {v2, p1}, Lcom/armmc/app/transfer/phone/PhoneTransferFragment;->m0(LQ1/s;)V
+    invoke-virtual {v2, p1}, Lcom/minehost/app/transfer/phone/PhoneTransferFragment;->m0(LQ1/s;)V
 
     :cond_e
     return-object v1

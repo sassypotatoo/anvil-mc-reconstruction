@@ -11,18 +11,18 @@
 
 .field public final synthetic b:Lu4/d;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lu4/d;Lcom/armmc/app/ui/servers/CreateServerFragment;I)V
+.method public synthetic constructor <init>(Lu4/d;Lcom/minehost/app/ui/servers/CreateServerFragment;I)V
     .locals 0
 
     iput p3, p0, LY1/Y;->a:I
 
     iput-object p1, p0, LY1/Y;->b:Lu4/d;
 
-    iput-object p2, p0, LY1/Y;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p2, p0, LY1/Y;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -36,7 +36,7 @@
 
     const/4 p1, 0x0
 
-    iget-object v0, p0, LY1/Y;->c:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v0, p0, LY1/Y;->c:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget-object v1, p0, LY1/Y;->b:Lu4/d;
 
@@ -44,11 +44,11 @@
 
     packed-switch v2, :pswitch_data_0
 
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v1}, Lh/v;->dismiss()V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->A5:Landroidx/fragment/app/o;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->A5:Landroidx/fragment/app/o;
 
     const-string v0, "application/java-archive"
 
@@ -57,11 +57,11 @@
     return-void
 
     :pswitch_0
-    sget-object v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v1}, Lh/v;->dismiss()V
 
-    iget v1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->k0:I
+    iget v1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->k0:I
 
     new-instance v2, Ljava/io/File;
 
@@ -83,7 +83,7 @@
 
     sget-object v3, LY1/h7;->a:Ljava/util/List;
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->D0()LY1/r4;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->D0()LY1/r4;
 
     move-result-object v3
 
@@ -103,7 +103,7 @@
 
     const v2, 0x7f140cc6
 
-    invoke-static {v0, v2, v1, p1}, LA5/m;->t(Lcom/armmc/app/ui/servers/CreateServerFragment;ILandroid/content/Context;I)V
+    invoke-static {v0, v2, v1, p1}, LA5/m;->t(Lcom/minehost/app/ui/servers/CreateServerFragment;ILandroid/content/Context;I)V
 
     goto :goto_0
 
@@ -118,13 +118,13 @@
 
     invoke-static {p1, v4}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->W1(Ljava/lang/String;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->W1(Ljava/lang/String;)V
 
     new-instance p1, Ljava/lang/Thread;
 
     new-instance v4, LM1/g;
 
-    invoke-direct {v4, v0, v1, v3, v2}, LM1/g;-><init>(Lcom/armmc/app/ui/servers/CreateServerFragment;ILjava/util/ArrayList;Ljava/io/File;)V
+    invoke-direct {v4, v0, v1, v3, v2}, LM1/g;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;ILjava/util/ArrayList;Ljava/io/File;)V
 
     invoke-direct {p1, v4}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
@@ -134,11 +134,11 @@
     return-void
 
     :pswitch_1
-    sget-object v2, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v2, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v1}, Lh/v;->dismiss()V
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->O5:LD0/v;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->O5:LD0/v;
 
     if-eqz v1, :cond_1
 
@@ -154,11 +154,11 @@
     return-void
 
     :pswitch_2
-    sget-object p1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object p1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
     invoke-virtual {v1}, Lh/v;->dismiss()V
 
-    iget-object p1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->D5:Landroidx/fragment/app/o;
+    iget-object p1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->D5:Landroidx/fragment/app/o;
 
     const-string v0, "*/*"
 

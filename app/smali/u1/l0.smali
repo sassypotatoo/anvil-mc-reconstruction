@@ -9,16 +9,16 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/MainActivity;
+.field public final synthetic b:Lcom/minehost/app/MainActivity;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/MainActivity;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/MainActivity;I)V
     .locals 0
 
     iput p2, p0, Lu1/l0;->a:I
 
-    iput-object p1, p0, Lu1/l0;->b:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/l0;->b:Lcom/minehost/app/MainActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -30,37 +30,37 @@
 .method public final run()V
     .locals 2
 
-    iget-object v0, p0, Lu1/l0;->b:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lu1/l0;->b:Lcom/minehost/app/MainActivity;
 
     iget v1, p0, Lu1/l0;->a:I
 
     packed-switch v1, :pswitch_data_0
 
-    iget-object v1, v0, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v1, v0, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v1, :cond_0
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->U()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->U()V
 
     :cond_0
     return-void
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->U()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->U()V
 
     return-void
 
     :pswitch_1
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->U()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->U()V
 
     return-void
 
     :pswitch_2
-    iget-object v0, v0, Lcom/armmc/app/MainActivity;->N:LD1/a;
+    iget-object v0, v0, Lcom/minehost/app/MainActivity;->N:LD1/a;
 
     if-eqz v0, :cond_1
 
@@ -82,9 +82,9 @@
     throw v0
 
     :pswitch_3
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->L()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->L()V
 
     return-void
 

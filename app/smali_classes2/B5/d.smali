@@ -50,11 +50,11 @@
 
     iget-object v0, p0, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    iput-object v6, v0, Lcom/armmc/app/MainActivity;->p0:Ld2/e;
+    iput-object v6, v0, Lcom/minehost/app/MainActivity;->p0:Ld2/e;
 
-    iget-object v1, v0, Lcom/armmc/app/MainActivity;->T:Lf2/h;
+    iget-object v1, v0, Lcom/minehost/app/MainActivity;->T:Lf2/h;
 
     if-eqz v1, :cond_4
 
@@ -82,10 +82,10 @@
 
     iget v1, v1, LD0/E;->u:I
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/MainActivity;->t(I)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/MainActivity;->t(I)V
 
     :cond_1
-    iget-object v1, v0, Lcom/armmc/app/MainActivity;->u0:Ljava/lang/Integer;
+    iget-object v1, v0, Lcom/minehost/app/MainActivity;->u0:Ljava/lang/Integer;
 
     if-eqz v1, :cond_2
 
@@ -93,12 +93,12 @@
 
     move-result v1
 
-    invoke-virtual {v0, v1}, Lcom/armmc/app/MainActivity;->s(I)V
+    invoke-virtual {v0, v1}, Lcom/minehost/app/MainActivity;->s(I)V
 
     :cond_2
-    iput-object v6, v0, Lcom/armmc/app/MainActivity;->u0:Ljava/lang/Integer;
+    iput-object v6, v0, Lcom/minehost/app/MainActivity;->u0:Ljava/lang/Integer;
 
-    iget-object v0, v0, Lcom/armmc/app/MainActivity;->q0:Ljava/util/ArrayList;
+    iget-object v0, v0, Lcom/minehost/app/MainActivity;->q0:Ljava/util/ArrayList;
 
     invoke-static {v0}, LY6/m;->c1(Ljava/lang/Iterable;)Ljava/util/List;
 
@@ -140,11 +140,11 @@
     :pswitch_0
     iget-object v0, p0, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->A()Z
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->A()Z
 
     move-result v0
 
@@ -157,11 +157,11 @@
     :pswitch_1
     iget-object v0, p0, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->J()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->J()V
 
     return-object v8
 
@@ -252,11 +252,11 @@
 
     invoke-virtual {v3, v9}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    iget-object v3, v0, LY1/r2;->A0:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v3, v0, LY1/r2;->A0:Lcom/minehost/app/ui/servers/ServerData;
 
     if-eqz v3, :cond_6
 
-    invoke-static {v3}, LY1/H2;->d(Lcom/armmc/app/ui/servers/ServerData;)LY1/G2;
+    invoke-static {v3}, LY1/H2;->d(Lcom/minehost/app/ui/servers/ServerData;)LY1/G2;
 
     move-result-object v3
 
@@ -490,9 +490,9 @@
     :pswitch_8
     iget-object v0, p0, Lkotlin/jvm/internal/c;->receiver:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->D()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->D()V
 
     return-object v8
 

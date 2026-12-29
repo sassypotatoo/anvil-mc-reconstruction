@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field public final a:Lcom/armmc/app/JarServerService;
+.field public final a:Lcom/minehost/app/JarServerService;
 
 .field public final b:Landroid/content/Context;
 
@@ -58,12 +58,12 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/JarServerService;)V
+.method public constructor <init>(Lcom/minehost/app/JarServerService;)V
     .locals 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iput-object p1, p0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
     invoke-virtual {p1}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -121,9 +121,9 @@
 
     move-object/from16 v0, p0
 
-    iget-object v2, v0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v2, v0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget-boolean v2, v2, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v2, v2, Lcom/minehost/app/JarServerService;->f:Z
 
     if-nez v2, :cond_0
 
@@ -327,9 +327,9 @@
 
     if-lt v6, v7, :cond_b
 
-    iget-object v6, v0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v6, v0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget v6, v6, Lcom/armmc/app/JarServerService;->g0:I
+    iget v6, v6, Lcom/minehost/app/JarServerService;->g0:I
 
     invoke-static {v6}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -347,9 +347,9 @@
 
     iget-boolean v5, v5, Lu1/q;->b:Z
 
-    iget-object v10, v0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v10, v0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget-wide v13, v10, Lcom/armmc/app/JarServerService;->i0:J
+    iget-wide v13, v10, Lcom/minehost/app/JarServerService;->i0:J
 
     invoke-static {v13, v14}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
@@ -367,9 +367,9 @@
     const/16 v18, 0x0
 
     :goto_8
-    iget-object v10, v0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v10, v0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget v10, v10, Lcom/armmc/app/JarServerService;->j0:I
+    iget v10, v10, Lcom/minehost/app/JarServerService;->j0:I
 
     invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -403,9 +403,9 @@
     const/16 v19, 0x0
 
     :goto_a
-    iget-object v10, v0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v10, v0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget v10, v10, Lcom/armmc/app/JarServerService;->h0:I
+    iget v10, v10, Lcom/minehost/app/JarServerService;->h0:I
 
     invoke-static {v10}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
@@ -958,9 +958,9 @@
     :cond_25
     iget-object v5, v0, Lu1/r;->h:Lq1/m;
 
-    iget-object v2, v0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v2, v0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget-boolean v2, v2, Lcom/armmc/app/JarServerService;->k0:Z
+    iget-boolean v2, v2, Lcom/minehost/app/JarServerService;->k0:Z
 
     invoke-virtual {v5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -2146,9 +2146,9 @@
 
     if-nez v0, :cond_7
 
-    iget-object v0, p0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v0, p0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget-boolean v0, v0, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v0, v0, Lcom/minehost/app/JarServerService;->f:Z
 
     if-nez v0, :cond_0
 
@@ -2215,17 +2215,17 @@
 
     invoke-direct {v0, v4}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    iget-object v4, p0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v4, p0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget v4, v4, Lcom/armmc/app/JarServerService;->x:I
+    iget v4, v4, Lcom/minehost/app/JarServerService;->x:I
 
-    invoke-virtual {v0, v4}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v0, v4}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v0
 
     if-eqz v0, :cond_2
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/ServerData;->getMcVersion()Ljava/lang/String;
 
     move-result-object v0
 
@@ -2323,7 +2323,7 @@
 
     const-string v4, "text"
 
-    const-string v5, "Anvil-MC"
+    const-string v5, "MineHost"
 
     invoke-virtual {v0, v5, v4}, Lh8/c;->y(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -2488,9 +2488,9 @@
 
     move-result-object v1
 
-    iget-object v2, p0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v2, p0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget v2, v2, Lcom/armmc/app/JarServerService;->x:I
+    iget v2, v2, Lcom/minehost/app/JarServerService;->x:I
 
     const-string v3, "server_"
 
@@ -2583,9 +2583,9 @@
 
     if-nez v0, :cond_1
 
-    iget-object v0, p0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v0, p0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget-boolean v0, v0, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v0, v0, Lcom/minehost/app/JarServerService;->f:Z
 
     if-eqz v0, :cond_1
 
@@ -3022,9 +3022,9 @@
 
     if-nez v1, :cond_0
 
-    iget-object v1, p0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v1, p0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget-boolean v1, v1, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v1, v1, Lcom/minehost/app/JarServerService;->f:Z
 
     if-eqz v1, :cond_0
 
@@ -3456,7 +3456,7 @@
 
     new-instance v1, Ljava/lang/StringBuilder;
 
-    const-string v2, "[Anvil-MC] Chat echo of app commands disabled ("
+    const-string v2, "[MineHost] Chat echo of app commands disabled ("
 
     invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
@@ -3470,7 +3470,7 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/armmc/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
+    invoke-static {v0}, Lcom/minehost/app/LogManager;->receiveNativeLog(Ljava/lang/String;)V
 
     :cond_8
     return v5
@@ -3489,9 +3489,9 @@
 
     if-nez v0, :cond_0
 
-    iget-object v0, p0, Lu1/r;->a:Lcom/armmc/app/JarServerService;
+    iget-object v0, p0, Lu1/r;->a:Lcom/minehost/app/JarServerService;
 
-    iget-boolean v0, v0, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v0, v0, Lcom/minehost/app/JarServerService;->f:Z
 
     if-eqz v0, :cond_0
 
@@ -3534,7 +3534,7 @@
 
     invoke-direct {v2}, Lh8/c;-><init>()V
 
-    const-string v6, "Anvil-MC"
+    const-string v6, "MineHost"
 
     invoke-virtual {v2, v6, v3}, Lh8/c;->y(Ljava/lang/Object;Ljava/lang/String;)V
 

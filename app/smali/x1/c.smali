@@ -4,7 +4,7 @@
 
 
 # instance fields
-.field public final D:Lcom/armmc/app/MainActivity;
+.field public final D:Lcom/minehost/app/MainActivity;
 
 .field public final E:Lx1/b;
 
@@ -12,7 +12,7 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/MainActivity;Lx1/b;Lg2/z;)V
+.method public constructor <init>(Lcom/minehost/app/MainActivity;Lx1/b;Lg2/z;)V
     .locals 4
 
     const-string v0, "announcement"
@@ -23,7 +23,7 @@
 
     invoke-direct {p0, p1, v0}, Lu4/d;-><init>(Landroid/content/Context;I)V
 
-    iput-object p1, p0, Lx1/c;->D:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lx1/c;->D:Lcom/minehost/app/MainActivity;
 
     iput-object p2, p0, Lx1/c;->E:Lx1/b;
 
@@ -308,7 +308,7 @@
 
     invoke-direct {v0}, Landroid/util/TypedValue;-><init>()V
 
-    iget-object v1, p0, Lx1/c;->D:Lcom/armmc/app/MainActivity;
+    iget-object v1, p0, Lx1/c;->D:Lcom/minehost/app/MainActivity;
 
     invoke-virtual {v1}, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
 

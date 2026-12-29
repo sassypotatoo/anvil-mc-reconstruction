@@ -9,14 +9,14 @@
 # instance fields
 .field public synthetic a:Ljava/lang/Object;
 
-.field public final synthetic b:Lcom/armmc/app/ui/files/FilesFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/files/FilesFragment;
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, LU1/j1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iput-object p1, p0, LU1/j1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
     const/4 p1, 0x2
 
@@ -32,9 +32,9 @@
 
     new-instance v0, LU1/j1;
 
-    iget-object v1, p0, LU1/j1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v1, p0, LU1/j1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
-    invoke-direct {v0, v1, p2}, LU1/j1;-><init>(Lcom/armmc/app/ui/files/FilesFragment;Lc7/f;)V
+    invoke-direct {v0, v1, p2}, LU1/j1;-><init>(Lcom/minehost/app/ui/files/FilesFragment;Lc7/f;)V
 
     iput-object p1, v0, LU1/j1;->a:Ljava/lang/Object;
 
@@ -80,16 +80,16 @@
 
     if-eqz v6, :cond_17
 
-    iget-object v5, v0, LU1/j1;->b:Lcom/armmc/app/ui/files/FilesFragment;
+    iget-object v5, v0, LU1/j1;->b:Lcom/minehost/app/ui/files/FilesFragment;
 
-    iget-object v2, v5, Lcom/armmc/app/ui/files/FilesFragment;->k0:LD1/f;
+    iget-object v2, v5, Lcom/minehost/app/ui/files/FilesFragment;->k0:LD1/f;
 
     if-nez v2, :cond_0
 
     goto/16 :goto_e
 
     :cond_0
-    iget-object v3, v5, Lcom/armmc/app/ui/files/FilesFragment;->l0:LU1/U1;
+    iget-object v3, v5, Lcom/minehost/app/ui/files/FilesFragment;->l0:LU1/U1;
 
     if-eqz v3, :cond_16
 
@@ -110,9 +110,9 @@
     goto/16 :goto_e
 
     :cond_1
-    iget-object v3, v5, Lcom/armmc/app/ui/files/FilesFragment;->r0:LU1/K1;
+    iget-object v3, v5, Lcom/minehost/app/ui/files/FilesFragment;->r0:LU1/K1;
 
-    iput-object v6, v5, Lcom/armmc/app/ui/files/FilesFragment;->r0:LU1/K1;
+    iput-object v6, v5, Lcom/minehost/app/ui/files/FilesFragment;->r0:LU1/K1;
 
     iget-object v9, v6, LU1/K1;->b:Ljava/util/List;
 
@@ -163,7 +163,7 @@
     :goto_1
     new-instance v14, LU1/q0;
 
-    invoke-direct {v14, v5, v1}, LU1/q0;-><init>(Lcom/armmc/app/ui/files/FilesFragment;I)V
+    invoke-direct {v14, v5, v1}, LU1/q0;-><init>(Lcom/minehost/app/ui/files/FilesFragment;I)V
 
     const v15, 0x7f0a02bf
 
@@ -288,7 +288,7 @@
     const/16 p1, 0x0
 
     :goto_7
-    iget-object v1, v5, Lcom/armmc/app/ui/files/FilesFragment;->r0:LU1/K1;
+    iget-object v1, v5, Lcom/minehost/app/ui/files/FilesFragment;->r0:LU1/K1;
 
     if-eqz v1, :cond_c
 
@@ -332,7 +332,7 @@
 
     invoke-virtual {v4, v1}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->R0()V
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->R0()V
 
     if-eqz v8, :cond_d
 
@@ -346,9 +346,9 @@
 
     invoke-virtual {v1, v10}, Landroid/view/View;->setVisibility(I)V
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->z0()V
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->z0()V
 
-    iget-object v2, v5, Lcom/armmc/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
+    iget-object v2, v5, Lcom/minehost/app/ui/files/FilesFragment;->o0:Ljava/util/LinkedHashSet;
 
     new-instance v4, Ljava/util/ArrayList;
 
@@ -398,7 +398,7 @@
 
     if-eqz v2, :cond_f
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/files/FilesFragment;->y0()V
+    invoke-virtual {v5}, Lcom/minehost/app/ui/files/FilesFragment;->y0()V
 
     :cond_f
     if-eqz v3, :cond_11
@@ -456,7 +456,7 @@
 
     if-eqz v1, :cond_14
 
-    iget-object v1, v5, Lcom/armmc/app/ui/files/FilesFragment;->s0:Ljava/util/LinkedHashMap;
+    iget-object v1, v5, Lcom/minehost/app/ui/files/FilesFragment;->s0:Ljava/util/LinkedHashMap;
 
     if-eqz v8, :cond_13
 
@@ -475,7 +475,7 @@
     invoke-interface {v1, v7, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
     :cond_14
-    iget-object v1, v5, Lcom/armmc/app/ui/files/FilesFragment;->m0:LU1/l;
+    iget-object v1, v5, Lcom/minehost/app/ui/files/FilesFragment;->m0:LU1/l;
 
     if-eqz v1, :cond_15
 
@@ -483,7 +483,7 @@
 
     new-instance v3, LS1/d;
 
-    invoke-direct/range {v3 .. v8}, LS1/d;-><init>(ZLcom/armmc/app/ui/files/FilesFragment;LU1/K1;LU1/K1;LP0/V;)V
+    invoke-direct/range {v3 .. v8}, LS1/d;-><init>(ZLcom/minehost/app/ui/files/FilesFragment;LU1/K1;LU1/K1;LP0/V;)V
 
     iget-object v1, v1, LP0/F;->c:LP0/d;
 

@@ -7,16 +7,16 @@
 
 
 # instance fields
-.field public final synthetic a:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+.field public final synthetic a:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, LX1/a;->a:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iput-object p1, p0, LX1/a;->a:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
     return-void
 .end method
@@ -30,9 +30,9 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iget-object p1, p0, LX1/a;->a:Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;
+    iget-object p1, p0, LX1/a;->a:Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;
 
-    invoke-virtual {p1, p2}, Lcom/armmc/app/ui/profile/ChangeSubdomainFragment;->i0(I)V
+    invoke-virtual {p1, p2}, Lcom/minehost/app/ui/profile/ChangeSubdomainFragment;->i0(I)V
 
     return-void
 .end method

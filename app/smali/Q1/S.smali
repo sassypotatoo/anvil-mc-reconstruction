@@ -36,7 +36,7 @@
 
     packed-switch v0, :pswitch_data_0
 
-    sget v0, Lcom/armmc/app/wrapped/ui/WrappedActivity;->l0:I
+    sget v0, Lcom/minehost/app/wrapped/ui/WrappedActivity;->l0:I
 
     invoke-interface {p1}, Ll7/a;->invoke()Ljava/lang/Object;
 

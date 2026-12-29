@@ -79,17 +79,17 @@
     :pswitch_0
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v1, Lcom/minehost/app/worldmap/WorldMapView;
 
-    sget-object v2, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v2, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-static {v1, v4}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     invoke-static {v8, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    iput-object v8, v1, Lcom/armmc/app/worldmap/WorldMapView;->H:Ljava/lang/String;
+    iput-object v8, v1, Lcom/minehost/app/worldmap/WorldMapView;->H:Ljava/lang/String;
 
-    invoke-virtual {v1}, Lcom/armmc/app/worldmap/WorldMapView;->l()V
+    invoke-virtual {v1}, Lcom/minehost/app/worldmap/WorldMapView;->l()V
 
     return-object v5
 

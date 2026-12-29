@@ -44,13 +44,13 @@
 
     packed-switch v5, :pswitch_data_0
 
-    sget-boolean v0, Lcom/armmc/app/DashboardSocketService;->P:Z
+    sget-boolean v0, Lcom/minehost/app/DashboardSocketService;->P:Z
 
     new-instance v0, LM1/a;
 
     iget-object v2, v1, LQ/g;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/DashboardSocketService;
+    check-cast v2, Lcom/minehost/app/DashboardSocketService;
 
     invoke-virtual {v2}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -69,9 +69,9 @@
 
     move-object v3, v0
 
-    check-cast v3, Lcom/armmc/app/BentoBoxSetupService;
+    check-cast v3, Lcom/minehost/app/BentoBoxSetupService;
 
-    sget v0, Lcom/armmc/app/BentoBoxSetupService;->A:I
+    sget v0, Lcom/minehost/app/BentoBoxSetupService;->A:I
 
     const-string v5, "BentoBoxSetupService"
 
@@ -86,9 +86,9 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3, v2, v0}, Lcom/armmc/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
+    invoke-virtual {v3, v2, v0}, Lcom/minehost/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
 
-    invoke-virtual {v3, v2}, Lcom/armmc/app/BentoBoxSetupService;->g(I)Z
+    invoke-virtual {v3, v2}, Lcom/minehost/app/BentoBoxSetupService;->g(I)Z
 
     move-result v0
     :try_end_0
@@ -112,9 +112,9 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3, v2, v0}, Lcom/armmc/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
+    invoke-virtual {v3, v2, v0}, Lcom/minehost/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/BentoBoxSetupService;->f()Z
+    invoke-virtual {v3}, Lcom/minehost/app/BentoBoxSetupService;->f()Z
 
     move-result v0
 
@@ -128,7 +128,7 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3, v0}, Lcom/armmc/app/BentoBoxSetupService;->b(Ljava/lang/String;)V
+    invoke-virtual {v3, v0}, Lcom/minehost/app/BentoBoxSetupService;->b(Ljava/lang/String;)V
 
     goto :goto_0
 
@@ -151,9 +151,9 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3, v4, v0}, Lcom/armmc/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
+    invoke-virtual {v3, v4, v0}, Lcom/minehost/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
 
-    invoke-virtual {v3, v4}, Lcom/armmc/app/BentoBoxSetupService;->g(I)Z
+    invoke-virtual {v3, v4}, Lcom/minehost/app/BentoBoxSetupService;->g(I)Z
 
     move-result v0
 
@@ -170,9 +170,9 @@
 
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v3, v4, v0}, Lcom/armmc/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
+    invoke-virtual {v3, v4, v0}, Lcom/minehost/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
 
-    invoke-virtual {v3}, Lcom/armmc/app/BentoBoxSetupService;->e()Z
+    invoke-virtual {v3}, Lcom/minehost/app/BentoBoxSetupService;->e()Z
 
     move-result v0
 
@@ -193,7 +193,7 @@
 
     const/4 v2, 0x2
 
-    invoke-virtual {v3, v2, v0}, Lcom/armmc/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
+    invoke-virtual {v3, v2, v0}, Lcom/minehost/app/BentoBoxSetupService;->c(ILjava/lang/String;)V
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
@@ -201,7 +201,7 @@
     :try_start_2
     new-instance v0, Ljava/io/File;
 
-    iget-object v2, v3, Lcom/armmc/app/BentoBoxSetupService;->c:Ljava/lang/String;
+    iget-object v2, v3, Lcom/minehost/app/BentoBoxSetupService;->c:Ljava/lang/String;
 
     const-string v7, "bentobox_setup_complete.txt"
 
@@ -216,9 +216,9 @@
 
     :catch_1
     :try_start_3
-    iput-boolean v4, v3, Lcom/armmc/app/BentoBoxSetupService;->a:Z
+    iput-boolean v4, v3, Lcom/minehost/app/BentoBoxSetupService;->a:Z
 
-    invoke-virtual {v3}, Lcom/armmc/app/BentoBoxSetupService;->a()V
+    invoke-virtual {v3}, Lcom/minehost/app/BentoBoxSetupService;->a()V
     :try_end_3
     .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_0
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
@@ -246,7 +246,7 @@
     invoke-static {v0, v6}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V
 
     :cond_4
-    invoke-virtual {v3, v0}, Lcom/armmc/app/BentoBoxSetupService;->b(Ljava/lang/String;)V
+    invoke-virtual {v3, v0}, Lcom/minehost/app/BentoBoxSetupService;->b(Ljava/lang/String;)V
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_0
 
@@ -263,7 +263,7 @@
     throw v0
 
     :pswitch_1
-    sget v0, Lcom/armmc/app/ArmMCApplication;->d:I
+    sget v0, Lcom/minehost/app/ArmMCApplication;->d:I
 
     const-string v5, ":"
 
@@ -300,7 +300,7 @@
     :goto_6
     iget-object v12, v1, LQ/g;->b:Ljava/lang/Object;
 
-    check-cast v12, Lcom/armmc/app/ArmMCApplication;
+    check-cast v12, Lcom/minehost/app/ArmMCApplication;
 
     if-ge v11, v10, :cond_7
 
@@ -470,13 +470,13 @@
 
     invoke-direct {v10, v12}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v10, v0}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v10, v0}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v10
 
     if-eqz v10, :cond_d
 
-    invoke-virtual {v10}, Lcom/armmc/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
+    invoke-virtual {v10}, Lcom/minehost/app/ui/servers/ServerData;->getStartedAt()Ljava/lang/Long;
 
     move-result-object v10
 
@@ -654,7 +654,7 @@
     move-object v10, v3
 
     :goto_e
-    invoke-virtual {v12, v11, v13, v14, v10}, Lcom/armmc/app/ArmMCApplication;->e(Lu1/b0;JLjava/lang/Long;)Z
+    invoke-virtual {v12, v11, v13, v14, v10}, Lcom/minehost/app/ArmMCApplication;->e(Lu1/b0;JLjava/lang/Long;)Z
 
     move-result v10
 
@@ -857,9 +857,9 @@
     :pswitch_a
     iget-object v0, v1, LQ/g;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v0, Lcom/minehost/app/worldmap/WorldMapView;
 
-    invoke-virtual {v0}, Lcom/armmc/app/worldmap/WorldMapView;->getFocusBlock()LX6/g;
+    invoke-virtual {v0}, Lcom/minehost/app/worldmap/WorldMapView;->getFocusBlock()LX6/g;
 
     move-result-object v0
 
@@ -1126,9 +1126,9 @@
     :pswitch_d
     iget-object v0, v1, LQ/g;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+    check-cast v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
-    iget-object v2, v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->b:Lcom/google/android/material/card/MaterialCardView;
+    iget-object v2, v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->b:Lcom/google/android/material/card/MaterialCardView;
 
     invoke-virtual {v2}, Landroid/view/View;->animate()Landroid/view/ViewPropertyAnimator;
 
@@ -1142,7 +1142,7 @@
 
     const/high16 v3, 0x40c00000    # 6.0f
 
-    invoke-virtual {v0, v3}, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->e(F)F
+    invoke-virtual {v0, v3}, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->e(F)F
 
     move-result v3
 
@@ -1160,7 +1160,7 @@
 
     const/4 v4, 0x3
 
-    invoke-direct {v3, v0, v4}, Lf2/i;-><init>(Lcom/armmc/app/ui/tutorial/TutorialOverlayView;I)V
+    invoke-direct {v3, v0, v4}, Lf2/i;-><init>(Lcom/minehost/app/ui/tutorial/TutorialOverlayView;I)V
 
     invoke-virtual {v2, v3}, Landroid/view/ViewPropertyAnimator;->withEndAction(Ljava/lang/Runnable;)Landroid/view/ViewPropertyAnimator;
 
@@ -1173,13 +1173,13 @@
     return-object v0
 
     :pswitch_e
-    sget-object v0, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v0, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     const/16 v0, 0x8
 
     iget-object v2, v1, LQ/g;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/servers/ConfettiView;
+    check-cast v2, Lcom/minehost/app/ui/servers/ConfettiView;
 
     invoke-virtual {v2, v0}, Landroid/view/View;->setVisibility(I)V
 
@@ -1298,7 +1298,7 @@
 
     iget-object v2, v1, LQ/g;->b:Ljava/lang/Object;
 
-    check-cast v2, Lcom/armmc/app/ui/profile/FaqFragment;
+    check-cast v2, Lcom/minehost/app/ui/profile/FaqFragment;
 
     invoke-static {v2, v0}, Lg8/b;->y(Landroidx/fragment/app/u;Ljava/lang/String;)V
 
@@ -1324,13 +1324,13 @@
     :pswitch_12
     iget-object v0, v1, LQ/g;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v0, Lcom/minehost/app/ui/backups/BackupsFragment;
 
-    iget-object v2, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->k0:LD1/c;
+    iget-object v2, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->k0:LD1/c;
 
     if-eqz v2, :cond_26
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/backups/BackupsFragment;->k0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/backups/BackupsFragment;->k0()V
 
     :cond_26
     sget-object v0, LX6/r;->a:LX6/r;
@@ -1444,7 +1444,7 @@
 
     iget-object v0, v0, Lq1/e;->a:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
     const v2, 0x7f0d0113
 

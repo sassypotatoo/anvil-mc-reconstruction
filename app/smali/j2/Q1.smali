@@ -112,10 +112,10 @@
     return-object p0
 .end method
 
-.method public static C(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/util/HashMap;
+.method public static C(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/util/HashMap;
     .locals 9
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -123,7 +123,7 @@
 
     move-result-object p0
 
-    invoke-static {p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object p1
 
@@ -730,14 +730,14 @@
     return-object v0
 .end method
 
-.method public static G(Lcom/armmc/app/ui/servers/ServerData;)Z
+.method public static G(Lcom/minehost/app/ui/servers/ServerData;)Z
     .locals 1
 
     const-string v0, "server"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p0}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p0}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object p0
 
@@ -1164,12 +1164,12 @@
     return-object v0
 .end method
 
-.method public static d(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/util/ArrayList;
+.method public static d(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/util/ArrayList;
     .locals 11
 
     const/4 v0, 0x0
 
-    invoke-static {p0, p1}, Lj2/Q1;->C(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/util/HashMap;
+    invoke-static {p0, p1}, Lj2/Q1;->C(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/util/HashMap;
 
     move-result-object p0
 
@@ -1383,7 +1383,7 @@
     return-wide p0
 .end method
 
-.method public static g(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;LA5/y;LQ/g;LQ/g;Lcom/armmc/app/worldmap/WorldMapLoaderView;Lk2/h;LX6/g;LX6/g;)Lj2/M1;
+.method public static g(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;LA5/y;LQ/g;LQ/g;Lcom/minehost/app/worldmap/WorldMapLoaderView;Lk2/h;LX6/g;LX6/g;)Lj2/M1;
     .locals 56
 
     move-object/from16 v0, p0
@@ -1410,7 +1410,7 @@
 
     invoke-static {v9, v1}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static/range {p0 .. p1}, Lj2/Q1;->C(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)Ljava/util/HashMap;
+    invoke-static/range {p0 .. p1}, Lj2/Q1;->C(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)Ljava/util/HashMap;
 
     move-result-object v1
 
@@ -1427,7 +1427,7 @@
     return-object v0
 
     :cond_0
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
@@ -1435,7 +1435,7 @@
 
     move-result-object v2
 
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v3
 
@@ -1457,7 +1457,7 @@
 
     new-instance v5, Ljava/io/File;
 
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -1477,7 +1477,7 @@
 
     new-instance v5, Ljava/io/File;
 
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v6
 
@@ -1493,7 +1493,7 @@
 
     invoke-virtual {v5}, Ljava/io/File;->delete()Z
 
-    invoke-static/range {p1 .. p1}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static/range {p1 .. p1}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v4
 
@@ -1611,7 +1611,7 @@
     move-object/from16 v19, v6
 
     :goto_2
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v4
 
@@ -2816,7 +2816,7 @@
 
     iget-object v1, v10, LA5/y;->c:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v1, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget v1, v1, Landroidx/fragment/app/u;->J:I
 
@@ -2834,7 +2834,7 @@
 
     move-object/from16 v37, v0
 
-    check-cast v37, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v37, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v0, v10, LA5/y;->f:Ljava/lang/Object;
 
@@ -3186,13 +3186,13 @@
 
     iget-object v1, v10, LA5/y;->c:Ljava/lang/Object;
 
-    check-cast v1, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v1, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v3, v10, LA5/y;->e:Ljava/lang/Object;
 
     move-object v5, v3
 
-    check-cast v5, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v5, Lcom/minehost/app/worldmap/WorldMapView;
 
     iget-object v3, v10, LA5/y;->f:Ljava/lang/Object;
 
@@ -3214,7 +3214,7 @@
 
     move-object/from16 v14, v21
 
-    invoke-direct/range {v0 .. v6}, Lj2/q0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;Ljava/util/Set;LA5/y;ILcom/armmc/app/worldmap/WorldMapView;Lk2/h;)V
+    invoke-direct/range {v0 .. v6}, Lj2/q0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;Ljava/util/Set;LA5/y;ILcom/minehost/app/worldmap/WorldMapView;Lk2/h;)V
 
     move-object v6, v3
 
@@ -3340,13 +3340,13 @@
 
     iput-wide v2, v4, Lkotlin/jvm/internal/t;->a:J
 
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v2
 
     if-nez v2, :cond_47
 
-    invoke-virtual/range {p1 .. p1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual/range {p1 .. p1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v2
 
@@ -4236,11 +4236,11 @@
 
     sub-float/2addr v1, v12
 
-    iget-boolean v12, v7, Lcom/armmc/app/worldmap/WorldMapLoaderView;->b:Z
+    iget-boolean v12, v7, Lcom/minehost/app/worldmap/WorldMapLoaderView;->b:Z
 
     if-eqz v12, :cond_5f
 
-    iget-object v12, v7, Lcom/armmc/app/worldmap/WorldMapLoaderView;->a:Ljava/util/concurrent/ConcurrentLinkedQueue;
+    iget-object v12, v7, Lcom/minehost/app/worldmap/WorldMapLoaderView;->a:Ljava/util/concurrent/ConcurrentLinkedQueue;
 
     new-instance v13, Lj2/l1;
 
@@ -4269,14 +4269,14 @@
 
     move-result v55
 
-    iget-boolean v0, v7, Lcom/armmc/app/worldmap/WorldMapLoaderView;->b:Z
+    iget-boolean v0, v7, Lcom/minehost/app/worldmap/WorldMapLoaderView;->b:Z
 
     if-nez v0, :cond_60
 
     goto :goto_41
 
     :cond_60
-    iget-object v0, v7, Lcom/armmc/app/worldmap/WorldMapLoaderView;->a:Ljava/util/concurrent/ConcurrentLinkedQueue;
+    iget-object v0, v7, Lcom/minehost/app/worldmap/WorldMapLoaderView;->a:Ljava/util/concurrent/ConcurrentLinkedQueue;
 
     new-instance v50, Lj2/m1;
 
@@ -4420,7 +4420,7 @@
 
     move-object v2, v11
 
-    invoke-direct/range {v0 .. v5}, Lj2/D1;-><init>(Lcom/armmc/app/worldmap/WorldMapLoaderView;LJ6/c;Lb2/a;II)V
+    invoke-direct/range {v0 .. v5}, Lj2/D1;-><init>(Lcom/minehost/app/worldmap/WorldMapLoaderView;LJ6/c;Lb2/a;II)V
 
     move-object/from16 v28, v0
 
@@ -4632,7 +4632,7 @@
 
     iget-object v15, v10, LA5/y;->c:Ljava/lang/Object;
 
-    check-cast v15, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v15, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     move-object/from16 v17, v2
 
@@ -8098,7 +8098,7 @@
 
     iget-object v4, v5, LA5/y;->c:Ljava/lang/Object;
 
-    check-cast v4, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v4, Lcom/minehost/app/worldmap/WorldMapFragment;
 
     move/from16 p16, p8
 
@@ -8112,7 +8112,7 @@
 
     move-object/from16 p12, v5
 
-    invoke-direct/range {p11 .. p16}, Lj2/r0;-><init>(LA5/y;Lk2/h;Lcom/armmc/app/worldmap/WorldMapFragment;II)V
+    invoke-direct/range {p11 .. p16}, Lj2/r0;-><init>(LA5/y;Lk2/h;Lcom/minehost/app/worldmap/WorldMapFragment;II)V
 
     move-object/from16 v1, p11
 

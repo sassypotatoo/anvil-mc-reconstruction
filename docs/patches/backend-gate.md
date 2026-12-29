@@ -5,7 +5,7 @@ Backend- and Google-auth-dependent screens must stay visible in their original
 navigation position but be unusable when the remote service is unavailable.
 Nothing is faked and no feature is removed.
 
-## Helper classes (new, `app/smali/com/armmc/reconstruction/`)
+## Helper classes (new, `app/smali/com/minehost/reconstruction/`)
 - `BackendGate.smali`
   - `disable(View)` — sets `enabled=false`, `clickable=false`,
     `focusable=false` (including in touch mode) and `alpha=0.3`.
@@ -37,26 +37,26 @@ Nothing is faked and no feature is removed.
 ## Batch 2 screen patches
 | Screen | File | Mechanism |
 |---|---|---|
-| ChangeSubdomainFragment | `com/armmc/app/ui/profile/ChangeSubdomainFragment.smali` | `gateChangeSubdomain(root)` inserted before the `return-object v1` of `G` (inflate) |
-| ProfileFragment | `com/armmc/app/ui/profile/ProfileFragment.smali` | `gateProfile(root)` inserted before the `return-object v0` of `G` (inflate) |
-| BackupsFragment | `com/armmc/app/ui/backups/BackupsFragment.smali` | whole screen: `grayOutLater(p1, 0)` inserted after `.locals 9` in `R` |
+| ChangeSubdomainFragment | `com/minehost/app/ui/profile/ChangeSubdomainFragment.smali` | `gateChangeSubdomain(root)` inserted before the `return-object v1` of `G` (inflate) |
+| ProfileFragment | `com/minehost/app/ui/profile/ProfileFragment.smali` | `gateProfile(root)` inserted before the `return-object v0` of `G` (inflate) |
+| BackupsFragment | `com/minehost/app/ui/backups/BackupsFragment.smali` | whole screen: `grayOutLater(p1, 0)` inserted after `.locals 9` in `R` |
 | Onboarding paywall (W1/A) | `W1/A.smali` | `disable` after the `setOnClickListener` of `logInLink` (`0x7f0a0450`) and of the subscription purchase `MaterialButton` (`LD1/j->x`, `LW1/v` index 6 / Play Billing) |
 
 ## Screen patches (inserted at the top of `onViewCreated` = `R`)
 
 ```smali
 const v0, 0x<keepId>
-invoke-static {p1, v0}, Lcom/armmc/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
+invoke-static {p1, v0}, Lcom/minehost/reconstruction/BackendGate;->grayOutLater(Landroid/view/View;I)V
 ```
 
 | Screen | File | Keep-enabled view (id) |
 |---|---|---|
-| LoginFragment | `com/armmc/app/ui/onboarding/LoginFragment.smali` | backButton (`0x7f0a00dc`) |
-| SignUpFragment | `com/armmc/app/ui/onboarding/SignUpFragment.smali` | backButton (`0x7f0a00dc`) |
-| LinkAccountFragment | `com/armmc/app/ui/onboarding/LinkAccountFragment.smali` | skipLinkText (`0x7f0a0802`) |
-| SubscriptionFragment | `com/armmc/app/ui/profile/SubscriptionFragment.smali` | closeButton (`0x7f0a0175`) |
-| ClaimAddressFragment | `com/armmc/app/ui/profile/ClaimAddressFragment.smali` | skipButton (`0x7f0a07ff`) |
-| BackupsFragment | `com/armmc/app/ui/backups/BackupsFragment.smali` | none (`0x00000000`: whole screen) |
+| LoginFragment | `com/minehost/app/ui/onboarding/LoginFragment.smali` | backButton (`0x7f0a00dc`) |
+| SignUpFragment | `com/minehost/app/ui/onboarding/SignUpFragment.smali` | backButton (`0x7f0a00dc`) |
+| LinkAccountFragment | `com/minehost/app/ui/onboarding/LinkAccountFragment.smali` | skipLinkText (`0x7f0a0802`) |
+| SubscriptionFragment | `com/minehost/app/ui/profile/SubscriptionFragment.smali` | closeButton (`0x7f0a0175`) |
+| ClaimAddressFragment | `com/minehost/app/ui/profile/ClaimAddressFragment.smali` | skipButton (`0x7f0a07ff`) |
+| BackupsFragment | `com/minehost/app/ui/backups/BackupsFragment.smali` | none (`0x00000000`: whole screen) |
 
 ## Batch 1 onboarding welcome page (W1/A constructor)
 Immediately after the stock `setOnClickListener` for:
@@ -66,7 +66,7 @@ Immediately after the stock `setOnClickListener` for:
 inserts:
 
 ```smali
-invoke-static {v2}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+invoke-static {v2}, Lcom/minehost/reconstruction/BackendGate;->disable(Landroid/view/View;)V
 ```
 
 `skipForNowText` (`0x7f0a0801`) stays enabled so the user can continue into the
@@ -92,11 +92,11 @@ local, fully working parts of the app.
 |---|---|---|
 | Feedback bottom sheet | `X1/Q.smali` (`a(Lh/f;String;String;)V`) | after `setContentView`: `grayOutLater(root, 0x7f0a029e)` (keeps `feedbackCloseButton`) |
 | Web dashboard sheet | `X1/m1.smali` (`a(…)`) | after `setContentView`: `grayOutLater(root, 0)` |
-| Tunnel extend dialog | `com/armmc/app/MainActivity.smali` (`L()V`, layout `dialog_tunnel_extend`) | after `setContentView`: `grayOutLater(v0, 0x7f0a096f)` (keeps `tunnelExtendCancelButton`) |
-| Tunnel region dialog | `com/armmc/app/MainActivity.smali` (`M(LY1/O4;)V`, layout `dialog_tunnel_region`) | after `setContentView`: `grayOutLater0(v1)` (dialog stays cancelable) |
-| Tunnel reward dialog | `com/armmc/app/MainActivity.smali` (`Q(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V`, layout `dialog_tunnel_reward`) | after `setContentView`: `grayOutLater(v0, 0x7f0a0803)` (keeps `skipTunnelButton`) |
-| Servers screen banners | `com/armmc/app/ui/servers/ServersFragment.smali` (`R`) | `gateServers(p1)` after `.locals` |
-| Quick Setup tunnel options | `com/armmc/app/ui/servers/QuickSetupFragment.smali` (`R`) | `gateQuickSetup(p1)` after `.locals` |
+| Tunnel extend dialog | `com/minehost/app/MainActivity.smali` (`L()V`, layout `dialog_tunnel_extend`) | after `setContentView`: `grayOutLater(v0, 0x7f0a096f)` (keeps `tunnelExtendCancelButton`) |
+| Tunnel region dialog | `com/minehost/app/MainActivity.smali` (`M(LY1/O4;)V`, layout `dialog_tunnel_region`) | after `setContentView`: `grayOutLater0(v1)` (dialog stays cancelable) |
+| Tunnel reward dialog | `com/minehost/app/MainActivity.smali` (`Q(IJLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V`, layout `dialog_tunnel_reward`) | after `setContentView`: `grayOutLater(v0, 0x7f0a0803)` (keeps `skipTunnelButton`) |
+| Servers screen banners | `com/minehost/app/ui/servers/ServersFragment.smali` (`R`) | `gateServers(p1)` after `.locals` |
+| Quick Setup tunnel options | `com/minehost/app/ui/servers/QuickSetupFragment.smali` (`R`) | `gateQuickSetup(p1)` after `.locals` |
 | Server card tunnel rows | `Y1/q4.smali` | `disable(view)` inserted immediately after the stock `setOnClickListener` for the 4 `ipPromoRow` (`LY1/m4;->U`) listeners, the `ipExpiryRow` (`LY1/m4;->X`, `LY1/Y3`, register `v4`) listener and the `ipIssueRow` (`LY1/m4;->Z`, `LY1/a4` index `0xa`, register `v3`) listener |
 
 ## Reproducibility / verification
@@ -129,29 +129,29 @@ local, fully working parts of the app.
 ## Batch 4 screen patches
 | Surface | File | Mechanism |
 |---|---|---|
-| Profile menu rows (loop) | `com/armmc/app/ui/profile/ProfileFragment.smali` (`n0`) | after the row `setOnClickListener`: `gateMenuItem(v4, p3)` (row view `v4`, item `p3`) |
+| Profile menu rows (loop) | `com/minehost/app/ui/profile/ProfileFragment.smali` (`n0`) | after the row `setOnClickListener`: `gateMenuItem(v4, p3)` (row view `v4`, item `p3`) |
 | Profile menu footer row | same (`n0`, footer `p4`) | after the footer `setOnClickListener`: `gateMenuItem(p3, p4)` (row view `p3`, item `p4`) |
-| Startup-failure AI analyze button | `com/armmc/app/ui/servers/ServersFragment.smali` (`T0`, `LY1/k5` listener) | after the `setOnClickListener` that follows `LY1/k5.<init>`: `disable(v2)` (button 0x7f0a0847, backend `/api/ai/analyze-crash`) |
-| Benchmark intro actions | `com/armmc/app/ui/servers/BenchmarkIntroFragment.smali` (`R`) | `gateBenchmarkIntro(p1)` after the last listener setup |
+| Startup-failure AI analyze button | `com/minehost/app/ui/servers/ServersFragment.smali` (`T0`, `LY1/k5` listener) | after the `setOnClickListener` that follows `LY1/k5.<init>`: `disable(v2)` (button 0x7f0a0847, backend `/api/ai/analyze-crash`) |
+| Benchmark intro actions | `com/minehost/app/ui/servers/BenchmarkIntroFragment.smali` (`R`) | `gateBenchmarkIntro(p1)` after the last listener setup |
 
 ## Batch 5 patches
 
 | Surface | File | Mechanism |
 |---|---|---|
-| Servers promo banner (Black Friday / subscription discount) | `com/armmc/reconstruction/BackendGate$ServersGate.smali` | `disableById` for `promoHomeBanner` (0x7f0a0681); click target opens the already-gated Subscription screen |
+| Servers promo banner (Black Friday / subscription discount) | `com/minehost/reconstruction/BackendGate$ServersGate.smali` | `disableById` for `promoHomeBanner` (0x7f0a0681); click target opens the already-gated Subscription screen |
 | Servers wrapped recap banner | same | `disableById` for `wrappedHomeBanner` (0x7f0a0aa6); defense in depth with the render/fetch patches below |
 | Wrapped recap data fetch and reminders | `k2/f0.smali` (`b(Landroid/content/Context;Le7/c;)Ljava/lang/Object;`) | early return `Boolean.FALSE`; stops `/api/wrapped/` fetch from `k2/V`, `k2/Y`, `k2/c0` and `WrappedReminder$Worker` |
 | Wrapped recap home banner render | `smali_classes2/C5/q.smali` (`u()V`) | early `return-void`; banner is never built or shown |
 | Self-update dialog / manual check | `g2/m.smali` (`k()V`, `l(Lg8/b;Ljava/lang/String;Ll7/a;)V`) | early `return-void` |
 | Self-update download URL | `g2/m.smali` (`d()V`) | early `return-void` (would open `https://download.anvil-mc.com/anvil-mc_<version>.apk`) |
 | Periodic update check loop | `g2/m.smali` (`h(Le7/c;)V`) | early `return-void`; stops the delayed polling coroutine launched from the Servers screen (`Y1/Z5`) |
-| Live dashboard socket | `com/armmc/app/DashboardSocketService.smali` (`onStartCommand(Landroid/content/Intent;II)I`) | immediate `stopSelf()` + `return 2` before FirebaseAuth/socket connection; service never connects to the dashboard backend |
+| Live dashboard socket | `com/minehost/app/DashboardSocketService.smali` (`onStartCommand(Landroid/content/Intent;II)I`) | immediate `stopSelf()` + `return 2` before FirebaseAuth/socket connection; service never connects to the dashboard backend |
 
 ## Batch 6 patches
 
 | Surface | File | Mechanism |
 |---|---|---|
-| Logs screen "Web Console" button (opens `https://dashboard.anvil-mc.com`) | `com/armmc/app/ui/logs/LogsFragment.smali` (`G`) + `BackendGate.gateLogs` | `gateLogs(v0)` before the inflate method returns calls `disableById(root, 0x7f0a09fe)`, leaving the button visible but dimmed and unclickable; the local console/recycler, filter and command input stay enabled |
+| Logs screen "Web Console" button (opens `https://dashboard.anvil-mc.com`) | `com/minehost/app/ui/logs/LogsFragment.smali` (`G`) + `BackendGate.gateLogs` | `gateLogs(v0)` before the inflate method returns calls `disableById(root, 0x7f0a09fe)`, leaving the button visible but dimmed and unclickable; the local console/recycler, filter and command input stay enabled |
 
 Runtime verification (CI emulator, run `52439496606` / `52443420766`):
 with the server engine running, the Console screen showed real Paper

@@ -102,9 +102,9 @@
     :pswitch_1
     iget-object v0, p0, LA1/w;->c:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/backups/BackupsFragment;
+    check-cast v0, Lcom/minehost/app/ui/backups/BackupsFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/backups/BackupsFragment;->k0:LD1/c;
+    iget-object v1, v0, Lcom/minehost/app/ui/backups/BackupsFragment;->k0:LD1/c;
 
     if-nez v1, :cond_2
 
@@ -115,7 +115,7 @@
 
     if-eqz v1, :cond_3
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/backups/BackupsFragment;->j0()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/backups/BackupsFragment;->j0()V
 
     goto :goto_0
 

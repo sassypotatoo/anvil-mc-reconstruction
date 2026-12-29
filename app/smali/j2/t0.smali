@@ -82,7 +82,7 @@
 
     iget v0, p0, Lj2/t0;->b:I
 
-    invoke-virtual {p1, v0}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {p1, v0}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object p1
 

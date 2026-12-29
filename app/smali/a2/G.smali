@@ -400,9 +400,9 @@
     :pswitch_f
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/worldmap/WorldMapView;
+    check-cast v1, Lcom/minehost/app/worldmap/WorldMapView;
 
-    sget-object v2, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v2, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     invoke-static {v1, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
@@ -463,30 +463,30 @@
 
     invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    sget v1, Lcom/armmc/app/worldmap/TimeRingView;->E:I
+    sget v1, Lcom/minehost/app/worldmap/TimeRingView;->E:I
 
     return-object v15
 
     :pswitch_13
     move-object/from16 v1, p1
 
-    check-cast v1, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v1, Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v1, v3}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v3
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getIconPath()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getIconPath()Ljava/lang/String;
 
     move-result-object v4
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->getIconStyle()Ljava/lang/String;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getIconStyle()Ljava/lang/String;
 
     move-result-object v1
 

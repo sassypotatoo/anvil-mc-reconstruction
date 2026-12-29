@@ -13,7 +13,7 @@
 
 .field public final synthetic C:Ljava/lang/String;
 
-.field public final synthetic a:Lcom/armmc/app/PumpkinService;
+.field public final synthetic a:Lcom/minehost/app/PumpkinService;
 
 .field public final synthetic b:Ljava/lang/String;
 
@@ -41,12 +41,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/PumpkinService;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/PumpkinService;Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/j1;->a:Lcom/armmc/app/PumpkinService;
+    iput-object p1, p0, Lu1/j1;->a:Lcom/minehost/app/PumpkinService;
 
     iput-object p2, p0, Lu1/j1;->b:Ljava/lang/String;
 
@@ -90,7 +90,7 @@
 
     move-object/from16 v1, p0
 
-    iget-object v3, v1, Lu1/j1;->a:Lcom/armmc/app/PumpkinService;
+    iget-object v3, v1, Lu1/j1;->a:Lcom/minehost/app/PumpkinService;
 
     iget-object v5, v1, Lu1/j1;->b:Ljava/lang/String;
 
@@ -124,7 +124,7 @@
 
     iget-object v2, v1, Lu1/j1;->C:Ljava/lang/String;
 
-    iget-object v1, v3, Lcom/armmc/app/PumpkinService;->b:Lcom/armmc/app/PumpkinServer;
+    iget-object v1, v3, Lcom/minehost/app/PumpkinService;->b:Lcom/minehost/app/PumpkinServer;
 
     invoke-static {v5}, Lkotlin/jvm/internal/l;->b(Ljava/lang/Object;)V
 
@@ -158,7 +158,7 @@
 
     move-object v13, v0
 
-    invoke-virtual/range {v4 .. v19}, Lcom/armmc/app/PumpkinServer;->startServer(Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;)V
+    invoke-virtual/range {v4 .. v19}, Lcom/minehost/app/PumpkinServer;->startServer(Ljava/lang/String;Ljava/lang/String;IIIILjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZZLjava/lang/String;)V
 
     const-string v1, "PumpkinService"
 
@@ -170,7 +170,7 @@
 
     const/4 v2, 0x0
 
-    iput-boolean v2, v3, Lcom/armmc/app/PumpkinService;->e:Z
+    iput-boolean v2, v3, Lcom/minehost/app/PumpkinService;->e:Z
 
     sget-object v4, LH1/k;->a:LH1/k;
 
@@ -199,11 +199,11 @@
     invoke-virtual {v4, v5}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     :goto_0
-    iget-boolean v4, v3, Lcom/armmc/app/PumpkinService;->f:Z
+    iget-boolean v4, v3, Lcom/minehost/app/PumpkinService;->f:Z
 
     if-eqz v4, :cond_2
 
-    iget-boolean v4, v3, Lcom/armmc/app/PumpkinService;->u:Z
+    iget-boolean v4, v3, Lcom/minehost/app/PumpkinService;->u:Z
 
     if-nez v4, :cond_2
 
@@ -215,7 +215,7 @@
     move v4, v2
 
     :goto_1
-    iget v5, v3, Lcom/armmc/app/PumpkinService;->c:I
+    iget v5, v3, Lcom/minehost/app/PumpkinService;->c:I
 
     new-instance v6, Ljava/lang/StringBuilder;
 
@@ -241,7 +241,7 @@
 
     invoke-static {v1, v5}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
 
-    iget v5, v3, Lcom/armmc/app/PumpkinService;->c:I
+    iget v5, v3, Lcom/minehost/app/PumpkinService;->c:I
 
     const/4 v6, -0x1
 
@@ -262,15 +262,15 @@
 
     invoke-direct {v5, v6}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    iget v6, v3, Lcom/armmc/app/PumpkinService;->c:I
+    iget v6, v3, Lcom/minehost/app/PumpkinService;->c:I
 
     invoke-virtual {v5, v6, v2}, LY1/C4;->J(IZ)V
 
-    iget v2, v3, Lcom/armmc/app/PumpkinService;->c:I
+    iget v2, v3, Lcom/minehost/app/PumpkinService;->c:I
 
     invoke-virtual {v5, v2}, LY1/C4;->z(I)V
 
-    iget v2, v3, Lcom/armmc/app/PumpkinService;->c:I
+    iget v2, v3, Lcom/minehost/app/PumpkinService;->c:I
 
     new-instance v5, Ljava/lang/StringBuilder;
 
@@ -301,12 +301,12 @@
 
     if-eqz v4, :cond_4
 
-    const-string v1, "com.armmc.app.SERVER_PAUSED"
+    const-string v1, "com.minehost.app.SERVER_PAUSED"
 
     goto :goto_3
 
     :cond_4
-    const-string v1, "com.armmc.app.SERVER_STOPPED"
+    const-string v1, "com.minehost.app.SERVER_STOPPED"
 
     :goto_3
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
@@ -319,11 +319,11 @@
 
     const-string v1, "serverId"
 
-    iget v2, v3, Lcom/armmc/app/PumpkinService;->c:I
+    iget v2, v3, Lcom/minehost/app/PumpkinService;->c:I
 
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
-    iget-boolean v1, v3, Lcom/armmc/app/PumpkinService;->u:Z
+    iget-boolean v1, v3, Lcom/minehost/app/PumpkinService;->u:Z
 
     if-eqz v1, :cond_5
 
@@ -344,14 +344,14 @@
 
     move-result-object v1
 
-    const-class v2, Lcom/armmc/app/DashboardSocketService;
+    const-class v2, Lcom/minehost/app/DashboardSocketService;
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
     invoke-virtual {v3, v0}, Landroid/content/Context;->stopService(Landroid/content/Intent;)Z
 
     :cond_6
-    iget-object v0, v3, Lcom/armmc/app/PumpkinService;->w:LX6/k;
+    iget-object v0, v3, Lcom/minehost/app/PumpkinService;->w:LX6/k;
 
     invoke-virtual {v0}, LX6/k;->getValue()Ljava/lang/Object;
 
@@ -369,7 +369,7 @@
 
     new-instance v0, Lu1/k1;
 
-    invoke-direct {v0, v3, v2}, Lu1/k1;-><init>(Lcom/armmc/app/PumpkinService;I)V
+    invoke-direct {v0, v3, v2}, Lu1/k1;-><init>(Lcom/minehost/app/PumpkinService;I)V
 
     const/4 v1, 0x0
 

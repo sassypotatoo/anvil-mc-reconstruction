@@ -36,22 +36,22 @@
 
     iget-object p1, p0, LY1/V;->b:Landroidx/fragment/app/u;
 
-    check-cast p1, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast p1, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->I0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->I0()V
 
     return-void
 
     :pswitch_0
     iget-object p2, p0, LY1/V;->b:Landroidx/fragment/app/u;
 
-    check-cast p2, Lcom/armmc/app/ui/servers/CreateServerFragment;
+    check-cast p2, Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iget-boolean p4, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->u5:Z
+    iget-boolean p4, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->u5:Z
 
     if-eqz p4, :cond_4
 
-    iget-object p4, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->Q1:Landroid/view/View;
+    iget-object p4, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->Q1:Landroid/view/View;
 
     const/4 p5, 0x0
 
@@ -76,7 +76,7 @@
 
     invoke-direct {p4}, Landroid/graphics/Rect;-><init>()V
 
-    iget-object v0, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->S1:Landroid/widget/LinearLayout;
+    iget-object v0, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->S1:Landroid/widget/LinearLayout;
 
     const-string v1, "installedModsContainer"
 
@@ -84,7 +84,7 @@
 
     invoke-virtual {v0, p4}, Landroid/view/View;->getDrawingRect(Landroid/graphics/Rect;)V
 
-    iget-object v0, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->S1:Landroid/widget/LinearLayout;
+    iget-object v0, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->S1:Landroid/widget/LinearLayout;
 
     if-eqz v0, :cond_1
 
@@ -108,13 +108,13 @@
 
     const/4 p3, 0x0
 
-    iput-boolean p3, p2, Lcom/armmc/app/ui/servers/CreateServerFragment;->u5:Z
+    iput-boolean p3, p2, Lcom/minehost/app/ui/servers/CreateServerFragment;->u5:Z
 
     new-instance p3, LY1/S;
 
     const/4 p4, 0x5
 
-    invoke-direct {p3, p4, p2}, LY1/S;-><init>(ILcom/armmc/app/ui/servers/CreateServerFragment;)V
+    invoke-direct {p3, p4, p2}, LY1/S;-><init>(ILcom/minehost/app/ui/servers/CreateServerFragment;)V
 
     invoke-virtual {p1, p3}, Landroid/view/View;->post(Ljava/lang/Runnable;)Z
 

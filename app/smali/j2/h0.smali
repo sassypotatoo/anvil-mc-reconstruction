@@ -21,7 +21,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;Ljava/io/File;Ljava/util/List;Lj2/N;ZLandroid/content/Context;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;Ljava/io/File;Ljava/util/List;Lj2/N;ZLandroid/content/Context;I)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -54,7 +54,7 @@
 
     iget v3, p0, Lj2/h0;->f:I
 
-    sget-object v4, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v4, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     :try_start_0
     invoke-static {v0, v1, v2}, LU3/b;->E0(Ljava/io/File;Ljava/util/List;Lj2/N;)V
@@ -72,7 +72,7 @@
 
     invoke-direct {v1, v0}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v1, v3}, LY1/C4;->q(I)Lcom/armmc/app/ui/servers/ServerData;
+    invoke-virtual {v1, v3}, LY1/C4;->q(I)Lcom/minehost/app/ui/servers/ServerData;
 
     move-result-object v1
 
@@ -89,7 +89,7 @@
     :goto_0
     if-eqz v1, :cond_1
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isOnline()Z
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isOnline()Z
 
     move-result v2
 
@@ -97,7 +97,7 @@
 
     if-ne v2, v3, :cond_1
 
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->isSleeping()Ljava/lang/Boolean;
 
     move-result-object v1
 
@@ -117,11 +117,11 @@
 
     new-instance v1, Landroid/content/Intent;
 
-    const-class v2, Lcom/armmc/app/JarServerService;
+    const-class v2, Lcom/minehost/app/JarServerService;
 
     invoke-direct {v1, v0, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 
-    const-string v2, "com.armmc.app.JAR_ACTION_WAYPOINTS_CHANGED"
+    const-string v2, "com.minehost.app.JAR_ACTION_WAYPOINTS_CHANGED"
 
     invoke-virtual {v1, v2}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
 

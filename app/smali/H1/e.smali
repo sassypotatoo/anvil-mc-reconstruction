@@ -20,7 +20,7 @@
     return-void
 .end method
 
-.method public static a(Landroid/app/Service;LF/o;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;LH1/m;LH1/d;)Landroid/app/Notification;
+.method public static a(Landroid/app/Service;LF/o;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;LH1/m;LH1/d;)Landroid/app/Notification;
     .locals 22
 
     move-object/from16 v0, p0
@@ -47,7 +47,7 @@
 
     if-eqz v2, :cond_1
 
-    invoke-virtual {v2}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v8
 
@@ -109,7 +109,7 @@
 
     const/4 v11, 0x0
 
-    invoke-static {v0, v2, v9, v11}, LY1/x4;->a(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
+    invoke-static {v0, v2, v9, v11}, LY1/x4;->a(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;IF)Landroid/graphics/Bitmap;
 
     move-result-object v2
 

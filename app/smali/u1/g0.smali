@@ -9,20 +9,20 @@
 # instance fields
 .field public final synthetic a:J
 
-.field public final synthetic b:Lcom/armmc/app/JarServerService;
+.field public final synthetic b:Lcom/minehost/app/JarServerService;
 
 .field public final synthetic c:Z
 
 
 # direct methods
-.method public synthetic constructor <init>(JLcom/armmc/app/JarServerService;Z)V
+.method public synthetic constructor <init>(JLcom/minehost/app/JarServerService;Z)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-wide p1, p0, Lu1/g0;->a:J
 
-    iput-object p3, p0, Lu1/g0;->b:Lcom/armmc/app/JarServerService;
+    iput-object p3, p0, Lu1/g0;->b:Lcom/minehost/app/JarServerService;
 
     iput-boolean p4, p0, Lu1/g0;->c:Z
 
@@ -36,15 +36,15 @@
 
     iget-wide v0, p0, Lu1/g0;->a:J
 
-    iget-object v2, p0, Lu1/g0;->b:Lcom/armmc/app/JarServerService;
+    iget-object v2, p0, Lu1/g0;->b:Lcom/minehost/app/JarServerService;
 
     iget-boolean v3, p0, Lu1/g0;->c:Z
 
-    sget-object v4, Lcom/armmc/app/JarServerService;->p0:Ljava/util/List;
+    sget-object v4, Lcom/minehost/app/JarServerService;->p0:Ljava/util/List;
 
     invoke-static {v0, v1}, Ljava/lang/Thread;->sleep(J)V
 
-    iget-boolean v4, v2, Lcom/armmc/app/JarServerService;->f:Z
+    iget-boolean v4, v2, Lcom/minehost/app/JarServerService;->f:Z
 
     if-eqz v4, :cond_2
 
@@ -74,19 +74,19 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v2}, Lcom/armmc/app/JarServerService;->l()V
+    invoke-virtual {v2}, Lcom/minehost/app/JarServerService;->l()V
 
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
     if-eqz v3, :cond_0
 
-    const-string v1, "com.armmc.app.JAR_SERVER_PAUSED"
+    const-string v1, "com.minehost.app.JAR_SERVER_PAUSED"
 
     goto :goto_0
 
     :cond_0
-    const-string v1, "com.armmc.app.JAR_SERVER_STOPPED"
+    const-string v1, "com.minehost.app.JAR_SERVER_STOPPED"
 
     :goto_0
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
@@ -99,7 +99,7 @@
 
     const-string v1, "serverId"
 
-    iget v4, v2, Lcom/armmc/app/JarServerService;->x:I
+    iget v4, v2, Lcom/minehost/app/JarServerService;->x:I
 
     invoke-virtual {v0, v1, v4}, Landroid/content/Intent;->putExtra(Ljava/lang/String;I)Landroid/content/Intent;
 
@@ -120,7 +120,7 @@
 
     move-result-object v1
 
-    const-class v3, Lcom/armmc/app/DashboardSocketService;
+    const-class v3, Lcom/minehost/app/DashboardSocketService;
 
     invoke-direct {v0, v1, v3}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 

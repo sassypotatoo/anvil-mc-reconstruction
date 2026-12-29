@@ -9,7 +9,7 @@
 # instance fields
 .field public a:I
 
-.field public final synthetic b:Lcom/armmc/app/worldmap/WorldMapFragment;
+.field public final synthetic b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
 .field public final synthetic c:Landroid/content/Context;
 
@@ -21,10 +21,10 @@
 
 
 # direct methods
-.method public constructor <init>(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/content/Context;IZLjava/lang/String;Lc7/f;)V
+.method public constructor <init>(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/content/Context;IZLjava/lang/String;Lc7/f;)V
     .locals 0
 
-    iput-object p1, p0, Lj2/H0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iput-object p1, p0, Lj2/H0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iput-object p2, p0, Lj2/H0;->c:Landroid/content/Context;
 
@@ -52,7 +52,7 @@
 
     iget-object v5, p0, Lj2/H0;->f:Ljava/lang/String;
 
-    iget-object v1, p0, Lj2/H0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v1, p0, Lj2/H0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
     iget-object v2, p0, Lj2/H0;->c:Landroid/content/Context;
 
@@ -60,7 +60,7 @@
 
     move-object v6, p2
 
-    invoke-direct/range {v0 .. v6}, Lj2/H0;-><init>(Lcom/armmc/app/worldmap/WorldMapFragment;Landroid/content/Context;IZLjava/lang/String;Lc7/f;)V
+    invoke-direct/range {v0 .. v6}, Lj2/H0;-><init>(Lcom/minehost/app/worldmap/WorldMapFragment;Landroid/content/Context;IZLjava/lang/String;Lc7/f;)V
 
     return-object v0
 .end method
@@ -155,9 +155,9 @@
     goto :goto_1
 
     :cond_3
-    iget-object v1, p0, Lj2/H0;->b:Lcom/armmc/app/worldmap/WorldMapFragment;
+    iget-object v1, p0, Lj2/H0;->b:Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v2, v1, Lcom/armmc/app/worldmap/WorldMapFragment;->k0:LD1/k;
+    iget-object v2, v1, Lcom/minehost/app/worldmap/WorldMapFragment;->k0:LD1/k;
 
     if-eqz v2, :cond_6
 

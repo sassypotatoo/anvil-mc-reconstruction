@@ -178,7 +178,7 @@
     :pswitch_0
     iget-object v0, p0, LP1/o0;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/MainActivity;
+    check-cast v0, Lcom/minehost/app/MainActivity;
 
     check-cast p1, Ljava/lang/Boolean;
 
@@ -188,7 +188,7 @@
 
     check-cast p2, Ljava/lang/String;
 
-    sget-object v1, Lcom/armmc/app/MainActivity;->y0:Ljava/util/Set;
+    sget-object v1, Lcom/minehost/app/MainActivity;->y0:Ljava/util/Set;
 
     invoke-virtual {v0}, Landroid/app/Activity;->isFinishing()Z
 
@@ -265,7 +265,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    sget-object p1, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object p1, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object p1, Lu1/A1;->y:LY1/O4;
 
@@ -284,7 +284,7 @@
 
     check-cast p2, Lj2/d2;
 
-    sget-object v0, Lcom/armmc/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
+    sget-object v0, Lcom/minehost/app/worldmap/WorldMapFragment;->X0:Ljava/util/concurrent/ExecutorService;
 
     const-string v0, "d"
 
@@ -294,9 +294,9 @@
 
     iget-object v0, p0, LP1/o0;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/worldmap/WorldMapFragment;
+    check-cast v0, Lcom/minehost/app/worldmap/WorldMapFragment;
 
-    iget-object v1, v0, Lcom/armmc/app/worldmap/WorldMapFragment;->B0:Lu4/d;
+    iget-object v1, v0, Lcom/minehost/app/worldmap/WorldMapFragment;->B0:Lu4/d;
 
     if-eqz v1, :cond_c
 
@@ -307,7 +307,7 @@
 
     invoke-direct {v1, p2, v4}, Lg2/z;-><init>(Ljava/lang/Object;I)V
 
-    invoke-virtual {v0, p1, v1}, Lcom/armmc/app/worldmap/WorldMapFragment;->C0(Lk2/h;Ll7/l;)V
+    invoke-virtual {v0, p1, v1}, Lcom/minehost/app/worldmap/WorldMapFragment;->C0(Lk2/h;Ll7/l;)V
 
     sget-object p1, LX6/r;->a:LX6/r;
 
@@ -328,9 +328,9 @@
 
     iget-object v0, p0, LP1/o0;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;
+    check-cast v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;
 
-    iget-object v1, v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->B:Ljava/lang/Object;
+    iget-object v1, v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->B:Ljava/lang/Object;
 
     invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
@@ -366,7 +366,7 @@
     const/4 v2, -0x1
 
     :goto_7
-    iget-object p1, v0, Lcom/armmc/app/ui/tutorial/TutorialOverlayView;->A:Ljava/lang/Object;
+    iget-object p1, v0, Lcom/minehost/app/ui/tutorial/TutorialOverlayView;->A:Ljava/lang/Object;
 
     invoke-static {v2, p1}, LY6/m;->C0(ILjava/util/List;)Ljava/lang/Object;
 
@@ -383,13 +383,13 @@
 
     invoke-virtual {p2}, Ljava/lang/Integer;->intValue()I
 
-    sget-object p2, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object p2, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
     iget-object p1, p0, LP1/o0;->b:Ljava/lang/Object;
 
-    check-cast p1, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast p1, Lcom/minehost/app/ui/servers/ServersFragment;
 
     invoke-virtual {p1}, Landroidx/fragment/app/u;->x()Z
 
@@ -397,7 +397,7 @@
 
     if-eqz p2, :cond_f
 
-    invoke-virtual {p1}, Lcom/armmc/app/ui/servers/ServersFragment;->o0()V
+    invoke-virtual {p1}, Lcom/minehost/app/ui/servers/ServersFragment;->o0()V
 
     :cond_f
     sget-object p1, LX6/r;->a:LX6/r;
@@ -444,11 +444,11 @@
 
     iget-object v0, p0, LP1/o0;->b:Ljava/lang/Object;
 
-    check-cast v0, Lcom/armmc/app/ui/servers/QuickSetupFragment;
+    check-cast v0, Lcom/minehost/app/ui/servers/QuickSetupFragment;
 
     invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
-    invoke-static {p2, p1}, Lcom/armmc/app/ui/servers/QuickSetupFragment;->l0(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {p2, p1}, Lcom/minehost/app/ui/servers/QuickSetupFragment;->l0(Ljava/lang/String;Ljava/lang/String;)I
 
     move-result p1
 

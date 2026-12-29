@@ -2177,7 +2177,7 @@
     return-void
 .end method
 
-.method public static g(Lcom/armmc/app/ui/servers/ServerData;)LY1/Z0;
+.method public static g(Lcom/minehost/app/ui/servers/ServerData;)LY1/Z0;
     .locals 3
 
     const-string v0, "server"
@@ -2186,7 +2186,7 @@
 
     sget-object v0, LY1/Z0;->c:LY1/l;
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getIconStyle()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getIconStyle()Ljava/lang/String;
 
     move-result-object p0
 

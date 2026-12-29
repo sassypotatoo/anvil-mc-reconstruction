@@ -766,10 +766,10 @@
     return-object p0
 .end method
 
-.method public static d(Lcom/armmc/app/ui/servers/ServerData;)Ly1/E;
+.method public static d(Lcom/minehost/app/ui/servers/ServerData;)Ly1/E;
     .locals 3
 
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getServerSoftware()Ljava/lang/String;
 
     move-result-object v0
 
@@ -796,7 +796,7 @@
     return-object v0
 
     :cond_1
-    invoke-virtual {p0}, Lcom/armmc/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/minehost/app/ui/servers/ServerData;->getCustomJarPath()Ljava/lang/String;
 
     move-result-object p0
 
@@ -822,14 +822,14 @@
     return-object v1
 .end method
 
-.method public static e(Lcom/armmc/app/ui/servers/ServerData;Ljava/io/File;)Z
+.method public static e(Lcom/minehost/app/ui/servers/ServerData;Ljava/io/File;)Z
     .locals 2
 
     const-string v0, "serverData"
 
     invoke-static {p0, v0}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
-    invoke-static {p0}, LY1/P1;->w(Lcom/armmc/app/ui/servers/ServerData;)LY1/r4;
+    invoke-static {p0}, LY1/P1;->w(Lcom/minehost/app/ui/servers/ServerData;)LY1/r4;
 
     move-result-object v0
 
@@ -840,7 +840,7 @@
     goto :goto_1
 
     :cond_0
-    invoke-static {p0}, LY1/E;->d(Lcom/armmc/app/ui/servers/ServerData;)Ly1/E;
+    invoke-static {p0}, LY1/E;->d(Lcom/minehost/app/ui/servers/ServerData;)Ly1/E;
 
     move-result-object p0
 

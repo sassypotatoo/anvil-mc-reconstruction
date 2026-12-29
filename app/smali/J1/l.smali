@@ -486,7 +486,7 @@
     return-object v3
 .end method
 
-.method public final c(Lcom/armmc/app/MainActivity;LB1/x;Le7/c;)Ljava/lang/Enum;
+.method public final c(Lcom/minehost/app/MainActivity;LB1/x;Le7/c;)Ljava/lang/Enum;
     .locals 10
 
     instance-of v0, p3, LJ1/k;

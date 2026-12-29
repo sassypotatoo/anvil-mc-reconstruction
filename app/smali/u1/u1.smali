@@ -13,11 +13,11 @@
 
 .field public final synthetic c:Landroid/content/Context;
 
-.field public final synthetic d:Lcom/armmc/app/ui/servers/ServerData;
+.field public final synthetic d:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
-.method public synthetic constructor <init>(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+.method public synthetic constructor <init>(IJLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 0
 
     iput p1, p0, Lu1/u1;->a:I
@@ -26,7 +26,7 @@
 
     iput-object p4, p0, Lu1/u1;->c:Landroid/content/Context;
 
-    iput-object p5, p0, Lu1/u1;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p5, p0, Lu1/u1;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -50,7 +50,7 @@
 
     iget-object v7, p0, Lu1/u1;->c:Landroid/content/Context;
 
-    iget-object v8, p0, Lu1/u1;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v8, p0, Lu1/u1;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v2, Lu1/A1;->G:Ljava/lang/Object;
 
@@ -94,7 +94,7 @@
 
     const/4 v4, 0x0
 
-    invoke-direct/range {v3 .. v8}, Lu1/u1;-><init>(IJLandroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;)V
+    invoke-direct/range {v3 .. v8}, Lu1/u1;-><init>(IJLandroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;)V
 
     const-wide/16 v1, 0x7d0
 
@@ -115,7 +115,7 @@
 
     iget-object v4, p0, Lu1/u1;->c:Landroid/content/Context;
 
-    iget-object v5, p0, Lu1/u1;->d:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v5, p0, Lu1/u1;->d:Lcom/minehost/app/ui/servers/ServerData;
 
     sget-object v6, Lu1/A1;->G:Ljava/lang/Object;
 
@@ -141,13 +141,13 @@
 
     invoke-direct {v1, v4}, LY1/C4;-><init>(Landroid/content/Context;)V
 
-    invoke-virtual {v5}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v5}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v2
 
-    sget-object v3, Lcom/armmc/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/armmc/app/ui/servers/TunnelStatus;
+    sget-object v3, Lcom/minehost/app/ui/servers/TunnelStatus;->DISCONNECTED:Lcom/minehost/app/ui/servers/TunnelStatus;
 
-    invoke-static {v1, v2, v3}, LY1/C4;->M(LY1/C4;ILcom/armmc/app/ui/servers/TunnelStatus;)V
+    invoke-static {v1, v2, v3}, LY1/C4;->M(LY1/C4;ILcom/minehost/app/ui/servers/TunnelStatus;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_1
 
@@ -156,7 +156,7 @@
 
     if-eqz v0, :cond_4
 
-    sget-object v0, Lu1/A1;->a:Lcom/armmc/app/ui/servers/ServerData;
+    sget-object v0, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {}, Lu1/A1;->m()V
 

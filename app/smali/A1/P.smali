@@ -21,7 +21,7 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Landroid/content/Context;Lcom/armmc/app/ui/servers/ServerData;Ljava/lang/String;LY1/p1;Lcom/armmc/app/ui/servers/ServersFragment;)V
+.method public synthetic constructor <init>(Landroid/content/Context;Lcom/minehost/app/ui/servers/ServerData;Ljava/lang/String;LY1/p1;Lcom/minehost/app/ui/servers/ServersFragment;)V
     .locals 1
 
     .line 1
@@ -65,7 +65,7 @@
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/ServerData;Ljava/util/ArrayList;Ljava/io/File;LP1/m1;Ljava/util/LinkedHashMap;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/ServerData;Ljava/util/ArrayList;Ljava/io/File;LP1/m1;Ljava/util/LinkedHashMap;)V
     .locals 1
 
     .line 3
@@ -113,11 +113,11 @@
 
     packed-switch v8, :pswitch_data_0
 
-    sget-object v8, Lcom/armmc/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
+    sget-object v8, Lcom/minehost/app/ui/servers/ServersFragment;->U1:Ljava/util/Set;
 
-    check-cast v7, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v7, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getName()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getName()Ljava/lang/String;
 
     move-result-object v9
 
@@ -139,11 +139,11 @@
     :goto_0
     new-instance v13, LY1/N4;
 
-    check-cast v4, Lcom/armmc/app/ui/servers/ServersFragment;
+    check-cast v4, Lcom/minehost/app/ui/servers/ServersFragment;
 
     const/16 v0, 0x9
 
-    invoke-direct {v13, v4, v7, v0}, LY1/N4;-><init>(Lcom/armmc/app/ui/servers/ServersFragment;Lcom/armmc/app/ui/servers/ServerData;I)V
+    invoke-direct {v13, v4, v7, v0}, LY1/N4;-><init>(Lcom/minehost/app/ui/servers/ServersFragment;Lcom/minehost/app/ui/servers/ServerData;I)V
 
     move-object v8, v3
 
@@ -267,9 +267,9 @@
 
     sget-object v0, LA1/J;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    check-cast v7, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v7, Lcom/minehost/app/ui/servers/ServerData;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -391,7 +391,7 @@
     :cond_7
     sget-object v0, LA1/J;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v0
 
@@ -402,7 +402,7 @@
     :goto_6
     sget-object v1, LA1/J;->a:Ljava/util/concurrent/ConcurrentHashMap;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v1
 
@@ -440,7 +440,7 @@
 
     check-cast v2, Lg2/z;
 
-    check-cast v7, Lcom/armmc/app/ui/servers/ServerData;
+    check-cast v7, Lcom/minehost/app/ui/servers/ServerData;
 
     check-cast v6, LB1/A;
 
@@ -500,7 +500,7 @@
     :try_start_2
     sget-object v0, LA1/b0;->a:LA1/b0;
 
-    invoke-virtual {v7}, Lcom/armmc/app/ui/servers/ServerData;->getId()I
+    invoke-virtual {v7}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
 
     move-result v10
 

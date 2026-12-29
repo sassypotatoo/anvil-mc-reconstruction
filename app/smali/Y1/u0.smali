@@ -9,20 +9,20 @@
 # instance fields
 .field public final synthetic a:I
 
-.field public final synthetic b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+.field public final synthetic b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-.field public final synthetic c:Lcom/armmc/app/ui/servers/ScheduledTask;
+.field public final synthetic c:Lcom/minehost/app/ui/servers/ScheduledTask;
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/ui/servers/CreateServerFragment;Lcom/armmc/app/ui/servers/ScheduledTask;I)V
+.method public synthetic constructor <init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Lcom/minehost/app/ui/servers/ScheduledTask;I)V
     .locals 0
 
     iput p3, p0, LY1/u0;->a:I
 
-    iput-object p1, p0, LY1/u0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iput-object p1, p0, LY1/u0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
-    iput-object p2, p0, LY1/u0;->c:Lcom/armmc/app/ui/servers/ScheduledTask;
+    iput-object p2, p0, LY1/u0;->c:Lcom/minehost/app/ui/servers/ScheduledTask;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -34,15 +34,15 @@
 .method public final onClick(Landroid/view/View;)V
     .locals 4
 
-    iget-object p1, p0, LY1/u0;->c:Lcom/armmc/app/ui/servers/ScheduledTask;
+    iget-object p1, p0, LY1/u0;->c:Lcom/minehost/app/ui/servers/ScheduledTask;
 
-    iget-object v0, p0, LY1/u0;->b:Lcom/armmc/app/ui/servers/CreateServerFragment;
+    iget-object v0, p0, LY1/u0;->b:Lcom/minehost/app/ui/servers/CreateServerFragment;
 
     iget v1, p0, LY1/u0;->a:I
 
     packed-switch v1, :pswitch_data_0
 
-    iget-object v1, v0, Lcom/armmc/app/ui/servers/CreateServerFragment;->b4:Ljava/util/ArrayList;
+    iget-object v1, v0, Lcom/minehost/app/ui/servers/CreateServerFragment;->b4:Ljava/util/ArrayList;
 
     new-instance v2, LB1/c;
 
@@ -52,14 +52,14 @@
 
     invoke-static {v1, v2}, LY6/t;->n0(Ljava/util/List;Ll7/l;)Z
 
-    invoke-virtual {v0}, Lcom/armmc/app/ui/servers/CreateServerFragment;->v2()V
+    invoke-virtual {v0}, Lcom/minehost/app/ui/servers/CreateServerFragment;->v2()V
 
     return-void
 
     :pswitch_0
-    sget-object v1, Lcom/armmc/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
+    sget-object v1, Lcom/minehost/app/ui/servers/CreateServerFragment;->i6:Lt7/i;
 
-    invoke-virtual {v0, p1}, Lcom/armmc/app/ui/servers/CreateServerFragment;->b1(Lcom/armmc/app/ui/servers/ScheduledTask;)V
+    invoke-virtual {v0, p1}, Lcom/minehost/app/ui/servers/CreateServerFragment;->b1(Lcom/minehost/app/ui/servers/ScheduledTask;)V
 
     return-void
 

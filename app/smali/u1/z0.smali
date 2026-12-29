@@ -9,7 +9,7 @@
 # instance fields
 .field public final synthetic A:Landroid/widget/ImageView;
 
-.field public final synthetic a:Lcom/armmc/app/MainActivity;
+.field public final synthetic a:Lcom/minehost/app/MainActivity;
 
 .field public final synthetic b:Lu1/U0;
 
@@ -37,12 +37,12 @@
 
 
 # direct methods
-.method public synthetic constructor <init>(Lcom/armmc/app/MainActivity;Lu1/U0;Lu4/d;LY1/O4;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;)V
+.method public synthetic constructor <init>(Lcom/minehost/app/MainActivity;Lu1/U0;Lu4/d;LY1/O4;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;)V
     .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p1, p0, Lu1/z0;->a:Lcom/armmc/app/MainActivity;
+    iput-object p1, p0, Lu1/z0;->a:Lcom/minehost/app/MainActivity;
 
     iput-object p2, p0, Lu1/z0;->b:Lu1/U0;
 
@@ -78,9 +78,9 @@
 .method public final onClick(Landroid/view/View;)V
     .locals 12
 
-    iget-object v0, p0, Lu1/z0;->a:Lcom/armmc/app/MainActivity;
+    iget-object v0, p0, Lu1/z0;->a:Lcom/minehost/app/MainActivity;
 
-    iget-object p1, v0, Lcom/armmc/app/MainActivity;->R:LR1/i;
+    iget-object p1, v0, Lcom/minehost/app/MainActivity;->R:LR1/i;
 
     if-eqz p1, :cond_1
 
@@ -110,9 +110,9 @@
 
     iget-object v8, p0, Lu1/z0;->y:Landroid/widget/ImageView;
 
-    invoke-static/range {v0 .. v11}, Lcom/armmc/app/MainActivity;->N(Lcom/armmc/app/MainActivity;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;LR1/g;)V
+    invoke-static/range {v0 .. v11}, Lcom/minehost/app/MainActivity;->N(Lcom/minehost/app/MainActivity;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Lcom/google/android/material/card/MaterialCardView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;Landroid/widget/ImageView;LR1/g;)V
 
-    invoke-virtual {v0}, Lcom/armmc/app/MainActivity;->U()V
+    invoke-virtual {v0}, Lcom/minehost/app/MainActivity;->U()V
 
     iget-object p1, p0, Lu1/z0;->c:Lu4/d;
 

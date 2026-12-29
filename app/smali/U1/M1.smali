@@ -8,11 +8,11 @@
 
 .field public final b:Z
 
-.field public final c:Lcom/armmc/app/ui/servers/ServerData;
+.field public final c:Lcom/minehost/app/ui/servers/ServerData;
 
 
 # direct methods
-.method public constructor <init>(Ljava/util/List;ZLcom/armmc/app/ui/servers/ServerData;)V
+.method public constructor <init>(Ljava/util/List;ZLcom/minehost/app/ui/servers/ServerData;)V
     .locals 1
 
     const-string v0, "labels"
@@ -25,7 +25,7 @@
 
     iput-boolean p2, p0, LU1/M1;->b:Z
 
-    iput-object p3, p0, LU1/M1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iput-object p3, p0, LU1/M1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     return-void
 .end method
@@ -75,9 +75,9 @@
     return v2
 
     :cond_3
-    iget-object v1, p0, LU1/M1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LU1/M1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
-    iget-object p1, p1, LU1/M1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object p1, p1, LU1/M1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-static {v1, p1}, Lkotlin/jvm/internal/l;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
 
@@ -110,7 +110,7 @@
 
     move-result v0
 
-    iget-object v1, p0, LU1/M1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LU1/M1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     if-nez v1, :cond_0
 
@@ -119,7 +119,7 @@
     goto :goto_0
 
     :cond_0
-    invoke-virtual {v1}, Lcom/armmc/app/ui/servers/ServerData;->hashCode()I
+    invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->hashCode()I
 
     move-result v1
 
@@ -154,7 +154,7 @@
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    iget-object v1, p0, LU1/M1;->c:Lcom/armmc/app/ui/servers/ServerData;
+    iget-object v1, p0, LU1/M1;->c:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
 

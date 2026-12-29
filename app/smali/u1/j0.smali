@@ -103,7 +103,7 @@
 
     new-instance v3, Ljava/lang/StringBuilder;
 
-    const-string v4, "[Anvil] "
+    const-string v4, "[MineHost] "
 
     invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
