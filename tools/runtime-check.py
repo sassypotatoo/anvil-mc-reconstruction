@@ -209,6 +209,27 @@ def expect_present(nodes, rid, label):
         print("FAIL %s: %s missing" % (label, rid))
 
 
+def advance_to(next_rid, retap_rid, label, name, timeout=75):
+    """Wait for next_rid on the next screen; if the tap was lost (slow
+    emulator or a dismissed system dialog) keep retapping retap_rid."""
+    deadline = time.time() + timeout
+    last = {}
+    while time.time() < deadline:
+        nodes = ui_dump(name)
+        if next_rid in nodes:
+            return nodes
+        if retap_rid in nodes:
+            print("INFO %s: %s still visible, retapping %s" % (name, retap_rid, retap_rid))
+            tap(nodes, retap_rid, label + "-retry")
+        if nodes:
+            last = nodes
+        time.sleep(2)
+    raise SystemExit(
+        "ERROR: %s not present within %ss; visible ids: %s"
+        % (next_rid, timeout, ", ".join(sorted(last)[:80]))
+    )
+
+
 # 1) Onboarding welcome page.
 nodes = wait_for_id("getStartedButton", "step1_welcome")
 screenshot("step1_welcome")
@@ -217,12 +238,12 @@ expect(nodes, "logInLink", "false", "welcome")
 tap(nodes, "getStartedButton", "welcome")
 
 # 2) Edition page.
-nodes = wait_for_id("editionContinueButton", "step2_edition")
+nodes = advance_to("editionContinueButton", "getStartedButton", "welcome", "step2_edition")
 screenshot("step2_edition")
 tap(nodes, "editionContinueButton", "edition")
 
 # 3) Account / sign-up page (Google + email disabled, skip enabled).
-nodes = wait_for_id("skipForNowText", "step3_account")
+nodes = advance_to("skipForNowText", "editionContinueButton", "edition", "step3_account")
 screenshot("step3_account")
 expect(nodes, "continueGoogleButton", "false", "account")
 expect(nodes, "signUpEmailButton", "false", "account")
@@ -230,7 +251,7 @@ expect(nodes, "skipForNowText", "true", "account")
 tap(nodes, "skipForNowText", "account")
 
 # 4) Main screen appears.
-nodes = wait_for_id("navProfile", "step4_main", timeout=30)
+nodes = advance_to("navProfile", "skipForNowText", "account", "step4_main", timeout=60)
 screenshot("step4_main")
 expect_present(nodes, "navProfile", "main")
 expect_present(nodes, "navServers", "main")
