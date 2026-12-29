@@ -107,16 +107,43 @@ local, fully working parts of the app.
   each `R` method call + keep id, ProfileGate disabled/kept ids, the four
   onboarding `disable` calls, the two inflate-time gate calls).
 
+## Batch 4 helpers
+- `gateMenuItem(View row, LX1/M0 item)` — disables a Profile menu row when
+  its action `item.e` (`Ll7/l;`) is:
+  - `LX1/e0` with `a` in `{2, 7, 11}`: 2 = "Check for updates"
+    (`pswitch_b`, self-update via `MainActivity.z()` + `X1/o0`),
+    7 = "Link account" (`pswitch_6`, dashboard account linking),
+    11 = "Send feedback" (`pswitch_2`, feedback sheet);
+  - `LB1/A` with `a == 0xb`: "What's new" changelog sheet (`X1/s.a`
+    rendered from the backend-synced `x1/i` model in `ProfileFragment.B0`).
+  Local rows stay enabled: Privacy settings (UMP consent), Privacy Policy,
+  Terms of Service, Legal & Licenses, FAQ & Help, Ask on Discord, Guided
+  tour, Trusted computers (local `P1/o1` list), Log out (Firebase Auth),
+  Delete account (external URL).
+- `gateBenchmarkIntro(View root)` — disables `startBenchmarkButton`
+  (0x7f0a0841) and `viewLastBenchmarkButton` (0x7f0a09c8). Benchmark
+  submission posts to `https://api.anvil-mc.com/api/benchmarks/submit`
+  (`BenchmarkService.j`), and the result screen depends on the submitted
+  result.
+
+## Batch 4 screen patches
+| Surface | File | Mechanism |
+|---|---|---|
+| Profile menu rows (loop) | `com/armmc/app/ui/profile/ProfileFragment.smali` (`n0`) | after the row `setOnClickListener`: `gateMenuItem(v4, p3)` (row view `v4`, item `p3`) |
+| Profile menu footer row | same (`n0`, footer `p4`) | after the footer `setOnClickListener`: `gateMenuItem(p3, p4)` (row view `p3`, item `p4`) |
+| Startup-failure AI analyze button | `com/armmc/app/ui/servers/ServersFragment.smali` (`T0`, `LY1/k5` listener) | after the `setOnClickListener` that follows `LY1/k5.<init>`: `disable(v2)` (button 0x7f0a0847, backend `/api/ai/analyze-crash`) |
+| Benchmark intro actions | `com/armmc/app/ui/servers/BenchmarkIntroFragment.smali` (`R`) | `gateBenchmarkIntro(p1)` after the last listener setup |
+
 ## Scope note
-Batches 1–3 cover the auth, subscription and claim-address screens, the
+Batches 1–4 cover the auth, subscription and claim-address screens, the
 onboarding sign-up / paywall entry points, Change Subdomain, the profile
 identities, the Drive Backups screen, the feedback and web dashboard sheets,
 the three tunnel dialogs, the Servers banners, the Quick Setup tunnel region
-cards and the server-card tunnel rows. Other backend-dependent features
-(AI crash analysis, dashboard socket, voice, referrals, Discord role sync,
-benchmark submission, self-update backend, FCM, profile menu actions outside
-the gated rows, remaining tunnel network calls) are patched in later batches
-and listed in `CURRENT_STATE.md`.
+cards, the server-card tunnel rows, the Profile menu rows, the AI
+crash-analysis button and the Benchmark intro actions. Other
+backend-dependent surfaces (dashboard socket, voice/WebRTC, referrals,
+Discord role sync, FCM, remaining feedback/tunnel call sites, self-update
+backend) remain for later batches and are listed in `CURRENT_STATE.md`.
 
 ## Side change: native archives relocated
 `libpumpkin.so.xz` moved from `app/lib/<arch>/` to `native/<arch>/` and

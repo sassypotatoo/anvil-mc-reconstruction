@@ -212,3 +212,91 @@
 
     return-void
 .end method
+
+# Disable one Profile menu row when its action depends on the remote backend.
+.method public static gateMenuItem(Landroid/view/View;LX1/M0;)V
+    .locals 2
+
+    if-eqz p0, :cond_done
+
+    if-eqz p1, :cond_done
+
+    iget-object v0, p1, LX1/M0;->e:Ll7/l;
+
+    instance-of v1, v0, LX1/e0;
+
+    if-eqz v1, :cond_a
+
+    check-cast v0, LX1/e0;
+
+    iget v0, v0, LX1/e0;->a:I
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_disable
+
+    const/4 v1, 0x7
+
+    if-eq v0, v1, :cond_disable
+
+    const/16 v1, 0xb
+
+    if-eq v0, v1, :cond_disable
+
+    return-void
+
+    :cond_a
+    instance-of v1, v0, LB1/A;
+
+    if-eqz v1, :cond_done
+
+    check-cast v0, LB1/A;
+
+    iget v0, v0, LB1/A;->a:I
+
+    const/16 v1, 0xb
+
+    if-eq v0, v1, :cond_disable
+
+    return-void
+
+    :cond_disable
+    invoke-static {p0}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+
+    :cond_done
+    return-void
+.end method
+
+# Disable the start and view-last buttons on the Benchmark intro screen.
+.method public static gateBenchmarkIntro(Landroid/view/View;)V
+    .locals 2
+
+    if-nez p0, :cond_0
+
+    return-void
+
+    :cond_0
+    const v0, 0x7f0a0841
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_1
+
+    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+
+    :cond_1
+    const v0, 0x7f0a09c8
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    invoke-static {v1}, Lcom/armmc/reconstruction/BackendGate;->disable(Landroid/view/View;)V
+
+    :cond_2
+    return-void
+.end method

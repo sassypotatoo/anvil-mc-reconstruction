@@ -334,6 +334,55 @@ def patch_q4_tunnel_rows():
     return True
 
 
+# ---- Batch 4: profile menu rows, AI analyze button, benchmark intro ----
+
+
+def patch_profile_menu_rows():
+    path = "app/smali/com/armmc/app/ui/profile/ProfileFragment.smali"
+    did = False
+    # Loop row: v4 = row view, p3 = LX1/M0 item.
+    anchor = "invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"
+    if patch_after_anchor(path, anchor, [
+        "    invoke-static {v4, p3}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V\n",
+    ]):
+        did = True
+    # Footer row: p3 = row view, p4 = LX1/M0 item.
+    anchor = "invoke-virtual {p3, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V"
+    if patch_after_anchor(path, anchor, [
+        "    invoke-static {p3, p4}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V\n",
+    ]):
+        did = True
+    return did
+
+
+def patch_startup_failure_ai():
+    path = "app/smali/com/armmc/app/ui/servers/ServersFragment.smali"
+    with open(path, encoding="utf-8") as fh:
+        lines = fh.readlines()
+    hits = [i for i, l in enumerate(lines) if "invoke-direct/range {v0 .. v24}, LY1/k5;-><init>" in l]
+    if len(hits) != 1:
+        raise SystemExit(f"ERROR: expected one startup-failure AI listener init, found {len(hits)}")
+    start = hits[0]
+    end = next(i for i in range(start, min(start + 90, len(lines)))
+               if "invoke-virtual {v2, v0}, Landroid/view/View;->setOnClickListener" in lines[i])
+    if "move-object v2, v12" not in "".join(lines[max(0, start - 80):end]):
+        raise SystemExit("ERROR: startup-failure AI button register not matched")
+    if any("BackendGate;->disable" in l for l in lines[end:end + 4]):
+        return False
+    lines[end + 1:end + 1] = ["\n", f"    invoke-static {{v2}}, {DISABLE_CALL}\n"]
+    write_lines(path, lines)
+    return True
+
+
+def patch_benchmark_intro():
+    path = "app/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali"
+    return patch_after_anchor(
+        path,
+        "invoke-virtual {v3, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V",
+        ["    invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V\n"],
+    )
+
+
 for path, keep_id in R_TARGETS:
     if patch_r(path, keep_id):
         changed.append(path)
@@ -350,5 +399,11 @@ if patch_q4_tunnel_rows():
     changed.append("app/smali/Y1/q4.smali")
 if patch_onboarding():
     changed.append("app/smali/W1/A.smali")
+if patch_profile_menu_rows():
+    changed.append("app/smali/com/armmc/app/ui/profile/ProfileFragment.smali")
+if patch_startup_failure_ai():
+    changed.append("app/smali/com/armmc/app/ui/servers/ServersFragment.smali")
+if patch_benchmark_intro():
+    changed.append("app/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali")
 
 print("patched:", ", ".join(changed) if changed else "nothing (already applied)")

@@ -156,6 +156,7 @@
     invoke-direct/range {v0 .. v5}, LS1/c;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
 
     invoke-virtual {v3, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V
 
     return-void
 .end method

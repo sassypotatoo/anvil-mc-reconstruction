@@ -179,6 +179,40 @@ for reg, listener in (
     n = len(re.findall(pat, q4))
     check(n == expected, "Y1/q4 " + reg + " tunnel-row listener is followed by disable (" + str(n) + "/" + str(expected) + ")")
 
+# --- Phase 2 batch 4: profile menu rows, AI analyze button, benchmark -----
+check(".method public static gateMenuItem(Landroid/view/View;LX1/M0;)V" in bg_src and
+      ".method public static gateBenchmarkIntro(Landroid/view/View;)V" in bg_src,
+      "BackendGate exposes gateMenuItem and gateBenchmarkIntro")
+gm_body = method_body(bg_src, ".method public static gateMenuItem(Landroid/view/View;LX1/M0;)V")
+check("LX1/e0;->a:I" in gm_body and "LB1/A;->a:I" in gm_body and
+      "const/4 v1, 0x2" in gm_body and "const/4 v1, 0x7" in gm_body and
+      "const/16 v1, 0xb" in gm_body and "BackendGate;->disable(Landroid/view/View;)V" in gm_body,
+      "gateMenuItem disables e0 indices 2/7/11 and LB1/A index 0xb")
+gb_body = method_body(bg_src, ".method public static gateBenchmarkIntro(Landroid/view/View;)V")
+check("0x7f0a0841" in gb_body and "0x7f0a09c8" in gb_body and
+      gb_body.count("BackendGate;->disable(Landroid/view/View;)V") == 2,
+      "gateBenchmarkIntro disables start and view-last buttons")
+
+pf = read("app/smali/com/armmc/app/ui/profile/ProfileFragment.smali")
+n0_body = method_body(pf, ".method public final n0(Ljava/lang/String;Ljava/lang/String;Ljava/util/List;LX1/M0;)V")
+check("invoke-static {v4, p3}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V" in n0_body,
+      "ProfileFragment n0 gates loop menu rows")
+check("invoke-static {p3, p4}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V" in n0_body,
+      "ProfileFragment n0 gates footer menu row")
+
+sf_src = read("app/smali/com/armmc/app/ui/servers/ServersFragment.smali")
+t0_body = method_body(sf_src, ".method public final T0(LY1/r6;Ljava/util/ArrayList;Lcom/armmc/app/ui/servers/ServerData;Z)V")
+ai_pat = re.escape("invoke-virtual {v2, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V") + r"\s*(?:\.line \d+\s*)?invoke-static \{v2\}, Lcom/armmc/reconstruction/BackendGate;->disable\(Landroid/view/View;\)V"
+check(len(re.findall(ai_pat, t0_body)) == 1 and "LY1/k5;-><init>" in t0_body,
+      "ServersFragment T0 disables the AI crash-analysis button")
+
+bi_src = read("app/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali")
+bi_r = method_body(bi_src, ".method public final R(Landroid/view/View;Landroid/os/Bundle;)V")
+check("invoke-static {p1}, Lcom/armmc/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V" in bi_r,
+      "BenchmarkIntroFragment R() gates backend benchmark actions")
+check(os.path.exists("reference/stock-2.4.2/smali/com/armmc/app/ui/servers/BenchmarkIntroFragment.smali"),
+      "stock snapshot exists for BenchmarkIntroFragment")
+
 # --- aapt2-safe resource names ------------------------------------------
 res_dir = "app/res"
 bad = [os.path.join(dp, fn) for dp, _, fns in os.walk(res_dir) for fn in fns if fn.startswith("$")]

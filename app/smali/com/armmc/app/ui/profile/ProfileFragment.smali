@@ -3312,6 +3312,7 @@
     invoke-direct {v5, p3, v2, v4, v6}, LU1/A0;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
 
     invoke-virtual {v4, v5}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-static {v4, p3}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V
 
     invoke-virtual {p1, v4}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
@@ -3421,6 +3422,7 @@
     invoke-direct {v3, p4, v2, p3, v4}, LU1/A0;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
 
     invoke-virtual {p3, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-static {p3, p4}, Lcom/armmc/reconstruction/BackendGate;->gateMenuItem(Landroid/view/View;LX1/M0;)V
 
     invoke-virtual {p2, p3}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
 
