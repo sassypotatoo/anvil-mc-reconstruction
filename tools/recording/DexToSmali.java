@@ -1,10 +1,9 @@
 import brut.androlib.smali.SmaliDecoder;
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile;
+import com.android.tools.smali.dexlib2.dexbacked.ZipDexContainer;
 
 import java.io.File;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.util.Set;
+import java.util.Map;
 
 /**
  * CI-only helper: compile Java sources -> dex with javac/d8, then use apktool's
@@ -21,21 +20,21 @@ public final class DexToSmali {
             throw new IllegalStateException("cannot create output dir " + out);
         }
         SmaliDecoder decoder = new SmaliDecoder(zip, false);
-        Field dexFilesField = SmaliDecoder.class.getDeclaredField("mDexFiles");
-        dexFilesField.setAccessible(true);
-        Object dexFilesObj = dexFilesField.get(decoder);
-        Method decodeFile = SmaliDecoder.class.getDeclaredMethod(
-                "decodeFile", DexBackedDexFile.class, File.class);
-        decodeFile.setAccessible(true);
+        ZipDexContainer container = new ZipDexContainer(zip);
+        Map<?, ?> entries = container.getEntries();
         int count = 0;
-        if (dexFilesObj instanceof Set) {
-            for (Object dex : (Set<?>) dexFilesObj) {
-                decodeFile.invoke(decoder, dex, out);
-                count++;
+        if (entries != null) {
+            for (Map.Entry<?, ?> e : entries.entrySet()) {
+                Object value = e.getValue();
+                if (value instanceof DexBackedDexFile) {
+                    decoder.decodeFile((DexBackedDexFile) value, out);
+                    count++;
+                }
             }
         }
         if (count == 0) {
-            throw new IllegalStateException("SmaliDecoder found no dex entries in " + zip);
+            throw new IllegalStateException("ZipDexContainer found no dex entries in " + zip
+                    + " (entries=" + (entries == null ? "null" : entries.keySet().toString()) + ")");
         }
         System.out.println("DexToSmali: decoded " + count + " dex file(s) into " + out);
     }
