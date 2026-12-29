@@ -2,7 +2,7 @@
 
 ## Current phase
 **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
-**Phase 2 — backend/Google-auth UI gray-out: IN PROGRESS (batches 1–2 CI green; batch 3 next).**
+**Phase 2 — backend/Google-auth UI gray-out: IN PROGRESS (batches 1–4 CI green; batch 5 next).**
 
 ## Branch
 `main` (development for this repo is done directly on `main` per the project
@@ -10,6 +10,10 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Phase 2 batch 4: `675421d0` — CI green (run `52414390609`), tag
+  `recovery/20261229-675421d0`.
+- Phase 2 batch 3: `a3ccc776` (fixes `7477630d`) — CI green (run
+  `52412669554`), tag `recovery/20261229-a3ccc776`.
 - Phase 2 batch 2: `2a44f553` — CI green (run `52410988328`).
 - Phase 2 batch 1: `5ebf7c44` then `238b6545` ("Fix smali .class directive
   in BackendGate helpers") — CI green.
@@ -21,6 +25,11 @@ recovery-point scheme).
   `recovery/20261229-d094588a`.
 
 ## CI status
+- **Batch 4 green — run `52414390609` (commit `675421d0`), conclusion
+  `success`, 1m12s** (static checks, apktool build, zipalign, apksigner
+  sign+verify, artifact upload all passed).
+- **Batch 3 green — run `52412669554` (commit `a3ccc776`), conclusion
+  `success`, 1m10s.**
 - **Batch 2 green — run `52410988328` (commit `2a44f553`), conclusion
   `success`, 1m0s** (all steps passed: static patch verification, apktool
   build, zipalign, apksigner sign+verify, artifact upload).
@@ -110,11 +119,25 @@ recovery-point scheme).
   `tools/prepare-build.sh` expands from there so no `.xz` can be packaged and
   local verification matches CI.
 
+- **Batch 4 (CI green, run `52414390609`, commit `675421d0`, tag
+  `recovery/20261229-675421d0`)**: `BackendGate` extended with
+  `gateMenuItem(View, LX1/M0)` and `gateBenchmarkIntro(View)`.
+  Patched: `ProfileFragment.n0` now disables backend menu rows — e0 index 2
+  "Check for updates" (self-update), e0 index 7 "Link account" (dashboard
+  linking), e0 index 11 "Send feedback", and `LB1/A` index 0xb "What's new"
+  (backend-synced changelog); local rows (Privacy settings, Privacy Policy,
+  Terms, Legal & Licenses, FAQ, Discord, Guided tour, Trusted computers,
+  Log out, Delete account URL) stay active. `ServersFragment.T0` disables
+  `startupFailureAnalyzeButton` (AI `/api/ai/analyze-crash`);
+  `BenchmarkIntroFragment.R` disables `startBenchmarkButton` and
+  `viewLastBenchmarkButton` (submission to `/api/benchmarks/submit`). Stock
+  snapshot for `BenchmarkIntroFragment` added; static checks now 60 PASS
+  locally; `docs/patches/backend-gate.md` updated.
+
 ## Ongoing
-- Phase 2 batch 4: remaining backend surfaces (AI crash analysis, benchmark
-  submit, feedback call sites, profile menu sheet, voice/WebRTC, Discord role
-  linking, Drive backup workers, FCM, referrals, dashboard socket, remaining
-  tunnel call sites).
+- Phase 2 batch 5: remaining backend surfaces (dashboard socket actions,
+  voice/WebRTC, referrals, Discord role linking, Drive backup workers, FCM,
+  remaining feedback/tunnel call sites, self-update backend, `promoHomeBanner`).
 
 ## Remaining
 1. **Phase 2 — backend/Google-auth UI gray-out** (visible but disabled):
@@ -127,17 +150,18 @@ recovery-point scheme).
    - ~~Servers banners, Quick Setup tunnel cards, tunnel dialogs, server-card
     tunnel rows, feedback sheet, web dashboard sheet~~ (batch 3); remaining
     tunnel call sites (`Y1/A2`, `Y1/L6`, `R1/j`, `R1/i`, runtime API calls);
-   - AI crash analysis (`Y1/Z4`, `Y1/m3`, `S1/c`);
+   - ~~AI crash analysis button (`ServersFragment.T0` / `LY1/k5`)~~ (batch 4);
    - Web dashboard (`X1/h1`, `DashboardSocketService`, dashboard tile gated
      in batch 2), voice chat/WebRTC (`W1/m`, `G3/i`, `I5/a`),
      referrals (rows gated in batch 2; check profile menu sheet actions),
      Discord role sync (`/api/discord/*`; row gated in batch 2),
      Drive backup workers (`BackupUploadWorker`, `RestoreWorker`),
-     benchmark submit (`BenchmarkService` `/api/benchmarks/submit`,
-     `BenchmarkResultFragment` — keep local benchmark runnable),
-     feedback (`/api/feedback` call sites), self-update
-     (`download.anvil-mc.com`), FCM (`ArmMCMessagingService`), profile menu
-     sheet actions (`X1/d0`, `X1/e0`, `U1/A0`);
+     ~~benchmark submit (`BenchmarkService` `/api/benchmarks/submit`; intro
+     actions disabled in batch 4)~~,
+     remaining feedback call sites, self-update (`download.anvil-mc.com`),
+     FCM (`ArmMCMessagingService`); profile menu backend rows
+     (Check for updates, What's new, Link account, Send feedback) gated in
+     batch 4;
    - Show a visible "unavailable in reconstruction" indicator where feasible.
 2. Runtime verification on emulator/device (not yet available in CI): app
    launch, premium theme selection, no crashes; optional CI emulator smoke
@@ -147,16 +171,18 @@ recovery-point scheme).
 4. Confirm Firebase/App Check behaviour of the re-signed app; document.
 
 ## Known problems / limitations
-- **Phase 2 partially implemented**: batches 1–3 gray out the auth,
+- **Phase 2 partially implemented**: batches 1–4 gray out the auth,
   subscription, claim-address, change-subdomain, onboarding sign-up/paywall
   entry points, the profile auth/backend rows, the Drive Backups screen, the
   feedback and web dashboard sheets, the three tunnel dialogs, Servers
-  banners, Quick Setup tunnel region cards, server-card tunnel rows and the
-  onboarding paywall. AI crash analysis, dashboard socket actions, voice
-  chat, referrals, Discord role linking, Drive backup workers, benchmark
-  submit, self-update, FCM, profile menu sheet actions and remaining tunnel
-  network calls remain in stock form (entitlement unlocked so real backend
-  calls can still be attempted). This is incomplete against the requirement.
+  banners, Quick Setup tunnel region cards, server-card tunnel rows, the
+  profile menu backend rows (Check for updates, What's new, Link account,
+  Send feedback), the startup-failure AI analyze button and the Benchmark
+  intro actions. Dashboard socket actions, voice chat/WebRTC, referrals,
+  Discord role linking, Drive backup workers, FCM, remaining feedback/tunnel
+  call sites and the self-update backend remain in stock form (entitlement
+  unlocked so real backend calls can still be attempted). This is incomplete
+  against the requirement.
 - **Runtime behaviour of the rebuilt APK is unverified** (no device/emulator
   run; only CI build + sign/verify + static patch checks are verified).
 - **Signing certificate differs from the Play release** (by design): Google
@@ -180,8 +206,8 @@ recovery-point scheme).
   logs (non-failing; cosmetic).
 
 ## Next task
-Phase 2 batch 3: gate the remaining backend-dependent surfaces (tunnel
-toggle, AI crash analysis, dashboard actions, voice chat, benchmark submit,
-feedback, self-update, profile menu sheet actions) with `BackendGate`,
-adding static assertions, stock snapshots, docs, commit + push + CI
-monitoring per batch.
+Phase 2 batch 5: gate the remaining backend-dependent surfaces (dashboard
+socket actions, voice chat/WebRTC, referrals, Discord role linking, Drive
+backup workers, FCM, remaining feedback/tunnel call sites, self-update
+backend) with `BackendGate`, adding static assertions, stock snapshots, docs,
+commit + push + CI monitoring per batch.
