@@ -182,5 +182,6 @@ jobs:
           path: |
             smoke-recordings/*.mp4
             smoke-recordings/recordings.txt
+            smoke-recordings/recorder.log
           if-no-files-found: ignore
           retention-days: 14

@@ -22,7 +22,7 @@ stop_screen_recording() {
   if [ "$RECORDING_STARTED" -eq 1 ]; then
     adb shell pkill -INT screenrecord >/dev/null 2>&1
     if [ -n "$RECORDER_PID" ]; then
-      for _ in $(seq 1 20); do
+      for _ in $(seq 1 30); do
         kill -0 "$RECORDER_PID" 2>/dev/null || break
         sleep 0.5
       done
@@ -49,6 +49,10 @@ stop_screen_recording() {
     } > "$RECORD_DIR/recordings.txt"
     echo "Screen recording chunks saved to $RECORD_DIR:"
     cat "$RECORD_DIR/recordings.txt"
+    if [ -f "$RECORD_DIR/recorder.log" ]; then
+      echo "Screen recorder log:"
+      tail -n 40 "$RECORD_DIR/recorder.log"
+    fi
   fi
   rm -f "$RECORD_STOP_FILE" 2>/dev/null
 }
@@ -57,15 +61,21 @@ trap stop_screen_recording EXIT
 start_screen_recording() {
   mkdir -p "$RECORD_DIR"
   adb shell rm -f /sdcard/minehost_rec_*.mp4 >/dev/null 2>&1 || true
-  RECORD_STOP_FILE="$(mktemp)"
+  # The stop marker must not exist while recording; cleanup creates it.
+  RECORD_STOP_FILE="$RECORD_DIR/.stop-recording"
+  rm -f "$RECORD_STOP_FILE" "$RECORD_DIR/recorder.log"
   RECORDING_STARTED=1
   (
+    exec >> "$RECORD_DIR/recorder.log" 2>&1
     idx=0
     while [ ! -f "$RECORD_STOP_FILE" ]; do
-      echo "screenrecord chunk $idx starting"
-      adb shell screenrecord --size 540x1140 --bit-rate 1500000 --time-limit 150 \
-        "/sdcard/minehost_rec_${idx}.mp4" >/dev/null 2>&1 || true
-      echo "screenrecord chunk $idx finished"
+      echo "$(date -u +%H:%M:%SZ) screenrecord chunk $idx starting"
+      # 480x1024 is both downscaled (small artifact) and 16-pixel aligned for
+      # the emulator's video encoder.
+      adb shell screenrecord --size 480x1024 --bit-rate 1000000 --time-limit 150 \
+        "/sdcard/minehost_rec_${idx}.mp4"
+      echo "$(date -u +%H:%M:%SZ) screenrecord chunk $idx exit=$?"
+      adb shell ls -l "/sdcard/minehost_rec_${idx}.mp4" || true
       idx=$((idx + 1))
       [ -f "$RECORD_STOP_FILE" ] || sleep 1
     done
