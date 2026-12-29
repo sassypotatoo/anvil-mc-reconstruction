@@ -147,6 +147,12 @@ local, fully working parts of the app.
 | Periodic update check loop | `g2/m.smali` (`h(Le7/c;)V`) | early `return-void`; stops the delayed polling coroutine launched from the Servers screen (`Y1/Z5`) |
 | Live dashboard socket | `com/armmc/app/DashboardSocketService.smali` (`onStartCommand(Landroid/content/Intent;II)I`) | immediate `stopSelf()` + `return 2` before FirebaseAuth/socket connection; service never connects to the dashboard backend |
 
+## Batch 6 patches
+
+| Surface | File | Mechanism |
+|---|---|---|
+| Logs screen "Web Console" button (opens `https://dashboard.anvil-mc.com`) | `com/armmc/app/ui/logs/LogsFragment.smali` (`G`) + `BackendGate.gateLogs` | `gateLogs(v0)` before the inflate method returns calls `disableById(root, 0x7f0a09fe)`, leaving the button visible but dimmed and unclickable; the local console/recycler, filter and command input stay enabled |
+
 Notes:
 - The Logs screen share button (`V1/z` index 8) uploads logs to the
   third-party `https://api.mclo.gs/1/log` service and is not an Anvil
@@ -161,15 +167,15 @@ Notes:
   cannot satisfy, so it is left as stock background plumbing.
 
 ## Scope note
-Batches 1–5 cover the auth, subscription and claim-address screens, the
+Batches 1–6 cover the auth, subscription and claim-address screens, the
 onboarding sign-up / paywall entry points, Change Subdomain, the profile
 identities, the Drive Backups screen, the feedback and web dashboard sheets,
 the three tunnel dialogs, the Servers banners (including the promo and
 wrapped recap banners), the Quick Setup tunnel region cards, the server-card
 tunnel rows, the Profile menu rows, the AI crash-analysis button, the
 Benchmark intro actions, the wrapped recap fetch/render/reminder paths, the
-self-update check/dialog/download paths and the live dashboard socket
-service. Remaining backend surfaces (voice/WebRTC tunnel paths, referrals,
+self-update check/dialog/download paths, the live dashboard socket
+service and the Logs Web Console button. Remaining backend surfaces (voice/WebRTC tunnel paths, referrals,
 Discord role sync, Drive backup workers, FCM) are either reachable only
 through already-gated UI or background-only plumbing and are listed in
 `CURRENT_STATE.md`.

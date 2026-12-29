@@ -69,8 +69,11 @@ def ui_dump(name):
             "ignore battery" in xml.lower()
             or "battery optimization" in xml.lower()
             or "ignore battery optimizations" in xml.lower()
+            or "always run in background" in xml.lower()
+            or ("com.android.settings" in xml and "android:id/button1" in xml)
         ):
-            # System "Allow <app> to ignore battery optimizations?" dialog.
+            # System "Allow <app> to ignore battery optimizations?" /
+            # "Let app always run in background?" dialog (com.android.settings).
             print("INFO allowing battery-optimization system dialog")
             try:
                 for n in ET.fromstring(xml).iter("node"):
