@@ -145,6 +145,7 @@
 
     if-ne v1, v2, :cond_4
 
+    invoke-static {p0, v2}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v2
 
     :cond_4
@@ -191,6 +192,7 @@
 
     invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
+    invoke-static {p0, p1}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object p1
 
     :catchall_1
@@ -202,6 +204,7 @@
 
     :cond_6
     :goto_2
+    invoke-static {p0, p1}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object p1
 
     :goto_3

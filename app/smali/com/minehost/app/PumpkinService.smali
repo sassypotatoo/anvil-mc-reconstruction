@@ -301,6 +301,8 @@
 .method public final c()V
     .locals 3
 
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->onPumpkinStop(Ljava/lang/Object;)V
+
     iget v0, p0, Lcom/minehost/app/PumpkinService;->c:I
 
     const-string v1, "Stopping server via notification for server ID: "
@@ -541,6 +543,8 @@
 
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
 
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->init(Landroid/content/Context;)V
+
     sget-object v0, Lcom/armmc/app/CrashGuard;->INSTANCE:Lcom/armmc/app/CrashGuard;
 
     invoke-virtual {v0}, Lcom/armmc/app/CrashGuard;->install()V
@@ -615,6 +619,8 @@
 
 .method public final onDestroy()V
     .locals 1
+
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->onPumpkinDestroyed(Ljava/lang/Object;)V
 
     const/4 v0, 0x0
 
@@ -926,6 +932,8 @@
 
     :goto_7
     iput v7, v1, Lcom/minehost/app/PumpkinService;->c:I
+
+    invoke-static {v1}, Lcom/minehost/app/recording/Recording;->onPumpkinLaunch(Ljava/lang/Object;)V
 
     if-ne v7, v0, :cond_f
 

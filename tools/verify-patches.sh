@@ -425,6 +425,86 @@ check('PKG="com.minehost.package"' in smoke and
       "com.armmc" not in smoke,
       "smoke-test.sh installs/launches com.minehost.package/com.minehost.app.MainActivity")
 
+
+# --- Recording / Server Incident Timeline (Milestone 1) --------------------
+recording_sources = [
+    "recording/src/com/minehost/app/recording/Recording.java",
+    "recording/src/com/minehost/app/recording/Event.java",
+    "recording/src/com/minehost/app/recording/TimelineQuery.java",
+    "recording/src/com/minehost/app/recording/TimelineUi.java",
+]
+for rel in recording_sources:
+    check(os.path.exists(rel), "recording source present: " + rel)
+check(os.path.exists("tools/recording/DexToSmali.java"),
+      "CI dex-to-Smali helper present")
+check(os.path.exists("tools/build-recording.sh"),
+      "CI recording Java->Smali build script present")
+workflow_src = read(".github/workflows/android.yml")
+check("bash tools/build-recording.sh" in workflow_src and
+      workflow_src.index("bash tools/build-recording.sh") < workflow_src.index("bash tools/verify-patches.sh"),
+      "CI compiles recording Java to Smali before apktool build")
+for rel in recording_sources:
+    src = read(rel)
+    for banned in ("com.armmc", "androidx.", "kotlin.", "Lcom/armmc"):
+        check(banned not in src,
+              "recording source %s does not reference %s" % (rel, banned))
+    check("package com.minehost.app.recording;" in src,
+          "recording source package is com.minehost.app.recording: " + rel)
+rec_src = read("recording/src/com/minehost/app/recording/Recording.java")
+for token in ("PRAGMA journal_mode=WAL", "PRAGMA busy_timeout=5000",
+              "server_unclean_shutdown", "player_sessions", "evidence",
+              "onServersSaved", "onTaskStep", "onTaskDropped",
+              "onSchedulerError", "onWorkerReturn", "onServerLogLine"):
+    check(token in rec_src, "Recording.java contains " + token)
+ui_src = read("recording/src/com/minehost/app/recording/TimelineUi.java")
+for token in ("Server Incident Timeline", "attach(View root)", "setSelectedServer(Object item)",
+              "RECEIVER_NOT_EXPORTED", "showEvidence", "TimelineQuery.query"):
+    check(token in ui_src, "TimelineUi.java contains " + token)
+
+rec_descriptor = "Lcom/minehost/app/recording/Recording;->"
+ui_descriptor = "Lcom/minehost/app/recording/TimelineUi;->"
+hook_expectations = [
+    ("app/smali/com/minehost/app/ArmMCApplication.smali", [rec_descriptor + "init(Landroid/content/Context;)V"]),
+    ("app/smali/com/minehost/app/JarServerService.smali", [
+        rec_descriptor + "init(Landroid/content/Context;)V",
+        rec_descriptor + "onJarLaunch(Ljava/lang/Object;)V",
+        rec_descriptor + "onJarTerminated(Ljava/lang/Object;ZLjava/lang/String;I)V",
+        rec_descriptor + "onJarForceStop(Ljava/lang/Object;)V",
+        rec_descriptor + "onJarServiceDestroyed(Ljava/lang/Object;)V",
+    ]),
+    ("app/smali/com/minehost/app/PumpkinService.smali", [
+        rec_descriptor + "init(Landroid/content/Context;)V",
+        rec_descriptor + "onPumpkinLaunch(Ljava/lang/Object;)V",
+        rec_descriptor + "onPumpkinStop(Ljava/lang/Object;)V",
+        rec_descriptor + "onPumpkinDestroyed(Ljava/lang/Object;)V",
+    ]),
+    ("app/smali/H1/k.smali", [rec_descriptor + "onServerLogLine(Ljava/lang/String;)V"]),
+    ("app/smali/M1/e.smali", [
+        rec_descriptor + "onTaskStep(Ljava/lang/Object;)V",
+        rec_descriptor + "onTaskDropped(Ljava/lang/Object;)V",
+    ]),
+    ("app/smali/M1/h.smali", [rec_descriptor + "onSchedulerError(Ljava/lang/Object;Ljava/lang/Throwable;)V"]),
+    ("app/smali/Y1/C4.smali", [rec_descriptor + "onServersSaved(Ljava/lang/Object;)V"]),
+    ("app/smali/com/minehost/app/ui/logs/LogsFragment.smali", [
+        ui_descriptor + "attach(Landroid/view/View;)V",
+        ui_descriptor + "setSelectedServer(Ljava/lang/Object;)V",
+    ]),
+    ("app/smali/com/minehost/app/backup/BackupSnapshotWorker.smali",
+     [rec_descriptor + "onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V"]),
+    ("app/smali/com/minehost/app/backup/BackupUploadWorker.smali",
+     [rec_descriptor + "onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V"]),
+    ("app/smali/com/minehost/app/backup/RestoreWorker.smali",
+     [rec_descriptor + "onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V"]),
+]
+for rel, tokens in hook_expectations:
+    src = read(rel)
+    for tok in tokens:
+        check(tok in src, "hook %s present in %s" % (tok, rel))
+for worker in ("BackupSnapshotWorker.smali", "BackupUploadWorker.smali", "RestoreWorker.smali"):
+    rel = "app/smali/com/minehost/app/backup/" + worker
+    check(read(rel).count("Recording;->onWorkerReturn") >= 2,
+          worker + " reports worker success/failure results")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)

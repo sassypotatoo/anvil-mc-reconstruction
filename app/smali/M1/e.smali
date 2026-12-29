@@ -42,6 +42,8 @@
 .method public final run()V
     .locals 15
 
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->onTaskStep(Ljava/lang/Object;)V
+
     iget-object v0, p0, LM1/e;->a:LM1/i;
 
     iget-object v1, p0, LM1/e;->b:Lcom/minehost/app/ui/servers/ServerData;
@@ -321,6 +323,8 @@
     const-string v2, "TaskScheduler"
 
     invoke-static {v2, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->onTaskDropped(Ljava/lang/Object;)V
 
     iput-boolean v6, v0, LM1/i;->h:Z
 

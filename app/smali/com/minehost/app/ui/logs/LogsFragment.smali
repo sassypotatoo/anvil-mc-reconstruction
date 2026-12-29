@@ -1149,6 +1149,8 @@
 
     invoke-static {v0}, Lcom/minehost/reconstruction/BackendGate;->gateLogs(Landroid/view/View;)V
 
+    invoke-static {v0}, Lcom/minehost/app/recording/TimelineUi;->attach(Landroid/view/View;)V
+
     return-object v0
 
     :cond_4
@@ -1531,6 +1533,8 @@
 
 .method public final h0(Li2/e;)V
     .locals 9
+
+    invoke-static {p1}, Lcom/minehost/app/recording/TimelineUi;->setSelectedServer(Ljava/lang/Object;)V
 
     iget-object v0, p0, Lcom/minehost/app/ui/logs/LogsFragment;->k0:LD1/g;
 

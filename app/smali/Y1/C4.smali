@@ -1599,6 +1599,8 @@
 .method public C(Ljava/util/ArrayList;)V
     .locals 2
 
+    invoke-static {p1}, Lcom/minehost/app/recording/Recording;->onServersSaved(Ljava/lang/Object;)V
+
     iget-object v0, p0, LY1/C4;->d:Ljava/lang/Object;
 
     check-cast v0, Lcom/google/gson/k;

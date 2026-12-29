@@ -63,6 +63,9 @@ jobs:
       - name: Prepare native libraries
         run: bash tools/prepare-build.sh
 
+      - name: Compile recording Java sources to Smali
+        run: bash tools/build-recording.sh
+
       - name: Verify patches (static)
         run: bash tools/verify-patches.sh
 

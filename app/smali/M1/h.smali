@@ -55,6 +55,8 @@
     :catch_0
     move-exception v0
 
+    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onSchedulerError(Ljava/lang/Object;Ljava/lang/Throwable;)V
+
     const-string v1, "TaskScheduler"
 
     const-string v2, "tick failed"

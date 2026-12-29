@@ -512,6 +512,8 @@
 
     :cond_6
     :goto_2
+    invoke-static {p0, p1, p2, p4}, Lcom/minehost/app/recording/Recording;->onJarTerminated(Ljava/lang/Object;ZLjava/lang/String;I)V
+
     if-eqz p1, :cond_7
 
     const-string v0, "com.minehost.app.JAR_SERVER_CRASHED"
@@ -1934,6 +1936,8 @@
     .locals 42
 
     move-object/from16 v1, p0
+
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->onJarLaunch(Ljava/lang/Object;)V
 
     move-object/from16 v0, p1
 
@@ -4735,6 +4739,8 @@
 
     invoke-super {p0}, Landroid/app/Service;->onCreate()V
 
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->init(Landroid/content/Context;)V
+
     sget-object v0, Lcom/armmc/app/LogManager;->INSTANCE:Lcom/armmc/app/LogManager;
 
     const/4 v1, 0x0
@@ -4784,6 +4790,8 @@
 
 .method public final onDestroy()V
     .locals 4
+
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->onJarServiceDestroyed(Ljava/lang/Object;)V
 
     const/4 v0, 0x0
 
@@ -5013,6 +5021,8 @@
     iput-boolean v2, v1, Lcom/minehost/app/JarServerService;->f:Z
 
     invoke-virtual {v1}, Lcom/minehost/app/JarServerService;->l()V
+
+    invoke-static {v1}, Lcom/minehost/app/recording/Recording;->onJarForceStop(Ljava/lang/Object;)V
 
     :try_start_0
     new-instance v0, Landroid/content/Intent;

@@ -167,6 +167,8 @@
 .method public static b(Ljava/lang/String;)V
     .locals 6
 
+    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->onServerLogLine(Ljava/lang/String;)V
+
     const/4 v0, 0x1
 
     const/4 v1, 0x0

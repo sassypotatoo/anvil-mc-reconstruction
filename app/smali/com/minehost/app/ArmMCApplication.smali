@@ -883,6 +883,8 @@
 
     invoke-super {v1}, Landroid/app/Application;->onCreate()V
 
+    invoke-static {v1}, Lcom/minehost/app/recording/Recording;->init(Landroid/content/Context;)V
+
     sget-object v3, Lu1/A1;->a:Lcom/minehost/app/ui/servers/ServerData;
 
     invoke-virtual {v1}, Lcom/minehost/app/ArmMCApplication;->c()Z
