@@ -1,0 +1,13 @@
+{
+  "name": "minehost-mineflayer-verification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Host-side Mineflayer player join/leave verification for MineHost runtime smoke tests. Not shipped in the Android app.",
+  "main": "bot.js",
+  "scripts": {
+    "bot": "node bot.js"
+  },
+  "dependencies": {
+    "mineflayer": "^4.20.0"
+  }
+}

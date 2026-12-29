@@ -170,10 +170,14 @@ public final class TimelineUi {
         Button toggle = new Button(context);
         toggle.setText("Timeline");
         toggle.setAllCaps(false);
-        toggle.setTextSize(12f);
+        toggle.setTextSize(10.5f);
         toggle.setTextColor(TEXT);
         toggle.setBackgroundColor(PANEL);
-        toggle.setPadding(dp(10), dp(4), dp(10), dp(4));
+        toggle.setPadding(dp(6), 0, dp(6), 0);
+        toggle.setMinWidth(0);
+        toggle.setMinimumWidth(0);
+        toggle.setMinHeight(0);
+        toggle.setMinimumHeight(0);
         toggle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -182,8 +186,19 @@ public final class TimelineUi {
         });
         if (header instanceof ViewGroup) {
             try {
-                ((ViewGroup) header).addView(toggle, new ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                View existing = ((ViewGroup) header).findViewWithTag("recording_panel_toggles");
+                LinearLayout box;
+                if (existing instanceof LinearLayout) {
+                    box = (LinearLayout) existing;
+                } else {
+                    box = new LinearLayout(context);
+                    box.setOrientation(LinearLayout.VERTICAL);
+                    box.setTag("recording_panel_toggles");
+                    ((ViewGroup) header).addView(box, new ViewGroup.LayoutParams(
+                            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                }
+                box.addView(toggle, new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)));
             } catch (Throwable ignored) {}
         } else {
             // Fallback: place small toggle at top-end of root.

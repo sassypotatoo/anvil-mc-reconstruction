@@ -25,6 +25,7 @@ import time
 import xml.etree.ElementTree as ET
 
 OUT = os.environ.get("SMOKE_LOG_DIR", "smoke-logs")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAST_XML = ""
 DEVICE_DB = "/data/data/com.minehost.package/files/minehost_events.db"
 os.makedirs(OUT, exist_ok=True)
@@ -452,6 +453,124 @@ def check_events_rows(tag, rows, required):
     return ok
 
 
+def query_player_data(tag):
+    local = pull_db(tag)
+    if local is None:
+        return None
+    try:
+        import sqlite3
+        conn = sqlite3.connect(local)
+        try:
+            players = [{"uuid": r[0], "name": r[1], "first_seen": r[2], "last_seen": r[3]}
+                       for r in conn.execute(
+                           "SELECT uuid, name, first_seen, last_seen FROM players ORDER BY last_seen DESC")]
+            names = [{"uuid": r[0], "name": r[1]}
+                     for r in conn.execute("SELECT uuid, name FROM player_names ORDER BY seen_at DESC")]
+            sessions = [{"id": r[0], "uuid": r[1], "name": r[2], "server_id": r[3],
+                         "joined_at": r[4], "left_at": r[5], "end_reason": r[6],
+                         "estimated_end": r[7]}
+                        for r in conn.execute(
+                            "SELECT id, uuid, name, server_id, joined_at, left_at, end_reason, "
+                            "estimated_end FROM player_sessions ORDER BY id ASC")]
+            events = [{"id": r[0], "category": r[1], "type": r[2], "title": r[3], "extra": r[4]}
+                      for r in conn.execute(
+                          "SELECT id, category, type, title, IFNULL(extra,'') FROM events "
+                          "WHERE category='player' ORDER BY id ASC")]
+        finally:
+            conn.close()
+    except Exception as e:
+        print("INFO player DB query %s failed: %s" % (tag, e))
+        return None
+    with open(os.path.join(OUT, "player_db_%s.txt" % tag), "w", encoding="utf-8") as fh:
+        fh.write("players=" + repr(players) + "\n")
+        fh.write("player_names=" + repr(names) + "\n")
+        fh.write("sessions=" + repr(sessions) + "\n")
+        fh.write("events=" + repr(events) + "\n")
+    return {"players": players, "player_names": names, "sessions": sessions, "events": events}
+
+
+def bot_db_ready(data, username):
+    if not data:
+        return False
+    closed = [s for s in data["sessions"]
+              if s.get("name") == username and s.get("left_at") is not None
+              and s.get("end_reason")]
+    ev_types = set(e.get("type") for e in data["events"]
+                   if username in (e.get("title") or ""))
+    return bool(closed) and "player_joined" in ev_types and "player_left" in ev_types
+
+
+def wait_for_player_data(username, timeout=60):
+    deadline = time.time() + timeout
+    last = None
+    while time.time() < deadline:
+        last = query_player_data("after_bot")
+        if bot_db_ready(last, username):
+            return last
+        time.sleep(2)
+    return last
+
+
+def run_mineflayer_bot():
+    username = "BatchBot"
+    port = 25565
+    online = None
+    props, err = read_device_file("/data/data/com.minehost.package/files/server_1/server.properties")
+    if props is None:
+        failures.append("mineflayer: server.properties not readable (%s)" % err)
+        print("FAIL mineflayer: server.properties unreadable (%r)" % err)
+    else:
+        text = props.decode("utf-8", "replace")
+        kept = []
+        for line in text.splitlines():
+            if line.startswith("server-port=") or line.startswith("online-mode="):
+                kept.append(line)
+        with open(os.path.join(OUT, "server_properties_checked.txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(kept) + "\n")
+        print("INFO server.properties: %s" % ", ".join(kept))
+        m = re.search(r"^server-port=(\d+)", text, re.M)
+        if m:
+            port = int(m.group(1))
+        m = re.search(r"^online-mode=(true|false)", text, re.M)
+        if m:
+            online = m.group(1)
+        if online != "false":
+            failures.append("mineflayer: server online-mode=%r (expected false for offline bot)" % online)
+            print("FAIL mineflayer: server online-mode=%r" % online)
+            return False
+    host_port = 25566
+    adb("forward", "tcp:%d" % host_port, "tcp:%d" % port, check=False)
+    try:
+        bot_script = os.path.join(REPO_ROOT, "verification", "mineflayer", "bot.js")
+        env = dict(os.environ)
+        env.setdefault("MC_ATTEMPT_TIMEOUT_MS", "25000")
+        print("INFO mineflayer: running bot %s -> 127.0.0.1:%d (device port %d)"
+              % (username, host_port, port))
+        p = subprocess.run(["node", bot_script, "127.0.0.1", str(host_port), username],
+                           cwd=REPO_ROOT, capture_output=True, text=True, timeout=240, env=env)
+        output = (p.stdout or "") + (p.stderr or "")
+        with open(os.path.join(OUT, "mineflayer_bot.log"), "w", encoding="utf-8") as fh:
+            fh.write("exit=%d\n" % p.returncode)
+            fh.write(output)
+        tail = [ln for ln in output.splitlines() if "MINEFLAYER_" in ln]
+        for ln in tail[-12:]:
+            print("INFO bot: " + ln)
+        ok = (p.returncode == 0 and "MINEFLAYER_BOT_SPAWNED" in output
+              and "MINEFLAYER_BOT_SUCCESS" in output)
+        if ok:
+            print("PASS mineflayer: bot spawned on live server as %s and quit" % username)
+        else:
+            failures.append("mineflayer: bot did not spawn/quit successfully (exit=%d)" % p.returncode)
+            print("FAIL mineflayer: bot failed (exit=%d)" % p.returncode)
+        return ok
+    except Exception as e:
+        failures.append("mineflayer: bot runner error: %s" % e)
+        print("FAIL mineflayer: runner error %s" % e)
+        return False
+    finally:
+        adb("forward", "--remove", "tcp:%d" % host_port, check=False)
+
+
 # 0) Installed package identity.
 pkg_dump = adb("shell", "dumpsys", "package", PKG, check=False)
 version_match = re.search(r"versionName=(\S+)", pkg_dump)
@@ -745,7 +864,24 @@ for attempt in range(40):
         failures.append("quick-setup: unexpected mrpack step during Paper setup")
         print("FAIL quick-setup: unexpected mrpack step")
         break
-    elif step in ("ram", "settings", "summary", "addons"):
+    elif step == "settings":
+        cur = ui_dump("step11_qs_settings")
+        sw = cur.get("settingsOnlineModeSwitch")
+        if sw is not None:
+            if sw.get("checked") == "true":
+                tap(cur, "settingsOnlineModeSwitch", "settings-online-mode-off")
+                time.sleep(1.0)
+                cur = ui_dump("step11_qs_settings_after")
+            ok = ("settingsOnlineModeSwitch" in cur
+                  and cur["settingsOnlineModeSwitch"].get("checked") == "false")
+            print("INFO quick_setup: settingsOnlineModeSwitch off=%s" % ok)
+            if not ok:
+                failures.append("quick-setup: settingsOnlineModeSwitch did not turn off")
+                print("FAIL quick-setup: online-mode switch stayed on")
+                break
+        else:
+            print("INFO quick_setup: settingsOnlineModeSwitch not captured; keeping defaults")
+    elif step in ("ram", "summary", "addons"):
         print("INFO quick_setup keeping defaults on step %r" % step)
 
     # EULA overlay: switch on if present and not yet accepted.
@@ -1170,6 +1306,272 @@ if logs_visited:
         print("FAIL timeline-ui: search field not found")
     screenshot_with_texts("step19_timeline_filtered")
 
+    # Close the Timeline overlay to return to the Logs screen.
+    tap_text("Close", "timeline-close-before-bot", name="step19_timeline_close", timeout=15, exact=True)
+    time.sleep(1.5)
+
+    # Real Mineflayer player join/leave through the live Paper server. The bot
+    # runs on the CI host and reaches the emulator server through adb forward.
+    bot_ok = run_mineflayer_bot()
+    bot_data = wait_for_player_data("BatchBot", timeout=60) if bot_ok else None
+    if bot_data:
+        bot_sessions = [x for x in bot_data["sessions"] if x.get("name") == "BatchBot"]
+        closed_sessions = [x for x in bot_sessions
+                           if x.get("left_at") is not None and x.get("end_reason")]
+        players_rows = [x for x in bot_data["players"] if x.get("name") == "BatchBot"]
+        name_rows = [x for x in bot_data["player_names"] if x.get("name") == "BatchBot"]
+        bot_events = bot_data["events"]
+        joined_ev = [e for e in bot_events
+                     if e.get("type") == "player_joined" and "BatchBot" in (e.get("title") or "")]
+        left_ev = [e for e in bot_events
+                   if e.get("type") == "player_left" and "BatchBot" in (e.get("title") or "")]
+        identity_ev = [e for e in bot_events
+                       if e.get("type") == "player_identity" and "BatchBot" in (e.get("title") or "")]
+        if bot_sessions:
+            print("PASS player-db: session stored for BatchBot (%d session(s))" % len(bot_sessions))
+        else:
+            failures.append("player-db: no player_sessions row for BatchBot")
+            print("FAIL player-db: no player_sessions row for BatchBot")
+        if closed_sessions:
+            cs = closed_sessions[-1]
+            print("PASS player-db: session closed with left_at and end_reason=%s" % cs.get("end_reason"))
+        else:
+            failures.append("player-db: BatchBot session not closed")
+            print("FAIL player-db: BatchBot session not closed (%r)" % bot_sessions)
+        if players_rows:
+            pr = players_rows[-1]
+            uuid_val = pr.get("uuid") or ""
+            print("PASS player-db: players row for BatchBot uuid=%s" % uuid_val)
+            if re.match(r"^[0-9a-fA-F-]{36}$", uuid_val):
+                print("PASS player-db: BatchBot UUID resolved to real UUID")
+            else:
+                failures.append("player-db: BatchBot UUID not resolved (%r)" % uuid_val)
+                print("FAIL player-db: BatchBot UUID not resolved (%r)" % uuid_val)
+            if name_rows and name_rows[-1].get("uuid") == uuid_val:
+                print("PASS player-db: player_names maps BatchBot to resolved UUID")
+            else:
+                print("INFO player-db: player_names rows=%r" % name_rows)
+        else:
+            failures.append("player-db: no players row for BatchBot")
+            print("FAIL player-db: no players row for BatchBot")
+        if closed_sessions and players_rows:
+            if closed_sessions[-1].get("uuid") == players_rows[-1].get("uuid"):
+                print("PASS player-db: session and player share resolved UUID")
+            else:
+                failures.append("player-db: session UUID does not match player UUID")
+                print("FAIL player-db: session UUID %r != player UUID %r"
+                      % (closed_sessions[-1].get("uuid"), players_rows[-1].get("uuid")))
+        if identity_ev:
+            print("PASS player-db: player_identity event stored from UUID log line")
+        else:
+            print("INFO player-db: no player_identity event captured")
+        if joined_ev:
+            print("PASS player-db: player_joined event stored for BatchBot")
+        else:
+            failures.append("player-db: missing player_joined event for BatchBot")
+            print("FAIL player-db: missing player_joined event for BatchBot")
+        if left_ev:
+            print("PASS player-db: player_left event stored for BatchBot")
+        else:
+            failures.append("player-db: missing player_left event for BatchBot")
+            print("FAIL player-db: missing player_left event for BatchBot")
+        join_evidence = [r for r in query_evidence("after_bot", "player_joined")
+                         if "BatchBot" in r and "joined the game" in r]
+        if join_evidence:
+            print("PASS player-db: player_joined has real log evidence (%s)" % join_evidence[0][:120])
+        else:
+            failures.append("player-db: player_joined log evidence missing")
+            print("FAIL player-db: player_joined log evidence missing")
+        left_evidence = [r for r in query_evidence("after_bot", "player_left")
+                         if "BatchBot" in r and ("left the game" in r or "lost connection" in r)]
+        if left_evidence:
+            print("PASS player-db: player_left has real log evidence (%s)" % left_evidence[0][:120])
+        else:
+            failures.append("player-db: player_left log evidence missing")
+            print("FAIL player-db: player_left log evidence missing")
+    elif bot_ok:
+        failures.append("player-db: BatchBot data not visible in recorder DB within timeout")
+        print("FAIL player-db: BatchBot data not visible in recorder DB")
+
+    # Timeline UI must show the real player events (search by bot name to clear
+    # the previous server_ready filter and surface the newest rows).
+    tap_text("Timeline", "timeline-toggle-after-bot", name="step22_timeline_toggle",
+             timeout=30, exact=True)
+    wait_for_text("Server Incident Timeline", "step22_timeline_open", timeout=30)
+    ui_dump("step22_timeline_bot_pre", retries=3, rounds=2)
+    edits = [n for n in parse_all_nodes(LAST_XML) if n["class"].endswith("EditText")]
+    edit_node = None
+    for n in edits:
+        if "Search" in n["text"]:
+            edit_node = n
+            break
+    if edit_node is None and edits:
+        edit_node = min(edits, key=lambda n: int(re.findall(r"-?[0-9]+", n["bounds"])[1]))
+    if edit_node is not None:
+        b = [int(x) for x in re.findall(r"-?[0-9]+", edit_node["bounds"])]
+        x = (b[0] + b[2]) // 2
+        y = (b[1] + b[3]) // 2
+        print("TAP timeline search field (bot filter) at (%d, %d)" % (x, y))
+        adb("shell", "input", "tap", str(x), str(y))
+        time.sleep(0.8)
+        adb("shell", "input", "keyevent", "KEYCODE_MOVE_END", check=False)
+        for _ in range(24):
+            adb("shell", "input", "keyevent", "KEYCODE_DEL", check=False)
+        adb("shell", "input", "text", "BatchBot")
+        time.sleep(0.8)
+        ime = adb("shell", "dumpsys", "input_method", check=False)
+        if isinstance(ime, bytes):
+            ime = ime.decode("utf-8", "replace")
+        if "mInputShown=true" in ime:
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(0.8)
+        tap_text("Apply", "timeline-bot-apply", name="step22_timeline_bot_apply",
+                 timeout=15, exact=True)
+        time.sleep(3.0)
+        ui_dump("step22_timeline_bot_filtered", retries=3, rounds=2)
+        tl_bot_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
+        with open(os.path.join(OUT, "step22_timeline_bot_filtered_text.txt"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(tl_bot_texts))
+        if any("player_joined" in t and "BatchBot" in t for t in tl_bot_texts):
+            print("PASS timeline-ui: Timeline shows player_joined row for BatchBot")
+        else:
+            # Row subtext and title are separate nodes; accept both across rows.
+            if any("BatchBot" in t for t in tl_bot_texts) and any("player_joined" in t for t in tl_bot_texts):
+                print("PASS timeline-ui: Timeline shows player_joined row for BatchBot")
+            else:
+                failures.append("timeline-ui: player_joined row for BatchBot missing")
+                print("FAIL timeline-ui: player_joined row for BatchBot missing (%r)" % tl_bot_texts[:20])
+        if any("player_left" in t for t in tl_bot_texts) and any("BatchBot" in t for t in tl_bot_texts):
+            print("PASS timeline-ui: Timeline shows player_left row for BatchBot")
+        else:
+            failures.append("timeline-ui: player_left row for BatchBot missing")
+            print("FAIL timeline-ui: player_left row for BatchBot missing (%r)" % tl_bot_texts[:20])
+    else:
+        failures.append("timeline-ui: search field not found after bot")
+        print("FAIL timeline-ui: search field not found after bot")
+    screenshot_with_texts("step22_timeline_bot_filtered")
+    tap_text("Close", "timeline-close-before-analytics", name="step22_timeline_close",
+             timeout=15, exact=True)
+    time.sleep(1.5)
+
+    # Player Analytics UI: summary, real BatchBot row, search/Apply, detail.
+    tap_text("Analytics", "analytics-toggle", name="step23_analytics_toggle",
+             timeout=30, exact=True)
+    wait_for_text("Player Analytics", "step23_analytics_open", timeout=30)
+    wait_for_text("BatchBot", "step23_analytics_bot_row", timeout=25)
+    time.sleep(1.5)
+    ui_dump("step23_analytics_open", retries=3, rounds=2)
+    an_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
+    with open(os.path.join(OUT, "step23_analytics_open_text.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(an_texts))
+    screenshot_with_texts("step23_analytics_open")
+    for needed in ("Refresh", "Close", "Apply"):
+        if any(needed == t or needed in t for t in an_texts):
+            print("PASS analytics-ui: control %r present" % needed)
+        else:
+            failures.append("analytics-ui: control %r missing" % needed)
+            print("FAIL analytics-ui: control %r missing" % needed)
+    if any(("All servers" in t or "Survival World" in t) for t in an_texts):
+        print("PASS analytics-ui: server selector present")
+    else:
+        failures.append("analytics-ui: server selector missing")
+        print("FAIL analytics-ui: server selector missing")
+    summary_ok = any("Players:" in t and "Sessions:" in t and "Online now:" in t for t in an_texts)
+    if summary_ok:
+        print("PASS analytics-ui: summary shows players/sessions/online counts")
+    else:
+        failures.append("analytics-ui: summary counts missing")
+        print("FAIL analytics-ui: summary counts missing (%r)" % an_texts[:15])
+    if any("BatchBot" in t for t in an_texts) and any("sessions " in t for t in an_texts):
+        print("PASS analytics-ui: real BatchBot player row displayed with session count")
+    else:
+        failures.append("analytics-ui: BatchBot row/sessions missing")
+        print("FAIL analytics-ui: BatchBot row/sessions missing (%r)" % an_texts[:20])
+    if any("playtime " in t for t in an_texts):
+        print("PASS analytics-ui: player row shows playtime")
+    else:
+        failures.append("analytics-ui: player row playtime missing")
+        print("FAIL analytics-ui: player row playtime missing")
+
+    # Player row detail: resolved UUID + session history + end reason.
+    tap_text("BatchBot", "analytics-row-bot", name="step24_analytics_row_detail",
+             timeout=20, exact=True)
+    wait_for_text("Player details", "step24_analytics_detail", timeout=20)
+    detail_an = [n["text"] for n in parse_all_nodes(LAST_XML)]
+    with open(os.path.join(OUT, "step24_analytics_detail_text.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(detail_an))
+    screenshot_with_texts("step24_analytics_detail")
+    detail_join = "\n".join(detail_an)
+    if "UUID:" in detail_join and "Session history (" in detail_join:
+        print("PASS analytics-ui: player detail shows UUID and session history")
+    else:
+        failures.append("analytics-ui: player detail missing UUID/session history")
+        print("FAIL analytics-ui: player detail content missing (%r)" % detail_an[:10])
+    if "BatchBot" in detail_join and "end: " in detail_join:
+        print("PASS analytics-ui: player detail shows BatchBot session end reason")
+    else:
+        failures.append("analytics-ui: player detail missing session end reason")
+        print("FAIL analytics-ui: player detail end reason missing")
+    # Close the player detail dialog back to the Analytics panel.
+    adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+    time.sleep(1.2)
+    ui_dump("step24_analytics_after_detail", retries=2, rounds=1)
+    after_detail = [n["text"] for n in parse_all_nodes(LAST_XML)]
+    if any("Player details" in t for t in after_detail):
+        failures.append("analytics-ui: player detail dialog did not close")
+        print("FAIL analytics-ui: player detail dialog stayed open")
+    else:
+        print("PASS analytics-ui: player detail dialog closed")
+
+    # Search/Apply in Analytics.
+    an_edits = [n for n in parse_all_nodes(LAST_XML) if n["class"].endswith("EditText")]
+    an_edit = None
+    for n in an_edits:
+        if "Search" in n["text"]:
+            an_edit = n
+            break
+    if an_edit is None and an_edits:
+        an_edit = min(an_edits, key=lambda n: int(re.findall(r"-?[0-9]+", n["bounds"])[1]))
+    if an_edit is not None:
+        b = [int(x) for x in re.findall(r"-?[0-9]+", an_edit["bounds"])]
+        x = (b[0] + b[2]) // 2
+        y = (b[1] + b[3]) // 2
+        print("TAP analytics search field at (%d, %d)" % (x, y))
+        adb("shell", "input", "tap", str(x), str(y))
+        time.sleep(0.8)
+        adb("shell", "input", "text", "BatchBot")
+        time.sleep(0.8)
+        ime = adb("shell", "dumpsys", "input_method", check=False)
+        if isinstance(ime, bytes):
+            ime = ime.decode("utf-8", "replace")
+        if "mInputShown=true" in ime:
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(0.8)
+        tap_text("Apply", "analytics-apply", name="step23_analytics_apply",
+                 timeout=15, exact=True)
+        time.sleep(2.5)
+        ui_dump("step23_analytics_filtered", retries=3, rounds=2)
+        filt_an = [n["text"] for n in parse_all_nodes(LAST_XML)]
+        if any("BatchBot" in t for t in filt_an):
+            print("PASS analytics-ui: search filter keeps BatchBot row")
+        else:
+            failures.append("analytics-ui: search filter lost BatchBot row")
+            print("FAIL analytics-ui: search filter result unexpected (%r)" % filt_an[:15])
+    else:
+        failures.append("analytics-ui: search field not found")
+        print("FAIL analytics-ui: search field not found")
+
+    # Close the detail dialog, then the analytics panel.
+    adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+    time.sleep(1.2)
+    ui_dump("step24_analytics_after_detail", retries=2, rounds=1)
+    after_an = [n["text"] for n in parse_all_nodes(LAST_XML)]
+    if any("Player Analytics" in t for t in after_an):
+        tap_text("Close", "analytics-close", name="step24_analytics_close",
+                 timeout=15, exact=True)
+        time.sleep(1.2)
+    screenshot_with_texts("step24_analytics_closed")
+
     # Background the app, then force-stop and relaunch.
     adb("shell", "input", "keyevent", "KEYCODE_HOME", check=False)
     time.sleep(4)
@@ -1221,6 +1623,8 @@ if logs_visited:
             ("config", "server_added"),
             ("server", "server_ready"),
             ("server", "server_unclean_shutdown"),
+            ("player", "player_joined"),
+            ("player", "player_left"),
         ]
         check_events_rows("after_restart", rows_after, required_after)
         if rows_after is not None and rows_before is not None:

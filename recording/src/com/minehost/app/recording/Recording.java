@@ -812,6 +812,7 @@ public final class Recording {
                             up.put("last_seen", now);
                             up.put("last_server_id", sid);
                             db.update("players", up, "uuid=?", new String[]{uuid});
+                            resolveSyntheticPlayerLocked(pname, uuid);
                         } catch (Throwable ignored) {}
                     }
                 }
@@ -851,6 +852,29 @@ public final class Recording {
             }
         } catch (Throwable ignored) {}
         return null;
+    }
+
+    /**
+     * A join line can arrive before the "UUID of player ... is ..." line.
+     * In that case the session and player row were stored under the
+     * placeholder "name:<player>" key. Migrate every derived row and event
+     * payload to the resolved UUID and drop the stale placeholder row.
+     */
+    private static void resolveSyntheticPlayerLocked(String playerName, String uuid) {
+        if (db == null || playerName == null || uuid == null) return;
+        try {
+            String synthetic = "name:" + playerName;
+            ContentValues ps = new ContentValues();
+            ps.put("uuid", uuid);
+            db.update("player_sessions", ps, "uuid=?", new String[]{synthetic});
+            db.delete("player_names", "uuid=?", new String[]{synthetic});
+            db.delete("players", "uuid=?", new String[]{synthetic});
+            String oldExtra = "\"uuid\":\"" + synthetic + "\"";
+            String newExtra = "\"uuid\":\"" + uuid + "\"";
+            db.execSQL("UPDATE events SET extra=replace(extra, ?, ?) " +
+                            "WHERE category='player' AND extra LIKE ?",
+                    new Object[]{oldExtra, newExtra, "%" + oldExtra + "%"});
+        } catch (Throwable ignored) {}
     }
 
     private static void handlePlayerJoin(int serverId, String serverName, String playerName, String rawLine, long now) {

@@ -432,6 +432,8 @@ recording_sources = [
     "recording/src/com/minehost/app/recording/Event.java",
     "recording/src/com/minehost/app/recording/TimelineQuery.java",
     "recording/src/com/minehost/app/recording/TimelineUi.java",
+    "recording/src/com/minehost/app/recording/AnalyticsQuery.java",
+    "recording/src/com/minehost/app/recording/AnalyticsUi.java",
 ]
 for rel in recording_sources:
     check(os.path.exists(rel), "recording source present: " + rel)
@@ -460,9 +462,38 @@ ui_src = read("recording/src/com/minehost/app/recording/TimelineUi.java")
 for token in ("Server Incident Timeline", "attach(View root)", "setSelectedServer(Object item)",
               "RECEIVER_NOT_EXPORTED", "showEvidence", "TimelineQuery.query"):
     check(token in ui_src, "TimelineUi.java contains " + token)
+analytics_src = read("recording/src/com/minehost/app/recording/AnalyticsQuery.java")
+for token in ("class Overview", "class PlayerRow", "class SessionRow",
+              "player_sessions", "overview(Context", "players(Context", "sessions(Context"):
+    check(token in analytics_src, "AnalyticsQuery.java contains " + token)
+analytics_ui_src = read("recording/src/com/minehost/app/recording/AnalyticsUi.java")
+for token in ("Player Analytics", "attach(View root)", "setSelectedServer(Object item)",
+              "AnalyticsQuery.players", "AnalyticsQuery.sessions", "Session history",
+              "formatDuration"):
+    check(token in analytics_ui_src, "AnalyticsUi.java contains " + token)
+check(os.path.exists("recording/src/com/minehost/app/recording/AnalyticsUi.java"),
+      "AnalyticsUi.java present")
+# Mineflayer verification stays outside the production app and runs in CI.
+check(os.path.exists("verification/mineflayer/package.json") and
+      os.path.exists("verification/mineflayer/bot.js"),
+      "separate Mineflayer verification package present")
+mf_pkg = read("verification/mineflayer/package.json")
+check("mineflayer" in mf_pkg, "Mineflayer verification declares mineflayer dependency")
+mf_bot = read("verification/mineflayer/bot.js")
+check("MINEFLAYER_BOT_SPAWNED" in mf_bot and "auth: 'offline'" in mf_bot and
+      "require('mineflayer')" in mf_bot,
+      "Mineflayer bot uses real mineflayer offline connection and spawn marker")
+check("actions/setup-node" in workflow_src and
+      "verification/mineflayer" in workflow_src and
+      "npm install" in workflow_src,
+      "CI installs Mineflayer verification dependencies")
+check("run_mineflayer_bot" in read("tools/runtime-check.py") and
+      "wait_for_player_data" in read("tools/runtime-check.py"),
+      "runtime smoke driver runs Mineflayer bot and checks recorder DB")
 
 rec_descriptor = "Lcom/minehost/app/recording/Recording;->"
 ui_descriptor = "Lcom/minehost/app/recording/TimelineUi;->"
+analytics_descriptor = "Lcom/minehost/app/recording/AnalyticsUi;->"
 hook_expectations = [
     ("app/smali/com/minehost/app/ArmMCApplication.smali", [rec_descriptor + "init(Landroid/content/Context;)V"]),
     ("app/smali/com/minehost/app/JarServerService.smali", [
@@ -488,6 +519,8 @@ hook_expectations = [
     ("app/smali/com/minehost/app/ui/logs/LogsFragment.smali", [
         ui_descriptor + "attach(Landroid/view/View;)V",
         ui_descriptor + "setSelectedServer(Ljava/lang/Object;)V",
+        analytics_descriptor + "attach(Landroid/view/View;)V",
+        analytics_descriptor + "setSelectedServer(Ljava/lang/Object;)V",
     ]),
     ("app/smali/com/minehost/app/backup/BackupSnapshotWorker.smali",
      [rec_descriptor + "onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V"]),
