@@ -78,9 +78,9 @@ public final class Recording {
                 if (initialized) return;
                 myPid = Process.myPid();
                 db = ac.openOrCreateDatabase(DB_NAME, Context.MODE_PRIVATE, null);
-                db.execSQL("PRAGMA journal_mode=WAL");
-                db.execSQL("PRAGMA busy_timeout=5000");
-                db.execSQL("PRAGMA synchronous=NORMAL");
+                execPragma(db, "PRAGMA journal_mode=WAL");
+                execPragma(db, "PRAGMA busy_timeout=5000");
+                execPragma(db, "PRAGMA synchronous=NORMAL");
                 createSchema();
                 metaSet("db_schema_version", "1");
                 initialized = true;
@@ -89,6 +89,17 @@ public final class Recording {
             startHeartbeat();
         } catch (Throwable t) {
             Log.w(TAG, "init failed", t);
+        }
+    }
+
+    private static void execPragma(SQLiteDatabase database, String sql) {
+        Cursor c = null;
+        try {
+            c = database.rawQuery(sql, null);
+            if (c != null) c.moveToFirst();
+        } catch (Throwable ignored) {
+        } finally {
+            if (c != null) c.close();
         }
     }
 

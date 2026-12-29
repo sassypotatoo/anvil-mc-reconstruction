@@ -337,80 +337,82 @@ def screenshot_with_texts(name):
         fh.write("\n".join(n["text"] for n in parse_all_nodes(LAST_XML)))
 
 
-def ensure_adb_root():
-    try:
-        adb("root", check=False, timeout=20)
-    except Exception as e:
-        print("INFO adb root: %s" % e)
-    time.sleep(1.5)
-    try:
-        adb("wait-for-device", check=False, timeout=30)
-    except Exception:
-        pass
+def read_device_file(path):
+    data = adb("exec-out", "run-as", PKG, "cat", path, check=False, binary=True, timeout=30)
+    if isinstance(data, str):
+        data = data.encode()
+    if data.startswith(b"run-as:") or data.startswith(b"cat:") or data.startswith(b"ls:"):
+        return None
+    return data
+
+
+def pull_db(tag, retries=3):
+    local = os.path.join(OUT, "timeline_events_%s.db" % tag)
+    for attempt in range(retries):
+        dbdata = read_device_file(DEVICE_DB)
+        if dbdata is None or not dbdata.startswith(b"SQLite format 3\x00"):
+            print("INFO recorder DB pull %s attempt %d failed (first bytes=%r)"
+                  % (tag, attempt + 1, (dbdata or b"")[:100]))
+            time.sleep(1)
+            continue
+        with open(local, "wb") as fh:
+            fh.write(dbdata)
+        for suffix in ("-wal", "-shm"):
+            extra = read_device_file(DEVICE_DB + suffix)
+            lp = local + suffix
+            if extra:
+                with open(lp, "wb") as fh:
+                    fh.write(extra)
+            elif os.path.exists(lp):
+                os.remove(lp)
+        try:
+            import sqlite3
+            conn = sqlite3.connect(local)
+            try:
+                conn.execute("SELECT COUNT(*) FROM events").fetchone()
+            finally:
+                conn.close()
+            return local
+        except Exception as e:
+            print("INFO recorder DB read %s attempt %d failed: %s" % (tag, attempt + 1, e))
+            for suffix in ("-wal", "-shm"):
+                if os.path.exists(local + suffix):
+                    os.remove(local + suffix)
+            time.sleep(1)
+    return None
 
 
 def query_events(tag):
-    """Read events from the device recorder DB. Returns list of row tuples
-    (id, ts, server_id, category, type, severity, title) or None."""
-    ensure_adb_root()
-    sql = ("SELECT id, ts, IFNULL(server_id,-1), category, type, severity, title "
-           "FROM events ORDER BY id ASC;")
-    out = adb("shell", "sqlite3", DEVICE_DB, sql, check=False, timeout=30)
-    if isinstance(out, bytes):
-        out = out.decode("utf-8", "replace")
-    rows = []
-    for line in out.splitlines():
-        parts = line.split("|", 6)
-        if len(parts) == 7 and parts[0].strip().isdigit():
-            rows.append(parts)
-    if rows:
-        with open(os.path.join(OUT, "timeline_db_%s.txt" % tag), "w", encoding="utf-8") as fh:
-            fh.write(out)
-        return rows
-    # Fallback: pull db/wal/shm and query locally with sqlite3.
-    local = os.path.join(OUT, "timeline_events_%s.db" % tag)
-    got = False
-    for suffix in ("", "-wal", "-shm"):
-        data = adb("exec-out", "cat", DEVICE_DB + suffix, check=False, binary=True, timeout=30)
-        if data:
-            with open(local + suffix, "wb") as fh:
-                fh.write(data)
-            if suffix == "" and data.startswith(b"SQLite format 3\x00"):
-                got = True
-    if not got:
-        print("INFO recorder DB: sqlite3 unavailable and DB pull failed (adb output: %r)"
-              % out[:200])
-        return None
-    try:
-        import sqlite3
-        conn = sqlite3.connect(local)
+    for attempt in range(2):
+        local = pull_db(tag)
+        if local is None:
+            return None
         try:
-            cur = conn.execute(
-                "SELECT id, ts, IFNULL(server_id,-1), category, type, severity, title "
-                "FROM events ORDER BY id ASC")
-            rows = [[str(x) for x in r] for r in cur.fetchall()]
-        finally:
-            conn.close()
-    except Exception as e:
-        print("INFO recorder DB local read failed: %s" % e)
-        return None
-    with open(os.path.join(OUT, "timeline_db_%s.txt" % tag), "w", encoding="utf-8") as fh:
-        fh.write("\n".join("|".join(r) for r in rows))
-    return rows
+            import sqlite3
+            conn = sqlite3.connect(local)
+            try:
+                cur = conn.execute(
+                    "SELECT id, ts, IFNULL(server_id,-1), category, type, severity, title "
+                    "FROM events ORDER BY id ASC")
+                rows = [[str(x) for x in r] for r in cur.fetchall()]
+            finally:
+                conn.close()
+        except Exception as e:
+            print("INFO recorder events query %s failed: %s" % (tag, e))
+            rows = None
+        if rows:
+            with open(os.path.join(OUT, "timeline_db_%s.txt" % tag), "w", encoding="utf-8") as fh:
+                fh.write("\n".join("|".join(r) for r in rows))
+            return rows
+        time.sleep(1)
+    return []
 
 
 def query_evidence(tag, event_type):
-    ensure_adb_root()
-    sql = ("SELECT e.kind, IFNULL(e.label,''), IFNULL(e.content,'') FROM evidence e "
-           "JOIN events v ON v.id=e.event_id WHERE v.type='%s' ORDER BY e.id ASC;" % event_type)
-    out = adb("shell", "sqlite3", DEVICE_DB, sql, check=False, timeout=30)
-    if isinstance(out, bytes):
-        out = out.decode("utf-8", "replace")
-    rows = [l for l in out.splitlines() if "|" in l]
-    if rows or "not found" not in out.lower():
-        return rows
     local = os.path.join(OUT, "timeline_events_%s.db" % tag)
     if not os.path.exists(local):
+        local = pull_db(tag)
+    if not local:
         return []
     try:
         import sqlite3
@@ -422,7 +424,8 @@ def query_evidence(tag, event_type):
             return ["|".join(str(x) for x in r) for r in cur.fetchall()]
         finally:
             conn.close()
-    except Exception:
+    except Exception as e:
+        print("INFO recorder evidence query failed: %s" % e)
         return []
 
 
