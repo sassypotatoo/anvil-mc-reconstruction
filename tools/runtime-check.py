@@ -250,7 +250,7 @@ if theme is not None and theme.get("enabled") == "true":
     screenshot("step7_theme_dracula")
     print("PASS theme-premium: Dracula applied and dialog closed")
 
-# 7) Server creation entry point and Quick Setup probe.
+# 7) Server creation entry point and Quick Setup flow.
 nodes = wait_for_id("navServers", "step8_servers_tab", timeout=20)
 tap(nodes, "navServers", "main")
 nodes = wait_for_id("createInstanceButton", "step8_servers_empty", timeout=20)
@@ -267,6 +267,282 @@ nodes = wait_for_id("serverNameInput", "step10_quick_setup_name", timeout=30)
 screenshot("step10_quick_setup_name")
 print("INFO quick_setup ids:", ", ".join(sorted(nodes)[:100]))
 print("PASS server-flow: Quick Setup name step reached")
+
+# ---------------------------------------------------------------------------
+# Quick Setup wizard walker: name -> edition -> software -> jar -> RAM ->
+# settings -> tunnel -> summary -> Start server. An EULA overlay
+# (eulaCard/eulaSwitch) can appear above the bottom bar when Next is tapped
+# on the software step, so it is handled before every Next tap.
+# ---------------------------------------------------------------------------
+wm_out = adb("shell", "wm", "size", check=False)
+m = re.search(r"(\d+)x(\d+)", wm_out)
+SCREEN_W, SCREEN_H = (int(m.group(1)), int(m.group(2))) if m else (1080, 2280)
+print("INFO screen size: %dx%d" % (SCREEN_W, SCREEN_H))
+
+QS_STEPS = [
+    ("name", ("serverNameInput",)),
+    ("edition", ("editionEveryoneCard", "editionJavaCard", "editionBedrockCard")),
+    ("software", ("softwareOptionsCard", "softwarePaper")),
+    ("jar", ("jarAutoSetupContainer", "jarLatestCard", "jarVersionGridLoading",
+             "jarVersionGridError", "jarPickerCard", "jarVersionGridContainer")),
+    ("mrpack", ("mrpackSearchInput",)),
+    ("ram", ("ramSeekBar",)),
+    ("settings", ("settingsWorldCard",)),
+    ("tunnel", ("tunnelLocalCard", "tunnelExplainCard")),
+    ("summary", ("summaryListPlate",)),
+    ("addons", ("settingsGeyserCard", "settingsMapCard", "settingsPregenCard")),
+]
+
+
+def qs_step(nodes):
+    for name, ids in QS_STEPS:
+        if any(i in nodes for i in ids):
+            return name
+    return None
+
+
+def in_viewport(b):
+    cy = (b[1] + b[3]) // 2
+    return 120 <= cy <= SCREEN_H - 240
+
+
+def scroll_to(rid, name, max_swipes=10):
+    """Dump the UI and swipe until the element centre is tappable."""
+    nodes = {}
+    for _ in range(max_swipes + 1):
+        nodes = ui_dump(name)
+        if rid not in nodes:
+            return nodes
+        b = [int(x) for x in re.findall(r"-?[0-9]+", nodes[rid]["bounds"])]
+        if in_viewport(b):
+            return nodes
+        if (b[1] + b[3]) // 2 > SCREEN_H - 240:
+            print("SCROLL down for %s" % rid)
+            adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.70)),
+                str(SCREEN_W // 2), str(int(SCREEN_H * 0.35)), "350")
+        else:
+            print("SCROLL up for %s" % rid)
+            adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.35)),
+                str(SCREEN_W // 2), str(int(SCREEN_H * 0.70)), "350")
+        time.sleep(1.2)
+    return nodes
+
+
+def tap_scroll(rid, label, name, max_swipes=10):
+    nodes = scroll_to(rid, name, max_swipes)
+    if rid not in nodes:
+        raise SystemExit("ERROR: cannot tap %s (%s not in current UI dump)" % (rid, label))
+    tap(nodes, rid, label)
+    return nodes
+
+
+wizard_finished = False
+qs_history = []
+for attempt in range(40):
+    name = "step11_qs_%02d" % attempt
+    nodes = ui_dump(name)
+    screenshot(name)
+    if "nextStepButton" not in nodes:
+        print("INFO quick_setup: left the wizard (no nextStepButton); ids: %s"
+              % ", ".join(sorted(nodes)[:80]))
+        wizard_finished = True
+        break
+    step = qs_step(nodes)
+    print("INFO quick_setup attempt=%d step=%s ids=%s"
+          % (attempt, step, ", ".join(sorted(nodes)[:60])))
+    if step is None:
+        failures.append("quick-setup: unrecognised wizard step; ids: %s"
+                        % ", ".join(sorted(nodes)[:60]))
+        print("FAIL quick-setup: unrecognised step")
+        break
+    qs_history.append(step)
+    stuck = len(qs_history) >= 4 and len(set(qs_history[-4:])) == 1
+    if stuck:
+        failures.append("quick-setup: stuck on step %r for 4 iterations" % step)
+        print("FAIL quick-setup: stuck on step %r; ids=%s"
+              % (step, ", ".join(sorted(nodes)[:60])))
+        break
+
+    # A system ANR dialog or a leftover system dialog may be covering the app;
+    # ui_dump() already dismisses those. Handle app dialogs that block Next.
+    if step == "name":
+        tap_scroll("suggestionSurvival", "name-suggestion", "step11_qs_name_chip")
+        time.sleep(1.0)
+        cur = ui_dump("step11_qs_name_filled")
+        txt = cur.get("serverNameInput", {}).get("text", "")
+        if not txt.strip():
+            tap(cur, "serverNameInput", "name-input")
+            adb("shell", "input", "text", "SurvivalWorld")
+            time.sleep(0.5)
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(0.5)
+            cur = ui_dump("step11_qs_name_typed")
+            txt = cur.get("serverNameInput", {}).get("text", "")
+        print("INFO server name entered: %r" % txt)
+        if not txt.strip():
+            failures.append("quick-setup: server name input stayed empty")
+            print("FAIL quick-setup: server name empty")
+            break
+    elif step == "edition":
+        tap_scroll("editionJavaCard", "edition-java", "step11_qs_edition_java")
+        cur = ui_dump("step11_qs_edition_selected")
+        print("INFO edition: java check present=%s" % ("editionJavaCheck" in cur))
+    elif step == "software":
+        tap_scroll("softwarePaper", "software-paper", "step11_qs_software")
+        cur = ui_dump("step11_qs_software_selected")
+        if "radioPaper" in cur:
+            print("INFO software: radioPaper checked=%s" % cur["radioPaper"].get("checked"))
+    elif step == "jar":
+        # The Paper version list comes from fill.papermc.io; wait for it.
+        deadline = time.time() + 120
+        loaded = False
+        while time.time() < deadline:
+            cur = ui_dump("step11_qs_jar_wait")
+            if "jarLatestCard" in cur or "jarVersionGridContainer" in cur:
+                loaded = True
+                break
+            if "jarVersionGridRetry" in cur:
+                tap(cur, "jarVersionGridRetry", "jar-retry")
+            time.sleep(2)
+        if not loaded:
+            failures.append("quick-setup: Paper version list did not load within 120s")
+            print("FAIL quick-setup: jar version list did not load")
+            break
+        cur = ui_dump("step11_qs_jar_loaded")
+        screenshot("step11_qs_jar_loaded")
+        if "jarLatestCard" in cur and cur["jarLatestCard"].get("enabled", "true") != "false":
+            tap_scroll("jarLatestCard", "jar-latest", "step11_qs_jar_select")
+        cur = ui_dump("step11_qs_jar_selected")
+        print("INFO jar: latest check present=%s ids=%s"
+              % ("jarLatestCheck" in cur, ", ".join(sorted(cur)[:50])))
+    elif step == "tunnel":
+        tap_scroll("tunnelLocalCard", "tunnel-local", "step11_qs_tunnel_local")
+    elif step == "mrpack":
+        failures.append("quick-setup: unexpected mrpack step during Paper setup")
+        print("FAIL quick-setup: unexpected mrpack step")
+        break
+    elif step in ("ram", "settings", "summary", "addons"):
+        print("INFO quick_setup keeping defaults on step %r" % step)
+
+    # EULA overlay: switch on if present and not yet accepted.
+    cur = ui_dump("step11_qs_eula_check")
+    if "eulaSwitch" in cur and cur["eulaSwitch"].get("checked") != "true":
+        tap(cur, "eulaSwitch", "eula-switch")
+        print("INFO eula: agreed via eulaSwitch")
+        time.sleep(0.8)
+
+    # If a blocking app dialog appeared (e.g. missing storage permission),
+    # record it before continuing.
+    for dlg_id in ("setupPermissionsAllowButton", "setupProblemRetryButton"):
+        if dlg_id in cur:
+            print("INFO quick_setup: dialog %s visible" % dlg_id)
+
+    nodes = scroll_to("nextStepButton", "step11_qs_next_scroll")
+    if "nextStepButton" not in nodes:
+        print("INFO quick_setup: next button vanished after scrolling")
+        wizard_finished = True
+        break
+    if nodes["nextStepButton"].get("enabled") == "false":
+        time.sleep(3)
+        nodes = ui_dump("step11_qs_next_wait")
+    tap(nodes, "nextStepButton", "quick-setup-next")
+    time.sleep(2.0)
+
+    if step == "summary":
+        # Tapping Next on the last step runs QuickSetupFragment.i1() which
+        # creates the server and navigates back to the Servers tab. Never
+        # re-tap Next here: wait once for the wizard to disappear.
+        print("INFO quick_setup: Start server tapped")
+        deadline = time.time() + 60
+        while time.time() < deadline:
+            cur2 = ui_dump("step12_after_start")
+            if "nextStepButton" not in cur2:
+                wizard_finished = True
+                break
+            time.sleep(2)
+        break
+
+screenshot("step12_after_wizard")
+after = ui_dump("step12_after_wizard")
+print("INFO post-wizard ids:", ", ".join(sorted(after)[:80]))
+
+created = False
+if not wizard_finished:
+    failures.append("quick-setup: wizard did not reach Start server completion")
+    print("FAIL quick-setup: wizard incomplete")
+else:
+    print("INFO quick-setup history: %s" % " -> ".join(qs_history))
+    # The app pops back to the Servers tab with the new card listed.
+    deadline = time.time() + 45
+    while time.time() < deadline:
+        cur = ui_dump("step12_servers_after_create")
+        if "serverName" in cur or "serversRecyclerView" in cur:
+            break
+        time.sleep(2)
+    screenshot("step12_servers_after_create")
+    cur = ui_dump("step12_servers_after_create")
+    print("INFO post-create ids:", ", ".join(sorted(cur)[:80]))
+    if "serverName" in cur:
+        sname = cur["serverName"].get("text", "")
+        print("PASS server-create: server card present (name=%r)" % sname)
+        created = True
+    else:
+        failures.append("server-create: server card not visible after wizard completion; ids: %s"
+                        % ", ".join(sorted(cur)[:60]))
+        print("FAIL server-create: no serverName card after creation")
+
+# ---------------------------------------------------------------------------
+# Engine verification: the newly created server auto-starts; wait for the
+# real engine service (JarServerService / PumpkinService) to appear.
+# ---------------------------------------------------------------------------
+def save_logcat(pattern, filename):
+    cmd = "logcat -d -v threadtime | grep -iE '%s' | tail -n 400" % pattern
+    out = adb("shell", cmd, check=False)
+    with open(os.path.join(OUT, filename), "w", encoding="utf-8") as fh:
+        fh.write(out)
+    return out
+
+
+def services_dump():
+    return adb("shell", "dumpsys", "activity", "services", PKG, check=False)
+
+
+engine_seen = False
+engine_wait = 420
+if created:
+    deadline = time.time() + engine_wait
+    n = 0
+    while time.time() < deadline:
+        svc = services_dump()
+        nodes = ui_dump("step13_engine_wait")
+        status = nodes.get("statusText", {}).get("text", "")
+        step_txt = nodes.get("startupStepText", {}).get("text", "")
+        sname = nodes.get("serverName", {}).get("text", "")
+        if n % 4 == 0:
+            screenshot("step13_engine_wait_%02d" % n)
+            print("INFO engine wait %ds: status=%r startup=%r server=%r"
+                  % (n * 5, status, step_txt, sname))
+        if "JarServerService" in svc or "PumpkinService" in svc:
+            engine_seen = True
+            with open(os.path.join(OUT, "engine-services.txt"), "w", encoding="utf-8") as fh:
+                fh.write(svc)
+            print("PASS engine: engine service listed in dumpsys")
+            break
+        # A dialog may block the auto-start (e.g. setup problem).
+        if "setupProblemRetryButton" in nodes or "retryButton" in nodes:
+            print("INFO engine wait: retry dialog visible, ids=%s" % ", ".join(sorted(nodes)[:50]))
+        n += 1
+        time.sleep(5)
+    screenshot("step13_engine_final")
+    cur = ui_dump("step13_engine_final")
+    status = cur.get("statusText", {}).get("text", "")
+    print("INFO engine final: status=%r ids=%s" % (status, ", ".join(sorted(cur)[:60])))
+    save_logcat("JarServerService|PumpkinService|VMLauncher|jrelauncher|jar_server|pumpkin_server|Unseal|libarmor|arm-mrp|Paper", "engine-logcat.txt")
+    if not engine_seen:
+        failures.append("engine: no JarServerService/PumpkinService observed within %ds" % engine_wait)
+        print("FAIL engine: no engine service observed in %ds" % engine_wait)
+else:
+    print("INFO engine: skipped (server was not created)")
 
 if failures:
     print("\nUI verification FAILED (%d issue(s)):" % len(failures))
