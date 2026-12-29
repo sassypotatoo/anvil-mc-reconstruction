@@ -64,12 +64,27 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
-- **Latest green — run `52422599938` (commit `b7a59970`), conclusion
-  `success`**: build job (apktool build, zipalign, apksigner sign+verify,
-  artifact upload) and emulator smoke-test job (API 34 x86_64 emulator, APK
-  installed, MainActivity launched, on-device UI checks passed through
-  premium theme selection and Quick Setup name step, no Java/native crash,
-  `smoke-logs` uploaded).
+- **Latest green — run `52437430509` (commit `31f8751e`), conclusion
+  `success`, tag `recovery/20261229-31f8751e`**: build job (72 static
+  patch checks, apktool build, zipalign, apksigner sign+verify, artifact
+  upload) and emulator smoke-test job (API 34 x86_64 emulator): onboarding,
+  Profile gates, premium theme unlock, setup-type screen, **full Quick
+  Setup wizard**, first-run setup sheet (Continue → notifications
+  permission → battery optimization system dialog Allow),
+  **PASS server-create** (engine service in dumpsys; server card "Survival
+  World", "Online (local)"), **PASS engine** (`JarServerService` process
+  `com.armmc.mobile:jar_server` running
+  `files/java/jre25/bin/java ... -jar files/server_1/paper-26.4.1-96?/93.jar nogui`
+  — logcat shows `paper-26.4.1-93.jar` — with `arm-mrp.jar` bootstrap and
+  Paper plugins spark/bStats/ViaVersion/floodgate/Geyser-Spigot loading),
+  and `step13_engine_final.png` shows the running server card (Online
+  (local) 05:08, TPS 20.0, RAM 738MB, Stop button); no fatal crash.
+  `uiautomator dump` cannot reach idle once the live card updates, so the
+  card UI dump is empty after engine start; evidence is the screenshot and
+  `engine-services.txt`.
+- **Previous green — run `52422599938` (commit `b7a59970`), conclusion
+  `success`**: build job and emulator smoke-test job (on-device UI checks
+  passed through premium theme selection and Quick Setup name step).
 - **Phase 2 batch 6 (Logs Web Console gate)** landed in `6af0693b` and is
   documented in `docs/patches/backend-gate.md`; it rides along in the
   driver-fix runs (build job green in `52427943971`, `52429045882`).
@@ -210,6 +225,41 @@ recovery-point scheme).
   `reference/stock-2.4.2/smali/com/armmc/app/ui/logs/LogsFragment.smali`.
 - `tools/verify-patches.sh`: 72 static assertions (all pass).
 
+### Runtime verification (CI emulator, run `52437430509`, commit `31f8751e`)
+- **Full server lifecycle verified on-device**:
+  - Quick Setup wizard: name → software → jar (Paper latest) → RAM →
+    settings → addons → summary → Start server (all real steps).
+  - First-run setup sheet: intro → notifications permission (system dialog
+    auto-allowed) → battery optimization (`com.android.settings` "Let app
+    always run in background?" auto-allowed) → sheet closed by
+    `ServersFragment.x0()`, which starts the pending server.
+  - **Server creation**: server "Survival World" created (server_1);
+    `INFO post-create: engine service already listed in dumpsys`;
+    `PASS server-create`.
+  - **Engine start verified**: `PASS engine: engine service listed in
+    dumpsys` — `ServiceRecord{... com.armmc.mobile/com.armmc.app.JarServerService}`
+    in `engine-services.txt`. Logcat from run `52429688998` shows
+    `VMLauncher: libjrelauncher.so loaded`, `java ... -jar
+    files/jars/arm-mrp.jar` (bootstrap), then the `com.armmc.mobile:jar_server`
+    process running `/data/data/com.armmc.mobile/files/java/jre25/bin/java
+    -Xmx759m ... -jar
+    /data/data/com.armmc.mobile/files/server_1/paper-26.4.1-93.jar nogui`,
+    with `elf_patcher` rewriting JNA/async-profiler libs and Paper plugins
+    (spark, bStats, ViaVersion, floodgate, Geyser-Spigot) loading.
+  - `step13_engine_final.png` shows the real running card: "Survival World",
+    green "Online (local) · 05:08", LOCAL IP 10.0.2.15:25565, BEDROCK IP
+    10.0.2.15 | Port: 19132, 0 / 20 online, CPU 4%, TPS 20.0, RAM 738MB,
+    Stop button.
+  - `libarmor`: `arm-mrp.jar` was unsealed/placed at
+    `files/jars/arm-mrp.jar` and executed by the JVM under the
+    reconstruction certificate; no "Unseal failed" log line observed.
+    (The `libarmor` native library itself logs nothing in logcat; the
+    observable result is the working bootstrap jar.)
+- **Driver fix verified**: `_dump_once` deletes `/sdcard/ui.xml` before
+  each dump, `adb()` has a per-command timeout and `ui_dump` bounded
+  retries, so a non-idle live server screen no longer hangs the job; the
+  server-create check accepts the engine service in `dumpsys` as evidence.
+
 ### Runtime verification (CI emulator, run `52422599938`, commit `b7a59970`)
 - **Launch**: `com.armmc.app.MainActivity` cold-started, resumed, process
   alive, zero Java/native crashes; stock UMP/ads consent WebView flake and
@@ -333,9 +383,10 @@ recovery-point scheme).
   `actions/download-artifact@v4` in CI logs (non-failing; cosmetic).
 
 ## Next task
-Extend `tools/runtime-check.py` to drive the full Quick Setup server
-creation on-device (name → software → jar download → RAM → settings →
-local tunnel → summary → addons → EULA → Start server), then verify the real
-server engine start (services, logs, server files) in CI; afterwards verify
-and document `libarmor` unsealing and App Check behaviour; optionally add
-visible "unavailable in reconstruction" indicators.
+Verify the Logs/Console screen on-device with the server running
+(`navLogs` → `logsRecyclerView` real Paper console output,
+`sendCommandButton`/`commandInput` enabled, `webConsoleButton` visible
+but disabled per batch 6) in `tools/runtime-check.py` — under active CI
+run (`31f8751e` predecessor). Then document `libarmor`/bootstrap findings
+and App Check behaviour, optionally add visible "unavailable in
+reconstruction" indicators.

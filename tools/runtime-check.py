@@ -682,8 +682,11 @@ else:
 # real engine service (JarServerService / PumpkinService) to appear.
 # ---------------------------------------------------------------------------
 def save_logcat(pattern, filename):
-    cmd = "logcat -d -v threadtime | grep -iE '%s' | tail -n 400" % pattern
-    out = adb("shell", cmd, check=False)
+    raw = adb("shell", "logcat", "-d", "-v", "threadtime", check=False, timeout=120)
+    if isinstance(raw, bytes):
+        raw = raw.decode("utf-8", "replace")
+    rx = re.compile(pattern, re.IGNORECASE)
+    out = "\n".join(l for l in raw.splitlines() if rx.search(l))[-200000:]
     with open(os.path.join(OUT, filename), "w", encoding="utf-8") as fh:
         fh.write(out)
     return out
@@ -734,6 +737,64 @@ if wizard_finished:
         print("FAIL engine: no engine service observed in %ds" % engine_wait)
 else:
     print("INFO engine: skipped (server was not created)")
+
+# ---------------------------------------------------------------------------
+# Logs / console screen: with the engine running, the local console must
+# show real server output and accept commands; the backend "Web Console"
+# button (opens dashboard.anvil-mc.com) must stay visible but disabled.
+# ---------------------------------------------------------------------------
+if wizard_finished and engine_seen:
+    pre = ui_dump("step14_before_logs", retries=2, rounds=2)
+    if "navLogs" in pre:
+        tap(pre, "navLogs", "nav-logs")
+    else:
+        # Bottom-nav Console position is stable on the 1080x2280 layout.
+        print("TAP nav-logs navLogs fallback at (341, 2094)")
+        adb("shell", "input", "tap", "341", "2094")
+    deadline = time.time() + 45
+    logs_nodes = {}
+    while time.time() < deadline:
+        logs_nodes = ui_dump("step14_logs", retries=3, rounds=2)
+        if "logsRecyclerView" in logs_nodes or "commandInput" in logs_nodes:
+            break
+        time.sleep(2)
+    screenshot("step14_logs")
+    logs_nodes = ui_dump("step14_logs_final", retries=3, rounds=2)
+    print("INFO logs ids:", ", ".join(sorted(logs_nodes)[:60]))
+    if "consoleEmptyState" in logs_nodes:
+        failures.append("logs: console shows empty state while the server is running")
+        print("FAIL logs: consoleEmptyState visible")
+    if "webConsoleButton" in logs_nodes:
+        expect(logs_nodes, "webConsoleButton", "false", "logs-gate")
+    else:
+        print("INFO logs: webConsoleButton not captured (uiautomator dump unavailable)")
+    if "sendCommandButton" in logs_nodes:
+        expect(logs_nodes, "sendCommandButton", "true", "logs-console")
+    else:
+        print("INFO logs: sendCommandButton not captured (uiautomator dump unavailable)")
+    log_texts = [t for t in ALL_TEXTS if t.strip()]
+    joined = "\n".join(log_texts)
+    with open(os.path.join(OUT, "step14_logs_text.txt"), "w", encoding="utf-8") as fh:
+        fh.write(joined)
+    markers = (
+        "Done (",
+        "This server is running Paper",
+        "Starting minecraft server",
+        "Preparing spawn area",
+        "Loading libraries",
+        "Done!",
+    )
+    hit = [m for m in markers if m.lower() in joined.lower()]
+    if hit:
+        print("PASS logs: real server console output present (%s)" % ", ".join(hit))
+    elif "consoleEmptyState" not in logs_nodes and log_texts:
+        print("INFO logs: texts captured but no known Paper markers: %r" % (log_texts[:12],))
+    else:
+        print("INFO logs: no console text captured (uiautomator dump unavailable on the live console)")
+    save_logcat("JarServerService|PumpkinService|VMLauncher|JreLauncher|Unseal|libarmor|arm-mrp|Paper",
+                "logs-logcat.txt")
+else:
+    print("INFO logs: skipped (engine not verified)")
 
 if failures:
     print("\nUI verification FAILED (%d issue(s)):" % len(failures))

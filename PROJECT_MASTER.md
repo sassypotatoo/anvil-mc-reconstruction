@@ -181,10 +181,14 @@ shown grayed out and disabled. Status is tracked per feature in
 - CI runs an API 34 x86_64 emulator smoke test (`smoke-test` job) that
   installs the signed APK, launches MainActivity and drives onboarding,
   Profile gates, the premium theme dialog (locks hidden, Dracula applied),
-  the setup-type screen and the Quick Setup name step on-device (see
-  `CURRENT_STATE.md`, run `52422599938`). Runtime verification of the
-  remaining Quick Setup steps, server creation/engine start, `libarmor`
-  unsealing and the remaining gated screens is still pending.
+  the setup-type screen, the full Quick Setup wizard, the first-run setup
+  sheet, server creation and real engine start on-device (see
+  `CURRENT_STATE.md`, run `52437430509`, commit `31f8751e`, tag
+  `recovery/20261229-31f8751e`: `JarServerService` process running Paper
+  26.4.1 under `jre25` via `arm-mrp.jar`, server card "Online (local)").
+  Runtime verification of the Logs/Console screen is the next step;
+  remaining gated screens (other than Profile, onboarding, Web Console) are
+  statically verified only.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.
