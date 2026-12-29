@@ -313,6 +313,10 @@ manifest = read("app/AndroidManifest.xml")
 check('package="com.minehost.package"' in manifest,
       "manifest package is com.minehost.package")
 check("com.armmc" not in manifest, "no legacy com.armmc identifiers remain in manifest")
+# Do not auto-initialize EmojiCompat: its default config binds the app to the
+# GMS FontsProvider, and an emulator GMS restart then kills the whole app.
+check("EmojiCompatInitializer" not in manifest,
+      "manifest does not auto-initialize EmojiCompat (avoids GMS FontsProvider dependency)")
 # Six classes keep the original com.armmc.app.* descriptors because the native
 # libraries bind JNI symbols to them (libarmor, libcrashguard, libfrp,
 # libjrelauncher, libpumpkin). Everything else lives under com/minehost.
