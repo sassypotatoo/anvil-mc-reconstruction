@@ -1198,8 +1198,24 @@ if logs_visited:
         print("FAIL timeline-restart: main screen not reached")
     else:
         print("PASS timeline-restart: app relaunched to main screen")
-        # Give Recording.init time to reconcile stale running state.
+        # Give Recording.init time to reconcile stale running state and let any
+        # post-relaunch "What's new" / feedback bottom sheet appear.
         time.sleep(3)
+        for _ in range(4):
+            ui_dump("step20_relaunch_sheet_check", retries=2, rounds=1)
+            sheet_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
+            if any(t == "Got it" for t in sheet_texts):
+                tap_text("Got it", "dismiss-whats-new", name="step20_whats_new",
+                         timeout=10, exact=True)
+                time.sleep(1.0)
+                continue
+            if any("What would make MineHost better" in t or t == "Send feedback"
+                   for t in sheet_texts):
+                adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+                time.sleep(1.0)
+                continue
+            break
+        screenshot_with_texts("step20_relaunch_main")
         rows_after = query_events("after_restart")
         required_after = [
             ("config", "server_added"),
@@ -1217,6 +1233,7 @@ if logs_visited:
                 print("FAIL timeline-db: missing old ids %s" % sorted(old_ids - new_ids))
 
         # Navigate back to Logs -> Timeline and verify the new unclean event.
+        relaunch_nodes = ui_dump("step20_relaunch_nav", retries=3, rounds=2)
         if "navLogs" in relaunch_nodes:
             tap(relaunch_nodes, "navLogs", "nav-logs-after-restart")
         else:
