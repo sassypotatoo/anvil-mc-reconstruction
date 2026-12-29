@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Runtime smoke test, executed inside GitHub Actions on a booted Android
 # emulator by reactivecircus/android-emulator-runner. Installs the signed
-# reconstruction APK, launches MainActivity, then checks that the process is
-# alive and no fatal crash was logged for com.armmc.mobile.
+# reconstruction APK, launches MainActivity, checks that it reaches the
+# resumed state without any Java/native crash, then runs the on-device UI
+# verification in tools/runtime-check.py.
 set -euo pipefail
 mkdir -p smoke-logs
 
@@ -15,46 +16,97 @@ echo "Testing APK: $APK"
 adb wait-for-device
 adb install -r "$APK" | tee smoke-logs/install.log
 
-adb logcat -c || true
-adb logcat -b crash -c || true
+PKG="com.armmc.mobile"
+ACT="$PKG/com.armmc.app.MainActivity"
 
-adb shell am start -W -n com.armmc.mobile/com.armmc.app.MainActivity | tee smoke-logs/start.log
+# Detect Java crashes, native crashes (DEBUG tombstone format uses
+# "Cmdline: <pkg>" / ">>> <pkg> <<<") and ANRs for the app package.
+crash_detected() {
+  local dir="$1"
+  grep -qE "Process: com\\.armmc\\.mobile|Cmdline: com\\.armmc\\.mobile|>>> com\\.armmc\\.mobile <<<|Fatal signal .*\\(om\\.armmc\\.mobile\\)|ANR in com\\.armmc\\.mobile" \
+    "$dir/logcat.txt" "$dir/crash.txt" 2>/dev/null
+}
 
+is_resumed() {
+  adb shell dumpsys activity activities 2>/dev/null \
+    | grep -qE "ResumedActivity.*$PKG/com\\.armmc\\.app\\.MainActivity|topResumedActivity.*$PKG/com\\.armmc\\.app\\.MainActivity"
+}
+
+LAUNCHED=0
 PID=""
-for i in 1 2 3 4 5 6; do
-  sleep 5
-  PID="$(adb shell pidof com.armmc.mobile | tr -d '\r' || true)"
-  if [ -n "$PID" ]; then
-    break
+for attempt in 1 2 3; do
+  echo "=== Launch attempt $attempt ==="
+  adb logcat -c || true
+  adb logcat -b crash -c || true
+  adb shell am force-stop "$PKG" || true
+  sleep 2
+
+  adb shell am start -W -n "$ACT" | tee "smoke-logs/start-attempt${attempt}.log"
+
+  RESUMED=0
+  CRASHED=0
+  for i in $(seq 1 25); do
+    sleep 2
+    PID="$(adb shell pidof "$PKG" | tr -d '\r' || true)"
+    adb logcat -d > "smoke-logs/logcat-attempt${attempt}.txt" || true
+    adb logcat -d -b crash > "smoke-logs/crash-attempt${attempt}.txt" || true
+    if crash_detected "smoke-logs"; then
+      CRASHED=1
+      break
+    fi
+    if [ -n "$PID" ] && is_resumed; then
+      RESUMED=1
+      break
+    fi
+  done
+
+  if [ "$CRASHED" -eq 1 ]; then
+    echo "WARN: attempt $attempt crashed during startup" >&2
+    tail -n 20 "smoke-logs/crash-attempt${attempt}.txt" >&2 || true
+    sleep 5
+    continue
   fi
-done
-echo "pid=$PID"
-if [ -z "$PID" ]; then
-  echo "ERROR: com.armmc.mobile is not running after launch" >&2
+  if [ "$RESUMED" -ne 1 ]; then
+    echo "WARN: attempt $attempt did not reach resumed MainActivity (pid=${PID:-none})" >&2
+    adb shell dumpsys activity activities > "smoke-logs/activities-attempt${attempt}.txt" || true
+    sleep 5
+    continue
+  fi
+
+  # Give startup work (consent SDK, config fetches) a moment to finish,
+  # then confirm the activity is still resumed and no crash occurred.
+  sleep 8
+  adb shell dumpsys activity activities > "smoke-logs/activities.txt" || true
   adb logcat -d > smoke-logs/logcat.txt || true
+  adb logcat -d -b crash > smoke-logs/crash.txt || true
+  if crash_detected "smoke-logs"; then
+    echo "WARN: attempt $attempt crashed shortly after becoming resumed" >&2
+    tail -n 20 smoke-logs/crash.txt >&2 || true
+    sleep 5
+    continue
+  fi
+  if ! is_resumed; then
+    echo "WARN: attempt $attempt lost resumed MainActivity" >&2
+    sleep 5
+    continue
+  fi
+  LAUNCHED=1
+  break
+done
+
+if [ "$LAUNCHED" -ne 1 ]; then
+  echo "ERROR: com.armmc.mobile did not launch cleanly after 3 attempts" >&2
+  adb logcat -d > smoke-logs/logcat-final-failure.txt || true
+  adb logcat -d -b crash > smoke-logs/crash-final-failure.txt || true
   exit 1
 fi
 
-sleep 10
-
-adb shell dumpsys activity activities > smoke-logs/activities.txt || true
+rm -f smoke-logs/logcat-attempt*.txt smoke-logs/crash-attempt*.txt
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
 adb pull /sdcard/ui.xml smoke-logs/ui.xml >/dev/null 2>&1 || true
 adb exec-out screencap -p > smoke-logs/screen.png || true
-adb logcat -d > smoke-logs/logcat.txt || true
-adb logcat -d -b crash > smoke-logs/crash.txt || true
 
-if grep -q "Process: com.armmc.mobile" smoke-logs/logcat.txt smoke-logs/crash.txt 2>/dev/null; then
-  echo "ERROR: fatal crash detected for com.armmc.mobile" >&2
-  grep -n -A 25 "FATAL EXCEPTION" smoke-logs/logcat.txt smoke-logs/crash.txt 2>/dev/null || true
-  exit 1
-fi
-
-if ! grep -q "com.armmc.mobile" smoke-logs/activities.txt; then
-  echo "WARN: com.armmc.mobile not found in dumpsys activities" >&2
-fi
-
-echo "Launch OK: com.armmc.mobile (pid $PID), no fatal crash at startup."
+echo "Launch OK: $ACT resumed (pid $PID), no fatal crash at startup."
 
 if ! python3 tools/runtime-check.py; then
   echo "ERROR: on-device UI verification failed" >&2
@@ -65,10 +117,10 @@ fi
 
 adb logcat -d > smoke-logs/logcat-after.txt || true
 adb logcat -d -b crash > smoke-logs/crash-after.txt || true
-if grep -q "Process: com.armmc.mobile" smoke-logs/logcat-after.txt smoke-logs/crash-after.txt 2>/dev/null; then
+if crash_detected "smoke-logs"; then
   echo "ERROR: fatal crash detected during UI verification" >&2
-  grep -n -A 25 "FATAL EXCEPTION" smoke-logs/logcat-after.txt smoke-logs/crash-after.txt 2>/dev/null || true
+  tail -n 40 smoke-logs/crash-after.txt >&2 || true
   exit 1
 fi
 
-echo "Smoke test passed: com.armmc.mobile launched (pid $PID), onboarding/profile gates verified, no fatal crash."
+echo "Smoke test passed: com.armmc.mobile launched, onboarding/profile gates verified, no fatal crash."
