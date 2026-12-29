@@ -450,6 +450,31 @@ def patch_dashboard_socket():
     )
 
 
+def patch_logs_web_console():
+    """Disable the Logs screen 'Web Console' button (opens
+    https://dashboard.anvil-mc.com, a cloud dashboard)."""
+    path = "app/smali/com/armmc/app/ui/logs/LogsFragment.smali"
+    src = "".join(open(path, encoding="utf-8"))
+    if "BackendGate;->gateLogs" in src:
+        return False
+    anchor = (
+        '    const-string v1, "getRoot(...)"\n\n'
+        "    invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+        "    return-object v0\n"
+    )
+    if src.count(anchor) != 1:
+        raise SystemExit("ERROR: LogsFragment web-console anchor not unique: %d" % src.count(anchor))
+    repl = (
+        '    const-string v1, "getRoot(...)"\n\n'
+        "    invoke-static {v0, v1}, Lkotlin/jvm/internal/l;->d(Ljava/lang/Object;Ljava/lang/String;)V\n\n"
+        "    invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->gateLogs(Landroid/view/View;)V\n\n"
+        "    return-object v0\n"
+    )
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(src.replace(anchor, repl))
+    return True
+
+
 for path, keep_id in R_TARGETS:
     if patch_r(path, keep_id):
         changed.append(path)
@@ -478,5 +503,7 @@ if patch_wrapped_recap():
     changed.append("app/smali/k2/f0.smali, app/smali_classes2/C5/q.smali")
 if patch_dashboard_socket():
     changed.append("app/smali/com/armmc/app/DashboardSocketService.smali")
+if patch_logs_web_console():
+    changed.append("app/smali/com/armmc/app/ui/logs/LogsFragment.smali")
 
 print("patched:", ", ".join(changed) if changed else "nothing (already applied)")

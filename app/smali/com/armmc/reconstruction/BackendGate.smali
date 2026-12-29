@@ -300,3 +300,14 @@
     :cond_2
     return-void
 .end method
+
+# Disable the Web Console button (opens the cloud dashboard.anvil-mc.com).
+.method public static gateLogs(Landroid/view/View;)V
+    .locals 1
+
+    const v0, 0x7f0a09fe
+
+    invoke-static {p0, v0}, Lcom/armmc/reconstruction/BackendGate;->disableById(Landroid/view/View;I)V
+
+    return-void
+.end method

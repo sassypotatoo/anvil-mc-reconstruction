@@ -278,6 +278,20 @@ for rel in ("app/smali/g2/m.smali", "app/smali/k2/f0.smali",
     check(os.path.exists(stock) and "batch5 backend disabled" not in read(stock),
           "stock snapshot exists and is unpatched: " + stock)
 
+# --- Phase 2 batch 6: Logs screen web console button (cloud dashboard) ---
+check(".method public static gateLogs(Landroid/view/View;)V" in bg_src,
+      "BackendGate exposes gateLogs")
+gl_body = method_body(bg_src, ".method public static gateLogs(Landroid/view/View;)V")
+check("0x7f0a09fe" in gl_body and "BackendGate;->disableById(Landroid/view/View;I)V" in gl_body,
+      "gateLogs disables webConsoleButton via disableById")
+lf_src = read("app/smali/com/armmc/app/ui/logs/LogsFragment.smali")
+lf_g = method_body(lf_src, ".method public final G(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;)Landroid/view/View;")
+check("invoke-static {v0}, Lcom/armmc/reconstruction/BackendGate;->gateLogs(Landroid/view/View;)V" in lf_g,
+      "LogsFragment G() applies gateLogs to the Logs root view")
+stock_lf = "reference/stock-2.4.2/smali/com/armmc/app/ui/logs/LogsFragment.smali"
+check(os.path.exists(stock_lf) and "gateLogs" not in read(stock_lf),
+      "stock snapshot exists and is unpatched: " + stock_lf)
+
 # --- aapt2-safe resource names ------------------------------------------
 res_dir = "app/res"
 bad = [os.path.join(dp, fn) for dp, _, fns in os.walk(res_dir) for fn in fns if fn.startswith("$")]

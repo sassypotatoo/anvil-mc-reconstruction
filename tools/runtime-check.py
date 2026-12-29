@@ -65,6 +65,26 @@ def ui_dump(name):
         xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
         if not xml.strip().startswith("<?xml"):
             return {}
+        if PKG not in xml and (
+            "ignore battery" in xml.lower()
+            or "battery optimization" in xml.lower()
+            or "ignore battery optimizations" in xml.lower()
+        ):
+            # System "Allow <app> to ignore battery optimizations?" dialog.
+            print("INFO allowing battery-optimization system dialog")
+            try:
+                for n in ET.fromstring(xml).iter("node"):
+                    rid = n.attrib.get("resource-id", "")
+                    txt = n.attrib.get("text", "")
+                    if rid.endswith(":id/button1") or txt in ("Allow", "ALLOW", "Allow anyway", "OK"):
+                        b = [int(x) for x in re.findall(r"-?[0-9]+", n.attrib["bounds"])]
+                        print("TAP battery dialog Allow at (%d, %d)" % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2))
+                        adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2), check=False)
+                        break
+            except (ET.ParseError, KeyError, ValueError):
+                pass
+            time.sleep(1.5)
+            continue
         if PKG not in xml and "permissioncontroller" in xml:
             # A runtime permission dialog (e.g. POST_NOTIFICATIONS) is on top.
             # Allow it so the app can proceed.
@@ -525,17 +545,27 @@ def dismiss_setup_sheet(name, max_taps=6):
     starts the pending server. Returns the dict after the sheet is gone."""
     cur = ui_dump(name)
     for i in range(max_taps):
-        if "setupContinueButton" not in cur and "setupFlipper" not in cur:
-            break
-        if "setupContinueButton" not in cur:
-            # Swipe the bottom sheet up a little to reveal the button, or
-            # fall back to BACK (dialog is cancelable=false only while setup
-            # is incomplete, so BACK is ignored if not allowed).
-            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-            time.sleep(1.2)
-        else:
+        # Pages: 0 intro (setupContinueButton) -> 1 notifications
+        # (setupNotificationButton, runtime permission) -> 2 battery
+        # (setupBatteryButton, system dialog) -> 3 VPN (setupVpnButton,
+        # finishes via ServersFragment.x0()). The battery-page result handler
+        # calls x0() directly when the flow was not pinned to the VPN page.
+        if "setupContinueButton" in cur:
             tap(cur, "setupContinueButton", "setup-sheet-continue")
-            time.sleep(1.4)
+        elif "setupNotificationButton" in cur:
+            tap(cur, "setupNotificationButton", "setup-sheet-notifications")
+        elif "setupBatteryButton" in cur:
+            tap(cur, "setupBatteryButton", "setup-sheet-battery")
+        elif "setupVpnButton" in cur:
+            tap(cur, "setupVpnButton", "setup-sheet-vpn")
+        elif "setupFlipper" in cur:
+            # Unknown sheet page: let the caller report it instead of
+            # blindly pressing BACK (the sheet is not cancelable).
+            print("INFO setup sheet: unknown page ids=%s" % ", ".join(sorted(cur)[:40]))
+            break
+        else:
+            break
+        time.sleep(1.6)
         cur = ui_dump("%s_%d" % (name, i))
     return cur
 
