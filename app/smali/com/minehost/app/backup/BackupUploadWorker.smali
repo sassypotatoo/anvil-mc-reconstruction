@@ -329,7 +329,8 @@
 
     invoke-direct {v0}, Lh1/q;-><init>()V
 
-    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v1, p0
+    invoke-static {v1, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v0
 
     :cond_7
@@ -345,7 +346,8 @@
 
     move-result-object v0
 
-    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v1, p0
+    invoke-static {v1, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v0
 
     :cond_8
@@ -444,7 +446,8 @@
 
     invoke-direct {v0}, Lh1/q;-><init>()V
 
-    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v1, p0
+    invoke-static {v1, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v0
 
     :cond_b
@@ -460,7 +463,8 @@
 
     invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v1, p0
+    invoke-static {v1, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v0
 
     :cond_c
@@ -468,7 +472,8 @@
 
     invoke-direct {v0}, Lh1/q;-><init>()V
 
-    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v1, p0
+    invoke-static {v1, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v0
 
     :cond_d
@@ -672,7 +677,8 @@
     :try_end_2
     .catch LE1/k; {:try_start_2 .. :try_end_2} :catch_0
 
-    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v1, p0
+    invoke-static {v1, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v0
 
     :catch_1
@@ -750,7 +756,8 @@
     if-ne v1, v3, :cond_11
 
     :goto_8
-    invoke-static {p0, v3}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v0, p0
+    invoke-static {v0, v3}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v3
 
     :cond_11
@@ -1025,7 +1032,8 @@
     invoke-direct {v0}, Lh1/q;-><init>()V
 
     :goto_a
-    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v1, p0
+    invoke-static {v1, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v0
 
     :cond_1b
@@ -1036,7 +1044,8 @@
 
     invoke-direct {v0}, Lh1/q;-><init>()V
 
-    invoke-static {p0, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
+    move-object/from16 v1, p0
+    invoke-static {v1, v0}, Lcom/minehost/app/recording/Recording;->onWorkerReturn(Ljava/lang/Object;Ljava/lang/Object;)V
     return-object v0
 .end method
 

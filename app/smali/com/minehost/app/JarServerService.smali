@@ -1937,7 +1937,7 @@
 
     move-object/from16 v1, p0
 
-    invoke-static {p0}, Lcom/minehost/app/recording/Recording;->onJarLaunch(Ljava/lang/Object;)V
+    invoke-static {v1}, Lcom/minehost/app/recording/Recording;->onJarLaunch(Ljava/lang/Object;)V
 
     move-object/from16 v0, p1
 
