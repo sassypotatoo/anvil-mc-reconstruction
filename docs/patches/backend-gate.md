@@ -153,6 +153,13 @@ local, fully working parts of the app.
 |---|---|---|
 | Logs screen "Web Console" button (opens `https://dashboard.anvil-mc.com`) | `com/armmc/app/ui/logs/LogsFragment.smali` (`G`) + `BackendGate.gateLogs` | `gateLogs(v0)` before the inflate method returns calls `disableById(root, 0x7f0a09fe)`, leaving the button visible but dimmed and unclickable; the local console/recycler, filter and command input stay enabled |
 
+Runtime verification (CI emulator, run `52439496606` / `52443420766`):
+with the server engine running, the Console screen showed real Paper
+output ([Geyser-Spigot], [ViaVersion], [Anvil-MC] lines) and
+`webConsoleButton` had `enabled=false` (dimmed in
+`step14_logs.png`), while `commandInput`/`sendCommandButton` stayed
+enabled and a `list` command round-tripped to real server stdout.
+
 Notes:
 - The Logs screen share button (`V1/z` index 8) uploads logs to the
   third-party `https://api.mclo.gs/1/log` service and is not an Anvil

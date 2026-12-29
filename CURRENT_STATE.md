@@ -82,6 +82,17 @@ recovery-point scheme).
   `uiautomator dump` cannot reach idle once the live card updates, so the
   card UI dump is empty after engine start; evidence is the screenshot and
   `engine-services.txt`.
+- **Latest green — run `52443420766` (commit `dcc83ce7`), conclusion
+  `success`, tag `recovery/20261229-dcc83ce7`**: build job green (72 static
+  assertions); emulator smoke test green with a **live console command
+  verified end-to-end**: `list` typed into `commandInput` and sent with
+  `sendCommandButton` → the server replied on the console
+  `There are 0 of a max of 20 players online:` (03:59:47, saved in
+  `step14_command_text.txt`); `PASS logs: real server console output
+  present ([Geyser-Spigot], [ViaVersion], [Anvil-MC])`,
+  `PASS logs-gate: webConsoleButton enabled=false`,
+  `PASS logs-console: sendCommandButton enabled=true`, plus the full
+  wizard/server-create/engine pass from the previous run.
 - **Run `52439496606` (commit `f7fcd51f`), conclusion `success`, tag
   `recovery/20261229-f7fcd51f`**: build job green (72 static assertions);
   emulator smoke test green including **Logs/Console screen verification**
@@ -392,10 +403,12 @@ recovery-point scheme).
   `actions/download-artifact@v4` in CI logs (non-failing; cosmetic).
 
 ## Next task
-Verify a live console command end-to-end on-device (send `list` through
-`commandInput` + `sendCommandButton` and check the server's stdout reply
-"There are … players online") in `tools/runtime-check.py` — under active
-CI. Then document `libarmor`/bootstrap findings and App Check behaviour,
-verify remaining gated surfaces on-device where feasible (Quick Setup
-tunnel cards, Profile menu rows, benchmark intro), optionally add visible
-"unavailable in reconstruction" indicators.
+Runtime verification remaining: remaining gated surfaces on-device where
+feasible (Quick Setup remote tunnel cards disabled / local card enabled,
+Profile menu rows, benchmark intro, claim/subscription screens),
+server stop/restart via the card, and a clearer App Check/Firebase
+runtime confirmation; optionally add visible "unavailable in
+reconstruction" indicators. Core runtime verification (onboarding, profile
+gates, premium themes, full Quick Setup wizard, server creation, real
+engine start, console output, console command round-trip, Web Console
+gate) is complete and CI green.

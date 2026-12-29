@@ -173,8 +173,16 @@ Firestore / AppCheck / FCM / Crashlytics, `https://api.mclo.gs/1/log`
   `getPackageInfo`/`GET_SIGNATURES`/`checkSignatures`/`signingInfo`
   outside libraries); however libarmor is package-bound and Play
   Integrity/App Check may reject a re-signed app on backend calls.
-- Outcome of unsealing under the reconstruction certificate is unverified
-  (requires runtime test).
+- **Runtime result (verified in CI emulator, runs `52429688998` /
+  `52437430509`)**: unsealing under the reconstruction certificate works
+  for the Quick Setup flow. Logcat shows `VMLauncher: libjrelauncher.so
+  loaded`, then `JreLauncher` invoked with
+  `-jar /data/data/com.armmc.mobile/files/jars/arm-mrp.jar` (unsealed
+  bootstrap), followed by `com.armmc.mobile:jar_server`
+  (`JarServerService`) running `files/java/jre25/bin/java ... -jar
+  files/server_1/paper-26.4.1-93.jar nogui`. No `Unseal failed` /
+  `Failed to load libarmor` log lines were observed. (The Glide asset
+  unseal call site was not separately isolated.)
 
 ## 5. Patch set decisions
 
