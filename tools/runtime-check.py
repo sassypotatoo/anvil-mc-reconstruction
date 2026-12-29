@@ -853,11 +853,22 @@ for attempt in range(40):
             break
         cur = ui_dump("step11_qs_jar_loaded")
         screenshot("step11_qs_jar_loaded")
-        if "jarLatestCard" in cur and cur["jarLatestCard"].get("enabled", "true") != "false":
-            tap_scroll("jarLatestCard", "jar-latest", "step11_qs_jar_select")
+        # Select Paper 26.1.2: the current Mineflayer release supports Minecraft
+        # 26.1 (protocol 775), which this 26.1.2 build also speaks, while the
+        # newest Paper 26.4.1 uses protocol 779 and rejects the bot as outdated.
+        expected_version = "26.1.2"
+        tap_text(expected_version, "jar-select-" + expected_version,
+                 name="step11_qs_jar_select", timeout=20, exact=True)
+        time.sleep(1.5)
         cur = ui_dump("step11_qs_jar_selected")
-        print("INFO jar: latest check present=%s ids=%s"
-              % ("jarLatestCheck" in cur, ", ".join(sorted(cur)[:50])))
+        selected_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
+        if expected_version in selected_texts:
+            print("PASS jar-select: Paper %s card selected in Quick Setup" % expected_version)
+        else:
+            failures.append("quick-setup: Paper %s version card not found" % expected_version)
+            print("FAIL jar-select: Paper %s card missing" % expected_version)
+        print("INFO jar: selected %s; latest check present=%s ids=%s"
+              % (expected_version, "jarLatestCheck" in cur, ", ".join(sorted(cur)[:50])))
     elif step == "tunnel":
         tap_scroll("tunnelLocalCard", "tunnel-local", "step11_qs_tunnel_local")
     elif step == "mrpack":
@@ -1174,6 +1185,60 @@ if wizard_finished and engine_seen:
 else:
     print("INFO logs: skipped (engine not verified)")
 
+# ---------------------------------------------------------------------------
+# Verify the real server actually booted the Paper 26.1.2 build selected in
+# Quick Setup by reading the server's own log file through run-as. Also save
+# the server directory listing and any pending jar descriptor for evidence.
+# ---------------------------------------------------------------------------
+if logs_visited:
+    server_listing = adb("shell", "run-as", PKG, "ls", "-la",
+                         "/data/data/%s/files/server_1" % PKG, check=False)
+    if isinstance(server_listing, bytes):
+        server_listing = server_listing.decode("utf-8", "replace")
+    with open(os.path.join(OUT, "server_files.txt"), "w", encoding="utf-8") as fh:
+        fh.write(server_listing)
+    pending_jar, pending_err = read_device_file(
+        "/data/data/%s/files/pending_server_jar.json" % PKG)
+    if pending_jar:
+        with open(os.path.join(OUT, "pending_server_jar.json"), "wb") as fh:
+            fh.write(pending_jar)
+        print("INFO server-version: pending_server_jar.json=%s"
+              % pending_jar.decode("utf-8", "replace")[:300])
+
+    expected_server_version = "26.1.2"
+    server_version_ok = False
+    last_version_lines = []
+    deadline = time.time() + 90
+    while time.time() < deadline:
+        log_data, log_err = read_device_file(
+            "/data/data/%s/files/server_1/logs/latest.log" % PKG)
+        if log_data:
+            log_text = log_data.decode("utf-8", "replace")
+            with open(os.path.join(OUT, "server_latest_log.txt"), "w",
+                      encoding="utf-8") as fh:
+                fh.write(log_text)
+            last_version_lines = [
+                line for line in log_text.splitlines()
+                if "This server is running Paper" in line
+                or "Starting minecraft server version" in line
+            ]
+            with open(os.path.join(OUT, "server_version_lines.txt"), "w",
+                      encoding="utf-8") as fh:
+                fh.write("\n".join(last_version_lines))
+            if any(expected_server_version in line for line in last_version_lines):
+                server_version_ok = True
+                break
+        elif log_err:
+            last_version_lines = ["read error: " + log_err]
+        time.sleep(3)
+    if server_version_ok:
+        print("PASS server-version: live server log reports Paper/Minecraft %s (%s)"
+              % (expected_server_version, last_version_lines[0][:160]))
+    else:
+        failures.append("server-version: live server log does not report %s"
+                        % expected_server_version)
+        print("FAIL server-version: expected %s in server log; lines=%r"
+              % (expected_server_version, last_version_lines[:5]))
 
 # ---------------------------------------------------------------------------
 # Shared event recorder + Server Incident Timeline verification.
@@ -1569,15 +1634,18 @@ if logs_visited:
         failures.append("analytics-ui: search field not found")
         print("FAIL analytics-ui: search field not found")
 
-    # Close the detail dialog, then the analytics panel.
-    adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-    time.sleep(1.2)
-    ui_dump("step24_analytics_after_detail", retries=2, rounds=1)
+    # The player detail dialog was already closed above, so the Analytics
+    # panel is still in front. Close it without an extra BACK press (which
+    # would navigate away from the Logs/Analytics screen altogether).
+    ui_dump("step24_analytics_before_close", retries=2, rounds=1)
     after_an = [n["text"] for n in parse_all_nodes(LAST_XML)]
     if any("Player Analytics" in t for t in after_an):
         tap_text("Close", "analytics-close", name="step24_analytics_close",
                  timeout=15, exact=True)
         time.sleep(1.2)
+    else:
+        failures.append("analytics-ui: Analytics panel not visible before Close")
+        print("FAIL analytics-ui: Analytics panel disappeared before Close")
     screenshot_with_texts("step24_analytics_closed")
 
     # Background the app, then force-stop and relaunch.

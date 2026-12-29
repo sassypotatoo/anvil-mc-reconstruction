@@ -141,11 +141,13 @@ jobs:
       - name: Set up Node.js for Mineflayer verification
         uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install Mineflayer verification dependencies
         working-directory: verification/mineflayer
-        run: npm install --no-audit --no-fund
+        run: |
+          npm install --prefer-online --no-audit --no-fund
+          node -e "for (const p of ['mineflayer','minecraft-data','minecraft-protocol']) console.log('RESOLVED', p, require('./node_modules/' + p + '/package.json').version)"
 
       - name: Enable KVM
         run: |

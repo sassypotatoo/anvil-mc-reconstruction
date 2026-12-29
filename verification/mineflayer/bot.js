@@ -7,32 +7,39 @@
 'use strict';
 
 const mineflayer = require('mineflayer');
+let mineflayerVersion = 'unknown';
+try {
+  mineflayerVersion = require('mineflayer/package.json').version;
+} catch (e) {}
 
 const host = process.argv[2] || '127.0.0.1';
 const port = parseInt(process.argv[3] || '25565', 10);
 const username = process.argv[4] || 'BatchBot';
 
+// Build the attempt list from the versions this exact Mineflayer build
+// reports as supported instead of hardcoding an old list. Newest supported
+// version is tried first, then older tested versions as ViaVersion-compatible
+// fallbacks, and finally Mineflayer's automatic version detection.
+const tested = Array.isArray(mineflayer.testedVersions)
+  ? mineflayer.testedVersions.slice().reverse() : [];
+const latestSupported = mineflayer.latestSupportedVersion || null;
 const versions = [];
 const envVersions = process.env.MC_VERSIONS || '';
-for (const v of envVersions.split(',')) {
-  const t = v.trim();
-  if (t) versions.push(t);
+for (const part of envVersions.split(',')) {
+  const t = part.trim();
+  if (t && !versions.includes(t)) versions.push(t);
 }
-// false lets mineflayer pick its newest supported protocol; explicit versions
-// are fallbacks for ViaVersion compatibility with the server build.
-// Explicit client versions come first: mineflayer auto-detection would read
-// the newer server protocol from the status ping and fail before ViaVersion
-// can translate an older client. The server runs ViaVersion, so try the
-// newest mineflayer-supported versions first and fall back to older ones.
-for (const v of ['1.21.11', '1.21.10', '1.21.9', '1.21.8', '1.21.7', '1.21.6',
-  '1.21.5', '1.21.4', '1.21.3', '1.21.1', '1.21', '1.20.6', '1.20.4', '1.20.2',
-  '1.20.1', '1.19.4', '1.18.2', '1.16.5', '1.12.2', '1.8.9']) {
+if (latestSupported && !versions.includes(latestSupported)) {
+  versions.push(latestSupported);
+}
+for (const v of tested) {
   if (!versions.includes(v)) versions.push(v);
 }
 if (!versions.includes(false)) versions.push(false);
 
 const attemptTimeoutMs = parseInt(process.env.MC_ATTEMPT_TIMEOUT_MS || '25000', 10);
-const maxAttempts = parseInt(process.env.MC_MAX_ATTEMPTS || String(versions.length), 10);
+const maxAttempts = parseInt(
+  process.env.MC_MAX_ATTEMPTS || String(Math.min(versions.length, 6)), 10);
 
 function describe(value) {
   if (value === null || value === undefined) return String(value);
@@ -61,12 +68,14 @@ function attempt(version) {
 
     const opts = { host, port, username, auth: 'offline', hideErrors: true };
     if (version) opts.version = version;
-    console.log('MINEFLAYER_BOT_ATTEMPT version=' + versionLabel + ' host=' + host + ' port=' + port + ' user=' + username);
+    console.log('MINEFLAYER_BOT_ATTEMPT version=' + versionLabel + ' host=' + host
+      + ' port=' + port + ' user=' + username);
 
     try {
       bot = mineflayer.createBot(opts);
     } catch (e) {
-      console.log('MINEFLAYER_BOT_ERROR version=' + versionLabel + ' ' + describe(e && e.message ? e.message : e));
+      console.log('MINEFLAYER_BOT_ERROR version=' + versionLabel + ' '
+        + describe(e && e.message ? e.message : e));
       finish(false);
       return;
     }
@@ -88,7 +97,8 @@ function attempt(version) {
       }, 1500);
     });
     bot.on('kicked', (reason) => {
-      console.log('MINEFLAYER_BOT_KICKED version=' + versionLabel + ' reason=' + describe(reason));
+      console.log('MINEFLAYER_BOT_KICKED version=' + versionLabel + ' reason='
+        + describe(reason));
       if (!settled && !spawned) finish(false);
     });
     bot.on('error', (err) => {
@@ -97,13 +107,17 @@ function attempt(version) {
       if (!settled && !spawned) finish(false);
     });
     bot.once('end', (reason) => {
-      console.log('MINEFLAYER_BOT_END version=' + versionLabel + ' reason=' + describe(reason));
+      console.log('MINEFLAYER_BOT_END version=' + versionLabel + ' reason='
+        + describe(reason));
       if (!settled && !spawned) finish(false);
     });
   });
 }
 
 (async function main() {
+  console.log('MINEFLAYER_BOT_RUNTIME packageVersion=' + mineflayerVersion
+    + ' latestSupported=' + describe(latestSupported)
+    + ' tested=' + tested.slice().reverse().join(','));
   const limit = Math.min(versions.length, maxAttempts);
   for (let i = 0; i < limit; i++) {
     try {
