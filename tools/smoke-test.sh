@@ -54,4 +54,21 @@ if ! grep -q "com.armmc.mobile" smoke-logs/activities.txt; then
   echo "WARN: com.armmc.mobile not found in dumpsys activities" >&2
 fi
 
-echo "Smoke test passed: com.armmc.mobile launched (pid $PID) with no fatal crash."
+echo "Launch OK: com.armmc.mobile (pid $PID), no fatal crash at startup."
+
+if ! python3 tools/runtime-check.py; then
+  echo "ERROR: on-device UI verification failed" >&2
+  adb logcat -d > smoke-logs/logcat-ui-failure.txt || true
+  adb logcat -d -b crash > smoke-logs/crash-ui-failure.txt || true
+  exit 1
+fi
+
+adb logcat -d > smoke-logs/logcat-after.txt || true
+adb logcat -d -b crash > smoke-logs/crash-after.txt || true
+if grep -q "Process: com.armmc.mobile" smoke-logs/logcat-after.txt smoke-logs/crash-after.txt 2>/dev/null; then
+  echo "ERROR: fatal crash detected during UI verification" >&2
+  grep -n -A 25 "FATAL EXCEPTION" smoke-logs/logcat-after.txt smoke-logs/crash-after.txt 2>/dev/null || true
+  exit 1
+fi
+
+echo "Smoke test passed: com.armmc.mobile launched (pid $PID), onboarding/profile gates verified, no fatal crash."
