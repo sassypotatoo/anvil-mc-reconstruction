@@ -14,6 +14,14 @@ if [ ! -f "$APK" ]; then
 fi
 echo "Testing APK: $APK"
 adb wait-for-device
+# Suppress system crash/ANR dialogs (e.g. a launcher ANR on slow emulators)
+# so they cannot steal focus from the app during UI automation, and stop
+# animations from delaying ViewFlipper/scroll transitions.
+adb shell settings put global hide_error_dialogs 1 || true
+adb shell settings put secure anr_show_background 0 || true
+adb shell settings put global window_animation_scale 0 || true
+adb shell settings put global transition_animation_scale 0 || true
+adb shell settings put global animator_duration_scale 0 || true
 adb install -r "$APK" | tee smoke-logs/install.log
 
 PKG="com.armmc.mobile"

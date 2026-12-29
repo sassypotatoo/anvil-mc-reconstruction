@@ -60,10 +60,35 @@ def parse_dump(xml):
 
 def ui_dump(name):
     global ALL_TEXTS
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
-    xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
-    if not xml.strip().startswith("<?xml"):
-        return {}
+    for _ in range(3):
+        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
+        xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
+        if not xml.strip().startswith("<?xml"):
+            return {}
+        if PKG not in xml and (
+            "isn&apos;t responding" in xml
+            or "isn't responding" in xml
+            or "Not Responding" in xml
+            or "Keeps stopping" in xml
+        ):
+            # A system ANR/crash dialog is on top; dismiss it and retry.
+            print("INFO dismissing system dialog shown over the app")
+            tapped = False
+            try:
+                for n in ET.fromstring(xml).iter("node"):
+                    if n.attrib.get("text") == "Wait":
+                        b = [int(x) for x in re.findall(r"-?[0-9]+", n.attrib["bounds"])]
+                        print("TAP system dialog Wait at (%d, %d)" % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2))
+                        adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2), check=False)
+                        tapped = True
+                        break
+            except (ET.ParseError, KeyError, ValueError):
+                pass
+            if not tapped:
+                adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(1.5)
+            continue
+        break
     with open(os.path.join(OUT, name + ".xml"), "w", encoding="utf-8") as fh:
         fh.write(xml)
     nodes, texts = parse_dump(xml)
