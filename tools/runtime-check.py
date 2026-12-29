@@ -58,13 +58,38 @@ def parse_dump(xml):
     return nodes, texts
 
 
-def ui_dump(name):
+def _dump_once():
+    """Return the current UI xml string, or None if uiautomator could not
+    produce a dump (e.g. 'could not get idle state' while a live server
+    card updates its stats)."""
+    adb("shell", "rm", "-f", "/sdcard/ui.xml", check=False)
+    out = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
+    if isinstance(out, bytes):
+        out = out.decode("utf-8", "replace")
+    xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
+    if isinstance(xml, bytes):
+        xml = xml.decode("utf-8", "replace")
+    if not xml.strip().startswith("<?xml"):
+        return None, " ".join(str(out).split())[:160]
+    return xml, ""
+
+
+def ui_dump(name, retries=5):
     global ALL_TEXTS
-    for _ in range(3):
-        adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
-        xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
-        if not xml.strip().startswith("<?xml"):
-            return {}
+    last_err = ""
+    for _ in range(8):
+        xml = None
+        for attempt in range(retries):
+            xml, last_err = _dump_once()
+            if xml is not None:
+                break
+            if attempt + 1 < retries:
+                time.sleep(1.0)
+        if xml is None:
+            # Could not capture the hierarchy (screen too dynamic). Retry the
+            # whole capture a little later before giving up.
+            time.sleep(1.5)
+            continue
         if PKG not in xml and (
             "ignore battery" in xml.lower()
             or "battery optimization" in xml.lower()
@@ -128,13 +153,14 @@ def ui_dump(name):
                 adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
             time.sleep(1.5)
             continue
-        break
-    with open(os.path.join(OUT, name + ".xml"), "w", encoding="utf-8") as fh:
-        fh.write(xml)
-    nodes, texts = parse_dump(xml)
-    if texts:
-        ALL_TEXTS = texts
-    return nodes
+        with open(os.path.join(OUT, name + ".xml"), "w", encoding="utf-8") as fh:
+            fh.write(xml)
+        nodes, texts = parse_dump(xml)
+        if texts:
+            ALL_TEXTS = texts
+        return nodes
+    print("INFO ui_dump(%s): uiautomator dump unavailable: %s" % (name, last_err))
+    return {}
 
 
 def wait_for_id(rid, name, timeout=25):
@@ -608,13 +634,24 @@ else:
     # through it so it closes and triggers the pending server start.
     after_sheet = dismiss_setup_sheet("step12_setup_sheet")
     print("INFO post-setup-sheet ids:", ", ".join(sorted(after_sheet)[:80]))
-    # The app pops back to the Servers tab with the new card listed.
-    deadline = time.time() + 45
+    # The app pops back to the Servers tab with the new card listed. The
+    # live card updates its stats continuously, so uiautomator may fail to
+    # reach idle; accept either the card in a UI dump or the engine service
+    # in dumpsys as proof the server was created.
+    deadline = time.time() + 90
+    cur = {}
+    svc = ""
     while time.time() < deadline:
         cur = ui_dump("step12_servers_after_create")
-        if "setupContinueButton" in cur:
+        if "setupContinueButton" in cur or "setupFlipper" in cur:
             cur = dismiss_setup_sheet("step12_setup_sheet_retry")
+        svc = adb("shell", "dumpsys", "activity", "services", PKG, check=False)
+        if isinstance(svc, bytes):
+            svc = svc.decode("utf-8", "replace")
         if "serverName" in cur or "serversRecyclerView" in cur:
+            break
+        if "JarServerService" in svc or "PumpkinService" in svc:
+            print("INFO post-create: engine service already listed in dumpsys")
             break
         time.sleep(2)
     screenshot("step12_servers_after_create")
@@ -623,6 +660,9 @@ else:
     if "serverName" in cur:
         sname = cur["serverName"].get("text", "")
         print("PASS server-create: server card present (name=%r)" % sname)
+        created = True
+    elif "JarServerService" in svc or "PumpkinService" in svc:
+        print("PASS server-create: engine service running (JarServerService/PumpkinService in dumpsys; card dump unavailable)")
         created = True
     else:
         failures.append("server-create: server card not visible after wizard completion; ids: %s"
@@ -647,7 +687,7 @@ def services_dump():
 
 engine_seen = False
 engine_wait = 420
-if created:
+if wizard_finished:
     deadline = time.time() + engine_wait
     n = 0
     while time.time() < deadline:

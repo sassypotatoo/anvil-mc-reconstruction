@@ -61,7 +61,7 @@ Runner: `ubuntu-latest`. Two jobs:
 5. `bash tools/prepare-build.sh` — expands
    `native/{arm64-v8a,x86_64}/libpumpkin.so.xz` into
    `app/lib/<arch>/libpumpkin.so` and removes any `.xz` under `app/lib`.
-6. `bash tools/verify-patches.sh` — 65 static assertions covering the
+6. `bash tools/verify-patches.sh` — 72 static assertions covering the
    premium unlock and every Phase 2 backend gate (plus native library and
    resource-normalization checks).
 7. `java -Xmx6G -jar tools/apktool_3.0.3.jar b app --aapt "$AAPT2" -j 4

@@ -15,6 +15,27 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Onboarding retry-safe step transitions in the UI driver: `e31c5d00` — CI
+  run `52429688998` (result recorded below once complete).
+- Android settings background-optimization dialog matcher + Logs Web
+  Console gate docs (Phase 2 batch 6): `f1184b12` — CI red (run
+  `52429045882`); emulator failed early at onboarding because the Get
+  Started tap was lost (welcome page still visible), fixed in `e31c5d00`.
+- Setup-sheet pager handling in the UI driver + Phase 2 batch 6 (Logs Web
+  Console gate, `BackendGate.gateLogs`, `LogsFragment.G`): `6af0693b` —
+  CI red (run `52427943971`); server card "Survival World" / "Offline ·
+  Paper 26.4.1" created behind the sheet, failed only because the
+  `com.android.settings` battery dialog ("Let app always run in
+  background?") was not matched.
+- Setup-sheet notification/battery page paging + system dialog
+  auto-allow: `52c92da4` — CI red (run `52426678215`); sheet page 2 has
+  no Continue button, fixed in `6af0693b`.
+- First-run setup-sheet handling + full Quick Setup walker: `ff246115` —
+  CI red (run `52425497114`); full wizard walked to Start server, failed
+  because the setup sheet covered the server card.
+- Post-create server-card/dialog wait: `241d005e` — CI red (run
+  `52424238354`); wizard reached summary and Start server tapped, server
+  card hidden behind setup sheet.
 - Emulator ANR-dialog suppression + system-dialog handling in UI driver:
   `b7a59970` — CI green (run `52422599938`), tag
   `recovery/20261229-b7a59970`.
@@ -44,12 +65,31 @@ recovery-point scheme).
 
 ## CI status
 - **Latest green — run `52422599938` (commit `b7a59970`), conclusion
-  `success`**: build job (65 static patch checks including the new X1/y0
-  assertions, apktool build, zipalign, apksigner sign+verify, artifact
-  upload) and emulator smoke-test job (API 34 x86_64 emulator, APK
+  `success`**: build job (apktool build, zipalign, apksigner sign+verify,
+  artifact upload) and emulator smoke-test job (API 34 x86_64 emulator, APK
   installed, MainActivity launched, on-device UI checks passed through
   premium theme selection and Quick Setup name step, no Java/native crash,
   `smoke-logs` uploaded).
+- **Phase 2 batch 6 (Logs Web Console gate)** landed in `6af0693b` and is
+  documented in `docs/patches/backend-gate.md`; it rides along in the
+  driver-fix runs (build job green in `52427943971`, `52429045882`).
+- **Run history after `b7a59970`** (emulator job failures, all driver-side,
+  each fixed in the next commit): `52424238354` (`241d005e`), `52425497114`
+  (`ff246115`), `52426678215` (`52c92da4`), `52427943971` (`6af0693b`),
+  `52429045882` (`f1184b12`), `52429688998` (`e31c5d00`). The build job
+  passed every time (72 static assertions).
+- **Run `52429688998` (commit `e31c5d00`) — emulator progress**: onboarding,
+  full Quick Setup wizard, setup sheet (Continue → notifications permission →
+  battery dialog Allow) and server start all succeeded. `step12_servers_after_create.png`
+  shows the real running server card (title "Survival World", green
+  "Online (local) · 01:22", local IP
+  10.0.2.15:25565, Bedrock port 19132, "0 / 20 online", CPU 4%, TPS 14.6,
+  RAM 759MB, Stop button) — engine genuinely started. The run failed only
+  because `uiautomator dump` could not reach idle on the live server screen
+  and the driver re-read the stale `/sdcard/ui.xml` (old battery dialog),
+  yielding empty ids. Fixed in the next commit (`_dump_once` deletes the
+  old dump first, retries, and server-create accepts the engine service in
+  `dumpsys` as evidence; engine wait runs whenever the wizard finished).
 - **Failed and fixed — run `52421782984` (commit `964233f1`)**: emulator
   job failed because a system launcher ANR dialog (`Pixel Launcher isn't
   responding`, package `android`) covered the app and `uiautomator` dumped
@@ -147,7 +187,11 @@ recovery-point scheme).
   returns `Boolean.FALSE` (wrapped fetch/reminder); `C5/q.u()` returns
   immediately; `DashboardSocketService.onStartCommand` stops itself before
   any FirebaseAuth/socket connection.
-- `tools/verify-patches.sh`: 65 static assertions (all pass).
+- **Batch 6**: `BackendGate.gateLogs(View)` disables `webConsoleButton`
+  (0x7f0a09fe, opens `https://dashboard.anvil-mc.com`) in `LogsFragment.G`;
+  local console/filter/command input stay enabled; stock snapshot
+  `reference/stock-2.4.2/smali/com/armmc/app/ui/logs/LogsFragment.smali`.
+- `tools/verify-patches.sh`: 72 static assertions (all pass).
 
 ### Runtime verification (CI emulator, run `52422599938`, commit `b7a59970`)
 - **Launch**: `com.armmc.app.MainActivity` cold-started, resumed, process
