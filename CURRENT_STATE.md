@@ -74,8 +74,8 @@ recovery-point scheme).
   **PASS server-create** (engine service in dumpsys; server card "Survival
   World", "Online (local)"), **PASS engine** (`JarServerService` process
   `com.armmc.mobile:jar_server` running
-  `files/java/jre25/bin/java ... -jar files/server_1/paper-26.4.1-96?/93.jar nogui`
-  — logcat shows `paper-26.4.1-93.jar` — with `arm-mrp.jar` bootstrap and
+  `files/java/jre25/bin/java ... -jar files/server_1/paper-26.4.1-93.jar nogui`
+  with `arm-mrp.jar` bootstrap and
   Paper plugins spark/bStats/ViaVersion/floodgate/Geyser-Spigot loading),
   and `step13_engine_final.png` shows the running server card (Online
   (local) 05:08, TPS 20.0, RAM 738MB, Stop button); no fatal crash.
