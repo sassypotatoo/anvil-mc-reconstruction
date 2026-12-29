@@ -2,7 +2,7 @@
 
 ## Current phase
 **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
-**Phase 2 — backend/Google-auth UI gray-out: IN PROGRESS (batches 1–4 CI green; batch 5 next).**
+**Phase 2 — backend/Google-auth UI gray-out: CODE COMPLETE IN CI (batches 1–5 CI green; runtime verification pending).**
 
 ## Branch
 `main` (development for this repo is done directly on `main` per the project
@@ -10,6 +10,8 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Phase 2 batch 5: `804bfc93` — CI green (run `52416316097`), tag
+  `recovery/20261229-804bfc93`.
 - Phase 2 batch 4: `675421d0` — CI green (run `52414390609`), tag
   `recovery/20261229-675421d0`.
 - Phase 2 batch 3: `a3ccc776` (fixes `7477630d`) — CI green (run
@@ -20,11 +22,15 @@ recovery-point scheme).
 - Phase 1 final: `098860db` (docs) / `d094588a` (resource normalization).
 - Earlier: `f788fe66` (CI aapt2 staging), `70d344fe` (CI SDK fix),
   `e085974` (initial reconstruction).
-- Recovery tags: `recovery/20261229-2a44f553`,
+- Recovery tags: `recovery/20261229-804bfc93`, `recovery/20261229-675421d0`,
+  `recovery/20261229-a3ccc776`, `recovery/20261229-2a44f553`,
   `recovery/20261229-238b6545`, `recovery/20261229-098860db`,
   `recovery/20261229-d094588a`.
 
 ## CI status
+- **Batch 5 green — run `52416316097` (commit `804bfc93`), conclusion
+  `success`, ~1m** (all 65 static patch checks, apktool build, zipalign,
+  apksigner sign+verify, artifact upload passed).
 - **Batch 4 green — run `52414390609` (commit `675421d0`), conclusion
   `success`, 1m12s** (static checks, apktool build, zipalign, apksigner
   sign+verify, artifact upload all passed).
@@ -134,13 +140,32 @@ recovery-point scheme).
   snapshot for `BenchmarkIntroFragment` added; static checks now 60 PASS
   locally; `docs/patches/backend-gate.md` updated.
 
+- **Batch 5 (CI green, run `52416316097`, commit `804bfc93`, tag
+  `recovery/20261229-804bfc93`)**: `BackendGate$ServersGate` extended with
+  `promoHomeBanner` (0x7f0a0681) and `wrappedHomeBanner` (0x7f0a0aa6).
+  Patched: `g2/m.k()` / `l(...)` (self-update dialog + manual check),
+  `g2/m.d()` (download URL open), `g2/m.h(...)` (periodic update check loop)
+  all return immediately; `k2/f0.b(...)` returns `Boolean.FALSE` (stops
+  `/api/wrapped/` fetch and `WrappedReminder$Worker`); `C5/q.u()` returns
+  immediately (wrapped recap banner never rendered);
+  `DashboardSocketService.onStartCommand` calls `stopSelf()` and returns 2
+  before any FirebaseAuth/socket connection. Stock snapshots added for
+  `g2/m.smali`, `k2/f0.smali`, `C5/q.smali`, `DashboardSocketService.smali`;
+  static checks now 65 PASS locally; `docs/patches/backend-gate.md` updated
+  with Batch 5 and scope note.
+
 ## Ongoing
-- Phase 2 batch 5: remaining backend surfaces (dashboard socket actions,
-  voice/WebRTC, referrals, Discord role linking, Drive backup workers, FCM,
-  remaining feedback/tunnel call sites, self-update backend, `promoHomeBanner`).
+- Runtime verification of the reconstructed APK and the Phase 2 gray-out
+  behaviour on a device/emulator (not available in this environment).
 
 ## Remaining
 1. **Phase 2 — backend/Google-auth UI gray-out** (visible but disabled):
+   all planned UI gates are implemented in batches 1–5 (see
+   `docs/patches/backend-gate.md`). Background-only paths left as documented
+   stock plumbing: Drive backup workers (screen gated), FCM push service
+   (no UI), local LAN voice (tunnel voice needs gated claimed address),
+   remaining feedback/tunnel call sites reachable only through already-gated
+   screens. Check on device for any missed surface:
    - ~~Google Sign-In / email auth screens~~ (batch 1), ~~onboarding sign-up
      and paywall buttons~~ (batches 1–2);
    - ~~Subscription / Play Billing / Stripe screen~~ (batch 1), profile
@@ -151,17 +176,19 @@ recovery-point scheme).
     tunnel rows, feedback sheet, web dashboard sheet~~ (batch 3); remaining
     tunnel call sites (`Y1/A2`, `Y1/L6`, `R1/j`, `R1/i`, runtime API calls);
    - ~~AI crash analysis button (`ServersFragment.T0` / `LY1/k5`)~~ (batch 4);
-   - Web dashboard (`X1/h1`, `DashboardSocketService`, dashboard tile gated
-     in batch 2), voice chat/WebRTC (`W1/m`, `G3/i`, `I5/a`),
-     referrals (rows gated in batch 2; check profile menu sheet actions),
-     Discord role sync (`/api/discord/*`; row gated in batch 2),
-     Drive backup workers (`BackupUploadWorker`, `RestoreWorker`),
-     ~~benchmark submit (`BenchmarkService` `/api/benchmarks/submit`; intro
-     actions disabled in batch 4)~~,
-     remaining feedback call sites, self-update (`download.anvil-mc.com`),
-     FCM (`ArmMCMessagingService`); profile menu backend rows
-     (Check for updates, What's new, Link account, Send feedback) gated in
-     batch 4;
+   - ~~profile menu backend rows (Check for updates, What's new, Link
+     account, Send feedback)~~, ~~benchmark submit (`BenchmarkService`
+     `/api/benchmarks/submit`; intro actions)~~ (batch 4);
+   - ~~self-update check/dialog/download (`g2/m`), wrapped recap fetch/render
+     and reminders (`k2/f0`, `C5/q`), Servers promo and wrapped banners,
+     live dashboard socket (`DashboardSocketService`)~~ (batch 5);
+   - Remaining background-only stock plumbing (not user-visible, documented
+     in `docs/patches/backend-gate.md`): voice chat/WebRTC tunnel paths
+     (`W1/m`, `G3/i`, `I5/a`; local LAN voice works without backend),
+     Drive backup workers (`BackupUploadWorker`, `RestoreWorker`; screen
+     gated), FCM (`ArmMCMessagingService`), remaining feedback/tunnel call
+     sites reachable only through gated UI, referrals/Discord role sync
+     (rows gated);
    - Show a visible "unavailable in reconstruction" indicator where feasible.
 2. Runtime verification on emulator/device (not yet available in CI): app
    launch, premium theme selection, no crashes; optional CI emulator smoke
@@ -171,18 +198,21 @@ recovery-point scheme).
 4. Confirm Firebase/App Check behaviour of the re-signed app; document.
 
 ## Known problems / limitations
-- **Phase 2 partially implemented**: batches 1–4 gray out the auth,
-  subscription, claim-address, change-subdomain, onboarding sign-up/paywall
-  entry points, the profile auth/backend rows, the Drive Backups screen, the
-  feedback and web dashboard sheets, the three tunnel dialogs, Servers
-  banners, Quick Setup tunnel region cards, server-card tunnel rows, the
-  profile menu backend rows (Check for updates, What's new, Link account,
-  Send feedback), the startup-failure AI analyze button and the Benchmark
-  intro actions. Dashboard socket actions, voice chat/WebRTC, referrals,
-  Discord role linking, Drive backup workers, FCM, remaining feedback/tunnel
-  call sites and the self-update backend remain in stock form (entitlement
-  unlocked so real backend calls can still be attempted). This is incomplete
-  against the requirement.
+- **Phase 2 status**: batches 1–5 gray out the auth, subscription,
+  claim-address, change-subdomain, onboarding sign-up/paywall entry points,
+  the profile auth/backend rows, the Drive Backups screen, the feedback and
+  web dashboard sheets, the three tunnel dialogs, Servers banners (including
+  promo and wrapped recap banners), Quick Setup tunnel region cards,
+  server-card tunnel rows, the profile menu backend rows (Check for updates,
+  What's new, Link account, Send feedback), the startup-failure AI analyze
+  button, the Benchmark intro actions, the wrapped recap fetch/render/reminder
+  paths, the self-update check/dialog/download paths and the live dashboard
+  socket service. Background-only items left as documented stock plumbing:
+  Drive backup workers (screen gated), FCM push service (no UI), local LAN
+  voice chat (working without backend; tunnel voice requires the gated
+  claimed address), and some remaining feedback/tunnel call sites reachable
+  only through already-gated screens. Runtime behavior of all gates is still
+  unverified on a device.
 - **Runtime behaviour of the rebuilt APK is unverified** (no device/emulator
   run; only CI build + sign/verify + static patch checks are verified).
 - **Signing certificate differs from the Play release** (by design): Google
@@ -206,8 +236,8 @@ recovery-point scheme).
   logs (non-failing; cosmetic).
 
 ## Next task
-Phase 2 batch 5: gate the remaining backend-dependent surfaces (dashboard
-socket actions, voice chat/WebRTC, referrals, Discord role linking, Drive
-backup workers, FCM, remaining feedback/tunnel call sites, self-update
-backend) with `BackendGate`, adding static assertions, stock snapshots, docs,
-commit + push + CI monitoring per batch.
+Runtime verification of the rebuilt APK on an emulator/device: app launch,
+premium theme selection, no crashes, and confirmation that every gated
+surface is visible but unclickable; also verify `libarmor` unsealing of
+`arm-mrp.jar.enc` under the reconstruction certificate and document the
+Firebase/App Check behaviour of the re-signed build.
