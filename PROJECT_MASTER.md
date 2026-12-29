@@ -129,6 +129,11 @@ Patches (Phase 1 — applied, verified statically in CI):
 3. `LB1/x;->b(Ll7/l;)V` (UserSubscriptionManager callback used by
    ProfileFragment and X1/X0) → invoke callback with `Boolean.TRUE`, no
    Firestore call.
+4. `X1/y0;->c(...)` case 0 (`:pswitch_1`) — the `LB1/x.f`
+   billing-state flow transform — no longer consumes billed `false` values;
+   it always calls `ProfileFragment.x0(true)`, so billing-state emissions
+   cannot reset the profile's premium state `q0` back to locked (verified
+   on-device in run `52422599938`: theme locks hidden, Dracula applied).
 
 Premium features unlocked by the gate (all real functionality):
 
@@ -173,12 +178,13 @@ shown grayed out and disabled. Status is tracked per feature in
 
 ### Unimplemented / unverified
 - Anything not listed as completed in `CURRENT_STATE.md`.
-- CI now runs an API 34 x86_64 emulator smoke test (`smoke-test` job) that
-  installs the signed APK, launches MainActivity and drives onboarding plus
-  the Profile screen to verify the core Phase 2 gates on-device (see
-  `CURRENT_STATE.md`, run `52418729610`). Runtime verification of premium
-  theme selection, server creation/engine start, `libarmor` unsealing and
-  the remaining gated screens is still pending.
+- CI runs an API 34 x86_64 emulator smoke test (`smoke-test` job) that
+  installs the signed APK, launches MainActivity and drives onboarding,
+  Profile gates, the premium theme dialog (locks hidden, Dracula applied),
+  the setup-type screen and the Quick Setup name step on-device (see
+  `CURRENT_STATE.md`, run `52422599938`). Runtime verification of the
+  remaining Quick Setup steps, server creation/engine start, `libarmor`
+  unsealing and the remaining gated screens is still pending.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.

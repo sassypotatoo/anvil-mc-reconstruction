@@ -2,8 +2,12 @@
 
 ## Current phase
 - **Phase 1 — Build pipeline + premium entitlement unlock: COMPLETE (CI green).**
-- **Phase 2 — backend/Google-auth UI gray-out: COMPLETE; core gates verified
-  on-device in the CI emulator smoke test (run `52418729610`).**
+- **Phase 2 — backend/Google-auth UI gray-out: COMPLETE; core gates, premium
+  theme unlock and Quick Setup entry verified on-device in the CI emulator
+  smoke test (run `52422599938`).**
+- **Runtime verification — in progress:** premium theme selection verified
+  on-device (locks hidden, Dracula applied); server creation beyond the name
+  step and engine start/stop are next.
 
 ## Branch
 `main` (development for this repo is done directly on `main` per the project
@@ -11,6 +15,15 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Emulator ANR-dialog suppression + system-dialog handling in UI driver:
+  `b7a59970` — CI green (run `52422599938`), tag
+  `recovery/20261229-b7a59970`.
+- Premium theme unlock fix (billing-state flows no longer reset `q0` to
+  false): `964233f1` — CI red (run `52421782984`), fixed by `b7a59970`
+  (emulator launcher ANR dialog). Stock snapshot
+  `reference/stock-2.4.2/smali/X1/y0.smali`; 3 new static checks.
+- Premium theme selection + Quick Setup entry on-device: `d5b01702` — CI
+  green (run `52418729610`).
 - Runtime smoke test hardening + UI gate driver: `5d083666` — CI green (run
   `52418729610`), tag `recovery/20261229-5d083666` (includes UI driver
   commit `833c3839`).
@@ -30,12 +43,21 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
-- **Latest green — run `52418729610` (commit `5d083666`), conclusion
-  `success`**: build job 1m+ (65 static patch checks, apktool build,
-  zipalign, apksigner sign+verify, artifact upload) and emulator smoke-test
-  job 3m39s (API 34 x86_64 emulator, APK installed, MainActivity launched on
-  first attempt and resumed, all on-device UI gate checks passed, no
-  Java/native crash, `smoke-logs` uploaded).
+- **Latest green — run `52422599938` (commit `b7a59970`), conclusion
+  `success`**: build job (65 static patch checks including the new X1/y0
+  assertions, apktool build, zipalign, apksigner sign+verify, artifact
+  upload) and emulator smoke-test job (API 34 x86_64 emulator, APK
+  installed, MainActivity launched, on-device UI checks passed through
+  premium theme selection and Quick Setup name step, no Java/native crash,
+  `smoke-logs` uploaded).
+- **Failed and fixed — run `52421782984` (commit `964233f1`)**: emulator
+  job failed because a system launcher ANR dialog (`Pixel Launcher isn't
+  responding`, package `android`) covered the app and `uiautomator` dumped
+  it instead; fixed in `b7a59970` (`hide_error_dialogs`,
+  `anr_show_background 0`, animation scales 0, plus Wait/BACK dismissal in
+  `ui_dump()`).
+- **Run `52418729610` (commit `5d083666`), conclusion `success`**:
+  build job + emulator smoke-test job (onboarding, core gates).
 - **Emulator smoke test green — run `52416868120` (commit `64aa4c65`),
   conclusion `success`** (build 1m7s, emulator 2m50s): cold launch, welcome
   onboarding screen rendered, no crash.
@@ -127,6 +149,37 @@ recovery-point scheme).
   any FirebaseAuth/socket connection.
 - `tools/verify-patches.sh`: 65 static assertions (all pass).
 
+### Runtime verification (CI emulator, run `52422599938`, commit `b7a59970`)
+- **Launch**: `com.armmc.app.MainActivity` cold-started, resumed, process
+  alive, zero Java/native crashes; stock UMP/ads consent WebView flake and
+  launcher ANR dialog handled by retry and dialog suppression/dismissal.
+- **On-device UI checks (all PASS; 10 steps dumped + screenshotted)**:
+  - welcome/edition/account gates: `getStartedButton` enabled,
+    `logInLink` disabled; `continueGoogleButton` and
+    `signUpEmailButton` disabled, `skipForNowText` enabled;
+  - main screen reached; Profile gates (`backupsTile`, `dashboardTile`,
+    `signInButton`, `signUpBenefitButton` etc. `enabled=false`,
+    `themeRow enabled=true` after scroll);
+  - **premium theme unlock verified**: theme dialog shows all four lock
+    icons hidden (`themeDraculaLock`, `themeTokyoNightLock`,
+    `themeMonokaiLock`, `themeRosePineLock` absent), `themeDraculaCard
+    enabled=true`, tapping Dracula closes the dialog, Profile shows
+    "Dracula" and the UI switches to the dark violet palette
+    (`step6_theme_dialog.png`, `step7_theme_dracula.png`);
+  - **server flow entry verified**: `navServers` →
+    `createInstanceButton` → setup-type screen (`quickSetupCard` and
+    `fullSetupCard` enabled) → Quick Setup name step
+    (`serverNameInput`, `nextStepButton`, suggestion chips,
+    "Guided setup Step 1/7", four step groups Basics/Software/Settings/
+    Launch) — `step8_servers_empty` … `step10_quick_setup_name`.
+- **Fix verified in this run**: commit `964233f1` patches
+  `X1/y0.c` case 0 (`:pswitch_1`) to always call
+  `ProfileFragment.x0(true)`; previously the `LB1/x.f` billing-state
+  flow emitted `false` and reset `q0`, making locks reappear.
+- **Still not verified on-device**: Quick Setup steps 2–10, jar download,
+  server creation completion, engine start/stop (`JarServerService`,
+  `PumpkinService`), logs/console screen, `libarmor` unsealing.
+
 ### Runtime verification (CI emulator, run `52418729610`)
 - Job `smoke-test` in `.github/workflows/android.yml`: API 34
   `google_apis` x86_64 `pixel_4`, KVM enabled, runs
@@ -169,13 +222,12 @@ recovery-point scheme).
 
 ## Remaining
 1. **Runtime verification of features not yet exercised on-device**:
-   - premium theme selection/application (only `themeRow enabled=true` was
-     verified; selecting a premium theme and confirming it persists was not);
-   - server creation and server engine start/stop through the real UI (the
-     "Create your first server" flow was not driven; engine JAR download and
-     local server process not yet executed on the emulator);
-   - Quick Setup flow and any remaining gated surfaces reachable through
-     it;
+   - Quick Setup server creation beyond the name step (software, jar
+     download, RAM, world, tunnel, summary, addons, EULA → start server);
+   - server engine start/stop through the real UI (`JarServerService`,
+     `PumpkinService`, embedded JVM/native runtime, downloads, logs/console);
+   - remaining gated surfaces reachable through Quick Setup and other
+     screens;
    - remaining background-only stock plumbing intentionally left (documented
      in `docs/patches/backend-gate.md`): voice chat/WebRTC tunnel paths
      (`W1/m`, `G3/i`, `I5/a`; local LAN voice works without backend),
@@ -209,17 +261,20 @@ recovery-point scheme).
   retries up to 3 times and fails on any detected crash; this is an
   emulator-image issue, not an app crash on normal devices.
 - **Phase 2 gates coverage**: the emulator driver verifies the core surfaces
-  (onboarding welcome/account, Profile). Other gated screens (login/signup,
-  subscription, claim address, change subdomain, Quick Setup, tunnel
-  dialogs, feedback, dashboard sheet, benchmark intro, backups, menu rows)
-  are statically verified only.
+  (onboarding welcome/account, Profile, premium theme dialog, setup-type
+  screen). Other gated screens (login/signup, subscription, claim address,
+  change subdomain, Quick Setup tunnel cards, tunnel dialogs, feedback,
+  dashboard sheet, benchmark intro, backups, menu rows) are statically
+  verified only.
 - **Direct development on `main`** per project owner instruction (documented
   exception in `GITHUB_WORKFLOW.md`).
 - Node.js 20 deprecation warning from `actions/upload-artifact@v4` /
   `actions/download-artifact@v4` in CI logs (non-failing; cosmetic).
 
 ## Next task
-Drive additional on-device runtime verification in the emulator smoke test
-(premium theme selection, server creation/engine start), and verify/document
-`libarmor` unsealing and App Check behaviour; optionally add visible
-"unavailable in reconstruction" indicators.
+Extend `tools/runtime-check.py` to drive the full Quick Setup server
+creation on-device (name → software → jar download → RAM → settings →
+local tunnel → summary → addons → EULA → Start server), then verify the real
+server engine start (services, logs, server files) in CI; afterwards verify
+and document `libarmor` unsealing and App Check behaviour; optionally add
+visible "unavailable in reconstruction" indicators.

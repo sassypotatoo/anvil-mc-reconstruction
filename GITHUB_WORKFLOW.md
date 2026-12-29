@@ -82,6 +82,9 @@ Runs on `ubuntu-latest` with `reactivecircus/android-emulator-runner@v2`
 
 1. Downloads the signed APK artifact.
 2. `bash tools/smoke-test.sh`:
+   - sets `settings put global hide_error_dialogs 1`,
+     `settings put secure anr_show_background 0` and animation scales 0
+     (suppresses stray launcher ANR dialogs on slow emulators);
    - installs the APK and launches `com.armmc.app.MainActivity`;
    - detects Java crashes, native crashes (`Process:` / `Cmdline:` /
      `>>> pkg <<<` / `Fatal signal`), and ANRs; requires MainActivity to be
@@ -89,13 +92,19 @@ Runs on `ubuntu-latest` with `reactivecircus/android-emulator-runner@v2`
      (the API 34 image's system WebView 113 intermittently SIGTRAPs during
      first Chromium ICU init, triggered by the stock UMP/ads consent SDK);
    - runs `tools/runtime-check.py`, which drives onboarding → account →
-     main → Profile via `uiautomator dump` + `input tap` and asserts the
-     Phase 2 gates: `logInLink`, `continueGoogleButton`,
-     `signUpEmailButton` and profile rows (`signUpBenefitButton`,
-     `signInButton`, `dashboardTile`, `backupsTile`, plus the other
-     profile rows when present) are `enabled="false"`, while
-     `getStartedButton`, `skipForNowText` and local `themeRow` are
-     enabled; saves XML dumps and screenshots per step;
+     main → Profile → theme dialog → Servers → setup-type → Quick Setup
+     name step via `uiautomator dump` + `input tap` and asserts the
+     Phase 2 gates plus the premium unlock: `logInLink`,
+     `continueGoogleButton`, `signUpEmailButton` and profile rows
+     (`signUpBenefitButton`, `signInButton`, `dashboardTile`,
+     `backupsTile`, plus the other profile rows when present) are
+     `enabled="false"`, while `getStartedButton`, `skipForNowText` and
+     local `themeRow` are enabled; the theme dialog hides all four premium
+     lock icons and applying Dracula closes the dialog (`X1/y0` premium
+     state guard); `quickSetupCard`/`fullSetupCard` are enabled and the
+     Quick Setup name step is reached; `ui_dump()` dismisses stray
+     "isn't responding" system dialogs (Wait/BACK) and retries; saves XML
+     dumps and screenshots per step;
    - re-checks crash buffers after UI verification.
 3. Uploads `smoke-logs/` as artifact `smoke-test-logs` (`if: always()`).
 
