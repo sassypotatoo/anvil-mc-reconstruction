@@ -31,8 +31,16 @@ failures = []
 ALL_TEXTS = []
 
 
-def adb(*args, check=True, binary=False):
-    p = subprocess.run(["adb", *args], capture_output=True, text=not binary)
+def adb(*args, check=True, binary=False, timeout=60):
+    try:
+        p = subprocess.run(["adb", *args], capture_output=True, text=not binary,
+                           timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # e.g. `uiautomator dump` can block indefinitely on a screen that
+        # never reaches an idle state (live server card updates). Kill it
+        # and let the caller retry/move on instead of hanging the job.
+        print("INFO adb timeout after %ss: adb %s" % (timeout, " ".join(args[:4])))
+        return b"" if binary else ""
     if check and p.returncode != 0:
         err = p.stderr if not binary else p.stderr.decode("utf-8", "replace")
         raise RuntimeError("adb " + " ".join(args) + " failed: " + str(err))
@@ -62,11 +70,11 @@ def _dump_once():
     """Return the current UI xml string, or None if uiautomator could not
     produce a dump (e.g. 'could not get idle state' while a live server
     card updates its stats)."""
-    adb("shell", "rm", "-f", "/sdcard/ui.xml", check=False)
-    out = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False)
+    adb("shell", "rm", "-f", "/sdcard/ui.xml", check=False, timeout=15)
+    out = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False, timeout=25)
     if isinstance(out, bytes):
         out = out.decode("utf-8", "replace")
-    xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False)
+    xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False, timeout=15)
     if isinstance(xml, bytes):
         xml = xml.decode("utf-8", "replace")
     if not xml.strip().startswith("<?xml"):
@@ -74,10 +82,10 @@ def _dump_once():
     return xml, ""
 
 
-def ui_dump(name, retries=5):
+def ui_dump(name, retries=3, rounds=3):
     global ALL_TEXTS
     last_err = ""
-    for _ in range(8):
+    for _ in range(rounds):
         xml = None
         for attempt in range(retries):
             xml, last_err = _dump_once()
@@ -692,7 +700,7 @@ if wizard_finished:
     n = 0
     while time.time() < deadline:
         svc = services_dump()
-        nodes = ui_dump("step13_engine_wait")
+        nodes = ui_dump("step13_engine_wait", retries=2, rounds=1)
         status = nodes.get("statusText", {}).get("text", "")
         step_txt = nodes.get("startupStepText", {}).get("text", "")
         sname = nodes.get("serverName", {}).get("text", "")
@@ -717,7 +725,7 @@ if wizard_finished:
         n += 1
         time.sleep(5)
     screenshot("step13_engine_final")
-    cur = ui_dump("step13_engine_final")
+    cur = ui_dump("step13_engine_final", retries=2, rounds=2)
     status = cur.get("statusText", {}).get("text", "")
     print("INFO engine final: status=%r ids=%s" % (status, ", ".join(sorted(cur)[:60])))
     save_logcat("JarServerService|PumpkinService|VMLauncher|jrelauncher|jar_server|pumpkin_server|Unseal|libarmor|arm-mrp|Paper", "engine-logcat.txt")

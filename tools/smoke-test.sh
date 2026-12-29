@@ -116,7 +116,7 @@ adb exec-out screencap -p > smoke-logs/screen.png || true
 
 echo "Launch OK: $ACT resumed (pid $PID), no fatal crash at startup."
 
-if ! python3 tools/runtime-check.py; then
+if ! python3 -u tools/runtime-check.py; then
   echo "ERROR: on-device UI verification failed" >&2
   adb logcat -d > smoke-logs/logcat-ui-failure.txt || true
   adb logcat -d -b crash > smoke-logs/crash-ui-failure.txt || true

@@ -73,11 +73,28 @@ recovery-point scheme).
 - **Phase 2 batch 6 (Logs Web Console gate)** landed in `6af0693b` and is
   documented in `docs/patches/backend-gate.md`; it rides along in the
   driver-fix runs (build job green in `52427943971`, `52429045882`).
+- **Run `52431174597` (commit `250ff315`) — cancelled at the 45-min job
+  timeout; build job green**: the emulator driver reached the end —
+  `engine-services.txt` shows `ServiceRecord{bb4c9df u0
+  com.armmc.mobile/com.armmc.app.JarServerService}` and the
+  `PASS engine` branch was taken — then hung inside `uiautomator dump` on
+  the live server card (no subprocess timeout) and the buffered Python
+  stdout was lost when the job was cancelled. Logcat from run `52429688998`
+  already shows the real engine chain: `libjrelauncher.so loaded`,
+  `java ... -jar files/jars/arm-mrp.jar` (bootstrap), then
+  `JarServerService` process `com.armmc.mobile:jar_server` running
+  `/data/data/com.armmc.mobile/files/java/jre25/bin/java ... -jar
+  /data/data/com.armmc.mobile/files/server_1/paper-26.4.1-93.jar nogui`
+  with Paper plugins (spark, bStats, ViaVersion, floodgate,
+  Geyser-Spigot) loading and `elf_patcher` rewriting JNA/async-profiler
+  libs. Fixed in the next commit (`adb()` timeout, bounded
+  `ui_dump` retries, `python3 -u`).
 - **Run history after `b7a59970`** (emulator job failures, all driver-side,
   each fixed in the next commit): `52424238354` (`241d005e`), `52425497114`
   (`ff246115`), `52426678215` (`52c92da4`), `52427943971` (`6af0693b`),
-  `52429045882` (`f1184b12`), `52429688998` (`e31c5d00`). The build job
-  passed every time (72 static assertions).
+  `52429045882` (`f1184b12`), `52429688998` (`e31c5d00`), `52431174597`
+  (`250ff315`, cancelled). The build job passed every time (72 static
+  assertions).
 - **Run `52429688998` (commit `e31c5d00`) — emulator progress**: onboarding,
   full Quick Setup wizard, setup sheet (Continue → notifications permission →
   battery dialog Allow) and server start all succeeded. `step12_servers_after_create.png`
