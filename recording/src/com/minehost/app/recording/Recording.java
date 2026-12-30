@@ -362,9 +362,13 @@ public final class Recording {
     private static String configEvidencePath() {
         if (appContext == null) return null;
         try {
-            File prefs = new File(new File(appContext.getApplicationInfo().dataDir, "shared_prefs"),
-                    "server_prefs.xml");
-            return existingPath(prefs);
+            File dir = new File(appContext.getApplicationInfo().dataDir, "shared_prefs");
+            File prefs = new File(dir, "server_prefs.xml");
+            String existing = existingPath(prefs);
+            if (existing != null) return existing;
+            // onServersSaved fires just before apply() flushes a brand-new prefs
+            // file; return the real target path once its directory exists.
+            return dir.isDirectory() ? prefs.getAbsolutePath() : null;
         } catch (Throwable ignored) {
             return null;
         }
