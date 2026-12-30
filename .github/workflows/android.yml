@@ -81,6 +81,15 @@ jobs:
             verification/automation/AutomationMathTest.java
           java -cp build/automation-test com.minehost.app.recording.AutomationMathTest
 
+      - name: Test security PIN hashing (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/security-test
+          javac -source 8 -target 8 -Xlint:-options -d build/security-test \
+            recording/src/com/minehost/app/recording/PinHasher.java \
+            verification/security/PinHasherTest.java
+          java -cp build/security-test com.minehost.app.recording.PinHasherTest
+
       - name: Compile recording Java sources to Smali
         run: bash tools/build-recording.sh
 

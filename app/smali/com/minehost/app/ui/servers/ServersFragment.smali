@@ -24870,6 +24870,15 @@
 .method public final t0(Lcom/minehost/app/ui/servers/ServerData;)V
     .locals 11
 
+    invoke-static {p0, p1}, Lcom/minehost/app/features/SecurityLockGate;->guardDelete(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_security_gate_ok
+
+    return-void
+
+    :cond_security_gate_ok
     const/4 v0, 0x2
 
     invoke-virtual {p0, p1}, Lcom/minehost/app/ui/servers/ServersFragment;->m1(Lcom/minehost/app/ui/servers/ServerData;)Z

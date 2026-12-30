@@ -689,6 +689,51 @@ check("com.minehost.app.widget.ServerTileService" in read("app/AndroidManifest.x
       "BIND_QUICK_SETTINGS_TILE" in read("app/AndroidManifest.xml"),
       "Quick Settings tile service is registered in manifest")
 
+pin_hasher = read("recording/src/com/minehost/app/recording/PinHasher.java")
+for token in ("PBKDF2WithHmacSHA256", "constantTimeEquals", "derive(", "newSalt",
+              "SALT_BYTES", "toHex", "fromHex"):
+    check(token in pin_hasher, "PinHasher.java contains " + token)
+check("android." not in pin_hasher and "androidx." not in pin_hasher,
+      "PinHasher.java is pure Java and JVM-testable")
+pin_test = read("verification/security/PinHasherTest.java")
+check("PIN_HASHER_OK" in pin_test and "PinHasher.verify" in pin_test,
+      "host-side security PIN hashing test present")
+check("Test security PIN hashing" in workflow_src and
+      "verification/security" in workflow_src,
+      "CI runs host-side security PIN hashing test")
+
+security_lock = read("recording/src/com/minehost/app/features/SecurityLock.java")
+for token in ("minehost_security_lock", "PBKDF2", "PinHasher.verify", "isDeviceSecure",
+              "createConfirmDeviceCredentialIntent", "MAX_FAILURES", "LOCKOUT_MS",
+              "isValidPin", "KEY_LOCKOUT_UNTIL"):
+    check(token in security_lock, "SecurityLock.java contains " + token)
+security_gate = read("recording/src/com/minehost/app/features/SecurityLockGate.java")
+for token in ("guardDelete", "completePending", "cancelPending", '"t0"', "SecurityLock.isEnabled"):
+    check(token in security_gate, "SecurityLockGate.java contains " + token)
+security_activity = read("recording/src/com/minehost/app/features/SecurityLockActivity.java")
+for token in ("Security lock", "Unlock", "Use device screen lock", "createDeviceCredentialIntent",
+              "SecurityLockGate.completePending", "SecurityLockGate.cancelPending",
+              "FeatureTheme.cardBox", "FeatureTheme.button"):
+    check(token in security_activity, "SecurityLockActivity.java contains " + token)
+security_ui = read("recording/src/com/minehost/app/features/SecurityLockUi.java")
+for token in ("Security lock", "Turn on security lock", "Change PIN",
+              "Turn off security lock", "SecurityLock.isEnabled", "SecurityLock.verifyPin",
+              "FeatureTheme.cardBox", "FeatureTheme.button"):
+    check(token in security_ui, "SecurityLockUi.java contains " + token)
+check("com.minehost.app.features.SecurityLockActivity" in read("app/AndroidManifest.xml"),
+      "security lock activity is registered in manifest")
+check("SecurityLockUi;->attach(Landroid/view/View;)V" in read(
+      "app/smali/com/minehost/app/ui/profile/ProfileFragment.smali"),
+      "security lock UI is attached to Profile screen")
+servers_smali = read("app/smali/com/minehost/app/ui/servers/ServersFragment.smali")
+t0_body = method_body(servers_smali, ".method public final t0(Lcom/minehost/app/ui/servers/ServerData;)V")
+guard_idx = t0_body.find("SecurityLockGate;->guardDelete(Ljava/lang/Object;Ljava/lang/Object;)Z")
+if_idx = t0_body.find("if-eqz v0, :cond_security_gate_ok")
+const_idx = t0_body.find("const/4 v0, 0x2")
+check(guard_idx > 0 and if_idx > guard_idx and const_idx > if_idx and
+      "return-void" in t0_body[if_idx:const_idx],
+      "server delete flow is guarded by security lock before the delete dialog")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)
