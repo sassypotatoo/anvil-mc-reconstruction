@@ -303,6 +303,43 @@ data) under `recording/src/com/minehost/app/recording/`:
   triggers are implemented and statically/parser verified but not yet
   exercised end-to-end in the CI emulator driver.
 
+### MineHost feature additions (build/JVM/static verified; CI run `52827615264`)
+
+All use real data/actions, reuse existing systems, and keep the existing
+MineHost styling and light/dark themes:
+
+- **Quick Settings tile**: stop-state fix for the existing tile.
+- **Old-phone dedicated mode**: dedicated-mode path for lower-end devices.
+- **Whitelist join-request inbox**: persistent inbox of real join requests;
+  Allow applies when the server is running.
+- **Automation**: read-only panel in Logs over the existing scheduler;
+  time-based tasks only (`everyMinutes` / `dailyAtMinutes`, 5-minute daily
+  window, `onlyWithPlayers`), state in `scheduled_tasks_state`, pure-Java
+  `AutomationMath` with host-JVM test.
+- **Expanded Analytics**: period stats (sessions, players, online now,
+  disconnects, peak concurrent, playtime, average session, uptime, hourly
+  buckets, prior-period comparison), trend rows and per-server comparison;
+  uptime is for the selected server and requires recorded lifecycle events.
+- **Security lock**: PBKDF2 salted PIN in `minehost_security_lock`, 5
+  failures → 30-second lockout, optional device-credential fallback; gates
+  server deletion from `ServersFragment.t0` via `SecurityLockGate`.
+- **Tap & Share**: implemented over the existing GMS Nearby Connections
+  stack (not NFC; reflection client with compile-only stubs excluded from
+  dex, `zzbz.notifyListener` payload hook). Shares profiles, sends/accepts/
+  declines local friend requests and shows a local friends list while the
+  Nearby session is live. Snapshots are world-only ZIPs (only `world`,
+  `world_nether`, `world_the_end`; never server jars, configs, ops,
+  whitelist or logs), framed with `MHTS` chunks (16 KiB, one in flight,
+  status/timeout, cancellation), a manifest with SHA-256 verification, and
+  non-destructive import into a new server entry. Import clones an existing
+  server entry as a template or uses a default paper/1.21.1 placeholder that
+  must be reviewed/configured before starting. New feature UIs and
+  two-device Nearby transfer are not yet exercised end-to-end in the
+  emulator driver.
+- **Deferred backend phase** (not faked): co-admin collaboration, whitelist
+  share links/remote approval, permanent accounts/cloud friend sync/server
+  sync.
+
 ### Genuinely operational (kept intact)
 - Server engines and launchers (embedded JVM, native Pumpkin, Java jars
   downloaded from public catalogs), server management, console, file
@@ -340,6 +377,13 @@ shown grayed out and disabled. Status is tracked per feature in
   onboarding, Web Console) are statically verified only; world import/
   restore, restart event triggers, add-on update/remove and live Bedrock
   joins are not yet exercised end-to-end in CI.
+- MineHost feature batch (Quick Settings tile, dedicated mode, whitelist
+  join-request inbox, Automation, expanded Analytics, Security lock and
+  Tap & Share) is compiled, statically checked and covered by host-JVM tests
+  (`PinHasherTest`, `TapShareProtocolTest`) in CI run `52827615264`
+  (commit `3ea4b7b7`); the new UIs and two-device Nearby transfer are not
+  yet exercised end-to-end in the emulator driver. Backend collaboration/
+  cloud features are deferred.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.

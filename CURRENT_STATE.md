@@ -1,6 +1,21 @@
 # Current State
 
 ## Current phase
+- **MineHost feature batch — implemented, build/JVM/static verified, CI green
+  (run `52827615264`, commit `3ea4b7b7`):** Quick Settings tile stop state,
+  old-phone dedicated mode, persistent whitelist join-request inbox,
+  Automation read-only panel (existing scheduler, time-based tasks), expanded
+  Analytics dashboard (period stats, trends, server comparison), Security lock
+  (PBKDF2 PIN, lockout, optional device credential, gates server deletion),
+  and Tap & Share (Nearby Connections profiles, friend requests/accept/decline,
+  local friends list, world-only snapshot transfer with manifest, SHA-256
+  verification, cancellation and non-destructive import into a new server).
+  Build job and host-JVM tests (`PinHasherTest`, `TapShareProtocolTest`)
+  passed; the existing emulator smoke test passed. New feature UIs and
+  two-device Nearby transfer are not yet exercised end-to-end in the emulator
+  driver (see limitations below). Backend phase (co-admin collaboration,
+  whitelist share links/remote approval, cloud accounts/friend/server sync)
+  remains intentionally deferred.
 - **Player Analytics, Server Incident Timeline and evidence paths — COMPLETE
   (CI green):** the on-device recorder now stores player sessions with
   platform/XUID identity (Java, Geyser/Floodgate Bedrock), computes peak
@@ -51,6 +66,12 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- MineHost feature batch: `53082963` (Quick Settings tile stop state),
+  `928db83d` / `b91757ee` (dedicated mode + whitelist join-request inbox),
+  `e84c5fb7` (Automation panel), `4565a47f` (expanded Analytics),
+  `bf45aa91` (Security lock), `359bdb59` (Tap & Share + Analytics nested
+  query classes), `3ea4b7b7` (TapShareNearby effectively-final fix) — CI
+  run `52827615264` green (build + emulator smoke).
 - Player Analytics / Incident Timeline / evidence paths:
   `4c70a05a` (peak concurrency, Bedrock/Geyser/Floodgate identity parser,
   add-on and world events, evidence paths, overlapping Mineflayer bots) — CI
@@ -118,6 +139,14 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
+- **MineHost feature batch — run `52827615264` (commit `3ea4b7b7`),
+  conclusion `success`:** build job green with JVM tests
+  `PinHasherTest` and `TapShareProtocolTest` (message/profile/manifest
+  round-trip, chunked snapshot reassembly, SHA-256 tamper rejection, safe
+  world-only extraction), Nearby stubs compiled to classpath only and not
+  dexed, static patch checks, apktool/aapt2 build and signing; existing
+  emulator smoke job green. The emulator driver was not extended to drive
+  the new feature UIs or two-device Nearby sessions.
 - **Latest green — run `52714169727` (commit `f92f2aaa`), conclusion
   `success`:** build job green (host-JVM `IdentityParserTest` before Smali
   compilation, static checks including recording sources/hooks and
@@ -311,6 +340,35 @@ recovery-point scheme).
   `.class` directive typo, fixed in `238b6545`).
 
 ## Completed
+
+### MineHost feature batch (build/JVM/static verified, CI green run `52827615264`)
+
+- **Quick Settings tile**: fixed stop state handling (`53082963`).
+- **Old-phone dedicated mode + whitelist join-request inbox**: dedicated mode
+  path and persistent join-request inbox (Allow applies when the server is
+  running); commits `928db83d`, `b91757ee`.
+- **Automation**: read-only Automation panel in Logs over the existing
+  scheduler; time-based tasks only (`everyMinutes` / `dailyAtMinutes`,
+  5-minute daily window, `onlyWithPlayers`), state in
+  `scheduled_tasks_state`, pure-Java `AutomationMath` with JVM test
+  (`e84c5fb7`).
+- **Expanded Analytics**: `PeriodStats`, `TrendRow`, `ServerCompareRow`
+  queries and dashboard; uptime for the selected server requires recorded
+  lifecycle events (`4565a47f`, nested classes completed in `359bdb59`).
+- **Security lock**: salted PBKDF2 PIN in `minehost_security_lock`, 5
+  failures trigger 30-second lockout, optional device-credential fallback;
+  gates server deletion from `ServersFragment.t0` via
+  `SecurityLockGate.guardDelete` (`bf45aa91`).
+- **Tap & Share**: GMS Nearby Connections (reflection client, separate
+  compile-time stubs not dexed, `zzbz.notifyListener` payload hook),
+  profile sharing, local friend request/accept/decline, local friends list,
+  and world-only snapshot transfer (magic `MHTS` framing, 16 KiB chunks,
+  one in-flight chunk with status/timeout, cancellation, manifest with
+  SHA-256, non-destructive import into a new server cloned from an existing
+  server entry or a default paper/1.21.1 placeholder that must be reviewed
+  before starting; world folders only, no server jars/configs/ops/whitelist/
+  logs). Friend/request sync is local while the Nearby session is live
+  (`359bdb59`, `3ea4b7b7`).
 
 ### Player Analytics, Server Incident Timeline and evidence (verified in CI, run `52714169727`)
 - `Recording.java` schema v2 (migration adds `player_sessions.platform`
@@ -555,6 +613,11 @@ recovery-point scheme).
 
 ## Remaining
 1. **Runtime verification of features not yet exercised end-to-end on-device**:
+   - new feature UIs: Quick Settings tile stop/start, dedicated mode,
+     whitelist join-request inbox, Automation panel, expanded Analytics
+     dashboard, Security lock and Tap & Share screens/Nearby sessions
+     (implemented and statically/build/JVM verified; two-device Nearby
+     transfer is not feasible in the single-emulator CI job);
    - world import/restore event triggers and scheduled/crash restart event
      triggers (implemented, Smali hooks and static assertions verified);
    - add-on updated/removed event runtime triggers (`addon_added` observed
@@ -590,6 +653,17 @@ recovery-point scheme).
   The other JNI-bound stock classes (`CrashGuard`, `FRPClient`,
   `PumpkinServer`/`LogManager`) remain on original descriptors and are not
   exercised by the Paper smoke path.
+- **New feature runtime coverage**: Quick Settings tile, dedicated mode,
+  whitelist join-request inbox (Allow only applies while the server is
+  running), Automation panel (time-based tasks only; 5-minute daily window),
+  expanded Analytics (uptime only for the selected server and only with
+  recorded lifecycle events), Security lock (currently gates only server
+  deletion from `ServersFragment.t0`; optional device-credential fallback),
+  and Tap & Share (Nearby sessions and two-device transfer not exercised in
+  CI; friend/request sync local to the live Nearby session; snapshot import
+  produces a server entry that requires review/configuration before starting;
+  placeholder template when no existing server is present; backend
+  co-admin/share-link/cloud-sync features deferred).
 - **Analytics/Timeline runtime coverage**: live Bedrock joins, world
   import/restore events, scheduled/crash restart events and add-on
   update/remove events are implemented and statically/parser verified but
