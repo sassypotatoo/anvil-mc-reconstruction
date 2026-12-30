@@ -262,6 +262,47 @@ Full diffs: `docs/patches/premium-unlock.md`.
 
 ## 6. Feature Boundaries
 
+### Local Player Analytics, Incident Timeline and Evidence (MineHost additions)
+
+The reconstruction adds an on-device local recorder (no backend, no fake
+data) under `recording/src/com/minehost/app/recording/`:
+
+- **SQLite schema v2**: `server_state`, `events`, `evidence`,
+  `player_sessions` (with `platform` and `xuid`, added by migration for
+  older DBs), `players`, `server_addons`, and heartbeat/meta fields.
+- **Player Analytics**: real join/leave sessions from server logs,
+  identity parsing (`IdentityParser.java`, pure Java) for Java UUID,
+  Floodgate and Geyser/Floodgate Bedrock lines including XUID; players are
+  stored with `platform=java`/`bedrock` and `xuid`. Peak concurrent
+  players is computed by an interval sweep over sessions
+  (`AnalyticsQuery.java`) and shown in the Analytics UI with player
+  detail (UUID, platform, XUID, session history).
+- **Server Incident Timeline**: lifecycle events (starting/ready/stopped/
+  crashed/unclean shutdown/force stop), unclean-shutdown detection,
+  player sessions, world import/restore/changed events, scheduled and crash
+  restart request/completion events, and add-on added/updated/removed
+  events (SHA-256 scanning of `plugins/`, `mods/`, `datapacks/`,
+  `world/datapacks/`). Smali hooks in `I1/I.smali`, `Y1/S.smali`,
+  `U1/v1.smali`, `u1/V.smali` report world/restart requests.
+- **Evidence**: every event can carry real evidence rows (`log`,
+  `crash_log`, `crash_report`, `config`) with content and the real
+  on-device file path: `files/server_<id>/logs/latest.log`,
+  `files/server_<id>/crash-reports/`, and
+  `shared_prefs/server_prefs.xml` (the target path is recorded even when
+  `onServersSaved` fires before the first prefs flush). The Timeline UI
+  lets the user open and copy the path.
+- **Verification**: host-JVM `verification/identity/IdentityParserTest.java`
+  runs in CI before the Smali build; `tools/verify-patches.sh` asserts the
+  recording sources and Smali hooks; `tools/runtime-check.py` runs two
+  overlapping real Mineflayer bots and verifies overlap, computed peak
+  concurrency, platform/XUID storage and UI, peak summary UI, and on-device
+  evidence path existence. Green run `52714169727` (commit `f92f2aaa`)
+  verified these plus the `addon_added` event and Timeline
+  world/add-on categories. Live Bedrock joins, world import/restore event
+  triggers, scheduled/crash restart triggers and add-on update/remove
+  triggers are implemented and statically/parser verified but not yet
+  exercised end-to-end in the CI emulator driver.
+
 ### Genuinely operational (kept intact)
 - Server engines and launchers (embedded JVM, native Pumpkin, Java jars
   downloaded from public catalogs), server management, console, file
@@ -291,13 +332,14 @@ shown grayed out and disabled. Status is tracked per feature in
   installs the signed APK, launches MainActivity and drives onboarding,
   Profile gates, the premium theme dialog (locks hidden, Dracula applied),
   the setup-type screen, the full Quick Setup wizard, the first-run setup
-  sheet, server creation, real engine start and the Logs/Console screen on
-  device (pre-migration green runs `52443420766` / `52445403020`: Paper
-  26.4.1 under `jre25` via `arm-mrp.jar`, live console command round-trip,
-  Web Console gate; see `CURRENT_STATE.md`). The MineHost identity migration
-  must still pass build + install + launch + runtime smoke test under
-  `com.minehost.package`; remaining gated screens (other than Profile,
-  onboarding, Web Console) are statically verified only.
+  sheet, server creation, real engine start, the Logs/Console screen and
+  live console command round-trip on device under `com.minehost.package`
+  (green run `52545303264` for the MineHost migration; `52714169727` adds
+  player analytics, incident timeline and evidence path verification; see
+  `CURRENT_STATE.md`). Remaining gated screens (other than Profile,
+  onboarding, Web Console) are statically verified only; world import/
+  restore, restart event triggers, add-on update/remove and live Bedrock
+  joins are not yet exercised end-to-end in CI.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.

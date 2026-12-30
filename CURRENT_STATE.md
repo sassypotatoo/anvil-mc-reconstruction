@@ -1,6 +1,18 @@
 # Current State
 
 ## Current phase
+- **Player Analytics, Server Incident Timeline and evidence paths — COMPLETE
+  (CI green):** the on-device recorder now stores player sessions with
+  platform/XUID identity (Java, Geyser/Floodgate Bedrock), computes peak
+  concurrent players, records world import/restore, add-on, restart and
+  crash events, and attaches real evidence file paths that can be copied from
+  the Timeline UI. Verified end-to-end in run `52714169727` (commit
+  `f92f2aaa`): two real overlapping Mineflayer bots, computed peak
+  concurrency 2, `platform=java`, `XUID` field, on-device log/config
+  evidence paths, add-on event, host-JVM `IdentityParserTest`, and Timeline
+  world/add-on categories. World import/restore and restart runtime triggers
+  are implemented and statically checked but not yet exercised end-to-end;
+  live Bedrock client joins are covered by parser/JVM tests only.
 - **MineHost identity migration — COMPLETE (CI green):** package/namespace
   `com.minehost.package` / `com.minehost.app.*`, user-facing branding, icons
   and assets migrated to MineHost; build workflow, smoke test, runtime driver,
@@ -27,9 +39,11 @@
 - **Phase 2 — backend/Google-auth UI gray-out: COMPLETE; core gates, premium
   theme unlock and Quick Setup entry verified on-device in the CI emulator
   smoke test (run `52422599938`).**
-- **Runtime verification — in progress:** premium theme selection verified
-  on-device (locks hidden, Dracula applied); server creation beyond the name
-  step and engine start/stop are next.
+- **Runtime verification — extended (CI green):** core UI gates, premium
+  themes, full Quick Setup, server creation, real engine start, live console
+  command round-trip, Web Console gate, player analytics, incident timeline
+  and evidence paths verified on-device in the CI emulator smoke test (latest
+  run `52714169727`, commit `f92f2aaa`).
 
 ## Branch
 `main` (development for this repo is done directly on `main` per the project
@@ -37,6 +51,13 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Player Analytics / Incident Timeline / evidence paths:
+  `4c70a05a` (peak concurrency, Bedrock/Geyser/Floodgate identity parser,
+  add-on and world events, evidence paths, overlapping Mineflayer bots) — CI
+  run `52711189749` build green, emulator smoke failed only on
+  `server_added` config evidence path; `f92f2aaa` (config evidence path
+  returned when `onServersSaved` fires before the first prefs flush) — CI
+  run `52714169727` green. Later history below is the MineHost migration.
 - MineHost identity migration (package `com.minehost.package`, namespace
   `com/minehost`, MineHost branding/assets/tooling/docs): `a9d2acb1` — CI
   run `52539565295` build green, emulator smoke failed at server start (JNI
@@ -97,6 +118,23 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
+- **Latest green — run `52714169727` (commit `f92f2aaa`), conclusion
+  `success`:** build job green (host-JVM `IdentityParserTest` before Smali
+  compilation, static checks including recording sources/hooks and
+  MineHost identity) and emulator smoke job green. Verified on-device:
+  real overlapping `PeakBotA`/`PeakBotB` Mineflayer sessions (overlap
+  11599ms), computed peak concurrency 2 and Analytics summary
+  `Peak concurrent: 2`, player detail `Platform: java` and `XUID:`
+  field, `server_ready` log evidence path and `server_added` config
+  evidence path existing on device, join evidence paths for both bots,
+  add-on event `addon/addon_added`, Timeline world/add-on categories and
+  evidence detail/copy UI, plus all prior server/engine/logs checks.
+- **Run `52711189749` (commit `4c70a05a`) — build job `success`,
+  emulator smoke `failure`**: failed only on
+  `timeline-db: server_added config evidence path missing/not existing`
+  (`paths=['']`); `onServersSaved` fires before SharedPreferences first
+  writes `shared_prefs/server_prefs.xml`. Fixed in `f92f2aaa` by
+  returning the real target prefs path when its parent directory exists.
 - **MineHost migration run `52539565295` (commit `a9d2acb1`) — build job
   `success`, emulator smoke job `failure`**: build job passed the MineHost
   identity assertions and produced the signed APK. Emulator run installed
@@ -274,7 +312,44 @@ recovery-point scheme).
 
 ## Completed
 
-### MineHost identity migration (implemented; CI verification pending)
+### Player Analytics, Server Incident Timeline and evidence (verified in CI, run `52714169727`)
+- `Recording.java` schema v2 (migration adds `player_sessions.platform`
+  and `player_sessions.xuid`, plus `server_addons`): records real server
+  lifecycle, player join/leave/identity sessions, world import/restore/
+  changed events, scheduled/crash restart request/completion events, and
+  add-on added/updated/removed events (SHA-256 over `plugins/`, `mods/`,
+  `datapacks/`, `world/datapacks/`).
+- `IdentityParser.java` (pure Java, no Android APIs) parses Java UUID,
+  Floodgate and Geyser/Geyser-link identity lines and XUID, storing
+  `platform` (`java`/`bedrock`) and `xuid`; host-side test
+  `verification/identity/IdentityParserTest.java` runs in CI before the
+  Smali build.
+- `AnalyticsQuery.java` / `AnalyticsUi.java`: peak concurrent players
+  computed by interval sweep over closed/open sessions; Analytics summary
+  shows `Peak concurrent: N`, player rows/detail show platform and XUID.
+- `TimelineQuery.java` / `TimelineUi.java`: world and add-on categories;
+  events attach real evidence rows (`log`, `crash_log`, `crash_report`,
+  `config`) with file paths and copy-to-clipboard support. Evidence paths
+  are real device files: `files/server_<id>/logs/latest.log`,
+  `shared_prefs/server_prefs.xml`,
+  `files/server_<id>/crash-reports/`.
+- Smali hooks: `I1/I.smali`, `Y1/S.smali`, `U1/v1.smali`,
+  `u1/V.smali` signal world import/restore and scheduled/crash restart
+  requests; `tools/verify-patches.sh` asserts the hooks and recording
+  sources.
+- Runtime checks added to `tools/runtime-check.py`: two overlapping real
+  Mineflayer bots (`PeakBotA`/`PeakBotB`, 12s hold) verifying overlap,
+  computed peak concurrency, platform/XUID storage and UI, peak summary UI,
+  and on-device existence of `server_ready` log and `server_added`
+  config evidence paths and bot join evidence paths.
+- Verified vs implemented: runtime-verified in CI are join/leave sessions,
+  overlapping peak concurrency, Java identity platform/XUID, evidence paths,
+  add-on added event, Timeline categories/evidence UI. Implemented and
+  statically/hook/parser verified but not exercised end-to-end by the CI
+  driver: live Bedrock client joins, world import/restore events, scheduled
+  and crash restart events, add-on update/remove events.
+
+### MineHost identity migration (verified in CI, run `52545303264`)
 - Manifest package `com.armmc.mobile` → `com.minehost.package`; authorities,
   permissions and components updated (`com.minehost.package.*`); app classes
   moved `app/smali/com/armmc/` → `app/smali/com/minehost/` (97 files) with all
@@ -479,13 +554,17 @@ recovery-point scheme).
 - None blocked. Next verification targets are listed under Remaining.
 
 ## Remaining
-1. **Runtime verification of features not yet exercised on-device**:
-   - Quick Setup server creation beyond the name step (software, jar
-     download, RAM, world, tunnel, summary, addons, EULA → start server);
-   - server engine start/stop through the real UI (`JarServerService`,
-     `PumpkinService`, embedded JVM/native runtime, downloads, logs/console);
+1. **Runtime verification of features not yet exercised end-to-end on-device**:
+   - world import/restore event triggers and scheduled/crash restart event
+     triggers (implemented, Smali hooks and static assertions verified);
+   - add-on updated/removed event runtime triggers (`addon_added` observed
+     in the green run);
+   - live Bedrock/Geyser/Floodgate client join in CI (identity parsing is
+     covered by host-JVM `IdentityParserTest`; runtime join is Java-only in
+     CI);
+   - server stop/restart via the server card;
    - remaining gated surfaces reachable through Quick Setup and other
-     screens;
+     screens (other gated screens are statically verified only);
    - remaining background-only stock plumbing intentionally left (documented
      in `docs/patches/backend-gate.md`): voice chat/WebRTC tunnel paths
      (`W1/m`, `G3/i`, `I5/a`; local LAN voice works without backend),
@@ -493,13 +572,10 @@ recovery-point scheme).
      gated), FCM (`ArmMCMessagingService`), remaining feedback/tunnel call
      sites reachable only through gated UI, referrals/Discord role sync
      (rows gated).
-2. **`libarmor` unsealing**: verify whether `libarmor.so` unseals
-   `arm-mrp.jar.enc` under the reconstruction certificate (not yet
-   observed); document the actual result.
-3. **Firebase/App Check**: runtime behaviour observed (Firebase Installations
+2. **Firebase/App Check**: runtime behaviour observed (Firebase Installations
    403); confirm whether any App Check integration is active in the
    rebuilt APK and document.
-4. Optionally show a visible "unavailable in reconstruction" indicator
+3. Optionally show a visible "unavailable in reconstruction" indicator
    where feasible (UI gates currently only disable/gray out).
 
 ## Known problems / limitations
@@ -507,12 +583,19 @@ recovery-point scheme).
   Sign-In OAuth (SHA-1 binding), Play Billing and Firebase Installations/
   App Check will reject the re-signed app. Verified at runtime: Firebase
   Installations 403 `PERMISSION_DENIED`, FCM token retrieval fails.
-- **`libarmor.so`** is package/signature-bound; `arm-mrp.jar.enc` unsealed
-  successfully under the reconstruction signature with the pre-migration
-  package `com.armmc.mobile` (engine start verified in CI). Under the new
-  package `com.minehost.package` unsealing may fail if `libarmor` also binds
-  the package name — this is exercised by the CI smoke test and recorded
-  here once verified.
+- **`libarmor.so`** is package/signature-bound; `arm-mrp.jar.enc`
+  unsealing is verified under the reconstruction signature and the migrated
+  package `com.minehost.package` via `ArmorPackageContext` (engine start
+  and `JarServerService` verified in CI runs since `52545303264`).
+  The other JNI-bound stock classes (`CrashGuard`, `FRPClient`,
+  `PumpkinServer`/`LogManager`) remain on original descriptors and are not
+  exercised by the Paper smoke path.
+- **Analytics/Timeline runtime coverage**: live Bedrock joins, world
+  import/restore events, scheduled/crash restart events and add-on
+  update/remove events are implemented and statically/parser verified but
+  not yet exercised end-to-end in the CI emulator driver. Peak concurrency,
+  Java sessions/identity/XUID, evidence paths and `addon_added` are
+  verified in the green run `52714169727`.
 - **Resource renames**: the 61 `$`-prefixed drawables now compile as
   `rc_…`; public.xml IDs are unchanged and no Smali references them by
   name; the original names cannot be reproduced through aapt2.
@@ -533,17 +616,17 @@ recovery-point scheme).
   `actions/download-artifact@v4` in CI logs (non-failing; cosmetic).
 
 ## Next task
-1. Verify the MineHost migration in CI: build + sign + artifact names,
-   install/launch of `com.minehost.package/com.minehost.app.MainActivity`,
-   identity/branding assertions, and server engine start + console under the
-   new package (watch `libarmor` unseal). Fix any failures and re-run until
-   green; then tag a recovery point.
+1. Optionally extend the CI runtime driver to trigger and verify world
+   import/restore events, scheduled/crash restart events, and add-on
+   update/remove events end-to-end, plus a live Bedrock/Geyser join where
+   feasible.
 2. Runtime verification remaining: remaining gated surfaces on-device where
-feasible (Quick Setup remote tunnel cards disabled / local card enabled,
-Profile menu rows, benchmark intro, claim/subscription screens),
-server stop/restart via the card, and a clearer App Check/Firebase
-runtime confirmation; optionally add visible "unavailable in
-reconstruction" indicators. Core runtime verification (onboarding, profile
-gates, premium themes, full Quick Setup wizard, server creation, real
-engine start, console output, console command round-trip, Web Console
-gate) is complete and CI green.
+   feasible (Quick Setup remote tunnel cards disabled / local card enabled,
+   Profile menu rows, benchmark intro, claim/subscription screens),
+   server stop/restart via the card, and a clearer App Check/Firebase
+   runtime confirmation; optionally add visible "unavailable in
+   reconstruction" indicators. Core runtime verification (onboarding,
+   profile gates, premium themes, full Quick Setup wizard, server creation,
+   real engine start, console output, console command round-trip, Web
+   Console gate, player analytics, incident timeline and evidence paths) is
+   complete and CI green (latest run `52714169727`, commit `f92f2aaa`).
