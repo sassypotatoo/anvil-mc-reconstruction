@@ -582,6 +582,18 @@ for worker in ("BackupSnapshotWorker.smali", "BackupUploadWorker.smali", "Restor
     check(read(rel).count("Recording;->onWorkerReturn") >= 2,
           worker + " reports worker success/failure results")
 
+tile_click = read("app/smali/A1/Q.smali")
+check("startService(Landroid/content/Intent;)Landroid/content/ComponentName;" in tile_click and
+      "if-nez v2, :cond_6" in tile_click and
+      ":catch_fail" in tile_click,
+      "Quick Settings tile only shows stopping state after stop command is accepted")
+tile_helper = read("app/smali/i2/g.smali")
+check("requestListeningState" in tile_helper,
+      "server state changes request Quick Settings tile refresh")
+check("com.minehost.app.widget.ServerTileService" in read("app/AndroidManifest.xml") and
+      "BIND_QUICK_SETTINGS_TILE" in read("app/AndroidManifest.xml"),
+      "Quick Settings tile service is registered in manifest")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)

@@ -572,8 +572,12 @@
 
     :try_start_0
     invoke-virtual {v1, v0}, Landroid/content/Context;->startService(Landroid/content/Intent;)Landroid/content/ComponentName;
+
+    move-result-object v2
+
+    if-nez v2, :cond_6
     :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_fail
 
     :catch_0
     invoke-virtual {v1}, Landroid/service/quicksettings/TileService;->getQsTile()Landroid/service/quicksettings/Tile;
@@ -604,6 +608,11 @@
     invoke-virtual {v0}, Landroid/service/quicksettings/Tile;->updateTile()V
 
     goto :goto_1
+
+    :catch_fail
+    move-exception v0
+
+    goto :cond_6
 
     :cond_5
     invoke-virtual {v2}, Lcom/minehost/app/ui/servers/ServerData;->getId()I
