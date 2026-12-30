@@ -47,6 +47,15 @@
 
     iget-object v5, v0, Lcom/google/android/gms/internal/nearby/zzbz;->zzb:Lg4/q;
 
+    instance-of v6, v4, LQ1/B;
+
+    if-nez v6, :cond_tap_share_payload
+
+    invoke-static {v4, v3, v5}, Lcom/minehost/app/features/TapShareNearby;->handlePayload(Lg4/r;Ljava/lang/String;Lg4/q;)V
+
+    return-void
+
+    :cond_tap_share_payload
     check-cast v4, LQ1/B;
 
     invoke-virtual {v4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;

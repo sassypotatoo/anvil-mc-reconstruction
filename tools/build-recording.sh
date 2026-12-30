@@ -9,7 +9,7 @@ cd "$ROOT"
 
 OUT="build/recording"
 rm -rf "$OUT"
-mkdir -p "$OUT/classes" "$OUT/dex" "$OUT/smali" "$OUT/decoder"
+mkdir -p "$OUT/classes" "$OUT/stubs-classes" "$OUT/dex" "$OUT/smali" "$OUT/decoder"
 
 if [ -z "$ANDROID_HOME" ]; then ANDROID_HOME="$ANDROID_SDK_ROOT"; fi
 if [ -z "$ANDROID_HOME" ]; then ANDROID_HOME=/usr/local/lib/android/sdk; fi
@@ -31,13 +31,23 @@ if [ -z "$D8" ]; then
 fi
 echo "Using javac=$(command -v javac) d8=$D8 android.jar=$ANDROID_JAR"
 
+# Compile-time stubs for Nearby callback types that already exist in the APK.
+# They are only on the compile classpath and are never dexed into the APK.
+if [ -d recording/stubs ]; then
+  find recording/stubs -name '*.java' | sort > "$OUT/stubs-sources.txt"
+  if [ -s "$OUT/stubs-sources.txt" ]; then
+    echo "Compiling $(wc -l < "$OUT/stubs-sources.txt") stub source(s)..."
+    javac -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR" -d "$OUT/stubs-classes" @"$OUT/stubs-sources.txt"
+  fi
+fi
+
 find recording/src -name '*.java' | sort > "$OUT/sources.txt"
 echo "Compiling $(wc -l < "$OUT/sources.txt") Java source(s)..."
-javac -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR" -d "$OUT/classes" @"$OUT/sources.txt"
+javac -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR:$OUT/stubs-classes" -d "$OUT/classes" @"$OUT/sources.txt"
 
 find "$OUT/classes" -name '*.class' | sort > "$OUT/classes.txt"
 echo "Dexing $(wc -l < "$OUT/classes.txt") class(es)..."
-"$D8" --lib "$ANDROID_JAR" --min-api 26 --output "$OUT/dex" @"$OUT/classes.txt"
+"$D8" --lib "$ANDROID_JAR" --classpath "$OUT/stubs-classes" --min-api 26 --output "$OUT/dex" @"$OUT/classes.txt"
 
 python3 - "$OUT/recording.zip" "$OUT/dex/classes.dex" <<'PY'
 import sys, zipfile

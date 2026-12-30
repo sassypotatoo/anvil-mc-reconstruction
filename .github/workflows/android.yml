@@ -90,6 +90,16 @@ jobs:
             verification/security/PinHasherTest.java
           java -cp build/security-test com.minehost.app.recording.PinHasherTest
 
+      - name: Test Tap and Share protocol and snapshot (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/tapshare-test
+          javac -source 8 -target 8 -Xlint:-options -d build/tapshare-test \
+            recording/src/com/minehost/app/recording/TapShareProtocol.java \
+            recording/src/com/minehost/app/recording/TapShareSnapshot.java \
+            verification/tapshare/TapShareProtocolTest.java
+          java -cp build/tapshare-test com.minehost.app.recording.TapShareProtocolTest
+
       - name: Compile recording Java sources to Smali
         run: bash tools/build-recording.sh
 

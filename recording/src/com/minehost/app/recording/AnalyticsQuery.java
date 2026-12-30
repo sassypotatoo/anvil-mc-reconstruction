@@ -59,6 +59,38 @@ public final class AnalyticsQuery {
         public long durationMs;
     }
 
+    public static final class PeriodStats {
+        public long fromTs;
+        public long toTs;
+        public long sessions;
+        public int players;
+        public int onlineNow;
+        public int disconnects;
+        public int peakConcurrent;
+        public long totalPlaytimeMs;
+        public long avgSessionMs;
+        public long uptimeMs;
+        public int[] hourlySessions = new int[24];
+        public long[] hourlyPlaytimeMs = new long[24];
+        public PeriodStats prior;
+    }
+
+    public static final class TrendRow {
+        public long bucketStart;
+        public String label = "";
+        public long sessions;
+        public int players;
+        public long playtimeMs;
+    }
+
+    public static final class ServerCompareRow {
+        public int serverId;
+        public String serverName = "";
+        public long sessions;
+        public int players;
+        public long playtimeMs;
+    }
+
     private AnalyticsQuery() {}
 
     private static String effectiveKeyExpr() {

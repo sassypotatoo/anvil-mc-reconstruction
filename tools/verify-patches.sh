@@ -734,6 +734,73 @@ check(guard_idx > 0 and if_idx > guard_idx and const_idx > if_idx and
       "return-void" in t0_body[if_idx:const_idx],
       "server delete flow is guarded by security lock before the delete dialog")
 
+tap_protocol = read("recording/src/com/minehost/app/recording/TapShareProtocol.java")
+for token in ("MAGIC", "TYPE_PROFILE", "TYPE_FRIEND_REQUEST", "TYPE_FRIEND_ACCEPT",
+              "TYPE_FRIEND_DECLINE", "TYPE_SNAPSHOT_OFFER", "TYPE_SNAPSHOT_ACCEPT",
+              "TYPE_SNAPSHOT_DECLINE", "TYPE_SNAPSHOT_CHUNK", "TYPE_SNAPSHOT_DONE",
+              "TYPE_SNAPSHOT_CANCEL", "CHUNK_SIZE", "encodeManifest", "parseManifest"):
+    check(token in tap_protocol, "TapShareProtocol.java contains " + token)
+check("android." not in tap_protocol and "androidx." not in tap_protocol,
+      "TapShareProtocol.java is pure Java and JVM-testable")
+tap_snapshot = read("recording/src/com/minehost/app/recording/TapShareSnapshot.java")
+for token in ("WORLD_FOLDERS", "createSnapshot", "verify", "extractSnapshot",
+              "sha256Hex", "world_nether", "world_the_end", "server jars"):
+    check(token in tap_snapshot, "TapShareSnapshot.java contains " + token)
+tap_test = read("verification/tapshare/TapShareProtocolTest.java")
+for token in ("TapShareProtocolTest passed", "createSnapshot", "extractSnapshot",
+              "ops.json", "server.jar", "tampered zip"):
+    check(token in tap_test, "TapShareProtocolTest.java contains " + token)
+check("Test Tap and Share protocol and snapshot" in workflow_src and
+      "verification/tapshare" in workflow_src,
+      "CI runs host-side Tap and Share protocol and snapshot test")
+
+tap_store = read("recording/src/com/minehost/app/features/TapShareStore.java")
+for token in ("minehost_tap_share", "incoming_requests", "outgoing_requests",
+              "pending_accepts", "acceptIncoming", "receiveAccept", "declineIncoming"):
+    check(token in tap_store, "TapShareStore.java contains " + token)
+tap_import = read("recording/src/com/minehost/app/features/TapShareImport.java")
+for token in ("server_prefs", "servers", "extractSnapshot", "TapShareSnapshot.verify",
+              "isOnline", "deleteRecursive"):
+    check(token in tap_import, "TapShareImport.java contains " + token)
+tap_nearby = read("recording/src/com/minehost/app/features/TapShareNearby.java")
+for token in ("com.minehost.tapshare", "handlePayload", "com.google.android.gms.internal.nearby.zzdq",
+              "q1.g", "G3.i", "startAdvertising", "startDiscovery", "requestConnection",
+              "acceptConnection", "sendPayload", "cancelPayload", "TYPE_SNAPSHOT_CHUNK",
+              "CHUNK_SIZE", "TapShareSnapshot.verify", "TapShareImport.importSnapshot",
+              "TYPE_FRIEND_ACCEPT", "pendingAccepts"):
+    check(token in tap_nearby, "TapShareNearby.java contains " + token)
+tap_activity = read("recording/src/com/minehost/app/features/TapShareActivity.java")
+for token in ("Tap & Share", "FeatureTheme.cardBox", "FeatureTheme.button",
+              "Send friend request", "Send snapshot", "Accept", "Decline",
+              "Cancel transfer", "Cancel receive", "Friend requests", "Nearby devices"):
+    check(token in tap_activity, "TapShareActivity.java contains " + token)
+tap_ui = read("recording/src/com/minehost/app/features/TapShareUi.java")
+check("TapShareActivity.open" in tap_ui, "TapShareUi opens TapShareActivity from Profile")
+check("com.minehost.app.features.TapShareActivity" in read("app/AndroidManifest.xml"),
+      "Tap and Share activity is registered in manifest")
+profile_src = read("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali")
+sec_idx = profile_src.find("Lcom/minehost/app/features/SecurityLockUi;->attach(Landroid/view/View;)V")
+tap_idx = profile_src.find("Lcom/minehost/app/features/TapShareUi;->attach(Landroid/view/View;)V")
+check(sec_idx > 0 and tap_idx > sec_idx,
+      "Tap and Share UI row is attached to Profile screen after Security lock")
+
+zzbz_src = read("app/smali_classes2/com/google/android/gms/internal/nearby/zzbz.smali")
+zzbz_body = method_body(zzbz_src, ".method public final notifyListener(Ljava/lang/Object;)V")
+inst_idx = zzbz_body.find("instance-of v6, v4, LQ1/B;")
+hook_idx = zzbz_body.find("Lcom/minehost/app/features/TapShareNearby;->handlePayload(Lg4/r;Ljava/lang/String;Lg4/q;)V")
+cast_idx = zzbz_body.find("check-cast v4, LQ1/B;")
+label_idx = zzbz_body.find("\n    :cond_tap_share_payload")
+check(inst_idx > 0 and hook_idx > inst_idx and label_idx > hook_idx and
+      cast_idx > label_idx and "return-void" in zzbz_body[hook_idx:label_idx] and
+      "if-nez v6, :cond_tap_share_payload" in zzbz_body[inst_idx:hook_idx],
+      "Nearby payload dispatch routes non-transfer listeners to TapShareNearby before Q1/B cast")
+
+build_src = read("tools/build-recording.sh")
+check("stubs-classes" in build_src and
+      "stubs-classes" in build_src and
+      "--classpath \"$OUT/stubs-classes\"" in build_src,
+      "build-recording compiles Nearby stubs for classpath only and does not dex them")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)

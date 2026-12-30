@@ -2112,6 +2112,8 @@
 
     invoke-static {v0}, Lcom/minehost/app/features/SecurityLockUi;->attach(Landroid/view/View;)V
 
+    invoke-static {v0}, Lcom/minehost/app/features/TapShareUi;->attach(Landroid/view/View;)V
+
     return-object v0
 
     :cond_1e
