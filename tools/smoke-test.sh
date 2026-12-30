@@ -33,10 +33,10 @@ stop_screen_recording() {
     fi
     sleep 1
     mkdir -p "$RECORD_DIR"
-    remote_list="$(adb shell 'ls /sdcard/minehost_rec_*.mp4 2>/dev/null' 2>/dev/null | tr -d '\r')"
+    remote_list="$(adb shell 'ls /data/local/tmp/minehost_rec_*.mp4 2>/dev/null' 2>/dev/null | tr -d '\r')"
     for remote in $remote_list; do
       case "$remote" in
-        /sdcard/minehost_rec_*.mp4)
+        /data/local/tmp/minehost_rec_*.mp4)
           adb pull "$remote" "$RECORD_DIR/$(basename "$remote")" >/dev/null 2>&1
           adb shell rm -f "$remote" >/dev/null 2>&1
           ;;
@@ -60,7 +60,7 @@ trap stop_screen_recording EXIT
 
 start_screen_recording() {
   mkdir -p "$RECORD_DIR"
-  adb shell rm -f /sdcard/minehost_rec_*.mp4 >/dev/null 2>&1 || true
+  adb shell rm -f /data/local/tmp/minehost_rec_*.mp4 >/dev/null 2>&1 || true
   # The stop marker must not exist while recording; cleanup creates it.
   RECORD_STOP_FILE="$RECORD_DIR/.stop-recording"
   rm -f "$RECORD_STOP_FILE" "$RECORD_DIR/recorder.log"
@@ -71,11 +71,12 @@ start_screen_recording() {
     while [ ! -f "$RECORD_STOP_FILE" ]; do
       echo "$(date -u +%H:%M:%SZ) screenrecord chunk $idx starting"
       # 480x1024 is both downscaled (small artifact) and 16-pixel aligned for
-      # the emulator's video encoder.
+      # the emulator's video encoder. Write to /data/local/tmp because
+      # screenrecord cannot create files under /sdcard on API 34 (EPERM).
       adb shell screenrecord --size 480x1024 --bit-rate 1000000 --time-limit 150 \
-        "/sdcard/minehost_rec_${idx}.mp4"
+        "/data/local/tmp/minehost_rec_${idx}.mp4"
       echo "$(date -u +%H:%M:%SZ) screenrecord chunk $idx exit=$?"
-      adb shell ls -l "/sdcard/minehost_rec_${idx}.mp4" || true
+      adb shell ls -l "/data/local/tmp/minehost_rec_${idx}.mp4" || true
       idx=$((idx + 1))
       [ -f "$RECORD_STOP_FILE" ] || sleep 1
     done
