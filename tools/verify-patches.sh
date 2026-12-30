@@ -582,6 +582,31 @@ for worker in ("BackupSnapshotWorker.smali", "BackupUploadWorker.smali", "Restor
     check(read(rel).count("Recording;->onWorkerReturn") >= 2,
           worker + " reports worker success/failure results")
 
+dedicated_mode = read("recording/src/com/minehost/app/features/DedicatedMode.java")
+for token in ("isIgnoringBatteryOptimizations", "POST_NOTIFICATIONS", "startForegroundService",
+              "Y1.l", "Y1.C4", "ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+              "setCrashRestart", "KEY_LAST_MESSAGE"):
+    check(token in dedicated_mode, "DedicatedMode.java contains " + token)
+dedicated_boot = read("recording/src/com/minehost/app/features/DedicatedModeBootReceiver.java")
+check("BOOT_COMPLETED" in dedicated_boot and "MY_PACKAGE_REPLACED" in dedicated_boot and
+      "startSelectedServer" in dedicated_boot,
+      "dedicated mode boot receiver starts selected server on boot/update")
+dedicated_ui = read("recording/src/com/minehost/app/features/DedicatedModeUi.java")
+for token in ("Old-phone dedicated mode", "Dedicated mode", "Start selected server now",
+              "DedicatedMode.startSelectedServer", "DedicatedMode.isBatteryOptimizationIgnored",
+              "DedicatedMode.hasNotificationPermission", "DedicatedMode.setCrashRestart",
+              "FeatureTheme.cardBox", "FeatureTheme.button"):
+    check(token in dedicated_ui, "DedicatedModeUi.java contains " + token)
+theme_src = read("recording/src/com/minehost/app/features/FeatureTheme.java")
+for token in ("colorBackground", "colorCard", "colorBorder", "colorPrimaryText",
+              "colorSecondaryText", "colorAccentText", "resolveAttribute"):
+    check(token in theme_src, "FeatureTheme.java resolves theme attribute " + token)
+check("com.minehost.app.features.DedicatedModeBootReceiver" in read("app/AndroidManifest.xml"),
+      "dedicated mode boot receiver is registered in manifest")
+check("DedicatedModeUi;->attach(Landroid/view/View;)V" in read(
+      "app/smali/com/minehost/app/ui/profile/ProfileFragment.smali"),
+      "dedicated mode UI is attached to Profile screen")
+
 tile_click = read("app/smali/A1/Q.smali")
 check("startService(Landroid/content/Intent;)Landroid/content/ComponentName;" in tile_click and
       "if-nez v2, :cond_6" in tile_click and

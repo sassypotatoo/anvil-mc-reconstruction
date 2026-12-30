@@ -2108,6 +2108,8 @@
 
     invoke-static {v0}, Lcom/minehost/reconstruction/BackendGate;->gateProfile(Landroid/view/View;)V
 
+    invoke-static {v0}, Lcom/minehost/app/features/DedicatedModeUi;->attach(Landroid/view/View;)V
+
     return-object v0
 
     :cond_1e
