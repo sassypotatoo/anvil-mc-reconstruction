@@ -1155,6 +1155,8 @@
 
     invoke-static {v0}, Lcom/minehost/app/features/JoinRequestUi;->attach(Landroid/view/View;)V
 
+    invoke-static {v0}, Lcom/minehost/app/features/AutomationUi;->attach(Landroid/view/View;)V
+
     return-object v0
 
     :cond_4

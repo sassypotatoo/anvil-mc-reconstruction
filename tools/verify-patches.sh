@@ -638,6 +638,34 @@ check("JoinRequestUi;->attach(Landroid/view/View;)V" in read(
       "app/smali/com/minehost/app/ui/logs/LogsFragment.smali"),
       "join request inbox entry is attached to Logs screen")
 
+automation_math = read("recording/src/com/minehost/app/recording/AutomationMath.java")
+for token in ("nextDueAt", "DAILY_WINDOW_MS", "formatSchedule", "formatCountdown",
+              "isIntervalTask", "isDailyTask"):
+    check(token in automation_math, "AutomationMath.java contains " + token)
+check("android." not in automation_math and "androidx." not in automation_math,
+      "AutomationMath.java is pure Java and JVM-testable")
+automation_test = read("verification/automation/AutomationMathTest.java")
+check("AUTOMATION_MATH_OK" in automation_test and "nextDueAt" in automation_test,
+      "host-side automation schedule test present")
+check("Test automation schedule math" in workflow_src and
+      "verification/automation" in workflow_src,
+      "CI runs host-side automation schedule tests")
+automation_query = read("recording/src/com/minehost/app/features/AutomationQuery.java")
+for token in ("server_prefs", "scheduledTasks", "scheduled_tasks_state",
+              "TimelineQuery.query", '"task"', "lastRun", "actionText", "scheduleText"):
+    check(token in automation_query, "AutomationQuery.java contains " + token)
+automation_ui = read("recording/src/com/minehost/app/features/AutomationUi.java")
+for token in ("Automation", "recording_panel_toggles", "automation_toggle",
+              "AutomationQuery.tasks", "AutomationQuery.history", "Configured tasks",
+              "Recent automation history", "FeatureTheme.cardBox", "RECEIVER_NOT_EXPORTED"):
+    check(token in automation_ui, "AutomationUi.java contains " + token)
+check("AutomationUi;->attach(Landroid/view/View;)V" in read(
+      "app/smali/com/minehost/app/ui/logs/LogsFragment.smali"),
+      "automation panel entry is attached to Logs screen")
+check("public static String serverState(Context ctx, int serverId)" in read(
+      "recording/src/com/minehost/app/recording/TimelineQuery.java"),
+      "TimelineQuery exposes real recorded server state")
+
 tile_click = read("app/smali/A1/Q.smali")
 check("startService(Landroid/content/Intent;)Landroid/content/ComponentName;" in tile_click and
       "if-nez v2, :cond_6" in tile_click and

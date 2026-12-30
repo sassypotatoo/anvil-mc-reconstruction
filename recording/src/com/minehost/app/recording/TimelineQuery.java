@@ -151,6 +151,23 @@ public final class TimelineQuery {
         return out;
     }
 
+    public static String serverState(Context ctx, int serverId) {
+        SQLiteDatabase db = Recording.getDatabase(ctx);
+        if (db == null) return null;
+        synchronized (Recording.dbLock()) {
+            try {
+                Cursor c = db.rawQuery("SELECT state FROM server_state WHERE server_id=?",
+                        new String[]{String.valueOf(serverId)});
+                try {
+                    if (c.moveToFirst()) return c.getString(0);
+                } finally {
+                    c.close();
+                }
+            } catch (Throwable ignored) {}
+        }
+        return null;
+    }
+
     public static List<Evidence> evidence(Context ctx, long eventId) {
         List<Evidence> out = new ArrayList<Evidence>();
         SQLiteDatabase db = Recording.getDatabase(ctx);

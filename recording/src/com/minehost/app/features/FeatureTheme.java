@@ -13,10 +13,10 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /** Shared small helpers so new feature UI uses existing MineHost theme colors and spacing. */
-final class FeatureTheme {
+public final class FeatureTheme {
     private FeatureTheme() {}
 
-    static int attr(Context ctx, String name, int fallback) {
+    public static int attr(Context ctx, String name, int fallback) {
         try {
             int id = ctx.getResources().getIdentifier(name, "attr", ctx.getPackageName());
             if (id != 0) {
@@ -32,23 +32,23 @@ final class FeatureTheme {
         return fallback;
     }
 
-    static int background(Context c) { return attr(c, "colorBackground", Color.parseColor("#12161c")); }
-    static int card(Context c) { return attr(c, "colorCard", Color.parseColor("#1b212a")); }
-    static int cardElevated(Context c) { return attr(c, "colorCardElevated", card(c)); }
-    static int border(Context c) { return attr(c, "colorBorder", Color.parseColor("#2a333f")); }
-    static int primaryText(Context c) { return attr(c, "colorPrimaryText", Color.parseColor("#e6edf3")); }
-    static int secondaryText(Context c) { return attr(c, "colorSecondaryText", Color.parseColor("#9aa7b5")); }
-    static int accentText(Context c) { return attr(c, "colorAccentText", Color.parseColor("#4da3ff")); }
-    static int warning(Context c) { return attr(c, "colorWarning", Color.parseColor("#f59e0b")); }
-    static int contrast(Context c) { return attr(c, "colorContrast", Color.parseColor("#ffffff")); }
-    static int danger(Context c) { return attr(c, "colorDanger", Color.parseColor("#e5484d")); }
+    public static int background(Context c) { return attr(c, "colorBackground", Color.parseColor("#12161c")); }
+    public static int card(Context c) { return attr(c, "colorCard", Color.parseColor("#1b212a")); }
+    public static int cardElevated(Context c) { return attr(c, "colorCardElevated", card(c)); }
+    public static int border(Context c) { return attr(c, "colorBorder", Color.parseColor("#2a333f")); }
+    public static int primaryText(Context c) { return attr(c, "colorPrimaryText", Color.parseColor("#e6edf3")); }
+    public static int secondaryText(Context c) { return attr(c, "colorSecondaryText", Color.parseColor("#9aa7b5")); }
+    public static int accentText(Context c) { return attr(c, "colorAccentText", Color.parseColor("#4da3ff")); }
+    public static int warning(Context c) { return attr(c, "colorWarning", Color.parseColor("#f59e0b")); }
+    public static int contrast(Context c) { return attr(c, "colorContrast", Color.parseColor("#ffffff")); }
+    public static int danger(Context c) { return attr(c, "colorDanger", Color.parseColor("#e5484d")); }
 
-    static int dp(Context ctx, int v) {
+    public static int dp(Context ctx, int v) {
         float d = ctx.getResources().getDisplayMetrics().density;
         return (int) (v * d + 0.5f);
     }
 
-    static GradientDrawable rounded(int fill, int radiusPx, int strokeColor, int strokePx) {
+    public static GradientDrawable rounded(int fill, int radiusPx, int strokeColor, int strokePx) {
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.RECTANGLE);
         g.setColor(fill);
@@ -57,7 +57,7 @@ final class FeatureTheme {
         return g;
     }
 
-    static TextView text(Context ctx, String value, float sp, int color, boolean bold) {
+    public static TextView text(Context ctx, String value, float sp, int color, boolean bold) {
         TextView tv = new TextView(ctx);
         tv.setText(value);
         tv.setTextSize(sp);
@@ -67,7 +67,7 @@ final class FeatureTheme {
         return tv;
     }
 
-    static Button button(Context ctx, String label, boolean primary) {
+    public static Button button(Context ctx, String label, boolean primary) {
         Button b = new Button(ctx);
         b.setText(label);
         b.setAllCaps(false);
@@ -85,7 +85,7 @@ final class FeatureTheme {
         return b;
     }
 
-    static LinearLayout cardBox(Context ctx) {
+    public static LinearLayout cardBox(Context ctx) {
         LinearLayout box = new LinearLayout(ctx);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(ctx, 16), dp(ctx, 14), dp(ctx, 16), dp(ctx, 14));
@@ -93,7 +93,7 @@ final class FeatureTheme {
         return box;
     }
 
-    static LinearLayout sectionTitle(Context ctx, String title, String subtitle) {
+    public static LinearLayout sectionTitle(Context ctx, String title, String subtitle) {
         LinearLayout box = new LinearLayout(ctx);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(0, dp(ctx, 14), 0, dp(ctx, 6));
@@ -107,7 +107,7 @@ final class FeatureTheme {
         return box;
     }
 
-    static LinearLayout statusRow(Context ctx, String label, String value, int valueColor) {
+    public static LinearLayout statusRow(Context ctx, String label, String value, int valueColor) {
         LinearLayout row = new LinearLayout(ctx);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
