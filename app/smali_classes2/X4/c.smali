@@ -1820,6 +1820,8 @@
 .method public static N(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V
     .locals 6
 
+    invoke-static/range {p0 .. p5}, Lcom/minehost/app/features/JoinRequestStore;->record(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V
+
     const-string v0, "JoinRequests"
 
     const-string v1, "name"
@@ -1904,7 +1906,7 @@
 
     new-instance v4, Landroid/content/Intent;
 
-    const-class v5, Lcom/minehost/app/MainActivity;
+    const-class v5, Lcom/minehost/app/features/JoinRequestInboxActivity;
 
     invoke-direct {v4, p0, v5}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
 

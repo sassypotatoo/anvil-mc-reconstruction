@@ -607,6 +607,37 @@ check("DedicatedModeUi;->attach(Landroid/view/View;)V" in read(
       "app/smali/com/minehost/app/ui/profile/ProfileFragment.smali"),
       "dedicated mode UI is attached to Profile screen")
 
+join_store = read("recording/src/com/minehost/app/features/JoinRequestStore.java")
+for token in ("minehost_join_requests", "STATUS_PENDING", "STATUS_APPROVED",
+              "JAR_ACTION_WHITELIST_ALLOW", "markApprovedForPath", "sendAllowCommand",
+              "parseServerIdFromPath", "notificationId"):
+    check(token in join_store, "JoinRequestStore.java contains " + token)
+inbox_ui = read("recording/src/com/minehost/app/features/JoinRequestInboxActivity.java")
+for token in ("Join requests", "Allow", "Deny", "Dismiss", "sendAllowCommand",
+              "markDenied", "markDismissed", "FeatureTheme.button", "FeatureTheme.cardBox",
+              "JoinRequestStore.list"):
+    check(token in inbox_ui, "JoinRequestInboxActivity.java contains " + token)
+join_ui = read("recording/src/com/minehost/app/features/JoinRequestUi.java")
+check("JoinRequestInboxActivity.open" in join_ui and "join_requests_toggle" in join_ui,
+      "JoinRequestUi opens inbox from Logs header")
+x4c_src = read("app/smali_classes2/X4/c.smali")
+n_body = method_body(x4c_src, ".method public static N(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V")
+check("JoinRequestStore;->record(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V" in n_body,
+      "join request notifications persist through JoinRequestStore.record")
+check("Lcom/minehost/app/features/JoinRequestInboxActivity;" in n_body and
+      "Lcom/minehost/app/MainActivity;" not in n_body,
+      "join request notification opens inbox activity")
+jar_src = read("app/smali/com/minehost/app/JarServerService.smali")
+approved_idx = jar_src.find("JoinRequestStore;->markApprovedForPath(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Z")
+added_idx = jar_src.find('"[MineHost] Added "')
+check(approved_idx > 0 and added_idx > approved_idx and added_idx - approved_idx < 600,
+      "whitelist allow handler confirms approved join requests")
+check("com.minehost.app.features.JoinRequestInboxActivity" in read("app/AndroidManifest.xml"),
+      "join request inbox activity is registered in manifest")
+check("JoinRequestUi;->attach(Landroid/view/View;)V" in read(
+      "app/smali/com/minehost/app/ui/logs/LogsFragment.smali"),
+      "join request inbox entry is attached to Logs screen")
+
 tile_click = read("app/smali/A1/Q.smali")
 check("startService(Landroid/content/Intent;)Landroid/content/ComponentName;" in tile_click and
       "if-nez v2, :cond_6" in tile_click and

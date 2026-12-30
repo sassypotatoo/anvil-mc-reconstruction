@@ -5525,6 +5525,10 @@
     invoke-virtual {v1, v2}, Lcom/minehost/app/JarServerService;->n(Ljava/lang/String;)V
 
     :goto_7
+    iget-object v2, v1, Lcom/minehost/app/JarServerService;->y:Ljava/lang/String;
+
+    invoke-static {v1, v2, v0}, Lcom/minehost/app/features/JoinRequestStore;->markApprovedForPath(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Z
+
     new-instance v2, Ljava/lang/StringBuilder;
 
     const-string v3, "[MineHost] Added "

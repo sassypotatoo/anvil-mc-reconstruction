@@ -41,7 +41,7 @@ final class FeatureTheme {
     static int accentText(Context c) { return attr(c, "colorAccentText", Color.parseColor("#4da3ff")); }
     static int warning(Context c) { return attr(c, "colorWarning", Color.parseColor("#f59e0b")); }
     static int contrast(Context c) { return attr(c, "colorContrast", Color.parseColor("#ffffff")); }
-    static int danger(Context c) { return Color.parseColor("#e5484d"); }
+    static int danger(Context c) { return attr(c, "colorDanger", Color.parseColor("#e5484d")); }
 
     static int dp(Context ctx, int v) {
         float d = ctx.getResources().getDisplayMetrics().density;

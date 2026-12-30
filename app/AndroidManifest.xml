@@ -83,6 +83,7 @@
             </intent-filter>
         </activity>
         <activity-alias android:exported="false" android:name="com.minehost.app.widget.ServerLaunchEntry" android:targetActivity="com.minehost.app.MainActivity"/>
+        <activity android:exported="false" android:label="Join requests" android:name="com.minehost.app.features.JoinRequestInboxActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.PumpkinService" android:process=":pumpkin_server">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Minecraft server hosting"/>
         </service>
