@@ -494,11 +494,22 @@ for token in ("class Overview", "class PlayerRow", "class SessionRow",
               "player_sessions", "overview(Context", "players(Context", "sessions(Context",
               "peakConcurrent", "platform", "xuid"):
     check(token in analytics_src, "AnalyticsQuery.java contains " + token)
+for token in ("PeriodStats", "TrendRow", "ServerCompareRow", "periodStats(Context",
+              "computePeriod", "hourlySessions", "peakConcurrent", "uptimeMs",
+              "server_starting", "server_stopped", "trend(Context", "serverComparison(Context",
+              "overlap(", "earliestSession", "onlineNow"):
+    check(token in analytics_src, "AnalyticsQuery.java contains " + token)
 analytics_ui_src = read("recording/src/com/minehost/app/recording/AnalyticsUi.java")
 for token in ("Player Analytics", "attach(View root)", "setSelectedServer(Object item)",
               "AnalyticsQuery.players", "AnalyticsQuery.sessions", "Session history",
-              "formatDuration", "Peak concurrent", "XUID", "Platform"):
+              "formatDuration", "Peak concurrent", "XUID", "Platform",
+              "PERIODS", "periodSpinner", "AnalyticsQuery.periodStats", "AnalyticsQuery.trend",
+              "AnalyticsQuery.serverComparison", "renderInsights", "Peak hours",
+              "Session trend", "Server comparison", "vs previous period", "Recorded server uptime",
+              "Not enough recorded data", "FeatureTheme.background"):
     check(token in analytics_ui_src, "AnalyticsUi.java contains " + token)
+check("recorded" in analytics_ui_src.lower() and "no lifecycle events recorded" in analytics_ui_src,
+      "AnalyticsUi reports honest empty uptime state")
 check(os.path.exists("recording/src/com/minehost/app/recording/AnalyticsUi.java"),
       "AnalyticsUi.java present")
 # Mineflayer verification stays outside the production app and runs in CI.

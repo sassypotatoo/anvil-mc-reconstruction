@@ -1,6 +1,7 @@
 package com.minehost.app.recording;
 
 import android.app.AlertDialog;
+import com.minehost.app.features.FeatureTheme;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -29,7 +30,10 @@ import android.widget.TextView;
 import java.lang.reflect.Field;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.WeakHashMap;
@@ -47,12 +51,15 @@ public final class AnalyticsUi {
     private static AnalyticsUi active;
     private static volatile int selectedServerId = -1;
 
-    private static final int BG = Color.parseColor("#12161c");
-    private static final int PANEL = Color.parseColor("#1b212a");
-    private static final int TEXT = Color.parseColor("#e6edf3");
-    private static final int MUTED = Color.parseColor("#9aa7b5");
-    private static final int ACCENT = Color.parseColor("#4da3ff");
-    private static final int ONLINE = Color.parseColor("#6fd39a");
+    private static final String[] PERIODS = {"Today", "7 days", "30 days", "90 days", "All time"};
+    private int selectedPeriod = 1;
+
+    private int BG() { return FeatureTheme.background(context); }
+    private int PANEL() { return FeatureTheme.card(context); }
+    private int TEXT() { return FeatureTheme.primaryText(context); }
+    private int MUTED() { return FeatureTheme.secondaryText(context); }
+    private int ACCENT() { return FeatureTheme.accentText(context); }
+    private int ONLINE() { return FeatureTheme.accentText(context); }
 
     private final Context context;
     private final View root;
@@ -66,7 +73,9 @@ public final class AnalyticsUi {
     private TextView summaryView;
     private TextView statusView;
     private Spinner serverSpinner;
+    private Spinner periodSpinner;
     private EditText searchEdit;
+    private LinearLayout insightsBox;
     private PlayerAdapter adapter;
     private boolean receiverRegistered;
     private boolean viewShown;
@@ -157,8 +166,8 @@ public final class AnalyticsUi {
         toggle.setText("Analytics");
         toggle.setAllCaps(false);
         toggle.setTextSize(10.5f);
-        toggle.setTextColor(TEXT);
-        toggle.setBackgroundColor(PANEL);
+        toggle.setTextColor(TEXT());
+        toggle.setBackgroundColor(PANEL());
         toggle.setPadding(dp(6), 0, dp(6), 0);
         toggle.setMinWidth(0);
         toggle.setMinimumWidth(0);
@@ -196,14 +205,14 @@ public final class AnalyticsUi {
         if (host == null) return;
 
         overlay = new FrameLayout(context);
-        overlay.setBackgroundColor(BG);
+        overlay.setBackgroundColor(BG());
         overlay.setVisibility(View.GONE);
         overlay.setClickable(true);
         overlay.setFocusable(true);
 
         LinearLayout column = new LinearLayout(context);
         column.setOrientation(LinearLayout.VERTICAL);
-        column.setBackgroundColor(BG);
+        column.setBackgroundColor(BG());
         column.setPadding(dp(8), dp(10), dp(8), dp(8));
         overlay.addView(column, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
@@ -213,7 +222,7 @@ public final class AnalyticsUi {
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView title = new TextView(context);
         title.setText("Player Analytics");
-        title.setTextColor(TEXT);
+        title.setTextColor(TEXT());
         title.setTextSize(17f);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         top.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -221,8 +230,8 @@ public final class AnalyticsUi {
         refresh.setText("Refresh");
         refresh.setAllCaps(false);
         refresh.setTextSize(12f);
-        refresh.setTextColor(TEXT);
-        refresh.setBackgroundColor(PANEL);
+        refresh.setTextColor(TEXT());
+        refresh.setBackgroundColor(PANEL());
         refresh.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { refresh(); }
         });
@@ -231,8 +240,8 @@ public final class AnalyticsUi {
         close.setText("Close");
         close.setAllCaps(false);
         close.setTextSize(12f);
-        close.setTextColor(TEXT);
-        close.setBackgroundColor(PANEL);
+        close.setTextColor(TEXT());
+        close.setBackgroundColor(PANEL());
         close.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { showPanel(false); }
         });
@@ -243,23 +252,40 @@ public final class AnalyticsUi {
         filters.setOrientation(LinearLayout.HORIZONTAL);
         filters.setPadding(0, dp(6), 0, 0);
         serverSpinner = new Spinner(context);
-        serverSpinner.setBackgroundColor(PANEL);
+        serverSpinner.setBackgroundColor(PANEL());
         filters.addView(serverSpinner, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        periodSpinner = new Spinner(context);
+        periodSpinner.setBackgroundColor(PANEL());
+        ArrayAdapter<String> periods = new ArrayAdapter<String>(context,
+                android.R.layout.simple_spinner_item, PERIODS);
+        periods.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        periodSpinner.setAdapter(periods);
+        periodSpinner.setSelection(selectedPeriod);
+        periodSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if (position != selectedPeriod) {
+                    selectedPeriod = position;
+                    refresh();
+                }
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        });
+        filters.addView(periodSpinner, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.8f));
         searchEdit = new EditText(context);
         searchEdit.setHint("Search player name or UUID...");
-        searchEdit.setTextColor(TEXT);
-        searchEdit.setHintTextColor(MUTED);
+        searchEdit.setTextColor(TEXT());
+        searchEdit.setHintTextColor(MUTED());
         searchEdit.setTextSize(12f);
         searchEdit.setSingleLine(true);
-        searchEdit.setBackgroundColor(Color.parseColor("#232b36"));
+        searchEdit.setBackgroundColor(PANEL());
         searchEdit.setPadding(dp(8), dp(6), dp(8), dp(6));
         filters.addView(searchEdit, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         Button apply = new Button(context);
         apply.setText("Apply");
         apply.setAllCaps(false);
         apply.setTextSize(12f);
-        apply.setTextColor(TEXT);
-        apply.setBackgroundColor(PANEL);
+        apply.setTextColor(TEXT());
+        apply.setBackgroundColor(PANEL());
         apply.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { refresh(); }
         });
@@ -267,14 +293,24 @@ public final class AnalyticsUi {
         column.addView(filters);
 
         summaryView = new TextView(context);
-        summaryView.setTextColor(TEXT);
+        summaryView.setTextColor(TEXT());
         summaryView.setTextSize(12f);
         summaryView.setPadding(dp(4), dp(8), dp(4), dp(2));
-        summaryView.setText("Players: 0 • Sessions: 0 • Online now: 0 • Peak concurrent: 0");
+        summaryView.setText("No analytics data loaded yet.");
         column.addView(summaryView);
 
+        ScrollView insightsScroll = new ScrollView(context);
+        insightsBox = new LinearLayout(context);
+        insightsBox.setOrientation(LinearLayout.VERTICAL);
+        insightsBox.setBackgroundColor(PANEL());
+        insightsBox.setPadding(dp(8), dp(6), dp(8), dp(6));
+        insightsScroll.addView(insightsBox, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        column.addView(insightsScroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.1f));
+
         listView = new ListView(context);
-        listView.setBackgroundColor(PANEL);
+        listView.setBackgroundColor(PANEL());
         listView.setDividerHeight(1);
         adapter = new PlayerAdapter();
         listView.setAdapter(adapter);
@@ -288,7 +324,7 @@ public final class AnalyticsUi {
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         statusView = new TextView(context);
-        statusView.setTextColor(MUTED);
+        statusView.setTextColor(MUTED());
         statusView.setTextSize(11f);
         statusView.setPadding(dp(4), dp(4), dp(4), 0);
         column.addView(statusView);
@@ -388,32 +424,216 @@ public final class AnalyticsUi {
         return -1;
     }
 
+    private static long periodFrom(int period, long now) {
+        if (period == 4) return 0L;
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(now);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        if (period == 0) return cal.getTimeInMillis();
+        int days = period == 1 ? 7 : (period == 2 ? 30 : 90);
+        cal.add(Calendar.DAY_OF_YEAR, -(days - 1));
+        return cal.getTimeInMillis();
+    }
+
+    private static String formatDelta(long current, long previous) {
+        if (previous <= 0) return current > 0 ? "new" : "0%";
+        long pct = Math.round((current - previous) * 100.0 / previous);
+        if (pct == 0) return "0%";
+        return (pct > 0 ? "+" : "") + pct + "%";
+    }
+
     private void refresh() {
         if (destroyed || listView == null) return;
         final int sid = spinnerServerId();
         final String search = searchEdit == null ? null : searchEdit.getText().toString();
+        final int period = selectedPeriod;
         statusView.setText("Loading...");
         executor.execute(new Runnable() {
             @Override public void run() {
-                final AnalyticsQuery.Overview ov = AnalyticsQuery.overview(context, sid, search);
-                final List<AnalyticsQuery.PlayerRow> result = AnalyticsQuery.players(context, sid, search);
+                final long now = System.currentTimeMillis();
+                final long from = periodFrom(period, now);
+                final AnalyticsQuery.PeriodStats ps =
+                        AnalyticsQuery.periodStats(context, sid, search, from, now);
+                final List<AnalyticsQuery.TrendRow> trend =
+                        AnalyticsQuery.trend(context, sid, search, ps.fromTs, ps.toTs);
+                final List<AnalyticsQuery.ServerCompareRow> compare =
+                        AnalyticsQuery.serverComparison(context, ps.fromTs, ps.toTs);
+                final List<AnalyticsQuery.PlayerRow> result =
+                        AnalyticsQuery.players(context, sid, search);
                 main.post(new Runnable() {
                     @Override public void run() {
                         if (destroyed) return;
                         players.clear();
                         players.addAll(result);
                         adapter.notifyDataSetChanged();
-                        summaryView.setText("Players: " + ov.players + " • Sessions: " + ov.sessions
-                                + " • Online now: " + ov.onlineNow
-                                + " • Peak concurrent: " + ov.peakConcurrent
-                                + "\nTotal playtime: " + formatDuration(ov.totalPlaytimeMs)
-                                + " • Avg session: " + formatDuration(ov.avgSessionMs)
-                                + " • Disconnects: " + ov.disconnects);
-                        statusView.setText(players.size() + " player" + (players.size() == 1 ? "" : "s"));
+                        renderSummary(ps, sid);
+                        renderInsights(ps, trend, compare, sid);
+                        statusView.setText(players.size() + " player" + (players.size() == 1 ? "" : "s")
+                                + " in the player list");
                     }
                 });
             }
         });
+    }
+
+    private void renderSummary(AnalyticsQuery.PeriodStats ps, int sid) {
+        StringBuilder sb = new StringBuilder();
+        if (ps.sessions == 0) {
+            sb.append("No sessions recorded in this period yet.");
+            sb.append(" • Online now: ").append(ps.onlineNow);
+            sb.append(" • Peak concurrent: ").append(ps.peakConcurrent);
+        } else {
+            AnalyticsQuery.PeriodStats prior = ps.prior;
+            long priorSessions = prior == null ? 0 : prior.sessions;
+            long priorPlay = prior == null ? 0 : prior.totalPlaytimeMs;
+            long priorPlayers = prior == null ? 0 : prior.players;
+            sb.append("Sessions: ").append(ps.sessions)
+                    .append(" (").append(formatDelta(ps.sessions, (int) priorSessions)).append(" vs previous period)");
+            sb.append(" • Players: ").append(ps.players)
+                    .append(" (").append(formatDelta(ps.players, (int) priorPlayers)).append(")");
+            sb.append("\nTotal playtime: ").append(formatDuration(ps.totalPlaytimeMs))
+                    .append(" (").append(formatDelta(ps.totalPlaytimeMs, priorPlay)).append(")")
+                    .append(" • Avg session: ").append(formatDuration(ps.avgSessionMs));
+            sb.append("\nOnline now: ").append(ps.onlineNow)
+                    .append(" • Peak concurrent: ").append(ps.peakConcurrent)
+                    .append(" • Disconnects: ").append(ps.disconnects);
+        }
+        if (sid > 0) {
+            sb.append("\nRecorded server uptime: ");
+            if (ps.uptimeMs > 0) {
+                sb.append(formatDuration(ps.uptimeMs)).append(" (from recorded lifecycle events)");
+            } else {
+                sb.append("no lifecycle events recorded in this period");
+            }
+        } else {
+            sb.append("\nSelect a single server to see recorded uptime.");
+        }
+        summaryView.setText(sb.toString());
+    }
+
+    private void renderInsights(AnalyticsQuery.PeriodStats ps, List<AnalyticsQuery.TrendRow> trend,
+                                List<AnalyticsQuery.ServerCompareRow> compare, int sid) {
+        if (insightsBox == null) return;
+        insightsBox.removeAllViews();
+
+        // Peak hours
+        addInsightTitle("Peak hours (sessions started)");
+        int maxHourly = 0;
+        for (int h = 0; h < 24; h++) if (ps.hourlySessions[h] > maxHourly) maxHourly = ps.hourlySessions[h];
+        if (maxHourly == 0) {
+            addInsightEmpty("No sessions recorded in this period yet.");
+        } else {
+            for (int h = 0; h < 24; h++) {
+                int count = ps.hourlySessions[h];
+                if (count <= 0) continue;
+                LinearLayout row = new LinearLayout(context);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(0, dp(2), 0, dp(2));
+                TextView hour = new TextView(context);
+                hour.setText(String.format(Locale.US, "%02d:00", h));
+                hour.setTextSize(11f);
+                hour.setTextColor(MUTED());
+                row.addView(hour, new LinearLayout.LayoutParams(dp(42), ViewGroup.LayoutParams.WRAP_CONTENT));
+                View bar = new View(context);
+                bar.setBackgroundColor(ACCENT());
+                int width = Math.max(dp(2), (int) (dp(140) * (count / (float) maxHourly)));
+                LinearLayout.LayoutParams barLp = new LinearLayout.LayoutParams(width, dp(8));
+                barLp.rightMargin = dp(6);
+                row.addView(bar, barLp);
+                TextView val = new TextView(context);
+                val.setText(count + " session" + (count == 1 ? "" : "s")
+                        + " • " + formatDuration(ps.hourlyPlaytimeMs[h]));
+                val.setTextSize(11f);
+                val.setTextColor(TEXT());
+                row.addView(val, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                insightsBox.addView(row);
+            }
+        }
+
+        // Trend
+        addInsightTitle("Session trend");
+        boolean anyTrend = false;
+        for (AnalyticsQuery.TrendRow row : trend) {
+            if (row.sessions > 0 || row.playtimeMs > 0) { anyTrend = true; break; }
+        }
+        if (!anyTrend) {
+            addInsightEmpty("Not enough recorded data for a trend in this period yet.");
+        } else {
+            int shown = 0;
+            for (AnalyticsQuery.TrendRow row : trend) {
+                if (shown >= 40) break;
+                shown++;
+                LinearLayout line = new LinearLayout(context);
+                line.setOrientation(LinearLayout.HORIZONTAL);
+                line.setPadding(0, dp(2), 0, dp(2));
+                TextView label = new TextView(context);
+                label.setText(row.label);
+                label.setTextSize(11.5f);
+                label.setTextColor(TEXT());
+                line.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                TextView value = new TextView(context);
+                value.setText(row.sessions + " session" + (row.sessions == 1 ? "" : "s")
+                        + " • " + row.players + " player" + (row.players == 1 ? "" : "s")
+                        + " • " + formatDuration(row.playtimeMs));
+                value.setTextSize(11f);
+                value.setTextColor(MUTED());
+                value.setGravity(Gravity.END);
+                line.addView(value);
+                insightsBox.addView(line);
+            }
+            if (trend.size() > 40) {
+                addInsightEmpty("Showing the newest 40 of " + trend.size() + " periods.");
+            }
+        }
+
+        // Server comparison
+        addInsightTitle("Server comparison (this period)");
+        if (compare.isEmpty()) {
+            addInsightEmpty("No server activity recorded in this period yet.");
+        } else {
+            for (AnalyticsQuery.ServerCompareRow row : compare) {
+                LinearLayout line = new LinearLayout(context);
+                line.setOrientation(LinearLayout.HORIZONTAL);
+                line.setPadding(0, dp(2), 0, dp(2));
+                TextView label = new TextView(context);
+                label.setText(row.serverName);
+                label.setTextSize(11.5f);
+                label.setTextColor(TEXT());
+                line.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+                TextView value = new TextView(context);
+                value.setText(row.sessions + " session" + (row.sessions == 1 ? "" : "s")
+                        + " • " + row.players + " player" + (row.players == 1 ? "" : "s")
+                        + " • " + formatDuration(row.playtimeMs));
+                value.setTextSize(11f);
+                value.setTextColor(MUTED());
+                value.setGravity(Gravity.END);
+                line.addView(value);
+                insightsBox.addView(line);
+            }
+        }
+    }
+
+    private void addInsightTitle(String title) {
+        TextView tv = new TextView(context);
+        tv.setText(title);
+        tv.setTextSize(12.5f);
+        tv.setTypeface(Typeface.DEFAULT_BOLD);
+        tv.setTextColor(ACCENT());
+        tv.setPadding(0, dp(8), 0, dp(2));
+        insightsBox.addView(tv);
+    }
+
+    private void addInsightEmpty(String message) {
+        TextView tv = new TextView(context);
+        tv.setText(message);
+        tv.setTextSize(11.5f);
+        tv.setTextColor(MUTED());
+        tv.setPadding(0, dp(2), 0, dp(4));
+        insightsBox.addView(tv);
     }
 
     private void showDetail(final AnalyticsQuery.PlayerRow p) {
@@ -449,7 +669,7 @@ public final class AnalyticsUi {
         }
         TextView tv = new TextView(context);
         tv.setText(sb.toString());
-        tv.setTextColor(TEXT);
+        tv.setTextColor(TEXT());
         tv.setTextSize(12f);
         tv.setPadding(dp(16), dp(12), dp(16), dp(12));
         ScrollView scroll = new ScrollView(context);
@@ -503,13 +723,13 @@ public final class AnalyticsUi {
                 LinearLayout row = new LinearLayout(context);
                 row.setOrientation(LinearLayout.VERTICAL);
                 row.setPadding(dp(10), dp(8), dp(10), dp(8));
-                row.setBackgroundColor(PANEL);
+                row.setBackgroundColor(PANEL());
                 TextView title = new TextView(context);
-                title.setTextColor(TEXT);
+                title.setTextColor(TEXT());
                 title.setTextSize(13f);
                 title.setTypeface(Typeface.DEFAULT_BOLD);
                 TextView sub = new TextView(context);
-                sub.setTextColor(MUTED);
+                sub.setTextColor(MUTED());
                 sub.setTextSize(11f);
                 row.addView(title);
                 row.addView(sub);
@@ -522,8 +742,8 @@ public final class AnalyticsUi {
                 h = (RowHolder) convertView.getTag();
             }
             AnalyticsQuery.PlayerRow p = players.get(position);
-            if (p.isOnline()) h.title.setTextColor(ONLINE);
-            else h.title.setTextColor(TEXT);
+            if (p.isOnline()) h.title.setTextColor(ONLINE());
+            else h.title.setTextColor(TEXT());
             h.title.setText((p.name == null ? "(unknown)" : p.name) + (p.isOnline() ? "  (online)" : ""));
             h.sub.setText((p.uuid == null ? "UUID pending" : p.uuid)
                     + " • " + (TextUtils.isEmpty(p.platform) ? "unknown" : p.platform)
