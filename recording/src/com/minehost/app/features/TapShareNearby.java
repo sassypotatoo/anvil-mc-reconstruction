@@ -467,9 +467,10 @@ public final class TapShareNearby {
             });
         } else {
             p.connected = false;
+            final int resultCode = code;
             runOnMain(new Runnable() {
                 @Override public void run() {
-                    setStatus("Connection failed (" + code + ")");
+                    setStatus("Connection failed (" + resultCode + ")");
                     notifyChanged();
                 }
             });
