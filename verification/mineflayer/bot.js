@@ -15,6 +15,8 @@ try {
 const host = process.argv[2] || '127.0.0.1';
 const port = parseInt(process.argv[3] || '25565', 10);
 const username = process.argv[4] || 'BatchBot';
+const holdMsArg = process.argv[5] || process.env.MC_HOLD_MS || '';
+const holdMs = Math.max(500, parseInt(holdMsArg || '1500', 10) || 1500);
 
 // Build the attempt list from the versions this exact Mineflayer build
 // reports as supported instead of hardcoding an old list. Newest supported
@@ -94,7 +96,7 @@ function attempt(version) {
         try { bot.quit('verification complete'); } catch (e) {}
         // Allow the disconnect packet and server leave log line to flush.
         setTimeout(() => finish(true), 2500);
-      }, 1500);
+      }, holdMs);
     });
     bot.on('kicked', (reason) => {
       console.log('MINEFLAYER_BOT_KICKED version=' + versionLabel + ' reason='

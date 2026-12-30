@@ -261,6 +261,8 @@
 
     if-eqz v0, :cond_b
 
+    invoke-static {}, Lcom/minehost/app/recording/Recording;->onWorldImportSuccess()V
+
     invoke-virtual {v3}, Lcom/minehost/app/ui/servers/CreateServerFragment;->P0()V
 
     invoke-virtual {v3}, Landroidx/fragment/app/u;->W()Landroid/content/Context;

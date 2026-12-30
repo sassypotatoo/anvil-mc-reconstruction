@@ -501,6 +501,8 @@
 
     invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
+    invoke-static {v3, v4}, Lcom/minehost/app/recording/Recording;->onCrashRestart(Ljava/lang/Object;I)V
+
     iput v4, v3, Lcom/minehost/app/DashboardSocketService;->H:I
 
     iput-wide v8, v3, Lcom/minehost/app/DashboardSocketService;->I:J

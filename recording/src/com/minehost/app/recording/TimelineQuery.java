@@ -82,6 +82,8 @@ public final class TimelineQuery {
         out.add(new CategoryOption("config", "Configuration"));
         out.add(new CategoryOption("task", "Scheduled tasks"));
         out.add(new CategoryOption("backup", "Backup / restore"));
+        out.add(new CategoryOption("world", "World"));
+        out.add(new CategoryOption("addon", "Add-ons"));
         out.add(new CategoryOption("player", "Players"));
         return out;
     }

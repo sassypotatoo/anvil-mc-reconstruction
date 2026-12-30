@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 import xml.etree.ElementTree as ET
 
@@ -434,6 +435,67 @@ def query_evidence(tag, event_type):
         return []
 
 
+def query_evidence_paths(tag, event_type):
+    local = os.path.join(OUT, "timeline_events_%s.db" % tag)
+    if not os.path.exists(local):
+        local = pull_db(tag)
+    if not local:
+        return []
+    try:
+        import sqlite3
+        conn = sqlite3.connect(local)
+        try:
+            cur = conn.execute(
+                "SELECT e.kind, IFNULL(e.label,''), IFNULL(e.content,''), IFNULL(e.path,'') "
+                "FROM evidence e JOIN events v ON v.id=e.event_id WHERE v.type=? ORDER BY e.id ASC",
+                (event_type,))
+            return [{"kind": r[0], "label": r[1], "content": r[2], "path": r[3]}
+                    for r in cur.fetchall()]
+        finally:
+            conn.close()
+    except Exception as e:
+        print("INFO recorder evidence path query failed: %s" % e)
+        return []
+
+
+def device_path_exists(path):
+    if not path:
+        return False
+    out = adb("shell", "run-as", PKG, "ls", path, check=False)
+    if isinstance(out, bytes):
+        out = out.decode("utf-8", "replace")
+    return bool(out.strip()) and "No such file" not in out
+
+
+def compute_peak_concurrent(sessions, now=None):
+    if now is None:
+        now = time.time() * 1000.0
+    starts = []
+    ends = []
+    for s in sessions:
+        start = s.get("joined_at")
+        if start is None:
+            continue
+        end = s.get("left_at")
+        end = float(now) if end is None else float(end)
+        if end <= float(start):
+            continue
+        starts.append(float(start))
+        ends.append(end)
+    starts.sort()
+    ends.sort()
+    i = j = cur = peak = 0
+    while i < len(starts):
+        if j >= len(ends) or starts[i] < ends[j]:
+            cur += 1
+            peak = max(peak, cur)
+            i += 1
+        else:
+            cur -= 1
+            j += 1
+    return peak
+
+
 def check_events_rows(tag, rows, required):
     if rows is None:
         failures.append("timeline-db %s: recorder DB was not readable" % tag)
@@ -461,17 +523,19 @@ def query_player_data(tag):
         import sqlite3
         conn = sqlite3.connect(local)
         try:
-            players = [{"uuid": r[0], "name": r[1], "first_seen": r[2], "last_seen": r[3]}
+            players = [{"uuid": r[0], "name": r[1], "first_seen": r[2], "last_seen": r[3],
+                        "platform": r[4], "xuid": r[5]}
                        for r in conn.execute(
-                           "SELECT uuid, name, first_seen, last_seen FROM players ORDER BY last_seen DESC")]
+                           "SELECT uuid, name, first_seen, last_seen, platform, xuid "
+                           "FROM players ORDER BY last_seen DESC")]
             names = [{"uuid": r[0], "name": r[1]}
                      for r in conn.execute("SELECT uuid, name FROM player_names ORDER BY seen_at DESC")]
             sessions = [{"id": r[0], "uuid": r[1], "name": r[2], "server_id": r[3],
                          "joined_at": r[4], "left_at": r[5], "end_reason": r[6],
-                         "estimated_end": r[7]}
+                         "estimated_end": r[7], "platform": r[8], "xuid": r[9]}
                         for r in conn.execute(
                             "SELECT id, uuid, name, server_id, joined_at, left_at, end_reason, "
-                            "estimated_end FROM player_sessions ORDER BY id ASC")]
+                            "estimated_end, platform, xuid FROM player_sessions ORDER BY id ASC")]
             events = [{"id": r[0], "category": r[1], "type": r[2], "title": r[3], "extra": r[4]}
                       for r in conn.execute(
                           "SELECT id, category, type, title, IFNULL(extra,'') FROM events "
@@ -511,8 +575,54 @@ def wait_for_player_data(username, timeout=60):
     return last
 
 
-def run_mineflayer_bot():
-    username = "BatchBot"
+def run_concurrent_mineflayer_bots():
+    """Run two real overlapping Mineflayer players to verify peak concurrency."""
+    results = {}
+
+    def worker(user, hold, host_port):
+        results[user] = run_mineflayer_bot(user, hold_ms=hold,
+                                           log_file="mineflayer_%s.log" % user.lower(),
+                                           host_port=host_port)
+
+    threads = [
+        threading.Thread(target=worker, args=("PeakBotA", 12000, 25566)),
+        threading.Thread(target=worker, args=("PeakBotB", 12000, 25567)),
+    ]
+    for t in threads:
+        t.start()
+        time.sleep(1.0)
+    for t in threads:
+        t.join()
+    if not all(results.get(u) for u in ("PeakBotA", "PeakBotB")):
+        failures.append("mineflayer: concurrent bots did not both spawn/quit (%r)" % results)
+        print("FAIL mineflayer: concurrent bots result %r" % results)
+        return False
+    print("PASS mineflayer: both PeakBotA and PeakBotB spawned and quit")
+    return True
+
+
+def wait_for_concurrent_data(users, timeout=90):
+    deadline = time.time() + timeout
+    last = None
+    while time.time() < deadline:
+        last = query_player_data("after_bots")
+        if last:
+            ok = True
+            for u in users:
+                closed = [s for s in last["sessions"]
+                          if s.get("name") == u and s.get("left_at") is not None
+                          and s.get("end_reason")]
+                if not closed:
+                    ok = False
+                    break
+            if ok:
+                return last
+        time.sleep(2)
+    return last
+
+
+def run_mineflayer_bot(username="BatchBot", hold_ms=None,
+                       log_file="mineflayer_bot.log", host_port=25566):
     port = 25565
     online = None
     props, err = read_device_file("/data/data/com.minehost.package/files/server_1/server.properties")
@@ -538,7 +648,6 @@ def run_mineflayer_bot():
             failures.append("mineflayer: server online-mode=%r (expected false for offline bot)" % online)
             print("FAIL mineflayer: server online-mode=%r" % online)
             return False
-    host_port = 25566
     adb("forward", "tcp:%d" % host_port, "tcp:%d" % port, check=False)
     try:
         bot_script = os.path.join(REPO_ROOT, "verification", "mineflayer", "bot.js")
@@ -546,10 +655,13 @@ def run_mineflayer_bot():
         env.setdefault("MC_ATTEMPT_TIMEOUT_MS", "25000")
         print("INFO mineflayer: running bot %s -> 127.0.0.1:%d (device port %d)"
               % (username, host_port, port))
-        p = subprocess.run(["node", bot_script, "127.0.0.1", str(host_port), username],
+        bot_args = ["node", bot_script, "127.0.0.1", str(host_port), username]
+        if hold_ms is not None:
+            bot_args.append(str(int(hold_ms)))
+        p = subprocess.run(bot_args,
                            cwd=REPO_ROOT, capture_output=True, text=True, timeout=240, env=env)
         output = (p.stdout or "") + (p.stderr or "")
-        with open(os.path.join(OUT, "mineflayer_bot.log"), "w", encoding="utf-8") as fh:
+        with open(os.path.join(OUT, log_file), "w", encoding="utf-8") as fh:
             fh.write("exit=%d\n" % p.returncode)
             fh.write(output)
         tail = [ln for ln in output.splitlines() if "MINEFLAYER_" in ln]
@@ -1260,6 +1372,27 @@ if logs_visited:
     else:
         failures.append("timeline-db: server_ready log evidence missing")
         print("FAIL timeline-db: server_ready log evidence missing (%r)" % evidence_rows[:3])
+    ready_path_rows = query_evidence_paths("before_restart", "server_ready")
+    ready_real = [e for e in ready_path_rows
+                  if e["kind"] == "log" and e["path"].endswith("logs/latest.log")
+                  and device_path_exists(e["path"])]
+    if ready_real:
+        print("PASS timeline-db: server_ready evidence path exists on device (%s)"
+              % ready_real[0]["path"])
+    else:
+        failures.append("timeline-db: server_ready evidence path missing/not existing")
+        print("FAIL timeline-db: server_ready evidence paths=%r"
+              % [e["path"] for e in ready_path_rows[:3]])
+    added_path_rows = query_evidence_paths("before_restart", "server_added")
+    added_real = [e for e in added_path_rows
+                  if e["path"].endswith("server_prefs.xml") and device_path_exists(e["path"])]
+    if added_real:
+        print("PASS timeline-db: server_added config evidence path exists on device (%s)"
+              % added_real[0]["path"])
+    else:
+        failures.append("timeline-db: server_added config evidence path missing/not existing")
+        print("FAIL timeline-db: server_added evidence paths=%r"
+              % [e["path"] for e in added_path_rows[:3]])
 
     # Open Timeline from the Logs screen.
     if "navLogs" in ui_dump("step15_timeline_pre", retries=2, rounds=2):
@@ -1458,6 +1591,55 @@ if logs_visited:
         failures.append("player-db: BatchBot data not visible in recorder DB within timeout")
         print("FAIL player-db: BatchBot data not visible in recorder DB")
 
+    # Two real overlapping Mineflayer players verify peak concurrency, identity
+    # platform storage, and real evidence paths for their join events.
+    if run_concurrent_mineflayer_bots():
+        conc_data = wait_for_concurrent_data(["PeakBotA", "PeakBotB"], timeout=90)
+        if conc_data:
+            conc_sessions = {}
+            for u in ("PeakBotA", "PeakBotB"):
+                closed = [s for s in conc_data["sessions"]
+                          if s.get("name") == u and s.get("left_at") is not None]
+                conc_sessions[u] = closed[-1] if closed else None
+            if all(conc_sessions.values()):
+                print("PASS player-db: closed sessions stored for PeakBotA and PeakBotB")
+                a = conc_sessions["PeakBotA"]
+                b = conc_sessions["PeakBotB"]
+                overlap_ms = min(a["left_at"], b["left_at"]) - max(a["joined_at"], b["joined_at"])
+                if overlap_ms > 0:
+                    print("PASS player-db: PeakBotA/PeakBotB sessions overlap by %dms" % overlap_ms)
+                else:
+                    failures.append("player-db: concurrent bot sessions did not overlap")
+                    print("FAIL player-db: bot sessions did not overlap (A=%r B=%r)" % (a, b))
+            else:
+                failures.append("player-db: concurrent bot sessions missing/not closed")
+                print("FAIL player-db: concurrent sessions=%r" % conc_sessions)
+            peak = compute_peak_concurrent(conc_data["sessions"])
+            if peak >= 2:
+                print("PASS player-db: computed peak concurrency=%d" % peak)
+            else:
+                failures.append("player-db: peak concurrency computed=%d (expected >=2)" % peak)
+                print("FAIL player-db: peak concurrency computed=%d" % peak)
+            join_paths = query_evidence_paths("after_bots", "player_joined")
+            for u in ("PeakBotA", "PeakBotB"):
+                rows = [e for e in join_paths if u in (e["content"] or "")]
+                if rows and any(e["path"].endswith("logs/latest.log")
+                                and device_path_exists(e["path"]) for e in rows):
+                    print("PASS player-db: %s join evidence path exists on device" % u)
+                else:
+                    failures.append("player-db: %s join evidence path missing" % u)
+                    print("FAIL player-db: %s join evidence paths=%r"
+                          % (u, [e["path"] for e in rows[:3]]))
+                prows = [pr for pr in conc_data["players"] if pr.get("name") == u]
+                if prows and prows[-1].get("platform") == "java":
+                    print("PASS player-db: %s stored platform=java" % u)
+                else:
+                    failures.append("player-db: %s platform not stored as java" % u)
+                    print("FAIL player-db: %s player row=%r" % (u, prows[-1:] if prows else []))
+        else:
+            failures.append("player-db: concurrent bot data not visible in recorder DB")
+            print("FAIL player-db: concurrent bot data not visible in recorder DB")
+
     # Timeline UI must show the real player events (search by bot name to clear
     # the previous server_ready filter and surface the newest rows).
     tap_text("Timeline", "timeline-toggle-after-bot", name="step22_timeline_toggle",
@@ -1555,6 +1737,16 @@ if logs_visited:
     else:
         failures.append("analytics-ui: summary counts missing")
         print("FAIL analytics-ui: summary counts missing (%r)" % an_texts[:15])
+    peak_ui = 0
+    for t in an_texts:
+        pm = re.search(r"Peak concurrent:\s*(\d+)", t)
+        if pm:
+            peak_ui = max(peak_ui, int(pm.group(1)))
+    if peak_ui >= 2:
+        print("PASS analytics-ui: summary shows peak concurrent=%d" % peak_ui)
+    else:
+        failures.append("analytics-ui: peak concurrent summary missing/too low (%d)" % peak_ui)
+        print("FAIL analytics-ui: peak concurrent summary=%d (%r)" % (peak_ui, an_texts[:15]))
     if any("BatchBot" in t for t in an_texts) and any("sessions " in t for t in an_texts):
         print("PASS analytics-ui: real BatchBot player row displayed with session count")
     else:
@@ -1580,6 +1772,11 @@ if logs_visited:
     else:
         failures.append("analytics-ui: player detail missing UUID/session history")
         print("FAIL analytics-ui: player detail content missing (%r)" % detail_an[:10])
+    if "Platform: java" in detail_join and "XUID:" in detail_join:
+        print("PASS analytics-ui: player detail shows platform=java and XUID field")
+    else:
+        failures.append("analytics-ui: player detail missing platform/XUID")
+        print("FAIL analytics-ui: player detail platform/XUID missing (%r)" % detail_an[:12])
     if "BatchBot" in detail_join and "end: " in detail_join:
         print("PASS analytics-ui: player detail shows BatchBot session end reason")
     else:

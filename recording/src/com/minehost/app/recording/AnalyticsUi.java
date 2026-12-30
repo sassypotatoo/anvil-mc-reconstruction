@@ -270,7 +270,7 @@ public final class AnalyticsUi {
         summaryView.setTextColor(TEXT);
         summaryView.setTextSize(12f);
         summaryView.setPadding(dp(4), dp(8), dp(4), dp(2));
-        summaryView.setText("Players: 0 • Sessions: 0 • Online now: 0");
+        summaryView.setText("Players: 0 • Sessions: 0 • Online now: 0 • Peak concurrent: 0");
         column.addView(summaryView);
 
         listView = new ListView(context);
@@ -405,6 +405,7 @@ public final class AnalyticsUi {
                         adapter.notifyDataSetChanged();
                         summaryView.setText("Players: " + ov.players + " • Sessions: " + ov.sessions
                                 + " • Online now: " + ov.onlineNow
+                                + " • Peak concurrent: " + ov.peakConcurrent
                                 + "\nTotal playtime: " + formatDuration(ov.totalPlaytimeMs)
                                 + " • Avg session: " + formatDuration(ov.avgSessionMs)
                                 + " • Disconnects: " + ov.disconnects);
@@ -422,6 +423,8 @@ public final class AnalyticsUi {
         StringBuilder sb = new StringBuilder();
         sb.append("Player: ").append(p.name == null ? "-" : p.name).append("\n");
         sb.append("UUID: ").append(p.uuid == null ? "unresolved" : p.uuid).append("\n");
+        sb.append("Platform: ").append(TextUtils.isEmpty(p.platform) ? "unknown" : p.platform).append("\n");
+        sb.append("XUID: ").append(TextUtils.isEmpty(p.xuid) ? "-" : p.xuid).append("\n");
         sb.append("Status: ").append(p.isOnline() ? "online" : "offline").append("\n");
         sb.append("First seen: ").append(full.format(new Date(p.firstSeen))).append("\n");
         sb.append("Last seen: ").append(full.format(new Date(p.lastSeen))).append("\n");
@@ -523,6 +526,8 @@ public final class AnalyticsUi {
             else h.title.setTextColor(TEXT);
             h.title.setText((p.name == null ? "(unknown)" : p.name) + (p.isOnline() ? "  (online)" : ""));
             h.sub.setText((p.uuid == null ? "UUID pending" : p.uuid)
+                    + " • " + (TextUtils.isEmpty(p.platform) ? "unknown" : p.platform)
+                    + (TextUtils.isEmpty(p.xuid) ? "" : " xuid " + p.xuid)
                     + " • sessions " + p.sessions
                     + " • playtime " + formatDuration(p.totalPlaytimeMs)
                     + " • last seen " + fmt.format(new Date(p.lastSeen)));

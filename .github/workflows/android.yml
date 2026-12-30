@@ -63,6 +63,15 @@ jobs:
       - name: Prepare native libraries
         run: bash tools/prepare-build.sh
 
+      - name: Test recording identity parser (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/identity-test
+          javac -source 8 -target 8 -Xlint:-options -d build/identity-test \
+            recording/src/com/minehost/app/recording/IdentityParser.java \
+            verification/identity/IdentityParserTest.java
+          java -cp build/identity-test com.minehost.app.recording.IdentityParserTest
+
       - name: Compile recording Java sources to Smali
         run: bash tools/build-recording.sh
 

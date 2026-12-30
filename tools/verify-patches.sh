@@ -433,6 +433,7 @@ check('PKG="com.minehost.package"' in smoke and
 # --- Recording / Server Incident Timeline (Milestone 1) --------------------
 recording_sources = [
     "recording/src/com/minehost/app/recording/Recording.java",
+    "recording/src/com/minehost/app/recording/IdentityParser.java",
     "recording/src/com/minehost/app/recording/Event.java",
     "recording/src/com/minehost/app/recording/TimelineQuery.java",
     "recording/src/com/minehost/app/recording/TimelineUi.java",
@@ -460,20 +461,43 @@ rec_src = read("recording/src/com/minehost/app/recording/Recording.java")
 for token in ("PRAGMA journal_mode=WAL", "PRAGMA busy_timeout=5000",
               "server_unclean_shutdown", "player_sessions", "evidence",
               "onServersSaved", "onTaskStep", "onTaskDropped",
-              "onSchedulerError", "onWorkerReturn", "onServerLogLine"):
+              "onSchedulerError", "onWorkerReturn", "onServerLogLine",
+              "SCHEMA_VERSION = 2", "server_addons", "scanServerAddons",
+              "onWorldImportStart", "onWorldImportSuccess", "onWorldImportFailed",
+              "onWorldRestored", "onCrashRestart", "world_imported", "world_restored",
+              "world_changed", "addon_added", "addon_updated", "addon_removed",
+              "server_restart_requested", "server_restarted", "platform TEXT",
+              "parseIdentity", "parseCrashReportPath"):
     check(token in rec_src, "Recording.java contains " + token)
+identity_src = read("recording/src/com/minehost/app/recording/IdentityParser.java")
+for token in ("parseIdentity", "FLOODGATE_PATTERN", "GEYSER_LINK_PATTERN",
+              "deriveXuid", "parseJoinName", "parseCrashReportPath"):
+    check(token in identity_src, "IdentityParser.java contains " + token)
+check("android." not in identity_src and "androidx." not in identity_src,
+      "IdentityParser.java is pure Java and JVM-testable")
+check(os.path.exists("verification/identity/IdentityParserTest.java") and
+      "FLOODGATE_PATTERN" not in read("verification/identity/IdentityParserTest.java"),
+      "host-side identity parser test present")
+check("IdentityParserTest" in workflow_src and
+      "Test recording identity parser" in workflow_src,
+      "CI runs host-side identity parser tests")
 ui_src = read("recording/src/com/minehost/app/recording/TimelineUi.java")
 for token in ("Server Incident Timeline", "attach(View root)", "setSelectedServer(Object item)",
-              "RECEIVER_NOT_EXPORTED", "showEvidence", "TimelineQuery.query"):
+              "RECEIVER_NOT_EXPORTED", "showEvidence", "TimelineQuery.query",
+              "Copy path", "ClipboardManager"):
     check(token in ui_src, "TimelineUi.java contains " + token)
+timeline_query_src = read("recording/src/com/minehost/app/recording/TimelineQuery.java")
+for token in ('new CategoryOption("world"', 'new CategoryOption("addon"'):
+    check(token in timeline_query_src, "TimelineQuery.java contains " + token)
 analytics_src = read("recording/src/com/minehost/app/recording/AnalyticsQuery.java")
 for token in ("class Overview", "class PlayerRow", "class SessionRow",
-              "player_sessions", "overview(Context", "players(Context", "sessions(Context"):
+              "player_sessions", "overview(Context", "players(Context", "sessions(Context",
+              "peakConcurrent", "platform", "xuid"):
     check(token in analytics_src, "AnalyticsQuery.java contains " + token)
 analytics_ui_src = read("recording/src/com/minehost/app/recording/AnalyticsUi.java")
 for token in ("Player Analytics", "attach(View root)", "setSelectedServer(Object item)",
               "AnalyticsQuery.players", "AnalyticsQuery.sessions", "Session history",
-              "formatDuration"):
+              "formatDuration", "Peak concurrent", "XUID", "Platform"):
     check(token in analytics_ui_src, "AnalyticsUi.java contains " + token)
 check(os.path.exists("recording/src/com/minehost/app/recording/AnalyticsUi.java"),
       "AnalyticsUi.java present")
@@ -527,6 +551,15 @@ hook_expectations = [
     ]),
     ("app/smali/M1/h.smali", [rec_descriptor + "onSchedulerError(Ljava/lang/Object;Ljava/lang/Throwable;)V"]),
     ("app/smali/Y1/C4.smali", [rec_descriptor + "onServersSaved(Ljava/lang/Object;)V"]),
+    ("app/smali/I1/I.smali", [
+        rec_descriptor + "onWorldImportStart(Ljava/io/File;)V",
+        rec_descriptor + "onWorldImportFailed(Ljava/lang/Object;)V",
+    ]),
+    ("app/smali/Y1/S.smali", [rec_descriptor + "onWorldImportSuccess()V"]),
+    ("app/smali/U1/v1.smali", [
+        rec_descriptor + "onWorldRestored(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/Object;)V",
+    ]),
+    ("app/smali/u1/V.smali", [rec_descriptor + "onCrashRestart(Ljava/lang/Object;I)V"]),
     ("app/smali/com/minehost/app/ui/logs/LogsFragment.smali", [
         ui_descriptor + "attach(Landroid/view/View;)V",
         ui_descriptor + "setSelectedServer(Ljava/lang/Object;)V",

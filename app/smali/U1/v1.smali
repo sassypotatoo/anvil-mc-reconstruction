@@ -240,6 +240,16 @@
     :try_start_2
     invoke-interface {v6}, Ljava/io/Closeable;->close()V
 
+    iget-object v4, p0, LU1/v1;->c:Landroid/content/Context;
+
+    iget v5, p0, LU1/v1;->b:I
+
+    iget-object v7, p0, LU1/v1;->d:Ljava/io/File;
+
+    iget-object v8, p0, LU1/v1;->e:Ljava/io/File;
+
+    invoke-static {v4, v5, v7, v8}, Lcom/minehost/app/recording/Recording;->onWorldRestored(Ljava/lang/Object;ILjava/lang/Object;Ljava/lang/Object;)V
+
     invoke-virtual {v1}, Lcom/minehost/app/ui/servers/ServerData;->getBackupUid()Ljava/lang/String;
 
     move-result-object v0

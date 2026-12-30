@@ -2,6 +2,8 @@ package com.minehost.app.recording;
 
 import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -574,15 +576,35 @@ public final class TimelineUi {
                         tv.setText(content);
                         ScrollView scroll = new ScrollView(context);
                         scroll.addView(tv);
-                        new AlertDialog.Builder(context)
+                        AlertDialog.Builder detail = new AlertDialog.Builder(context)
                                 .setTitle("Evidence: " + ev.kind)
                                 .setView(scroll)
-                                .setPositiveButton("Close", null)
-                                .show();
+                                .setPositiveButton("Close", null);
+                        if (!TextUtils.isEmpty(ev.path)) {
+                            detail.setNeutralButton("Copy path", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface dialog, int which) {
+                                    copyToClipboard("Evidence path", ev.path);
+                                }
+                            });
+                        } else if (!TextUtils.isEmpty(ev.content)) {
+                            detail.setNeutralButton("Copy content", new DialogInterface.OnClickListener() {
+                                @Override public void onClick(DialogInterface dialog, int which) {
+                                    copyToClipboard("Evidence content", ev.content);
+                                }
+                            });
+                        }
+                        detail.show();
                     }
                 })
                 .setNegativeButton("Close", null)
                 .show();
+    }
+
+    private void copyToClipboard(String label, String text) {
+        try {
+            ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(label, text));
+        } catch (Throwable ignored) {}
     }
 
     private void destroy() {

@@ -995,6 +995,8 @@
 
     check-cast v15, Ljava/io/File;
 
+    invoke-static {v15}, Lcom/minehost/app/recording/Recording;->onWorldImportStart(Ljava/io/File;)V
+
     move-object/from16 v16, v9
 
     check-cast v16, LY1/r4;
@@ -1271,6 +1273,8 @@
 
     :goto_1a
     :try_start_14
+    invoke-static {v0}, Lcom/minehost/app/recording/Recording;->onWorldImportFailed(Ljava/lang/Object;)V
+
     new-instance v3, LY1/a0;
 
     invoke-direct {v3, v13, v0, v8}, LY1/a0;-><init>(Lcom/minehost/app/ui/servers/CreateServerFragment;Ljava/lang/Exception;I)V

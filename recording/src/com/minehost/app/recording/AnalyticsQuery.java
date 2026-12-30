@@ -22,6 +22,7 @@ public final class AnalyticsQuery {
         public long totalPlaytimeMs;
         public long avgSessionMs;
         public int disconnects;
+        public int peakConcurrent;
     }
 
     public static final class PlayerRow {
@@ -35,6 +36,8 @@ public final class AnalyticsQuery {
         public long totalPlaytimeMs;
         public int lastServerId;
         public String lastEndReason;
+        public String platform;
+        public String xuid;
 
         public boolean isOnline() {
             return onlineSessions > 0;
@@ -68,7 +71,11 @@ public final class AnalyticsQuery {
         if (search != null && search.trim().length() > 0) {
             String like = "%" + search.trim() + "%";
             sql.append(" AND (").append(prefix).append("name LIKE ? OR ")
-                    .append(prefix).append("uuid LIKE ?)");
+                    .append(prefix).append("uuid LIKE ? OR ")
+                    .append(prefix).append("platform LIKE ? OR ")
+                    .append(prefix).append("xuid LIKE ?)");
+            args.add(like);
+            args.add(like);
             args.add(like);
             args.add(like);
         }
@@ -108,7 +115,53 @@ public final class AnalyticsQuery {
                 }
             } catch (Throwable ignored) {}
         }
+        o.peakConcurrent = peakConcurrent(db, serverId, search, now);
         return o;
+    }
+
+    /** Maximum number of overlapping sessions, computed by sweeping real session intervals. */
+    private static int peakConcurrent(SQLiteDatabase db, int serverId, String search, long now) {
+        List<Long> starts = new ArrayList<Long>();
+        List<Long> ends = new ArrayList<Long>();
+        StringBuilder sql = new StringBuilder(
+                "SELECT ps.joined_at, ps.left_at FROM player_sessions ps WHERE 1=1");
+        List<String> args = new ArrayList<String>();
+        appendFilters(sql, args, serverId, search, "ps.");
+        synchronized (Recording.dbLock()) {
+            try {
+                Cursor c = db.rawQuery(sql.toString(), args.toArray(new String[0]));
+                try {
+                    while (c.moveToNext()) {
+                        long start = c.getLong(0);
+                        long end = c.isNull(1) ? now : c.getLong(1);
+                        if (end <= start) continue;
+                        starts.add(start);
+                        ends.add(end);
+                    }
+                } finally {
+                    c.close();
+                }
+            } catch (Throwable ignored) {
+                return 0;
+            }
+        }
+        Collections.sort(starts);
+        Collections.sort(ends);
+        int i = 0;
+        int j = 0;
+        int cur = 0;
+        int max = 0;
+        while (i < starts.size()) {
+            if (j >= ends.size() || starts.get(i) < ends.get(j)) {
+                cur++;
+                if (cur > max) max = cur;
+                i++;
+            } else {
+                cur--;
+                j++;
+            }
+        }
+        return max;
     }
 
     public static List<PlayerRow> players(Context ctx, int serverId, String search) {
@@ -119,7 +172,9 @@ public final class AnalyticsQuery {
         String keyExpr = effectiveKeyExpr();
         StringBuilder inner = new StringBuilder(
                 "SELECT " + keyExpr + " AS key, ps.name AS session_name, p.name AS player_name, " +
-                "ps.joined_at AS joined_at, ps.left_at AS left_at, ps.server_id AS server_id " +
+                "ps.joined_at AS joined_at, ps.left_at AS left_at, ps.server_id AS server_id, " +
+                "ps.platform AS session_platform, p.platform AS player_platform, " +
+                "ps.xuid AS session_xuid, p.xuid AS player_xuid " +
                 "FROM player_sessions ps LEFT JOIN players p ON p.uuid = " + keyExpr +
                 " WHERE 1=1");
         List<String> args = new ArrayList<String>();
@@ -132,7 +187,9 @@ public final class AnalyticsQuery {
                 "SUM(CASE WHEN left_at IS NULL THEN (? - joined_at) " +
                 "WHEN left_at > joined_at THEN left_at - joined_at ELSE 0 END), " +
                 "SUM(CASE WHEN left_at IS NULL THEN 1 ELSE 0 END), " +
-                "MAX(server_id) " +
+                "MAX(server_id), " +
+                "COALESCE(MAX(player_platform), MAX(session_platform)), " +
+                "COALESCE(MAX(player_xuid), MAX(session_xuid)) " +
                 "FROM (" + inner + ") GROUP BY key";
         List<String> allArgs = new ArrayList<String>();
         allArgs.add(String.valueOf(now));
@@ -158,6 +215,8 @@ public final class AnalyticsQuery {
                         if (p.totalPlaytimeMs < 0) p.totalPlaytimeMs = 0;
                         p.onlineSessions = c.getInt(6);
                         p.lastServerId = c.isNull(7) ? -1 : c.getInt(7);
+                        p.platform = c.isNull(8) ? null : c.getString(8);
+                        p.xuid = c.isNull(9) ? null : c.getString(9);
                         out.add(p);
                     }
                 } finally {
