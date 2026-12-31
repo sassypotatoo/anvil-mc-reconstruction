@@ -1,6 +1,41 @@
 # Current State
 
 ## Current phase
+- **R5 Server Doctor — COMPLETE (CI green):**
+  fifth feature from the documented priority order in `things to do.md`.
+  A local, deterministic, fully offline Server Doctor reads the real
+  `server_<id>/logs/latest.log` (last 512 KB tail with true line numbers),
+  the newest `crash-reports/*.txt` (last 256 KB), `server.properties`
+  `server-port`, the latest recorded `server_crashed` event detail and
+  current device state (free storage via `StatFs`, RAM/low-memory via
+  `ActivityManager.MemoryInfo`, thermal status API 29+, battery
+  temperature/charging, recorded server state). Pure-Java
+  `ServerDoctorPolicy` scores deterministic regex rules for port in
+  use/out-of-range, Java version mismatch, OOM, add-on loader errors with
+  suspect add-on extraction, missing dependencies, world corruption, storage
+  full, permission denied and phone/Android process kills, cross-checks
+  device state (low storage, low RAM, thermal/battery), and returns ranked
+  "Likely cause" findings with plain-language next steps and up to 5 evidence
+  lines (source + file line). Fallbacks show "unknown - review the raw log"
+  with relevant error lines, "no problem" or "no logs". No upload or backend
+  is used. New Profile row opens `ServerDoctorActivity` (server picker,
+  Scan/Refresh, device-state card, finding cards, raw log/crash dialogs).
+  Added pure-Java policy + host-JVM test (`verification/serverdoctor`),
+  static assertions, CI JVM step and `docs/patches/server-doctor.md`.
+  Implemented in `1a64f4ad`, fixed in `c5f854ba` (rule definition name
+  collision), `022372e9` (rule dispatch comparators and line counting),
+  `d94f4c6f` (add-on filename test expectation), `f913a74a` (detect
+  Minecraft `/ERROR]` lines for unknown fallback) and `48e21a59`
+  (`BatteryManager.EXTRA_TEMPERATURE`). Final CI on `48e21a59` is green:
+  build/verify/sign job (including host JVM tests) check-run `164128879715`
+  and API 34 emulator smoke test check-run `164129543254` both passed.
+  Limitations: local rule-based analysis only (unmatched errors are reported
+  as unknown with evidence lines, not guessed); only the latest log tail and
+  newest crash report are scanned; thermal status needs Android 10+; device
+  state is current scan-time state except the recorded last exit detail;
+  Android private kill logs are not read; no log upload/sharing/backend crash
+  analysis is invoked.
+  Earlier phase:
 - **R4 Selective restore — COMPLETE (CI green):**
   fourth feature from the documented priority order in `things to do.md`.
   Restores part of a real on-phone backup instead of the whole server: one
