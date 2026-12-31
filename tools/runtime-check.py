@@ -2075,7 +2075,7 @@ def _f_scroll_find(substr, name, exact=False, max_swipes=10, top_first=False):
             n = _f_find(substr, exact=exact)
             if n is not None:
                 x, y = _f_center(n)
-                if 140 <= y <= SCREEN_H - 180:
+                if 40 <= y <= SCREEN_H - 180:
                     return n
                 _f_swipe(up=(y > SCREEN_H // 2))
                 prev = None
@@ -2296,7 +2296,7 @@ if _f_open_row("Old-phone dedicated mode", "Enable dedicated mode", "dedicated")
                    "real notification permission state shown")
     _f_require_any("dedicated", texts, ["Selected: ", "No server selected"],
                    "server selection shown")
-    if _f_tap_scroll("Close", "dedicated_close", "dedicated_close", exact=True):
+    if _f_tap_scroll("Close", "dedicated_close", "dedicated_close", exact=True, top_first=True):
         if _f_wait_gone("Enable dedicated mode", "dedicated_closed", timeout=8):
             _f_pass("dedicated", "overlay closed with Close")
         else:
@@ -2719,6 +2719,14 @@ if _f_open_row("Phone Host Health", "Time range", "r8_health"):
     _f_leave_activity("r8_health")
 # --- Logs header: Automation overlay + Join requests ----------------------
 def _f_goto_logs(tag):
+    # The relaunch test leaves the Timeline overlay open over Logs; close it
+    # first or header taps land on the overlay.
+    _f_dump(tag + "_precheck", retries=2, rounds=1)
+    if any("Server Incident Timeline" in t for t in _f_texts()):
+        close = _f_find("Close", exact=True)
+        if close is not None:
+            _f_tap_node(close, tag + "_close_timeline")
+            time.sleep(0.5)
     for _ in range(4):
         nodes = _f_dump(tag + "_logs_check", retries=2, rounds=1)
         if "navLogs" in nodes:
