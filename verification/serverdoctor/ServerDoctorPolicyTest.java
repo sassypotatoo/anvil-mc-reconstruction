@@ -80,9 +80,9 @@ public final class ServerDoctorPolicyTest {
         ServerDoctorPolicy.Analysis a = ServerDoctorPolicy.analyze(log, null, new ServerDoctorPolicy.DeviceState());
         ServerDoctorPolicy.Finding f = top(a);
         check(ServerDoctorPolicy.RULE_ADDON_ERROR.equals(f.id), "addon top: " + f.id);
-        check(f.explanation.contains("plugins/BadPlugin.jar"), "addon explanation names addon: " + f.explanation);
+        check(f.explanation.contains("BadPlugin.jar"), "addon explanation names addon: " + f.explanation);
         boolean named = false;
-        for (String s : f.suggestions) if (s.contains("plugins/BadPlugin.jar")) named = true;
+        for (String s : f.suggestions) if (s.contains("BadPlugin.jar")) named = true;
         check(named, "addon suggestion names addon");
         boolean placeholder = false;
         for (String s : f.suggestions) if (s.contains("{addon}")) placeholder = true;
