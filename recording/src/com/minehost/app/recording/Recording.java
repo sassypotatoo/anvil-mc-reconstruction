@@ -11,7 +11,6 @@ import android.os.Process;
 import android.util.Log;
 
 import com.minehost.app.features.StorageGuard;
-import com.minehost.app.features.TelemetryStore;
 import com.minehost.app.features.UpdateCheckpoint;
 
 import org.json.JSONArray;
