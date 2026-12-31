@@ -999,6 +999,64 @@ check("validateGzipNbtFile" in bh_policy and "validateRegionFile" in bh_policy
       and "public static boolean isSafeEntryName" in bh_policy,
       "BackupHealthPolicy exposes shared validation helpers for selective restore")
 
+# --- Server Doctor (R5) --------------------------------------------------
+sd_policy = read("recording/src/com/minehost/app/features/ServerDoctorPolicy.java")
+for token in ("RULE_PORT_IN_USE", "RULE_JAVA_VERSION", "RULE_OUT_OF_MEMORY",
+              "RULE_ADDON_ERROR", "RULE_MISSING_DEPENDENCY", "RULE_WORLD_CORRUPTION",
+              "RULE_STORAGE_FULL", "RULE_PERMISSION", "RULE_PHONE_KILL",
+              "RULE_UNKNOWN", "RULE_NO_PROBLEM", "RULE_NO_LOGS",
+              "DeviceState", "Finding", "EvidenceLine", "Analysis",
+              "freeStorageBytes", "availRamBytes", "thermalStatus",
+              "lastTerminationDetail", "Likely cause: ", "uploaded",
+              "MAX_EVIDENCE_LINES", "parseLines", "LOW_STORAGE_BYTES",
+              "THERMAL_SEVERE"):
+    check(token in sd_policy, "ServerDoctorPolicy.java contains " + token)
+check("import android" not in sd_policy and "import androidx" not in sd_policy,
+      "ServerDoctorPolicy.java is pure Java and JVM-testable")
+check("Pattern.compile" in sd_policy and "Collections.sort" in sd_policy,
+      "ServerDoctorPolicy matches patterns and ranks findings")
+sd_test = read("verification/serverdoctor/ServerDoctorPolicyTest.java")
+for token in ("testPortInUse", "testJavaMismatch", "testOutOfMemoryWithLowRam",
+              "testAddonErrorNamesAddon", "testMissingDependency",
+              "testWorldCorruption", "testStorageFullWithLowStorage",
+              "testPermission", "testPhoneKillFromDeviceState",
+              "testCrashReportEvidenceForUnknown", "testUnknownFallbackForOtherError",
+              "testNoProblem", "testNoLogs", "testLineOffsetForTailReads",
+              "ServerDoctorPolicyTest: "):
+    check(token in sd_test, "host server doctor test contains " + token)
+check("Test server doctor policy" in workflow_src
+      and "verification/serverdoctor" in workflow_src
+      and "ServerDoctorPolicy.java" in workflow_src,
+      "CI runs host-side server doctor policy test")
+sd_core = read("recording/src/com/minehost/app/features/ServerDoctor.java")
+for token in ("logs", "latest.log", "crash-reports", "server.properties",
+              "ACTIVITY_SERVICE", "getCurrentThermalStatus", "ACTION_BATTERY_CHANGED",
+              "StatFs", "MemoryInfo", "TimelineQuery", "server_crashed",
+              "ServerDoctorPolicy.analyze", "readTail", "startScan", "listServers",
+              "MAX_LOG_BYTES", "MAX_CRASH_BYTES"):
+    check(token in sd_core, "ServerDoctor.java contains " + token)
+for forbidden in ("java.net.", "HttpURLConnection", "okhttp", "androidx."):
+    check(forbidden not in sd_core, "ServerDoctor.java must stay offline, found " + forbidden)
+sd_act = read("recording/src/com/minehost/app/features/ServerDoctorActivity.java")
+for token in ("Server Doctor", "Most likely cause", "Other possible cause",
+              "Unknown - here's the raw log", "Device state", "Evidence lines",
+              "What to do", "Raw log", "Crash report", "Scan server",
+              "FeatureTheme.cardBox", "FeatureTheme.button", "FeatureTheme.statusRow",
+              "ServerDoctor.startScan", "ServerDoctorPolicy.RULE_UNKNOWN",
+              "never uploads"):
+    check(token in sd_act, "ServerDoctorActivity.java contains " + token)
+for forbidden in ("java.net.", "HttpURLConnection", "okhttp", "androidx."):
+    check(forbidden not in sd_act, "ServerDoctorActivity.java must stay offline, found " + forbidden)
+sd_ui = read("recording/src/com/minehost/app/features/ServerDoctorUi.java")
+check("ServerDoctorActivity" in sd_ui and "settingsCard" in sd_ui,
+      "ServerDoctorUi adds a Profile settings row")
+check("com.minehost.app.features.ServerDoctorActivity" in read("app/AndroidManifest.xml"),
+      "server doctor activity is registered in manifest")
+profile_src = read("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali")
+sd_attach_idx = profile_src.find("Lcom/minehost/app/features/ServerDoctorUi;->attach(Landroid/view/View;)V")
+check(sd_attach_idx > sr_attach_idx,
+      "server doctor UI row is attached to Profile screen after selective restore")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)

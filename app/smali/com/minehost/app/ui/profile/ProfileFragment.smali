@@ -2121,6 +2121,8 @@
 
     invoke-static {v0}, Lcom/minehost/app/features/SelectiveRestoreUi;->attach(Landroid/view/View;)V
 
+    invoke-static {v0}, Lcom/minehost/app/features/ServerDoctorUi;->attach(Landroid/view/View;)V
+
     return-object v0
 
     :cond_1e

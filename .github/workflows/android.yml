@@ -140,6 +140,15 @@ jobs:
             verification/selectiverestore/SelectiveRestorePolicyTest.java
           java -cp build/selectiverestore-test SelectiveRestorePolicyTest
 
+      - name: Test server doctor policy (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/serverdoctor-test
+          javac -source 8 -target 8 -Xlint:-options -d build/serverdoctor-test \
+            recording/src/com/minehost/app/features/ServerDoctorPolicy.java \
+            verification/serverdoctor/ServerDoctorPolicyTest.java
+          java -cp build/serverdoctor-test ServerDoctorPolicyTest
+
       - name: Compile recording Java sources to Smali
         run: bash tools/build-recording.sh
 
