@@ -287,7 +287,7 @@ public final class ServerDoctor {
         try {
             Intent batt = ctx.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
             if (batt != null) {
-                int temp = batt.getIntExtra(Intent.EXTRA_TEMPERATURE, Integer.MIN_VALUE);
+                int temp = batt.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE);
                 if (temp != Integer.MIN_VALUE) d.batteryTempC = temp / 10f;
                 int status = batt.getIntExtra(BatteryManager.EXTRA_STATUS, -1);
                 int plugged = batt.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
