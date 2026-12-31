@@ -843,6 +843,58 @@ upload_idx = v_f_body.find("BackupUploadWorker")
 check(hook_idx > 0 and upload_idx > hook_idx,
       "A1/v.f queues the off-phone mirror before enqueueing the Drive upload worker")
 
+# --- Verified backups + restore drill (R2) -------------------------------
+bh_policy = read("recording/src/com/minehost/app/features/BackupHealthPolicy.java")
+for token in ("MANIFEST_ENTRY", "isCandidateBackupName", "verifyZip", "checkExtracted",
+              "validateGzipNbtBytes", "scanRegionLocations", "serializeResult", "parseResult",
+              "DRILL_PASSED", "DRILL_FAILED", "playerdata"):
+    check(token in bh_policy, "BackupHealthPolicy.java contains " + token)
+check("android." not in bh_policy and "androidx." not in bh_policy,
+      "BackupHealthPolicy.java is pure Java and JVM-testable")
+bh_test = read("verification/backuphealth/BackupHealthPolicyTest.java")
+check("BACKUP_HEALTH_POLICY_OK" in bh_test and "verifyZip" in bh_test and "checkExtracted" in bh_test,
+      "host-side backup health policy test present")
+check("Test backup health policy" in workflow_src and "verification/backuphealth" in workflow_src,
+      "CI runs host-side backup health policy test")
+bh_core = read("recording/src/com/minehost/app/features/BackupHealth.java")
+for token in ("onBackupCreated", "backup_verify_pending", "A1.u.s", "checkExtracted",
+              "Recording.recordEvent", "restore_drill", "deleteTree", "readMetaServerId",
+              "runRestoreDrill", "verifyAll", "verifyMissing", "retryPending"):
+    check(token in bh_core, "BackupHealth.java contains " + token)
+check("OffPhoneBackup.localBackups" in bh_core,
+      "BackupHealth inspects the real on-phone backup list")
+check("Files.createLink" in bh_core,
+      "BackupHealth captures a stable backup reference before background checks")
+check("restore_drill_failed" in bh_core and "backup_verify_failed" in bh_core and
+      "restore_drill_passed" in bh_core and "backup_verified" in bh_core,
+      "BackupHealth records verification/drill pass and fail in the timeline DB")
+stub_u = read("recording/stubs/A1/u.java")
+check("public static void s(File zip, File outDir, l7.p progress)" in stub_u,
+      "compile-time stub matches A1.u.s(File,File,l7.p)")
+stub_p = read("recording/stubs/l7/p.java")
+check("public interface p" in stub_p and "Object invoke(Object first, Object second)" in stub_p,
+      "compile-time stub matches l7.p.invoke(Object,Object)")
+check("recording/stubs" in build_src and "recording/src" in build_src,
+      "build compiles stubs separately from dexed recording sources")
+bh_act = read("recording/src/com/minehost/app/features/BackupHealthActivity.java")
+for token in ("Backup health & restore drill", "Verify all backups", "Restore drill",
+              "Not verified yet", "Restore drill passed", "Restore drill failed",
+              "does not start the Minecraft engine", "FeatureTheme.cardBox", "FeatureTheme.button"):
+    check(token in bh_act, "BackupHealthActivity.java contains " + token)
+check("BackupHealthActivity" in read("recording/src/com/minehost/app/features/BackupHealthUi.java") and
+      "settingsCard" in read("recording/src/com/minehost/app/features/BackupHealthUi.java"),
+      "BackupHealthUi adds a Profile settings row")
+check("com.minehost.app.features.BackupHealthActivity" in read("app/AndroidManifest.xml"),
+      "backup health activity is registered in manifest")
+profile_src = read("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali")
+bh_attach_idx = profile_src.find("Lcom/minehost/app/features/BackupHealthUi;->attach(Landroid/view/View;)V")
+check(bh_attach_idx > off_idx, "Backup health UI row is attached to Profile screen after Off-phone backup")
+v_src = read("app/smali/A1/v.smali")
+v_f_body = method_body(v_src, ".method public static f(Landroid/content/Context;Ljava/io/File;Z)V")
+bh_hook_idx = v_f_body.find("Lcom/minehost/app/features/BackupHealth;->onBackupCreated(Landroid/content/Context;Ljava/io/File;)V")
+check(bh_hook_idx > hook_idx and upload_idx > bh_hook_idx,
+      "A1/v.f queues automatic backup verification before enqueueing the Drive upload worker")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)

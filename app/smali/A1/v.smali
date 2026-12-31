@@ -1964,6 +1964,8 @@
 
     invoke-static {v0, v2}, Lcom/minehost/app/features/OffPhoneBackup;->onBackupCreated(Landroid/content/Context;Ljava/io/File;)V
 
+    invoke-static {v0, v2}, Lcom/minehost/app/features/BackupHealth;->onBackupCreated(Landroid/content/Context;Ljava/io/File;)V
+
     const-string v3, "backup_settings"
 
     const/4 v4, 0x0

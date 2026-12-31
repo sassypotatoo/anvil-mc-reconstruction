@@ -87,6 +87,7 @@
         <activity android:exported="false" android:label="Security lock" android:name="com.minehost.app.features.SecurityLockActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <activity android:exported="false" android:label="Tap &amp; Share" android:name="com.minehost.app.features.TapShareActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <activity android:exported="false" android:label="Off-phone backup" android:name="com.minehost.app.features.OffPhoneBackupActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
+        <activity android:exported="false" android:label="Backup health" android:name="com.minehost.app.features.BackupHealthActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.PumpkinService" android:process=":pumpkin_server">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Minecraft server hosting"/>
         </service>

@@ -1,6 +1,30 @@
 # Current State
 
 ## Current phase
+- **R2 Verified backups + restore drill — IMPLEMENTED, awaiting CI verification:**
+  second feature from the documented priority order in `things to do.md`.
+  Completed backups are structurally verified (every ZIP entry CRC/size, manifest
+  `anvil-backup.json` + declared uncompressed size, world folder resolved from
+  `server.properties`, `level.dat` gzip NBT, region `.mca` headers/sampled
+  compression bytes, player data NBT; missing region/player files are warnings).
+  `A1/v.f` queues a hard-linked stable capture for background verification before
+  `BackupUploadWorker`; pending checks are retried after process restart.
+  On-demand restore drills call the real restore extractor `A1.u.s(File,File,l7.p)`
+  into `cacheDir/restore_drill`, validate the extracted world with the same
+  policy, delete the scratch copy and record pass/fail + cleanup status. Results
+  are stored locally and recorded in the timeline DB (`backup_verified`,
+  `backup_verify_failed`, `restore_drill_passed`, `restore_drill_failed`).
+  New Profile row opens `BackupHealthActivity` with health status, per-backup
+  Verify/Restore drill actions and Verify all; failures surface in the Profile
+  row and screen. Backups are never deleted or pruned. Added pure-Java
+  `BackupHealthPolicy` + host-JVM test (`verification/backuphealth`), compile
+  stubs for `A1.u`/`l7.p`, static assertions, CI JVM step and
+  `docs/patches/backup-health.md`. Not yet exercised on the CI emulator; the
+  restore drill is not driven end-to-end by the smoke test. Limitations:
+  checks run after backup creation, on Profile/Activity open and on demand (no
+  OS-scheduled periodic job or pre-update checkpoint hook yet); drill validates
+  structure but does not start the Minecraft engine.
+  Earlier phase:
 - **R1 Off-phone backup copy — COMPLETE (CI green):**
   first feature from the documented priority order in `things to do.md`.
   Completed server backups are mirrored to an owner-chosen SAF folder (SD

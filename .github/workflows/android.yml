@@ -109,6 +109,15 @@ jobs:
             verification/offphone/OffPhoneBackupPolicyTest.java
           java -cp build/offphone-test OffPhoneBackupPolicyTest
 
+      - name: Test backup health policy (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/backuphealth-test
+          javac -source 8 -target 8 -Xlint:-options -d build/backuphealth-test \
+            recording/src/com/minehost/app/features/BackupHealthPolicy.java \
+            verification/backuphealth/BackupHealthPolicyTest.java
+          java -cp build/backuphealth-test BackupHealthPolicyTest
+
       - name: Compile recording Java sources to Smali
         run: bash tools/build-recording.sh
 
