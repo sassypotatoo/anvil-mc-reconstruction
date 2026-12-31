@@ -38,18 +38,17 @@ SEEN_TEXTS = []
 
 def adb(*args, check=True, binary=False, timeout=60):
     try:
-        p = subprocess.run(["adb", *args], capture_output=True, text=not binary,
-                           timeout=timeout)
+        p = subprocess.run(["adb", *args], capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         # e.g. `uiautomator dump` can block indefinitely on a screen that
         # never reaches an idle state (live server card updates). Kill it
         # and let the caller retry/move on instead of hanging the job.
         print("INFO adb timeout after %ss: adb %s" % (timeout, " ".join(args[:4])))
         return b"" if binary else ""
+    err = p.stderr.decode("utf-8", "replace")
     if check and p.returncode != 0:
-        err = p.stderr if not binary else p.stderr.decode("utf-8", "replace")
-        raise RuntimeError("adb " + " ".join(args) + " failed: " + str(err))
-    return p.stdout
+        raise RuntimeError("adb " + " ".join(args) + " failed: " + err)
+    return p.stdout if binary else p.stdout.decode("utf-8", "replace")
 
 
 def parse_dump(xml):
