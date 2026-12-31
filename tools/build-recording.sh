@@ -43,7 +43,19 @@ fi
 
 find recording/src -name '*.java' | sort > "$OUT/sources.txt"
 echo "Compiling $(wc -l < "$OUT/sources.txt") Java source(s)..."
-javac -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR:$OUT/stubs-classes" -d "$OUT/classes" @"$OUT/sources.txt"
+set +e
+javac -source 8 -target 8 -Xlint:-options -classpath "$ANDROID_JAR:$OUT/stubs-classes" -d "$OUT/classes" @"$OUT/sources.txt" 2> "$OUT/javac.log"
+JAVAC_RC=$?
+set -e
+cat "$OUT/javac.log"
+if [ "$JAVAC_RC" -ne 0 ]; then
+  while IFS= read -r line; do
+    case "$line" in
+      *error:*|*symbol:*|*location:*) echo "::error::$line" ;;
+    esac
+  done < "$OUT/javac.log"
+  exit "$JAVAC_RC"
+fi
 
 find "$OUT/classes" -name '*.class' | sort > "$OUT/classes.txt"
 echo "Dexing $(wc -l < "$OUT/classes.txt") class(es)..."
