@@ -911,8 +911,8 @@ public final class BackupHealthPolicy {
             int sampleCount;
             try {
                 sampleCount = scanRegionLocations(header, size, samples);
-            } catch (IOException e) {
-                return message(e);
+            } catch (IOException ioe) {
+                return message(ioe);
             }
             // sample compression bytes from distinct locations across the header
             long current = REGION_HEADER_BYTES;
