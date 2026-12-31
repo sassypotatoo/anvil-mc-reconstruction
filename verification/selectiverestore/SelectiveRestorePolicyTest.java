@@ -224,7 +224,7 @@ public final class SelectiveRestorePolicyTest {
         write(new File(dir, "world/region/r.0.0.mca"),
                 buildRegion(slots(0, "LIVE0", 1, "LIVE1", 2, "LIVE2")));
         write(new File(dir, "world/entities/r.0.0.mca"),
-                buildRegion(slots(0, "LIVEENT", 1, "LIVEENT1")));
+                buildRegion(slots(0, "LIVEENT", 1, "LIVEENT1", 2, "LIVEENT2")));
         write(new File(dir, "world/poi/r.0.0.mca"), buildRegion(slots(0, "LIVEPOI")));
         write(new File(dir, "world/DIM-1/region/r.0.0.mca"),
                 buildRegion(slots(0, "LIVENETHER")));
@@ -683,14 +683,16 @@ public final class SelectiveRestorePolicyTest {
                 safety.getAbsolutePath(), 2000L, null);
         check(car.ok, "chunk apply ok: " + car.error);
         check(car.chunksCopied == 3, "chunks copied count: " + car.chunksCopied);
-        check(car.chunksRemoved == 1, "chunks removed count: " + car.chunksRemoved);
+        check(car.chunksRemoved == 2, "chunks removed count: " + car.chunksRemoved);
         byte[] afterRegion = read(new File(live2, "world/region/r.0.0.mca"));
         check(chunkText(afterRegion, 0, "NEW0"), "live slot 0 updated from backup");
         check(chunkAt(afterRegion, 1) == null, "live slot 1 removed");
         check(chunkText(afterRegion, 2, "LIVE2"), "live slot 2 preserved");
         check(chunkText(read(new File(live2, "world/entities/r.0.0.mca")), 0, "NEWENT"),
                 "entities region updated");
-        check(chunkText(read(new File(live2, "world/entities/r.0.0.mca")), 1, "LIVEENT1"),
+        check(chunkAt(read(new File(live2, "world/entities/r.0.0.mca")), 1) == null,
+                "selected entities chunk missing from backup removed");
+        check(chunkText(read(new File(live2, "world/entities/r.0.0.mca")), 2, "LIVEENT2"),
                 "unselected entities chunk preserved");
         SelectiveRestorePolicy.UndoRecord crec = SelectiveRestorePolicy.readUndoRecord(new File(car.undoDir));
         check(crec != null && crec.files.size() == chunkPlan.files.size(), "chunk undo record");
