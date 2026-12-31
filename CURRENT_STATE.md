@@ -35,10 +35,14 @@
   Implemented in `e7a94de5`, fixed in `6a929a9a` (undefined
   `EVENT_MAINTENANCE` constant), `0d105fd8` (self-contained
   `PhoneHostHealthPolicy` time formatting) and `227eaa83` (correct
-  `TelemetryStore` import package in `Recording.java`). Final CI on
-  `227eaa83` is green: build/verify/sign job (including all host JVM tests
-  and static assertions) check-run `164217397173` success and API 34
-  emulator smoke check-run `164217959682` success (run `53034098621`).
+  `TelemetryStore` import package in `Recording.java`). The docs commit
+  `b5052dee` hit a harness crash in the emulator smoke job
+  (`UnicodeDecodeError` decoding `adb logcat` output) unrelated to the
+  feature code; fixed in `dac7d7d4` by decoding adb output with
+  `errors="replace"` (no assertion changes). Final CI on `dac7d7d4` is
+  green: build/verify/sign job (including all host JVM tests and static
+  assertions) check-run `164233278133` success and API 34 emulator smoke
+  check-run `164233936151` success (run `53038920527`).
   Limitations: R6 has no MSPT/entity/chunk measurements and TPS is only
   recorded when the server console prints it; R7 does not include
   pre-generation pause, capture pause or World Diet, and growth history must
@@ -296,11 +300,13 @@ recovery-point scheme).
 
 ## Latest commit
 - R6–R8 (Lag Report, Maintenance + Storage Guard, Phone Host Health):
-  `227eaa83` ("Fix TelemetryStore import in Recording") — CI green on
-  commit `227eaa83` (build + host JVM tests + emulator smoke; check runs
-  `164217397173` and `164217959682`, run `53034098621`), recovery tag
-  `recovery/20270101-227eaa83`. Feature history: `e7a94de5` (R6–R8
-  feature/docs/CI), `6a929a9a`, `0d105fd8`, `227eaa83`.
+  `dac7d7d4` ("Decode adb logcat output tolerantly in smoke harness") — CI
+  green on commit `dac7d7d4` (build + host JVM tests + emulator smoke; check
+  runs `164233278133` and `164233936151`, run `53038920527`), recovery tag
+  `recovery/20270101-dac7d7d4`. Feature history: `e7a94de5` (R6–R8
+  feature/docs/CI), `6a929a9a`, `0d105fd8`, `227eaa83` (green code
+  commit), `b5052dee` (R6–R8 docs; smoke hit harness UnicodeDecodeError),
+  `dac7d7d4` (harness decode fix).
 - Selective restore (R4): `081cbe7b` ("Escape preview placeholder text quotes
   in selective restore activity") — CI green on commit `081cbe7b` (build +
   host JVM tests + emulator smoke; check runs `164093645665` and
@@ -385,11 +391,18 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
-- **Latest green — R6–R8 code commit `227eaa83`, recovery tag
-  `recovery/20270101-227eaa83`, run `53034098621`, conclusion `success`:**
+- **Latest green — R6–R8 code + docs + harness commit `dac7d7d4`, recovery
+  tag `recovery/20270101-dac7d7d4`, run `53038920527`, conclusion `success`:**
   build/verify/sign job including all host-JVM tests and static assertions
-  check-run `164217397173` success, API 34 emulator smoke check-run
-  `164217959682` success.
+  check-run `164233278133` success, API 34 emulator smoke check-run
+  `164233936151` success.
+- **Prior green — R6–R8 code commit `227eaa83`, recovery tag
+  `recovery/20270101-227eaa83`, run `53034098621`: build
+  `164217397173` success, smoke `164217959682` success.** The following
+  docs commit `b5052dee` passed the build job (`164226888773`) but the
+  smoke job (`164227538966`) crashed with `UnicodeDecodeError` decoding
+  `adb logcat` (non-UTF-8 byte); fixed in `dac7d7d4` without changing any
+  smoke assertion.
 - **Prior green — R5 Server Doctor code commit `48e21a59`, recovery tag
   `recovery/20261231-48e21a59`, conclusion `success`:** build/verify/sign
   job including all host-JVM tests and static assertions check-run

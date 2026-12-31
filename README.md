@@ -61,7 +61,8 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
 See `CURRENT_STATE.md` for the authoritative, up-to-date phase, CI status,
 completed work, known problems and next task. Current phase: **R6–R8
 complete** — Lag Report, Maintenance + Storage Guard, Phone Host Health
-(code commit `227eaa83`, recovery tag `recovery/20270101-227eaa83`; build +
+(code commit `227eaa83`, final baseline `dac7d7d4`, recovery tag
+`recovery/20270101-dac7d7d4`; build +
 host-JVM tests + static checks and API 34 emulator smoke both green).
 R1–R8 are implemented; the five second-report backlog items are not
 approved. The MineHost migration (`com.minehost.package`) is verified by

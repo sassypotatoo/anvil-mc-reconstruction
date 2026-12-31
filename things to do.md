@@ -1,7 +1,7 @@
 # MineHost — Research Backlog & Decisions ("things to do")
 
-**Status:** research backlog — **R1–R5 approved, implemented and CI green; R6–R8 approved and integrated (CI status in `CURRENT_STATE.md`); the five second-report features are NOT approved yet.**  
-**Saved:** 2027-01-01 (last updated after R6–R8 docs update; code baseline `227eaa83`)  
+**Status:** research backlog — **R1–R8 approved, implemented and CI green (R6–R8 baseline `dac7d7d4`); the five second-report features are NOT approved yet.**  
+**Saved:** 2027-01-01 (last updated after R6–R8 docs update; code baseline `dac7d7d4`)  
 **Repository / branch:** `/home/naman/Desktop/anvil-mc reverse engineer` — `main`  
 **Purpose:** Preserve the complete context from the first and second product-research reports, all recorded decisions/discussions, and the current technical baseline so a future chat/session can resume without redoing research or re-explaining decisions.
 
@@ -36,7 +36,7 @@ Inventory mapped from `app/res/values/strings.xml`, `app/smali/**`, `docs/**`, `
 - Local backup pipeline: `app/smali/com/minehost/app/backup/` (`BackupSnapshotWorker`, `BackupUploadWorker`, `RestoreWorker`); transfer: `app/smali/com/minehost/app/transfer/`.
 - Recording/timeline/analytics DB and feature logic: `recording/src/com/minehost/app/recording/` and `recording/src/com/minehost/app/features/` (DedicatedMode, Automation, SecurityLock, TapShare, validation/logic).
 - Existing lifecycle hooks visible via strings: save world (`anvil_cmd_save_world` / `anvil_cmd_world_saved`), start/stop, tunnel, battery/temperature alerts.
-- Current verified CI baseline: **R6–R8 code commit `227eaa83` (tag `recovery/20270101-227eaa83`), build/verify/sign check-run `164217397173` success and API 34 emulator smoke check-run `164217959682` success (run `53034098621`).** R1–R8 are approved, implemented and documented in `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor,lag-report,maintenance-storage-guard,phone-host-health}.md` and `CURRENT_STATE.md`. The earlier non-feature harness optimization `50da0f97` remains in the baseline (smoke job 14m43s); the five second-report features remain unapproved.
+- Current verified CI baseline: **R6–R8 final commit `dac7d7d4` (tag `recovery/20270101-dac7d7d4`), build/verify/sign check-run `164233278133` success and API 34 emulator smoke check-run `164233936151` success (run `53038920527`).** R6–R8 code commit `227eaa83` also passed both checks (`164217397173`, `164217959682`, run `53034098621`); docs commit `b5052dee` failed only the smoke harness on a logcat `UnicodeDecodeError`, fixed in `dac7d7d4`. R1–R8 are approved, implemented and documented in `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor,lag-report,maintenance-storage-guard,phone-host-health}.md` and `CURRENT_STATE.md`. The earlier non-feature harness optimization `50da0f97` remains in the baseline (smoke job 14m43s); the five second-report features remain unapproved.
 
 ---
 
@@ -264,7 +264,7 @@ The second report was requested specifically to go **beyond** the first report: 
 - **After Report 1:** The owner accepted it as a baseline but explicitly asked to **go beyond** it with a separate report: genuinely new, creative, high-value features; no repeating or renaming prior-report ideas; prefer ~5 exceptional ideas over 50 ordinary suggestions; research real needs/products/techniques; explain 8 points per idea; no implementation.
 - **After Report 2:** The owner requested that all research and findings from **both** reports be saved in this file for continuation in a new chat, including decisions/recommendations, risks, shared foundations, overlaps, backend/deferred work, open questions, sources, and development requirements. No feature had been selected at that time; no rankings were changed by the owner.
 - **Subsequent implementation (as recorded in `CURRENT_STATE.md`):** the owner approved and the project delivered R1 Off-phone Backup Copy (`recovery/20261231-2c695ccf`), R2 Verified Backups + Restore Drill (`recovery/20261231-cf21e6da`), R3 Safe Update Checkpoints (`recovery/20261231-a9bfabea`), R4 Selective Restore (`recovery/20261231-081cbe7b`) and R5 Server Doctor (`recovery/20261231-48e21a59`), each with host-JVM tests, static checks, existing-style Profile UI and a `docs/patches/` note.
-- **Therefore:** R1–R8 are approved; R1–R5 are implemented/CI green and R6–R8 are integrated (see `CURRENT_STATE.md`). Everything else in Sections 1–2 (the five second-report features) remains a researched proposal, not an approved task list; confirm the owner's selection and scope before coding any of it.
+- **Therefore:** R1–R8 are approved, implemented and CI green (see `CURRENT_STATE.md`). Everything else in Sections 1–2 (the five second-report features) remains a researched proposal, not an approved task list; confirm the owner's selection and scope before coding any of it.
 
 ## 3.2 Recommended prioritization (research recommendation — pending approval)
 - **Safety/recovery core (P1 candidate):** R1 Off-phone Backup Copy, R2 Verified Backups + Restore Drill, R3 Safe Update Checkpoints, R4 Selective Restore. These reduce catastrophic failure risk and form the shared backup/snapshot foundation used by the newer ideas.
@@ -475,7 +475,7 @@ Combined order emphasizing reusable foundations and lowest-risk first delivery:
 # 6. Quick-start checklist for a future session
 1. Read Sections 3, 5, and 3.7 above, then Section 7 for the latest non-feature baseline/harness state.
 2. Read `CURRENT_STATE.md` (authoritative latest phase, commits, CI runs, limitations, next task) and `PROJECT_MASTER.md` (architecture/feature boundaries). Latest verified baseline: R5 code commit `48e21a59` / docs `7feeb383` (green); tag `recovery/20261231-48e21a59`.
-3. R1–R8 are integrated (R1–R5 CI green; R6–R8 CI status in `CURRENT_STATE.md`). Confirm with the owner **which remaining feature/phase is approved** (the five second-report features are next in order); nothing beyond R8 is approved automatically.
+3. R1–R8 are complete and CI green. Confirm with the owner **which remaining feature/phase is approved** (the five second-report features are next in order); nothing beyond R8 is approved automatically.
 4. Inspect current `main` code for the shared foundations and the relevant existing system (backup workers, NBT/region parser, map UI, add-on manager, recording DB, scheduler/notifications, thermal status) before designing.
 5. Resolve the open questions that affect the chosen feature; write only real implementations; reuse/combine rather than duplicate.
 6. Follow the GitHub Actions workflow and continuous CI monitoring rules in Section 5.4.
@@ -511,6 +511,6 @@ This work was requested after the research reports and is **not** one of the 13 
 - Remaining bottleneck: each hierarchy check still starts a cold `uiautomator` process; the script itself is still slow enough that a persistent UI-automation session (or a test-only instrumentation process) is the next high-impact harness improvement if faster smoke runs are desired. That was deliberately deferred as a future, separately measurable change and is not required for feature work.
 
 ## Pending decisions/tasks
-- R1–R8 are integrated (R1–R5 CI green; R6–R8 in `CURRENT_STATE.md`). **Owner must approve the next remaining feature before any further implementation begins.**
+- R1–R8 are complete and CI green. **Owner must approve the next remaining feature before any further implementation begins.**
 - Remaining backlog: second-report World Rewind, World Diet, Add-on Safe Mode, Player Rescue, Thermal Autopilot; backend/deferred work and the separate UI redesign also remain unapproved.
 - Keep `CURRENT_STATE.md`, `PROJECT_MASTER.md`, `GITHUB_WORKFLOW.md`, `README.md` and this file synchronized at each future push.

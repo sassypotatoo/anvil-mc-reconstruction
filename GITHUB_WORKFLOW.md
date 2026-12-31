@@ -42,7 +42,8 @@
   artifact (30-day retention) plus `SHA256SUMS.txt` serves as a build
   recovery point. Feature recovery tags currently include
   `recovery/20261231-2c695ccf` (R1), `-cf21e6da` (R2), `-a9bfabea` (R3),
-  `-081cbe7b` (R4), `-48e21a59` (R5) and `recovery/20270101-227eaa83` (R6–R8).
+  `-081cbe7b` (R4), `-48e21a59` (R5), `-227eaa83` (R6–R8 code) and
+  `recovery/20270101-dac7d7d4` (R6–R8 final baseline).
 - Force-pushing or rewriting `main` is forbidden; history is append-only.
 
 ## Workflow: `.github/workflows/android.yml`
