@@ -641,17 +641,18 @@ public final class SelectiveRestorePolicy {
         String suffix = DIM_NETHER.equals(dim) ? "the_nether" : "the_end";
         String legacy = liveLevelName + (DIM_NETHER.equals(dim) ? "_nether" : "_the_end");
         String dimFolder = DIM_NETHER.equals(dim) ? "DIM-1" : "DIM1";
+        String dimInWorld = liveWbPrefix + dimFolder;
         String modern = liveWbPrefix + "dimensions/minecraft/" + suffix;
         File modernDir = new File(serverDir, modern);
         File modernParent = new File(serverDir, liveWbPrefix + "dimensions/minecraft");
-        File dimDir = new File(serverDir, dimFolder);
+        File dimDir = new File(serverDir, dimInWorld);
         File legacyDir = new File(serverDir, legacy);
         if (modernDir.isDirectory() || modernParent.isDirectory()) return modern;
-        if (dimDir.isDirectory()) return dimFolder;
+        if (dimDir.isDirectory()) return dimInWorld;
         if (legacyDir.isDirectory()) return legacy;
         // No live marker yet: mirror the backup's layout.
         if (backupSource.startsWith(liveWbPrefix + "dimensions/minecraft/")) return modern;
-        if (backupSource.equals(dimFolder) || backupSource.endsWith("/" + dimFolder)) return dimFolder;
+        if (backupSource.equals(dimFolder) || backupSource.endsWith("/" + dimFolder)) return dimInWorld;
         if (backupSource.startsWith("dimensions/minecraft/")) return modern;
         return legacy;
     }
