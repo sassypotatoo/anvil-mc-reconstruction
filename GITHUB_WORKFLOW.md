@@ -42,7 +42,7 @@
   artifact (30-day retention) plus `SHA256SUMS.txt` serves as a build
   recovery point. Feature recovery tags currently include
   `recovery/20261231-2c695ccf` (R1), `-cf21e6da` (R2), `-a9bfabea` (R3),
-  `-081cbe7b` (R4) and `-48e21a59` (R5).
+  `-081cbe7b` (R4), `-48e21a59` (R5) and `recovery/20270101-227eaa83` (R6–R8).
 - Force-pushing or rewriting `main` is forbidden; history is append-only.
 
 ## Workflow: `.github/workflows/android.yml`
@@ -80,6 +80,9 @@ Runner: `ubuntu-latest`. Two jobs:
      `SelectiveRestorePolicyTest` (compiles the backup/health/checkpoint/
      selective-restore policies with the `recording/stubs` compile stubs)
    - `Test server doctor policy (JVM)` — `ServerDoctorPolicyTest`
+   - `Test lag report policy (JVM)` — `LagReportPolicyTest`
+   - `Test maintenance policy (JVM)` — `MaintenancePolicyTest`
+   - `Test phone host health policy (JVM)` — `PhoneHostHealthPolicyTest`
 7. Compile recording Java sources to Smali for inclusion in the APK.
 8. `bash tools/verify-patches.sh` — static assertions covering the premium
    unlock, every Phase 2 backend gate, native library and
@@ -90,7 +93,8 @@ Runner: `ubuntu-latest`. Two jobs:
    `app_name` = MineHost, no legacy Anvil-MC branding strings,
    smoke-test/runtime-check package targets), and all R1–R5 feature
    patches/UI hooks/offline constraints (off-phone backup, backup health,
-   update checkpoints, selective restore, Server Doctor).
+   update checkpoints, selective restore, Server Doctor, Lag Report,
+   maintenance + storage guard, phone host health).
 9. `java -Xmx6G -jar tools/apktool_3.0.3.jar b app --aapt "$AAPT2" -j 4
    -o dist/minehost-2.4.2-reconstruction-unsigned.apk`.
 10. `zipalign -f -p 4` → aligned APK.

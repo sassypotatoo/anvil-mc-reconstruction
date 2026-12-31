@@ -1,6 +1,54 @@
 # Current State
 
 ## Current phase
+- **R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard, R8 Phone Host Health — COMPLETE (CI green):**
+  three diagnostics/automation features from `things to do.md`, built on two
+  shared foundations: a single local telemetry store (`telemetry_samples` in
+  the recorder database, schema v3, 90-day retention) and one
+  storage-retention path reusing the existing local backup/snapshot hooks.
+  R6 `LagReportPolicy`/`LagReport`/`LagReportActivity` builds a 2-hour
+  plain-language report from real persisted TPS samples (hooked into the
+  live TPS parser in `H1/w.smali`), the real live stats bin
+  `files/live/stats_<id>.bin`, sampled device telemetry and timeline
+  events; observations/correlations are labelled "correlation, not proof of
+  cause", missing data is shown "not measured", and MSPT/entity/chunk
+  counts are always reported unmeasured. R7 `MaintenancePolicy`/
+  `StorageGuard`/`MaintenanceActivity` checks real `StatFs` free storage
+  on recording/backup/server lifecycle events and on demand, computes
+  measured growth-per-day after at least 30 minutes of history, emits
+  deduplicated `storage_guard` timeline events plus an optional
+  notification, and prunes only old managed backups (trigger
+  `STOP`/`SLEEP`/`SCHEDULE`) beyond `OffPhoneBackup.getKeep(ctx)`;
+  newest, `MANUAL`, `PRE_RESTORE`, unknown-trigger and `.session` backups
+  are protected, auto-prune defaults off, manual prune uses an `AlertDialog`
+  confirmation, and pruning is skipped while `OffPhoneBackup.isBusy()` or
+  `BackupHealth.isBusy()`. R8 `PhoneHostHealthPolicy`/`PhoneHostHealth`/
+  `PhoneHostHealthActivity`/`PhoneHostHealthChart` shows 7/30/90-day
+  measured facts, sampled hosting time (gaps over 3 minutes ignored),
+  daily chart and timeline markers, separating facts from advice; thermal
+  status (API 29+) and headroom (API 30+) are version-gated and reported
+  honestly as not measured on unsupported devices (minSdk 26).
+  Each feature has a pure-Java policy + host-JVM test
+  (`verification/{lagreport,maintenance,phonehost}`), static assertions
+  (including offline-only checks), CI JVM steps and a patch note in
+  `docs/patches/{lag-report,maintenance-storage-guard,phone-host-health}.md`.
+  Implemented in `e7a94de5`, fixed in `6a929a9a` (undefined
+  `EVENT_MAINTENANCE` constant), `0d105fd8` (self-contained
+  `PhoneHostHealthPolicy` time formatting) and `227eaa83` (correct
+  `TelemetryStore` import package in `Recording.java`). Final CI on
+  `227eaa83` is green: build/verify/sign job (including all host JVM tests
+  and static assertions) check-run `164217397173` success and API 34
+  emulator smoke check-run `164217959682` success (run `53034098621`).
+  Limitations: R6 has no MSPT/entity/chunk measurements and TPS is only
+  recorded when the server console prints it; R7 does not include
+  pre-generation pause, capture pause or World Diet, and growth history must
+  accumulate before a forecast appears; R8 samples locally about once a minute
+  only while a server is active (so hosting time is an estimate, not wall
+  clock), retention is 90 days, timeline markers use the latest 500 events,
+  and thermal API values depend on device support. The new feature UIs and
+  hooks are statically/build/JVM verified; the emulator smoke test checks
+  they do not break existing flows but does not drive the new screens.
+  Earlier phase:
 - **R5 Server Doctor — COMPLETE (CI green):**
   fifth feature from the documented priority order in `things to do.md`.
   A local, deterministic, fully offline Server Doctor reads the real
@@ -174,14 +222,14 @@
   smoke job took 14m43s versus 16m36s on the prior green run `52831064087`
   (~1m53s saved). Dominant remaining cost is still the cold `uiautomator`
   process per dump; a persistent UI-automation session was not added.
-- **Feature research backlog saved — historical (R1–R5 since approved/implemented):**
+- **Feature research backlog saved — historical (R1–R8 since approved/implemented):**
   `things to do.md` at the repository root preserves both research reports
   (R1–R8 plus World Rewind, World Diet, Add-on Safe Mode, Player Rescue,
   Thermal Autopilot), rejected/conditional ideas, recorded decisions,
   shared foundations, combined recommendation order, risks, open questions,
-  sources and pending tasks. R1–R5 were subsequently approved and completed
-  (see current phase above); R6+ remain unapproved and require explicit
-  owner selection before coding starts.
+  sources and pending tasks. R1–R8 were subsequently approved and completed
+  (see current phase above); the five second-report features remain
+  unapproved and require explicit owner selection before coding starts.
 - **MineHost feature batch — implemented, build/JVM/static verified, CI green
   (run `52827615264`, commit `3ea4b7b7`):** Quick Settings tile stop state,
   old-phone dedicated mode, persistent whitelist join-request inbox,
@@ -247,6 +295,12 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- R6–R8 (Lag Report, Maintenance + Storage Guard, Phone Host Health):
+  `227eaa83` ("Fix TelemetryStore import in Recording") — CI green on
+  commit `227eaa83` (build + host JVM tests + emulator smoke; check runs
+  `164217397173` and `164217959682`, run `53034098621`), recovery tag
+  `recovery/20270101-227eaa83`. Feature history: `e7a94de5` (R6–R8
+  feature/docs/CI), `6a929a9a`, `0d105fd8`, `227eaa83`.
 - Selective restore (R4): `081cbe7b` ("Escape preview placeholder text quotes
   in selective restore activity") — CI green on commit `081cbe7b` (build +
   host JVM tests + emulator smoke; check runs `164093645665` and
@@ -331,7 +385,12 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
-- **Latest green — R5 Server Doctor code commit `48e21a59`, recovery tag
+- **Latest green — R6–R8 code commit `227eaa83`, recovery tag
+  `recovery/20270101-227eaa83`, run `53034098621`, conclusion `success`:**
+  build/verify/sign job including all host-JVM tests and static assertions
+  check-run `164217397173` success, API 34 emulator smoke check-run
+  `164217959682` success.
+- **Prior green — R5 Server Doctor code commit `48e21a59`, recovery tag
   `recovery/20261231-48e21a59`, conclusion `success`:** build/verify/sign
   job including all host-JVM tests and static assertions check-run
   `164128879715` success, API 34 emulator smoke check-run `164129543254`
@@ -848,13 +907,11 @@ recovery-point scheme).
 3. Optionally show a visible "unavailable in reconstruction" indicator
    where feasible (UI gates currently only disable/gray out).
 4. **Remaining research backlog — awaiting owner approval:**
-   R1–R5 are approved, implemented and CI green (see current phase above).
-   `things to do.md` still lists R6 Lag Report (next in order), R7
-   Event-triggered Maintenance and Storage Guard, R8 Phone Host Health, and
-   the second-report features (World Rewind, World Diet, Add-on Safe Mode,
-   Player Rescue, Thermal Autopilot), plus deferred backend/console/UI
-   redesign work. None of those remaining items is approved; confirm
-   selection and scope before coding.
+   R1–R8 are approved, implemented and CI green (see current phase above).
+   `things to do.md` still lists the second-report features (World Rewind,
+   World Diet, Add-on Safe Mode, Player Rescue, Thermal Autopilot), plus
+   deferred backend/console/UI redesign work. Those remaining items are not
+   approved; confirm selection and scope before coding.
 
 ## Known problems / limitations
 - **Signing certificate differs from the Play release** (by design): Google
@@ -911,10 +968,11 @@ recovery-point scheme).
 
 ## Next task
 1. **Research feature implementation (requires owner approval first):** owner
-   selects the first feature/phase and exact scope from `things to do.md`
-   (recommended shared foundations and combined order in §3.3). After
-   approval, inspect existing code first and follow the requirements in §5;
-   do not start coding before selection.
+   selects the next feature/phase and exact scope from `things to do.md`
+   (R1–R8 are complete; remaining proposals are the five second-report
+   features and shared foundations in §3.3). After approval, inspect existing
+   code first and follow the requirements in §5; do not start coding before
+   selection.
 2. Optionally extend the CI runtime driver to trigger and verify world
    import/restore events, scheduled/crash restart events, and add-on
    update/remove events end-to-end, plus a live Bedrock/Geyser join where

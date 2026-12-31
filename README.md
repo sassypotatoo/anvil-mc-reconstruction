@@ -59,12 +59,13 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
 ## Status
 
 See `CURRENT_STATE.md` for the authoritative, up-to-date phase, CI status,
-completed work, known problems and next task. Current phase: **R5 Server
-Doctor complete** (code commit `48e21a59`, docs `7feeb383`, recovery tag
-`recovery/20261231-48e21a59`; build + host-JVM tests + static checks and
-API 34 emulator smoke both green). R1–R5 are implemented; R6 Lag Report and
-later backlog items are not approved. The MineHost migration
-(`com.minehost.package`) is verified by the same CI pipeline.
+completed work, known problems and next task. Current phase: **R6–R8
+complete** — Lag Report, Maintenance + Storage Guard, Phone Host Health
+(code commit `227eaa83`, recovery tag `recovery/20270101-227eaa83`; build +
+host-JVM tests + static checks and API 34 emulator smoke both green).
+R1–R8 are implemented; the five second-report backlog items are not
+approved. The MineHost migration (`com.minehost.package`) is verified by
+the same CI pipeline.
 
 ## Licensing
 
