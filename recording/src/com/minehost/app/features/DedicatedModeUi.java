@@ -208,7 +208,11 @@ public final class DedicatedModeUi {
         serverSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> parent, View view, int pos, long id) {
                 if (updating || pos < 0 || pos >= servers.size()) return;
-                DedicatedMode.setSelectedServerId(context, servers.get(pos).id);
+                int sid = servers.get(pos).id;
+                // Programmatic setSelection can fire this after refresh() clears
+                // updating; without this check refresh() loops forever.
+                if (sid == DedicatedMode.getSelectedServerId(context)) return;
+                DedicatedMode.setSelectedServerId(context, sid);
                 refresh();
             }
             @Override public void onNothingSelected(AdapterView<?> parent) {}
