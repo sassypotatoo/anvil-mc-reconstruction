@@ -39,7 +39,12 @@ public final class BackupHealthPolicyTest {
         b[1] = (byte) ((offset >> 8) & 0xff);
         b[2] = (byte) (offset & 0xff);
         b[3] = (byte) (sectors & 0xff);
-        b[8192] = (byte) compressionType;
+        // Real region chunk header: 4-byte length (compression byte + data) then compression type.
+        b[8192] = 0;
+        b[8193] = 0;
+        b[8194] = 0;
+        b[8195] = 1;
+        b[8196] = (byte) compressionType;
         return b;
     }
 

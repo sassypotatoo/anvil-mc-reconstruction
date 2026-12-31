@@ -916,12 +916,21 @@ public final class BackupHealthPolicy {
             }
             // sample compression bytes from distinct locations across the header
             long current = REGION_HEADER_BYTES;
+            byte[] chunkHead = new byte[5];
             for (int i = 0; i < sampleCount; i++) {
                 long off = samples[i];
                 if (off < current) return "chunk offsets are not ascending";
                 skipFully(in, off - current);
-                current = off;
-                int type = in.read();
+                readFully(in, chunkHead);
+                current = off + chunkHead.length;
+                long len = ((long) (chunkHead[0] & 0xff) << 24)
+                        | ((long) (chunkHead[1] & 0xff) << 16)
+                        | ((long) (chunkHead[2] & 0xff) << 8)
+                        | (long) (chunkHead[3] & 0xff);
+                if (len <= 0 || len + 4 > size - off) {
+                    return "chunk at sector " + (off / 4096) + " has invalid length";
+                }
+                int type = chunkHead[4] & 0xff;
                 if (type < 1 || type > 4) return "chunk at sector " + (off / 4096) + " has invalid compression type";
             }
             return null;
@@ -947,9 +956,14 @@ public final class BackupHealthPolicy {
                 return message(e);
             }
             for (int i = 0; i < sampleCount; i++) {
-                raf.seek(samples[i]);
+                long off = samples[i];
+                raf.seek(off);
+                int len = raf.readInt();
                 int type = raf.read();
-                if (type < 1 || type > 4) return "chunk at sector " + (samples[i] / 4096) + " has invalid compression type";
+                if (len <= 0 || (long) len + 4 > size - off) {
+                    return "chunk at sector " + (off / 4096) + " has invalid length";
+                }
+                if (type < 1 || type > 4) return "chunk at sector " + (off / 4096) + " has invalid compression type";
             }
             return null;
         } catch (Throwable t) {
