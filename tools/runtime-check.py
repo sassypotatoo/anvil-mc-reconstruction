@@ -75,15 +75,24 @@ def _dump_once():
     """Return the current UI xml string, or None if uiautomator could not
     produce a dump (e.g. 'could not get idle state' while a live server
     card updates its stats)."""
-    adb("shell", "rm", "-f", "/sdcard/ui.xml", check=False, timeout=15)
-    out = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", check=False, timeout=25)
-    if isinstance(out, bytes):
-        out = out.decode("utf-8", "replace")
-    xml = adb("exec-out", "cat", "/sdcard/ui.xml", check=False, timeout=15)
+    # Clear, dump and read in one adb shell round trip instead of three
+    # separate adb subprocesses. The final cat emits the XML on stdout.
+    xml = adb(
+        "shell",
+        "rm -f /sdcard/ui.xml /sdcard/ui_dump.err; "
+        "uiautomator dump /sdcard/ui.xml >/sdcard/ui_dump.err 2>&1; "
+        "cat /sdcard/ui.xml 2>/dev/null",
+        check=False,
+        timeout=25,
+    )
     if isinstance(xml, bytes):
         xml = xml.decode("utf-8", "replace")
     if not xml.strip().startswith("<?xml"):
-        return None, " ".join(str(out).split())[:160]
+        # Only read the diagnostic file when the dump actually failed.
+        err = adb("shell", "cat", "/sdcard/ui_dump.err", check=False, timeout=15)
+        if isinstance(err, bytes):
+            err = err.decode("utf-8", "replace")
+        return None, " ".join(str(err).split())[:160]
     return xml, ""
 
 
@@ -97,11 +106,11 @@ def ui_dump(name, retries=3, rounds=3):
             if xml is not None:
                 break
             if attempt + 1 < retries:
-                time.sleep(1.0)
+                time.sleep(0.4)
         if xml is None:
             # Could not capture the hierarchy (screen too dynamic). Retry the
             # whole capture a little later before giving up.
-            time.sleep(1.5)
+            time.sleep(0.5)
             continue
         if PKG not in xml and (
             "ignore battery" in xml.lower()
@@ -187,7 +196,7 @@ def wait_for_id(rid, name, timeout=25):
             last = nodes
         if rid in nodes:
             return nodes
-        time.sleep(1)
+        time.sleep(0.25)
     raise SystemExit(
         "ERROR: %s not present within %ss; visible ids: %s"
         % (rid, timeout, ", ".join(sorted(last)[:80]))
@@ -205,7 +214,7 @@ def wait_for_theme_applied(name, timeout=20):
             "Dracula" in t for t in ALL_TEXTS
         ):
             return nodes
-        time.sleep(1)
+        time.sleep(0.25)
     raise SystemExit(
         "ERROR: Dracula theme not applied within %ss; visible ids: %s"
         % (timeout, ", ".join(last_ids[:80]))
@@ -226,7 +235,8 @@ def tap(nodes, rid, label):
     y = (b[1] + b[3]) // 2
     print("TAP %s %s at (%d, %d)" % (label, rid, x, y))
     adb("shell", "input", "tap", str(x), str(y))
-    time.sleep(1.0)
+    # Let input dispatch settle; callers poll the resulting screen state.
+    time.sleep(0.35)
 
 
 def expect(nodes, rid, enabled, label):
@@ -255,16 +265,20 @@ def advance_to(next_rid, retap_rid, label, name, timeout=75):
     emulator or a dismissed system dialog) keep retapping retap_rid."""
     deadline = time.time() + timeout
     last = {}
+    last_retap = time.time()
     while time.time() < deadline:
         nodes = ui_dump(name)
         if next_rid in nodes:
             return nodes
-        if retap_rid in nodes:
-            print("INFO %s: %s still visible, retapping %s" % (name, retap_rid, retap_rid))
-            tap(nodes, retap_rid, label + "-retry")
         if nodes:
             last = nodes
-        time.sleep(2)
+        # Poll frequently for the next screen, but do not inject repeated
+        # retaps faster than the original 2 second interval.
+        if retap_rid in nodes and time.time() - last_retap >= 2.0:
+            print("INFO %s: %s still visible, retapping %s" % (name, retap_rid, retap_rid))
+            tap(nodes, retap_rid, label + "-retry")
+            last_retap = time.time()
+        time.sleep(0.3)
     raise SystemExit(
         "ERROR: %s not present within %ss; visible ids: %s"
         % (next_rid, timeout, ", ".join(sorted(last)[:80]))
@@ -302,7 +316,7 @@ def wait_for_text(substr, name, timeout=25, exact=False):
         for n in all_nodes:
             if (n["text"] == substr) if exact else (substr in n["text"]):
                 return n
-        time.sleep(1)
+        time.sleep(0.3)
     raise SystemExit("ERROR: text %r not present within %ss in %s; visible texts: %r"
                      % (substr, timeout, name, last[:30]))
 
@@ -322,9 +336,9 @@ def tap_text(substr, label, name=None, timeout=25, exact=False, index=0):
             y = (b[1] + b[3]) // 2
             print("TAP %s text %r at (%d, %d)" % (label, n["text"][:40], x, y))
             adb("shell", "input", "tap", str(x), str(y))
-            time.sleep(1.0)
+            time.sleep(0.35)
             return n
-        time.sleep(1)
+        time.sleep(0.3)
     raise SystemExit("ERROR: cannot tap text %r (%s)" % (substr, label))
 
 
@@ -747,7 +761,7 @@ if seen_gated == 0:
 
 # Local theme row lives lower in the scroll view; swipe up and re-dump.
 adb("shell", "input", "swipe", "540", "1900", "540", "500", "300")
-time.sleep(1.5)
+time.sleep(0.4)
 nodes2 = ui_dump("step5_profile_scrolled")
 screenshot("step5_profile_scrolled")
 theme = nodes2.get("themeRow") or nodes.get("themeRow")
@@ -836,11 +850,15 @@ def in_viewport(b, bottom_margin=300):
     return 120 <= cy <= SCREEN_H - bottom_margin
 
 
-def scroll_to(rid, name, max_swipes=10, bottom_margin=300):
-    """Dump the UI and swipe until the element centre is tappable."""
-    nodes = {}
-    for _ in range(max_swipes + 1):
-        nodes = ui_dump(name)
+def scroll_to(rid, name, max_swipes=10, bottom_margin=300, nodes=None):
+    """Dump the UI and swipe until the element centre is tappable.
+
+    Pass an already-current nodes dict to avoid a duplicate hierarchy dump
+    when the element is already visible.
+    """
+    for i in range(max_swipes + 1):
+        if i > 0 or not nodes:
+            nodes = ui_dump(name)
         if rid not in nodes:
             return nodes
         b = [int(x) for x in re.findall(r"-?[0-9]+", nodes[rid]["bounds"])]
@@ -854,12 +872,12 @@ def scroll_to(rid, name, max_swipes=10, bottom_margin=300):
             print("SCROLL up for %s" % rid)
             adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.35)),
                 str(SCREEN_W // 2), str(int(SCREEN_H * 0.70)), "350")
-        time.sleep(1.2)
+        time.sleep(0.4)
     return nodes
 
 
-def tap_scroll(rid, label, name, max_swipes=10):
-    nodes = scroll_to(rid, name, max_swipes)
+def tap_scroll(rid, label, name, max_swipes=10, nodes=None):
+    nodes = scroll_to(rid, name, max_swipes, nodes=nodes)
     if rid not in nodes:
         raise SystemExit("ERROR: cannot tap %s (%s not in current UI dump)" % (rid, label))
     tap(nodes, rid, label)
@@ -898,11 +916,11 @@ for attempt in range(40):
     for _ in range(4):
         if "tutorialSkipButton" in nodes:
             tap(nodes, "tutorialSkipButton", "tutorial-skip")
-            time.sleep(1.5)
+            time.sleep(0.5)
             nodes = ui_dump(name)
         elif "tutorialNextButton" in nodes and "tutorialOverlay" in nodes:
             tap(nodes, "tutorialNextButton", "tutorial-got-it")
-            time.sleep(1.5)
+            time.sleep(0.5)
             nodes = ui_dump(name)
         else:
             break
@@ -911,9 +929,11 @@ for attempt in range(40):
 
     # A system ANR dialog or a leftover system dialog may be covering the app;
     # ui_dump() already dismisses those. Handle app dialogs that block Next.
+    cur = None
     if step == "name":
-        tap_scroll("suggestionSurvival", "name-suggestion", "step11_qs_name_chip")
-        time.sleep(1.0)
+        tap_scroll("suggestionSurvival", "name-suggestion", "step11_qs_name_chip",
+                   nodes=nodes)
+        time.sleep(0.3)
         cur = ui_dump("step11_qs_name_filled")
         txt = cur.get("serverNameInput", {}).get("text", "")
         if not txt.strip():
@@ -930,16 +950,22 @@ for attempt in range(40):
             print("FAIL quick-setup: server name empty")
             break
     elif step == "edition":
-        tap_scroll("editionJavaCard", "edition-java", "step11_qs_edition_java")
+        tap_scroll("editionJavaCard", "edition-java", "step11_qs_edition_java",
+                   nodes=nodes)
+        time.sleep(0.3)
         cur = ui_dump("step11_qs_edition_selected")
         print("INFO edition: java check present=%s" % ("editionJavaCheck" in cur))
     elif step == "software":
-        tap_scroll("softwarePaper", "software-paper", "step11_qs_software")
+        tap_scroll("softwarePaper", "software-paper", "step11_qs_software",
+                   nodes=nodes)
+        time.sleep(0.3)
         cur = ui_dump("step11_qs_software_selected")
         if "radioPaper" in cur and cur["radioPaper"].get("checked") != "true":
             # Overlay or scroll offset may have eaten the tap; retry once.
             print("INFO software: radioPaper not checked yet, retrying")
-            tap_scroll("softwarePaper", "software-paper-retry", "step11_qs_software_retry")
+            tap_scroll("softwarePaper", "software-paper-retry", "step11_qs_software_retry",
+                       nodes=cur)
+            time.sleep(0.3)
             cur = ui_dump("step11_qs_software_selected")
         if "radioPaper" in cur:
             print("INFO software: radioPaper checked=%s" % cur["radioPaper"].get("checked"))
@@ -958,12 +984,12 @@ for attempt in range(40):
                 break
             if "jarVersionGridRetry" in cur:
                 tap(cur, "jarVersionGridRetry", "jar-retry")
-            time.sleep(2)
+            time.sleep(0.5)
         if not loaded:
             failures.append("quick-setup: Paper version list did not load within 120s")
             print("FAIL quick-setup: jar version list did not load")
             break
-        cur = ui_dump("step11_qs_jar_loaded")
+        # Use the loaded dump from the wait loop; no second dump needed.
         screenshot("step11_qs_jar_loaded")
         # Select Paper 26.1.2: the current Mineflayer release supports Minecraft
         # 26.1 (protocol 775), which this 26.1.2 build also speaks, while the
@@ -971,7 +997,7 @@ for attempt in range(40):
         expected_version = "26.1.2"
         tap_text(expected_version, "jar-select-" + expected_version,
                  name="step11_qs_jar_select", timeout=20, exact=True)
-        time.sleep(1.5)
+        time.sleep(0.4)
         cur = ui_dump("step11_qs_jar_selected")
         selected_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
         if expected_version in selected_texts:
@@ -982,18 +1008,21 @@ for attempt in range(40):
         print("INFO jar: selected %s; latest check present=%s ids=%s"
               % (expected_version, "jarLatestCheck" in cur, ", ".join(sorted(cur)[:50])))
     elif step == "tunnel":
-        tap_scroll("tunnelLocalCard", "tunnel-local", "step11_qs_tunnel_local")
+        tap_scroll("tunnelLocalCard", "tunnel-local", "step11_qs_tunnel_local",
+                   nodes=nodes)
+        time.sleep(0.3)
+        cur = ui_dump("step11_qs_tunnel_local_after")
     elif step == "mrpack":
         failures.append("quick-setup: unexpected mrpack step during Paper setup")
         print("FAIL quick-setup: unexpected mrpack step")
         break
     elif step == "settings":
-        cur = ui_dump("step11_qs_settings")
+        cur = nodes
         sw = cur.get("settingsOnlineModeSwitch")
         if sw is not None:
             if sw.get("checked") == "true":
                 tap(cur, "settingsOnlineModeSwitch", "settings-online-mode-off")
-                time.sleep(1.0)
+                time.sleep(0.3)
                 cur = ui_dump("step11_qs_settings_after")
             ok = ("settingsOnlineModeSwitch" in cur
                   and cur["settingsOnlineModeSwitch"].get("checked") == "false")
@@ -1005,20 +1034,21 @@ for attempt in range(40):
         else:
             print("INFO quick_setup: settingsOnlineModeSwitch not captured; keeping defaults")
     elif step in ("ram", "summary", "addons"):
+        cur = nodes
         print("INFO quick_setup keeping defaults on step %r" % step)
 
-    # EULA overlay: switch on if present and not yet accepted.
-    cur = ui_dump("step11_qs_eula_check")
+    # EULA overlay: switch on if present and not yet accepted. cur is already
+    # the current screen state from the step handler above.
     if "eulaSwitch" in cur and cur["eulaSwitch"].get("checked") != "true":
         tap(cur, "eulaSwitch", "eula-switch")
-        time.sleep(0.8)
+        time.sleep(0.3)
         cur = ui_dump("step11_qs_eula_after")
         ok = "eulaSwitch" in cur and cur["eulaSwitch"].get("checked") == "true"
         print("INFO eula: agreed via eulaSwitch (checked=%s)" % ok)
         if not ok and "eulaSwitch" in cur:
             # A second tap (e.g. the first missed) retries the toggle.
             tap(cur, "eulaSwitch", "eula-switch-retry")
-            time.sleep(0.8)
+            time.sleep(0.3)
             cur = ui_dump("step11_qs_eula_after")
             ok = "eulaSwitch" in cur and cur["eulaSwitch"].get("checked") == "true"
             print("INFO eula: retry checked=%s" % ok)
@@ -1033,7 +1063,8 @@ for attempt in range(40):
         if dlg_id in cur:
             print("INFO quick_setup: dialog %s visible" % dlg_id)
 
-    nodes = scroll_to("nextStepButton", "step11_qs_next_scroll", bottom_margin=20)
+    nodes = scroll_to("nextStepButton", "step11_qs_next_scroll", bottom_margin=20,
+                      nodes=cur)
     if "nextStepButton" not in nodes:
         print("INFO quick_setup: next button vanished after scrolling")
         wizard_finished = True
@@ -1042,7 +1073,7 @@ for attempt in range(40):
         time.sleep(3)
         nodes = ui_dump("step11_qs_next_wait")
     tap(nodes, "nextStepButton", "quick-setup-next")
-    time.sleep(2.0)
+    time.sleep(0.5)
 
     if step == "summary":
         # Tapping Next on the last step runs QuickSetupFragment.i1() which
@@ -1055,7 +1086,7 @@ for attempt in range(40):
             if "nextStepButton" not in cur2:
                 wizard_finished = True
                 break
-            time.sleep(2)
+            time.sleep(0.5)
         break
 
 def dismiss_setup_sheet(name, max_taps=6):
@@ -1086,7 +1117,7 @@ def dismiss_setup_sheet(name, max_taps=6):
             break
         else:
             break
-        time.sleep(1.6)
+        time.sleep(0.5)
         cur = ui_dump("%s_%d" % (name, i))
     return cur
 
@@ -1124,7 +1155,7 @@ else:
         if "JarServerService" in svc or "PumpkinService" in svc:
             print("INFO post-create: engine service already listed in dumpsys")
             break
-        time.sleep(2)
+        time.sleep(1.0)
     screenshot("step12_servers_after_create")
     cur = ui_dump("step12_servers_after_create")
     print("INFO post-create ids:", ", ".join(sorted(cur)[:80]))
@@ -1221,7 +1252,7 @@ if wizard_finished and engine_seen:
         logs_nodes = ui_dump("step14_logs", retries=3, rounds=2)
         if "logsRecyclerView" in logs_nodes or "commandInput" in logs_nodes:
             break
-        time.sleep(2)
+        time.sleep(0.5)
     screenshot("step14_logs")
     logs_visited = True
     logs_nodes = ui_dump("step14_logs_final", retries=3, rounds=2)
@@ -1264,7 +1295,7 @@ if wizard_finished and engine_seen:
     if "commandInput" in logs_nodes and "sendCommandButton" in logs_nodes:
         tap(logs_nodes, "commandInput", "console-input")
         adb("shell", "input", "text", "list")
-        time.sleep(1.0)
+        time.sleep(0.4)
         cur = ui_dump("step14_command_typed", retries=3, rounds=2)
         if "sendCommandButton" in cur:
             tap(cur, "sendCommandButton", "console-send")
@@ -1282,7 +1313,7 @@ if wizard_finished and engine_seen:
                     or "there are " in joined2.lower() and "online" in joined2.lower()):
                 replied = True
                 break
-            time.sleep(3)
+            time.sleep(1.0)
         screenshot("step14_command_final")
         with open(os.path.join(OUT, "step14_command_text.txt"), "w", encoding="utf-8") as fh:
             fh.write("\n".join(ALL_TEXTS))
@@ -1342,7 +1373,7 @@ if logs_visited:
                 break
         elif log_err:
             last_version_lines = ["read error: " + log_err]
-        time.sleep(3)
+        time.sleep(1.0)
     if server_version_ok:
         print("PASS server-version: live server log reports Paper/Minecraft %s (%s)"
               % (expected_server_version, last_version_lines[0][:160]))
@@ -1452,7 +1483,7 @@ if logs_visited:
     # Back once to dismiss the evidence detail dialog and return to the panel.
     for i in range(4):
         adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-        time.sleep(1.0)
+        time.sleep(0.4)
         ui_dump("step19_timeline_after_dialogs", retries=2, rounds=1)
         texts_now = [n["text"] for n in parse_all_nodes(LAST_XML)]
         if any("Server Incident Timeline" in t for t in texts_now) and not any(
@@ -1478,18 +1509,18 @@ if logs_visited:
         y = (b[1] + b[3]) // 2
         print("TAP timeline search field at (%d, %d)" % (x, y))
         adb("shell", "input", "tap", str(x), str(y))
-        time.sleep(0.8)
+        time.sleep(0.3)
         adb("shell", "input", "text", "server_ready")
-        time.sleep(0.8)
+        time.sleep(0.4)
         ime = adb("shell", "dumpsys", "input_method", check=False)
         if isinstance(ime, bytes):
             ime = ime.decode("utf-8", "replace")
         if "mInputShown=true" in ime:
             print("INFO hiding soft keyboard before Apply")
             adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-            time.sleep(0.8)
+            time.sleep(0.4)
         tap_text("Apply", "timeline-apply", name="step19_timeline_apply", timeout=15, exact=True)
-        time.sleep(3.0)
+        time.sleep(1.0)
         filt_nodes = ui_dump("step19_timeline_filtered", retries=3, rounds=2)
         filtered_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
         with open(os.path.join(OUT, "step19_timeline_filtered_text.txt"), "w", encoding="utf-8") as fh:
@@ -1506,7 +1537,7 @@ if logs_visited:
 
     # Close the Timeline overlay to return to the Logs screen.
     tap_text("Close", "timeline-close-before-bot", name="step19_timeline_close", timeout=15, exact=True)
-    time.sleep(1.5)
+    time.sleep(0.5)
 
     # Real Mineflayer player join/leave through the live Paper server. The bot
     # runs on the CI host and reaches the emulator server through adb forward.
@@ -1668,21 +1699,21 @@ if logs_visited:
         y = (b[1] + b[3]) // 2
         print("TAP timeline search field (bot filter) at (%d, %d)" % (x, y))
         adb("shell", "input", "tap", str(x), str(y))
-        time.sleep(0.8)
+        time.sleep(0.3)
         adb("shell", "input", "keyevent", "KEYCODE_MOVE_END", check=False)
         for _ in range(24):
             adb("shell", "input", "keyevent", "KEYCODE_DEL", check=False)
         adb("shell", "input", "text", "BatchBot")
-        time.sleep(0.8)
+        time.sleep(0.4)
         ime = adb("shell", "dumpsys", "input_method", check=False)
         if isinstance(ime, bytes):
             ime = ime.decode("utf-8", "replace")
         if "mInputShown=true" in ime:
             adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-            time.sleep(0.8)
+            time.sleep(0.4)
         tap_text("Apply", "timeline-bot-apply", name="step22_timeline_bot_apply",
                  timeout=15, exact=True)
-        time.sleep(3.0)
+        time.sleep(1.0)
         ui_dump("step22_timeline_bot_filtered", retries=3, rounds=2)
         tl_bot_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
         with open(os.path.join(OUT, "step22_timeline_bot_filtered_text.txt"), "w", encoding="utf-8") as fh:
@@ -1707,14 +1738,14 @@ if logs_visited:
     screenshot_with_texts("step22_timeline_bot_filtered")
     tap_text("Close", "timeline-close-before-analytics", name="step22_timeline_close",
              timeout=15, exact=True)
-    time.sleep(1.5)
+    time.sleep(0.5)
 
     # Player Analytics UI: summary, real BatchBot row, search/Apply, detail.
     tap_text("Analytics", "analytics-toggle", name="step23_analytics_toggle",
              timeout=30, exact=True)
     wait_for_text("Player Analytics", "step23_analytics_open", timeout=30)
     wait_for_text("BatchBot", "step23_analytics_bot_row", timeout=25)
-    time.sleep(1.5)
+    time.sleep(0.3)
     ui_dump("step23_analytics_open", retries=3, rounds=2)
     an_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
     with open(os.path.join(OUT, "step23_analytics_open_text.txt"), "w", encoding="utf-8") as fh:
@@ -1784,7 +1815,7 @@ if logs_visited:
         print("FAIL analytics-ui: player detail end reason missing")
     # Close the player detail dialog back to the Analytics panel.
     adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-    time.sleep(1.2)
+    time.sleep(0.4)
     ui_dump("step24_analytics_after_detail", retries=2, rounds=1)
     after_detail = [n["text"] for n in parse_all_nodes(LAST_XML)]
     if any("Player details" in t for t in after_detail):
@@ -1808,18 +1839,18 @@ if logs_visited:
         y = (b[1] + b[3]) // 2
         print("TAP analytics search field at (%d, %d)" % (x, y))
         adb("shell", "input", "tap", str(x), str(y))
-        time.sleep(0.8)
+        time.sleep(0.3)
         adb("shell", "input", "text", "BatchBot")
-        time.sleep(0.8)
+        time.sleep(0.4)
         ime = adb("shell", "dumpsys", "input_method", check=False)
         if isinstance(ime, bytes):
             ime = ime.decode("utf-8", "replace")
         if "mInputShown=true" in ime:
             adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-            time.sleep(0.8)
+            time.sleep(0.4)
         tap_text("Apply", "analytics-apply", name="step23_analytics_apply",
                  timeout=15, exact=True)
-        time.sleep(2.5)
+        time.sleep(1.0)
         ui_dump("step23_analytics_filtered", retries=3, rounds=2)
         filt_an = [n["text"] for n in parse_all_nodes(LAST_XML)]
         if any("BatchBot" in t for t in filt_an):
@@ -1839,7 +1870,7 @@ if logs_visited:
     if any("Player Analytics" in t for t in after_an):
         tap_text("Close", "analytics-close", name="step24_analytics_close",
                  timeout=15, exact=True)
-        time.sleep(1.2)
+        time.sleep(0.5)
     else:
         failures.append("analytics-ui: Analytics panel not visible before Close")
         print("FAIL analytics-ui: Analytics panel disappeared before Close")
@@ -1847,10 +1878,10 @@ if logs_visited:
 
     # Background the app, then force-stop and relaunch.
     adb("shell", "input", "keyevent", "KEYCODE_HOME", check=False)
-    time.sleep(4)
+    time.sleep(1.0)
 
     adb("shell", "am", "force-stop", PKG, check=False)
-    time.sleep(3)
+    time.sleep(1.0)
     rows_stopped = query_events("after_force_stop")
     if rows_stopped is not None and rows_before is not None and len(rows_stopped) >= len(rows_before):
         print("PASS timeline-db: %d events persisted after force-stop" % len(rows_stopped))
@@ -1866,7 +1897,7 @@ if logs_visited:
         relaunch_nodes = ui_dump("step20_relaunch", retries=2, rounds=2)
         if "navLogs" in relaunch_nodes or "navServers" in relaunch_nodes:
             break
-        time.sleep(2)
+        time.sleep(0.4)
     screenshot("step20_relaunch_ready")
     if "navLogs" not in relaunch_nodes and "navServers" not in relaunch_nodes:
         failures.append("timeline-restart: main screen not reached after relaunch")
@@ -1882,12 +1913,12 @@ if logs_visited:
             if any(t == "Got it" for t in sheet_texts):
                 tap_text("Got it", "dismiss-whats-new", name="step20_whats_new",
                          timeout=10, exact=True)
-                time.sleep(1.0)
+                time.sleep(0.4)
                 continue
             if any("What would make MineHost better" in t or t == "Send feedback"
                    for t in sheet_texts):
                 adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
-                time.sleep(1.0)
+                time.sleep(0.4)
                 continue
             break
         screenshot_with_texts("step20_relaunch_main")
@@ -1921,7 +1952,7 @@ if logs_visited:
             cur = ui_dump("step21_logs_after_restart", retries=3, rounds=2)
             if "logsRecyclerView" in cur or "commandInput" in cur:
                 break
-            time.sleep(2)
+            time.sleep(0.4)
         tap_text("Timeline", "timeline-toggle-after-restart", name="step21_timeline_toggle", timeout=30, exact=True)
         wait_for_text("Server Incident Timeline", "step21_timeline_open", timeout=30)
         restart_texts = [n["text"] for n in parse_all_nodes(LAST_XML)]
