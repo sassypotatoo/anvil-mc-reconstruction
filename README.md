@@ -27,25 +27,31 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
   including MineHost identity checks), host-JVM unit tests for pure-Java
   recording/feature policy classes (identity, automation, security PIN,
   Tap & Share, off-phone backup, backup health, update checkpoints,
-  selective restore, Server Doctor), apktool build, zipalign, apksigner
+  selective restore, Server Doctor, Lag Report, maintenance, phone host
+  health), apktool build, zipalign, apksigner
   sign/verify, SHA-256 checksums, APK uploaded as workflow artifact
   `minehost-2.4.2-reconstruction-apk`, plus an API 34 emulator smoke test
   that installs, launches, and drives onboarding, premium profile, Quick
   Setup, server start, and the Logs/Console screen.
-- **Local features (R1–R5, approved and CI-green)**:
+- **Local features (R1–R8, approved; R1–R5 CI-green, R6–R8 integration
+  CI status in [CURRENT_STATE.md](CURRENT_STATE.md))**:
   off-phone SAF backup copy, verified backups + restore drill, safe update
   checkpoints with rollback, selective restore (dimension / chunk rectangle /
-  player / config files with preview, safety snapshot and undo), and offline
-  Server Doctor log/crash/device-state diagnosis. Details in
-  [CURRENT_STATE.md](CURRENT_STATE.md) and `docs/patches/`; R6+ remain
-  unapproved in the research backlog.
+  player / config files with preview, safety snapshot and undo), offline
+  Server Doctor log/crash/device-state diagnosis, Lag Report from real local
+  TPS/live-stats/device/timeline samples, Storage Guard + event-triggered
+  maintenance with measured growth forecast and safe opt-in/confirmed pruning
+  of old managed backups, and Phone Host Health over a shared 90-day local
+  telemetry store with 7/30/90-day views and a real-data chart. The five
+  second-report features remain unapproved in the research backlog. Details
+  in [CURRENT_STATE.md](CURRENT_STATE.md) and `docs/patches/`.
 - **Docs**: [PROJECT_MASTER.md](PROJECT_MASTER.md),
   [CURRENT_STATE.md](CURRENT_STATE.md),
   [GITHUB_WORKFLOW.md](GITHUB_WORKFLOW.md),
   [research backlog and decisions](things%20to%20do.md),
   [RE findings](docs/RE/anvil-mc-2.4.2-reverse-engineering.md),
   [patch notes](docs/patches/premium-unlock.md) and feature patch notes
-  `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor}.md`.
+  `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor,lag-report,maintenance-storage-guard,phone-host-health}.md`.
 - **Signing**: non-production keystore committed at
   `signing/anvil-reconstruction.p12` (alias `anvil`, password
   `anvil-reconstruction`) — not a Play signing key.

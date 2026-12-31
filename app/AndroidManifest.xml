@@ -91,6 +91,9 @@
         <activity android:exported="false" android:label="Update checkpoints" android:name="com.minehost.app.features.UpdateCheckpointActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <activity android:exported="false" android:label="Selective restore" android:name="com.minehost.app.features.SelectiveRestoreActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <activity android:exported="false" android:label="Server Doctor" android:name="com.minehost.app.features.ServerDoctorActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
+        <activity android:exported="false" android:label="Lag Report" android:name="com.minehost.app.features.LagReportActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
+        <activity android:exported="false" android:label="Maintenance &amp; storage" android:name="com.minehost.app.features.MaintenanceActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
+        <activity android:exported="false" android:label="Phone Host Health" android:name="com.minehost.app.features.PhoneHostHealthActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.PumpkinService" android:process=":pumpkin_server">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Minecraft server hosting"/>
         </service>

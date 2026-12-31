@@ -10,6 +10,8 @@ import android.os.Build;
 import android.os.Process;
 import android.util.Log;
 
+import com.minehost.app.features.StorageGuard;
+import com.minehost.app.features.TelemetryStore;
 import com.minehost.app.features.UpdateCheckpoint;
 
 import org.json.JSONArray;
@@ -43,7 +45,7 @@ public final class Recording {
     private static final int MAX_TEXT = 4000;
     private static final long HEARTBEAT_INTERVAL_MS = 5000L;
     private static final long STALE_AFTER_MS = 45000L;
-    private static final int SCHEMA_VERSION = 2;
+    private static final int SCHEMA_VERSION = 3;
     private static final long PENDING_WINDOW_MS = 10 * 60 * 1000L;
 
     private static Context appContext;
@@ -57,6 +59,7 @@ public final class Recording {
     private static volatile String activePlatform = "";
     private static volatile String launchToken = "";
     private static volatile boolean readyRecorded;
+    private static volatile long sessionStartedAt;
     private static long lastHeartbeatAt;
 
     private static final Map<String, IdentityParser.Identity> pendingIdentities =
@@ -194,6 +197,32 @@ public final class Recording {
                 "sha256 TEXT," +
                 "updated_at INTEGER NOT NULL," +
                 "PRIMARY KEY(server_id, kind, path))");
+        // Shared local telemetry store for Lag Report (R6), Storage Guard (R7)
+        // and Phone Host Health (R8). One table, two sources: perf and device.
+        db.execSQL("CREATE TABLE IF NOT EXISTS telemetry_samples (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "ts INTEGER NOT NULL," +
+                "server_id INTEGER," +
+                "source TEXT NOT NULL," +
+                "tps REAL," +
+                "cpu_pct REAL," +
+                "ram_mb REAL," +
+                "players INTEGER," +
+                "battery_temp_c REAL," +
+                "battery_pct INTEGER," +
+                "charging INTEGER," +
+                "thermal_status INTEGER," +
+                "thermal_headroom REAL," +
+                "avail_ram_bytes INTEGER," +
+                "total_ram_bytes INTEGER," +
+                "low_memory INTEGER," +
+                "free_storage_bytes INTEGER," +
+                "total_storage_bytes INTEGER," +
+                "hosting_uptime_ms INTEGER," +
+                "device_uptime_ms INTEGER)");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_telemetry_server_ts ON telemetry_samples(server_id, ts DESC)");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_telemetry_source_ts ON telemetry_samples(source, ts DESC)");
+        db.execSQL("CREATE INDEX IF NOT EXISTS idx_telemetry_ts ON telemetry_samples(ts DESC)");
     }
 
     private static void migrateSchema() {
@@ -252,6 +281,15 @@ public final class Recording {
         synchronized (LOCK) {
             return db;
         }
+    }
+
+    static Context sharedContext() {
+        return appContext;
+    }
+
+    /** Persists a real TPS reading parsed from server console output (R6). */
+    public static void recordTpsSample(int serverId, double tps, long ts) {
+        TelemetryStore.recordTpsSample(appContext, serverId, tps, ts);
     }
 
     /** Raw lock for TimelineQuery. */
@@ -615,13 +653,23 @@ public final class Recording {
                     try {
                         int sid = activeServerId;
                         if (sid >= 0) {
+                            String state = null;
                             synchronized (LOCK) {
                                 if (db != null) {
-                                    String state = getStateLocked(sid);
+                                    state = getStateLocked(sid);
                                     if (isActiveState(state) || "paused".equals(state)) {
                                         updateHeartbeatLocked(sid);
                                     }
                                 }
+                            }
+                            if (state != null && isActiveState(state)) {
+                                long started = sessionStartedAt;
+                                try {
+                                    TelemetryStore.maybeSampleDevice(appContext, sid, started);
+                                } catch (Throwable ignored) {}
+                                try {
+                                    StorageGuard.maybePeriodic(appContext, sid, state);
+                                } catch (Throwable ignored) {}
                             }
                         }
                     } catch (Throwable ignored) {}
@@ -686,6 +734,8 @@ public final class Recording {
         launchToken = platform + ":" + serverId + ":" + System.currentTimeMillis() + ":" + Process.myPid();
         readyRecorded = false;
         lastHeartbeatAt = System.currentTimeMillis();
+        sessionStartedAt = lastHeartbeatAt;
+        TelemetryStore.noteServerSessionStart();
         int rid = serverId;
         String cname = meta.displayName();
         synchronized (LOCK) {
@@ -703,6 +753,7 @@ public final class Recording {
             addEvidence(id, "diagnostic", "Launch token", launchToken, null);
         }
         scanServerAddons(serverId);
+        try { StorageGuard.onEvent(ctx, "server_starting", rid); } catch (Throwable ignored) {}
         return id;
     }
 
@@ -764,6 +815,9 @@ public final class Recording {
                 addEvidence(id, "crash_log", "Crash message", detail, crashPath);
             }
             UpdateCheckpoint.onServerTerminated(ctx, sid, crashed, paused, detail);
+            try {
+                StorageGuard.onEvent(ctx, crashed ? "server_crashed" : (paused ? "server_paused" : "server_stopped"), sid);
+            } catch (Throwable ignored) {}
             if (activeServerId == sid) {
                 activeServerId = -1;
                 readyRecorded = false;
@@ -790,6 +844,7 @@ public final class Recording {
                     "Server force-stopped", "Force stop received; server process killed.", "lifecycle", null, null);
             UpdateCheckpoint.onServerTerminated(ctx, sid, false, true,
                     "Server force-stopped before the post-update health check completed");
+            try { StorageGuard.onEvent(ctx, "server_stopped", sid); } catch (Throwable ignored) {}
             if (activeServerId == sid) activeServerId = -1;
         } catch (Throwable t) {
             Log.w(TAG, "onJarForceStop failed", t);
@@ -886,6 +941,7 @@ public final class Recording {
                 }
                 upsertStateLocked(sid, "stopped", "service destroyed");
             }
+            try { StorageGuard.onEvent(ctx, "server_stopped", sid); } catch (Throwable ignored) {}
             if (activeServerId == sid) {
                 activeServerId = -1;
                 readyRecorded = false;
@@ -935,6 +991,7 @@ public final class Recording {
                 if (id > 0) addEvidence(id, "log", "Ready line", line, logPath);
                 UpdateCheckpoint.onServerReady(ctx, sid);
                 scanServerAddons(sid);
+                try { StorageGuard.onEvent(ctx, "server_ready", sid); } catch (Throwable ignored) {}
                 return;
             }
 
@@ -1218,6 +1275,7 @@ public final class Recording {
                         "platform", platform == null ? "" : platform,
                         "xuid", xuid == null ? "" : xuid), null);
         if (id > 0) addEvidence(id, "log", "Disconnect line", rawLine, evidencePath);
+        try { StorageGuard.onEvent(appContext, "player_leave", serverId); } catch (Throwable ignored) {}
     }
 
     // ---------------------------------------------------------------------

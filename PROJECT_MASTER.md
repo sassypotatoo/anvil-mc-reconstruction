@@ -29,8 +29,8 @@ Anvil MC APK (`com.armmc.mobile` v2.4.2, versionCode 142, reference
   repository is modified.
 - Permanent root documents: this file, `CURRENT_STATE.md`,
   `GITHUB_WORKFLOW.md`, and `things to do.md` (research backlog and
-  recorded feature decisions; R1–R5 approved and implemented, R6+ not yet
-  approved).
+  recorded feature decisions; R1–R8 approved and integrated, the five
+  second-report features not yet approved).
 
 ## 2. Approach
 
@@ -305,9 +305,9 @@ data) under `recording/src/com/minehost/app/recording/`:
   triggers are implemented and statically/parser verified but not yet
   exercised end-to-end in the CI emulator driver.
 
-### Local feature set — R1–R5 implemented (CI green)
+### Local feature set — R1–R8 implemented (R1–R5 CI green; R6–R8 integrated)
 
-Five local/no-backend features from the documented priority order in
+Eight local/no-backend features from the documented priority order in
 `things to do.md` are approved, implemented and CI-green, each with a
 pure-Java policy class, host-JVM test in CI, static assertions in
 `tools/verify-patches.sh`, an existing-style Profile UI row, and a patch
@@ -320,13 +320,16 @@ note in `docs/patches/`:
 | R3 Safe update checkpoints | checkpoint before queued software/add-on updates and verified rollback | `docs/patches/update-checkpoints.md` |
 | R4 Selective restore | restore one dimension, chunk rectangle, player data or selected config/add-on files with preview, safety snapshot and undo | `docs/patches/selective-restore.md` |
 | R5 Server Doctor | offline log/crash/device-state rule diagnosis with ranked likely causes and evidence lines | `docs/patches/server-doctor.md` |
+| R6 Lag Report | local plain-language TPS/live-stats/device/timeline observations (correlation, not proven cause; missing data shown unmeasured) | `docs/patches/lag-report.md` |
+| R7 Maintenance + Storage Guard | real free-space checks, measured growth forecast, warnings/notification and safe opt-in/confirmed prune of old managed backups | `docs/patches/maintenance-storage-guard.md` |
+| R8 Phone Host Health | shared 90-day local device telemetry, sampled hosting time, 7/30/90-day history chart, measured facts and separate advice | `docs/patches/phone-host-health.md` |
 
 Limitations and exact commit/CI references for each feature are recorded in
 `CURRENT_STATE.md`. Latest code-green commit for R5 is `48e21a59`
 (recovery tag `recovery/20261231-48e21a59`); the docs update is
 `7feeb383`.
 
-### Research backlog — R6+ saved, not approved (`things to do.md`)
+### Research backlog — second-report features saved, not approved (`things to do.md`)
 
 The repository root file `things to do.md` preserves the complete first and
 second product-research reports and the recorded decisions/discussions:
@@ -337,12 +340,12 @@ risks, backend/deferred items, unresolved feasibility questions and source
 links. It also records the non-feature emulator harness optimization in
 Section 7.
 
-R1–R5 are complete as listed above. **R6 Lag Report, R7 Event-triggered
-Maintenance and Storage Guard, R8 Phone Host Health, and the five
-second-report features are not approved or implemented yet.** Owner
-approval per feature/phase is required before any source or test changes;
-implementation must inspect existing systems first and combine overlapping
-foundations rather than duplicating backup/snapshot/telemetry systems.
+R1–R8 are implemented as listed above. **The five second-report features
+(World Rewind, World Diet, Add-on Safe Mode, Player Rescue, Thermal
+Autopilot) are not approved or implemented yet.** Owner approval per
+feature/phase is required before any source or test changes; implementation
+must inspect existing systems first and combine overlapping foundations
+rather than duplicating backup/snapshot/telemetry systems.
 
 ### MineHost feature additions (build/JVM/static verified; CI run `52827615264`)
 
@@ -432,8 +435,8 @@ shown grayed out and disabled. Status is tracked per feature in
   `164129543254` success; the R5 docs commit `7feeb383` also passed both
   checks (check-runs `164138860692` and `164139474737`). The earlier
   non-feature emulator harness optimization remains in `50da0f97` (smoke
-  job 14m43s vs 16m36s). R1–R5 are implemented and approved; R6+ in
-  `things to do.md` remains unapproved.
+  job 14m43s vs 16m36s). R1–R8 are implemented and approved; the five
+  second-report features in `things to do.md` remain unapproved.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.

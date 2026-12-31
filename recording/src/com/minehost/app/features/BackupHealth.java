@@ -159,6 +159,7 @@ public final class BackupHealth {
             int serverId = readMetaServerId(zip);
             File pending = capturePending(app, zip);
             submitPendingVerify(app, pending, zip.getName(), serverId);
+            try { StorageGuard.onEvent(app, "backup_completed", serverId); } catch (Throwable ignored) {}
         } catch (Throwable t) {
             saveQueueFailure(ctx, zip, "Could not queue backup verification: " + message(t));
         }

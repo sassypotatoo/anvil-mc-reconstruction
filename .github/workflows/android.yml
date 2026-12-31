@@ -149,6 +149,36 @@ jobs:
             verification/serverdoctor/ServerDoctorPolicyTest.java
           java -cp build/serverdoctor-test ServerDoctorPolicyTest
 
+      - name: Test lag report policy (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/lagreport-test
+          javac -source 8 -target 8 -Xlint:-options -d build/lagreport-test \
+            recording/src/com/minehost/app/features/ServerDoctorPolicy.java \
+            recording/src/com/minehost/app/features/LagReportPolicy.java \
+            verification/lagreport/LagReportPolicyTest.java
+          java -cp build/lagreport-test LagReportPolicyTest
+
+      - name: Test maintenance policy (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/maintenance-test
+          javac -source 8 -target 8 -Xlint:-options -d build/maintenance-test \
+            recording/src/com/minehost/app/features/ServerDoctorPolicy.java \
+            recording/src/com/minehost/app/features/MaintenancePolicy.java \
+            verification/maintenance/MaintenancePolicyTest.java
+          java -cp build/maintenance-test MaintenancePolicyTest
+
+      - name: Test phone host health policy (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/phonehost-test
+          javac -source 8 -target 8 -Xlint:-options -d build/phonehost-test \
+            recording/src/com/minehost/app/features/ServerDoctorPolicy.java \
+            recording/src/com/minehost/app/features/PhoneHostHealthPolicy.java \
+            verification/phonehost/PhoneHostHealthPolicyTest.java
+          java -cp build/phonehost-test PhoneHostHealthPolicyTest
+
       - name: Compile recording Java sources to Smali
         run: bash tools/build-recording.sh
 

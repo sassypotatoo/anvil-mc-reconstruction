@@ -462,7 +462,7 @@ for token in ("PRAGMA journal_mode=WAL", "PRAGMA busy_timeout=5000",
               "server_unclean_shutdown", "player_sessions", "evidence",
               "onServersSaved", "onTaskStep", "onTaskDropped",
               "onSchedulerError", "onWorkerReturn", "onServerLogLine",
-              "SCHEMA_VERSION = 2", "server_addons", "scanServerAddons",
+              "SCHEMA_VERSION = 3", "server_addons", "scanServerAddons",
               "onWorldImportStart", "onWorldImportSuccess", "onWorldImportFailed",
               "onWorldRestored", "onCrashRestart", "world_imported", "world_restored",
               "world_changed", "addon_added", "addon_updated", "addon_removed",
@@ -1056,6 +1056,180 @@ profile_src = read("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali"
 sd_attach_idx = profile_src.find("Lcom/minehost/app/features/ServerDoctorUi;->attach(Landroid/view/View;)V")
 check(sd_attach_idx > sr_attach_idx,
       "server doctor UI row is attached to Profile screen after selective restore")
+
+# --- Shared telemetry foundation (R6/R7/R8) -------------------------------
+telemetry_src = read("recording/src/com/minehost/app/recording/TelemetryStore.java")
+for token in ("telemetry_samples", "SOURCE_PERF", "SOURCE_DEVICE", "RETENTION_DAYS = 90",
+              "DEVICE_INTERVAL_MS = 60000L", "recordTpsSample", "maybeSampleDevice",
+              "sampleDeviceNow", "readDeviceState", "deviceSamples", "perfSamples",
+              "getHistoricalProcessExitReasons", "Thermal", "StatFs", "MemoryInfo",
+              "ACTION_BATTERY_CHANGED"):
+    check(token in telemetry_src, "TelemetryStore.java contains " + token)
+for forbidden in ("java.net.", "HttpURLConnection", "okhttp", "androidx."):
+    check(forbidden not in telemetry_src, "TelemetryStore.java must stay offline, found " + forbidden)
+rec_src = read("recording/src/com/minehost/app/recording/Recording.java")
+for token in ("SCHEMA_VERSION = 3", "telemetry_samples", "recordTpsSample",
+              "TelemetryStore.maybeSampleDevice", "StorageGuard.maybePeriodic",
+              "StorageGuard.onEvent", "server_ready", "server_crashed", "server_stopped",
+              "player_leave", "sessionStartedAt"):
+    check(token in rec_src, "Recording.java contains " + token)
+check("telemetry_samples" in rec_src and "CREATE INDEX IF NOT EXISTS idx_telemetry_source_ts" in rec_src,
+      "Recording.java creates shared telemetry table and indexes")
+tps_smali = read("app/smali/H1/w.smali")
+check("Lcom/minehost/app/recording/Recording;->recordTpsSample(IDJ)V" in tps_smali,
+      "TPS parser records real TPS samples")
+check(os.path.exists("reference/stock-2.4.2/smali/H1/w.smali") and
+      "recordTpsSample" not in read("reference/stock-2.4.2/smali/H1/w.smali"),
+      "stock snapshot exists and is unpatched: H1/w.smali")
+check("backup_completed" in read("recording/src/com/minehost/app/features/BackupHealth.java"),
+      "BackupHealth notifies StorageGuard on backup completion")
+
+# --- Lag Report (R6) ------------------------------------------------------
+lag_policy = read("recording/src/com/minehost/app/features/LagReportPolicy.java")
+for token in ("WINDOW_MS", "TPS_LOW = 18.0", "TPS_CRITICAL = 15.0", "BATTERY_HOT_C = 43f",
+              "KIND_SERVER", "KIND_PHONE", "KIND_MEMORY", "KIND_STORAGE", "KIND_BACKGROUND",
+              "KIND_OK", "KIND_UNMEASURED", "PerfPoint", "StatsPoint", "DevicePoint",
+              "EventPoint", "Input", "Finding", "Report", "correlation, not proof of cause",
+              "not measured", "MSPT is not stored separately", "Entity and chunk counts",
+              "exportText", "isRelevantEvent", "formatNumber", "formatTemp"):
+    check(token in lag_policy, "LagReportPolicy.java contains " + token)
+check("import android" not in lag_policy and "import androidx" not in lag_policy,
+      "LagReportPolicy.java is pure Java and JVM-testable")
+lag_test = read("verification/lagreport/LagReportPolicyTest.java")
+for token in ("testUnmeasured", "testHealthyTps", "testLowTpsWithHotDeviceCorrelation",
+              "testStatsCpuAndRamGrowth", "testLowStorageAndLowRamDevice",
+              "testEventsCorrelation", "testExportAndFormatting", "testInvariantFiniteFilter",
+              "LagReportPolicyTest: "):
+    check(token in lag_test, "host lag report test contains " + token)
+check("Test lag report policy" in workflow_src
+      and "verification/lagreport" in workflow_src
+      and "LagReportPolicy.java" in workflow_src,
+      "CI runs host-side lag report policy test")
+lag_core = read("recording/src/com/minehost/app/features/LagReport.java")
+for token in ("TelemetryStore.perfSamples", "TelemetryStore.deviceSamples", "stats_",
+              "STATS_RECORD_BYTES = 20", "STATS_MAX_RECORDS = 720", "DataInputStream",
+              "TimelineQuery.query", "LagReportPolicy.analyze", "startBuild"):
+    check(token in lag_core, "LagReport.java contains " + token)
+for forbidden in ("java.net.", "HttpURLConnection", "okhttp", "androidx."):
+    check(forbidden not in lag_core, "LagReport.java must stay offline, found " + forbidden)
+lag_act = read("recording/src/com/minehost/app/features/LagReportActivity.java")
+for token in ("Lag Report", "not measured", "MSPT", "Entities / chunks",
+              "OBSERVATION - CORRELATION, NOT PROVEN CAUSE", "NOT MEASURED",
+              "FeatureTheme.cardBox", "FeatureTheme.button", "FeatureTheme.statusRow",
+              "LagReport.startBuild", "ACTION_SEND", "exportText", "nothing is uploaded"):
+    check(token in lag_act, "LagReportActivity.java contains " + token)
+for forbidden in ("java.net.", "HttpURLConnection", "okhttp", "androidx."):
+    check(forbidden not in lag_act, "LagReportActivity.java must stay offline, found " + forbidden)
+check("LagReportActivity" in read("recording/src/com/minehost/app/features/LagReportUi.java")
+      and "settingsCard" in read("recording/src/com/minehost/app/features/LagReportUi.java"),
+      "LagReportUi adds a Profile settings row")
+check("com.minehost.app.features.LagReportActivity" in read("app/AndroidManifest.xml"),
+      "lag report activity is registered in manifest")
+lag_attach_idx = profile_src.find("Lcom/minehost/app/features/LagReportUi;->attach(Landroid/view/View;)V")
+check(lag_attach_idx > sd_attach_idx,
+      "lag report UI row is attached to Profile screen after server doctor")
+
+# --- Maintenance + Storage Guard (R7) -------------------------------------
+maint_policy = read("recording/src/com/minehost/app/features/MaintenancePolicy.java")
+for token in ("LOW_STORAGE_BYTES", "VERY_LOW_STORAGE_BYTES", "MIN_GROWTH_HISTORY_MS = 30L",
+              "RAPID_GROWTH_BYTES_PER_DAY", "SEV_OK", "SEV_WARN", "SEV_CRITICAL",
+              "EVENT_BACKUP", "EVENT_SERVER_STOP", "EVENT_SERVER_CRASH", "EVENT_PLAYER_LEAVE",
+              "BackupEntry", "DeviceSnapshot", "Decision", "isManagedTrigger", "isProtected",
+              "selectPruneCandidates", "evaluate", "totalBytes", "deferredForPlayers",
+              "growthMeasured", "World Diet"):
+    check(token in maint_policy, "MaintenancePolicy.java contains " + token)
+check("import android" not in maint_policy and "import androidx" not in maint_policy,
+      "MaintenancePolicy.java is pure Java and JVM-testable")
+check("STOP" in maint_policy and "SLEEP" in maint_policy and "SCHEDULE" in maint_policy,
+      "MaintenancePolicy prunes only managed triggers STOP/SLEEP/SCHEDULE")
+maint_test = read("verification/maintenance/MaintenancePolicyTest.java")
+for token in ("testManagedTriggers", "testProtectedEntries",
+              "testSelectPruneCandidatesProtectionAndKeep", "testKeepAlwaysAtLeastOne",
+              "testLowAndCriticalStorage", "testGrowthForecast", "testInsufficientGrowthHistory",
+              "testDeferredForPlayers", "testUnmeasuredFreeSpace", "MaintenancePolicyTest: "):
+    check(token in maint_test, "host maintenance test contains " + token)
+check("Test maintenance policy" in workflow_src
+      and "verification/maintenance" in workflow_src
+      and "MaintenancePolicy.java" in workflow_src,
+      "CI runs host-side maintenance policy test")
+storage_guard = read("recording/src/com/minehost/app/features/StorageGuard.java")
+for token in ("StatFs", "maybePeriodic", "onEvent", "checkNowSync", "readStatus",
+              "listBackupEntries", "startPruneAsync", "isAutoPrune", "setAutoPrune",
+              "OffPhoneBackup.isBusy()", "BackupHealth.isBusy()", ".session",
+              "OffPhoneBackup.getKeep", "selectPruneCandidates", "recordEvent",
+              "localBackups", "NOTIFY_ID", "auto_prune"):
+    check(token in storage_guard, "StorageGuard.java contains " + token)
+check("KEY_AUTO_PRUNE, false" in storage_guard,
+      "StorageGuard auto-prune defaults to off")
+for forbidden in ("java.net.", "HttpURLConnection", "okhttp", "androidx."):
+    check(forbidden not in storage_guard, "StorageGuard.java must stay offline, found " + forbidden)
+maint_act = read("recording/src/com/minehost/app/features/MaintenanceActivity.java")
+for token in ("Maintenance & storage", "Storage now", "Auto-prune old managed backups",
+              "Old managed backups eligible to prune", "confirmPrune", "AlertDialog",
+              "StorageGuard.startPruneAsync", "StorageGuard.setAutoPrune", "StorageGuard.readStatus",
+              "Only old backups with trigger", "STOP", "SLEEP", "SCHEDULE", "MANUAL", "PRE_RESTORE",
+              "World Diet", "pre-generation", "cannot be undone"):
+    check(token in maint_act, "MaintenanceActivity.java contains " + token)
+check("Switch" in maint_act and "confirmation" in maint_act.lower()
+      or "asks first" in maint_act.lower(),
+      "MaintenanceActivity uses an opt-in toggle and confirmation")
+check("MaintenanceActivity" in read("recording/src/com/minehost/app/features/MaintenanceUi.java")
+      and "settingsCard" in read("recording/src/com/minehost/app/features/MaintenanceUi.java"),
+      "MaintenanceUi adds a Profile settings row")
+check("com.minehost.app.features.MaintenanceActivity" in read("app/AndroidManifest.xml"),
+      "maintenance activity is registered in manifest")
+maint_attach_idx = profile_src.find("Lcom/minehost/app/features/MaintenanceUi;->attach(Landroid/view/View;)V")
+check(maint_attach_idx > lag_attach_idx,
+      "maintenance UI row is attached to Profile screen after lag report")
+
+# --- Phone Host Health (R8) ----------------------------------------------
+phh_policy = read("recording/src/com/minehost/app/features/PhoneHostHealthPolicy.java")
+for token in ("MAX_SAMPLE_GAP_MS = 180000L", "HOT_BATTERY_C = 43f", "BATTERY_LOW_PCT = 20",
+              "THERMAL_SEVERE", "DEEP_DISCHARGE_MS", "Sample", "Marker", "DayBucket", "Summary",
+              "analyze", "sampled hosting", "formatHours", "formatTemp", "formatPercent",
+              "not measured", "does not prove battery damage", "facts", "advice"):
+    check(token in phh_policy, "PhoneHostHealthPolicy.java contains " + token)
+if "Thermal status was not measured" not in phh_policy or "Thermal headroom was not measured" not in phh_policy:
+    check(False, "PhoneHostHealthPolicy reports unsupported thermal as not measured")
+check("import android" not in phh_policy and "import androidx" not in phh_policy,
+      "PhoneHostHealthPolicy.java is pure Java and JVM-testable")
+phh_test = read("verification/phonehost/PhoneHostHealthPolicyTest.java")
+for token in ("testEmptyWindow", "testSampledHostingAndGaps", "testHotBatteryFactsAndAdvice",
+              "testChargingAndLowBattery", "testThermalAndHeadroomUnmeasured",
+              "testSevereThermalCounted", "testMarkersAndLowMemoryStorage",
+              "testRangeClampAndFormatting", "PhoneHostHealthPolicyTest: "):
+    check(token in phh_test, "host phone host health test contains " + token)
+check("Test phone host health policy" in workflow_src
+      and "verification/phonehost" in workflow_src
+      and "PhoneHostHealthPolicy.java" in workflow_src,
+      "CI runs host-side phone host health policy test")
+phh_core = read("recording/src/com/minehost/app/features/PhoneHostHealth.java")
+for token in ("TelemetryStore.deviceSamples", "TimelineQuery.query", "PhoneHostHealthPolicy.analyze",
+              "startLoad", "loadSync", "RANGES = new int[]{7, 30, 90}"):
+    check(token in phh_core, "PhoneHostHealth.java contains " + token)
+for forbidden in ("java.net.", "HttpURLConnection", "okhttp", "androidx."):
+    check(forbidden not in phh_core, "PhoneHostHealth.java must stay offline, found " + forbidden)
+phh_chart = read("recording/src/com/minehost/app/features/PhoneHostHealthChart.java")
+for token in ("extends View", "onDraw", "Canvas", "setImportantForAccessibility", "setData",
+              "describe", "FeatureTheme.accentText", "FeatureTheme.warning"):
+    check(token in phh_chart, "PhoneHostHealthChart.java contains " + token)
+phh_act = read("recording/src/com/minehost/app/features/PhoneHostHealthActivity.java")
+for token in ("Phone Host Health", "7 days", "30 days", "90 days", "Local only",
+              "once a minute", "sampled", "not exact wall-clock time", "Nothing is uploaded",
+              "Thermal status requires Android 10 (API 29)", "Thermal headroom requires Android 11 (API 30)",
+              "Build.VERSION.SDK_INT", "PhoneHostHealthChart", "setContentDescription",
+              "FeatureTheme.cardBox", "FeatureTheme.button", "PhoneHostHealth.startLoad"):
+    check(token in phh_act, "PhoneHostHealthActivity.java contains " + token)
+for forbidden in ("java.net.", "HttpURLConnection", "okhttp", "androidx."):
+    check(forbidden not in phh_act, "PhoneHostHealthActivity.java must stay offline, found " + forbidden)
+check("PhoneHostHealthActivity" in read("recording/src/com/minehost/app/features/PhoneHostHealthUi.java")
+      and "settingsCard" in read("recording/src/com/minehost/app/features/PhoneHostHealthUi.java"),
+      "PhoneHostHealthUi adds a Profile settings row")
+check("com.minehost.app.features.PhoneHostHealthActivity" in read("app/AndroidManifest.xml"),
+      "phone host health activity is registered in manifest")
+phh_attach_idx = profile_src.find("Lcom/minehost/app/features/PhoneHostHealthUi;->attach(Landroid/view/View;)V")
+check(phh_attach_idx > maint_attach_idx,
+      "phone host health UI row is attached to Profile screen after maintenance")
 
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)

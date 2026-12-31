@@ -43,6 +43,8 @@
 
     move-result-wide v1
 
+    invoke-static {p0, p1, p2, v1, v2}, Lcom/minehost/app/recording/Recording;->recordTpsSample(IDJ)V
+
     monitor-enter v0
 
     :try_start_0
