@@ -100,6 +100,15 @@ jobs:
             verification/tapshare/TapShareProtocolTest.java
           java -cp build/tapshare-test com.minehost.app.recording.TapShareProtocolTest
 
+      - name: Test off-phone backup manifest policy (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/offphone-test
+          javac -source 8 -target 8 -Xlint:-options -d build/offphone-test \
+            recording/src/com/minehost/app/features/OffPhoneBackupPolicy.java \
+            verification/offphone/OffPhoneBackupPolicyTest.java
+          java -cp build/offphone-test OffPhoneBackupPolicyTest
+
       - name: Compile recording Java sources to Smali
         run: bash tools/build-recording.sh
 

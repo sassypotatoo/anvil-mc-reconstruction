@@ -801,6 +801,48 @@ check("stubs-classes" in build_src and
       "--classpath \"$OUT/stubs-classes\"" in build_src,
       "build-recording compiles Nearby stubs for classpath only and does not dex them")
 
+# --- Off-phone backup copy (R1, SAF mirror) ----------------------------
+off_policy = read("recording/src/com/minehost/app/features/OffPhoneBackupPolicy.java")
+for token in ("MANIFEST_NAME", "DEFAULT_KEEP", "safeName", "isManagedCopyName",
+              "addAndPrune", "removedByPrune", "serialize", "parse", "shortHash"):
+    check(token in off_policy, "OffPhoneBackupPolicy.java contains " + token)
+check("android." not in off_policy and "androidx." not in off_policy,
+      "OffPhoneBackupPolicy.java is pure Java and JVM-testable")
+off_test = read("verification/offphone/OffPhoneBackupPolicyTest.java")
+check("OFFPHONE_POLICY_OK" in off_test and "addAndPrune" in off_test,
+      "host-side off-phone backup policy test present")
+check("Test off-phone backup manifest policy" in workflow_src and
+      "verification/offphone" in workflow_src,
+      "CI runs host-side off-phone backup policy test")
+off_core = read("recording/src/com/minehost/app/features/OffPhoneBackup.java")
+for token in ("onBackupCreated", "Files.createLink", "backup_staging",
+              "SHA-256", "createDocument", "deleteDocument", "readManifest",
+              "copyLatestNow", "offphone_pending"):
+    check(token in off_core, "OffPhoneBackup.java contains " + token)
+check("takePersistableUriPermission" in off_core and "FLAG_GRANT_READ_URI_PERMISSION" in off_core,
+      "OffPhoneBackup persists SAF folder permission")
+check("ACTION_OPEN_DOCUMENT_TREE" in read("recording/src/com/minehost/app/features/OffPhoneBackupActivity.java"),
+      "OffPhoneBackupActivity requests a SAF directory tree")
+check("OffPhoneBackupActivity" in read("recording/src/com/minehost/app/features/OffPhoneBackupUi.java") and
+      "settingsCard" in read("recording/src/com/minehost/app/features/OffPhoneBackupUi.java"),
+      "OffPhoneBackupUi adds a Profile settings row")
+off_act = read("recording/src/com/minehost/app/features/OffPhoneBackupActivity.java")
+for token in ("Off-phone backup copy", "Choose folder", "Copy latest backup now",
+              "Copy all local backups", "Retry pending copies", "Verified copies in this folder",
+              "FeatureTheme.cardBox", "FeatureTheme.button"):
+    check(token in off_act, "OffPhoneBackupActivity.java contains " + token)
+check("com.minehost.app.features.OffPhoneBackupActivity" in read("app/AndroidManifest.xml"),
+      "off-phone backup activity is registered in manifest")
+profile_src = read("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali")
+off_idx = profile_src.find("Lcom/minehost/app/features/OffPhoneBackupUi;->attach(Landroid/view/View;)V")
+check(off_idx > tap_idx, "Off-phone backup UI row is attached to Profile screen after Tap and Share")
+v_src = read("app/smali/A1/v.smali")
+v_f_body = method_body(v_src, ".method public static f(Landroid/content/Context;Ljava/io/File;Z)V")
+hook_idx = v_f_body.find("Lcom/minehost/app/features/OffPhoneBackup;->onBackupCreated(Landroid/content/Context;Ljava/io/File;)V")
+upload_idx = v_f_body.find("BackupUploadWorker")
+check(hook_idx > 0 and upload_idx > hook_idx,
+      "A1/v.f queues the off-phone mirror before enqueueing the Drive upload worker")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)

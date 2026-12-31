@@ -1,6 +1,22 @@
 # Current State
 
 ## Current phase
+- **R1 Off-phone backup copy — IMPLEMENTED, awaiting CI verification:**
+  first feature from the documented priority order in `things to do.md`.
+  Completed server backups are mirrored to an owner-chosen SAF folder (SD
+  card, USB drive or local folder) with no account/cloud dependency. A
+  hard-linked pending capture is queued from `A1/v.f` before the Drive upload
+  worker can delete the local staging zip; the background writer copies to
+  SAF, re-reads and verifies SHA-256 + byte count, writes a JSON manifest,
+  and prunes only manifest-managed old copies (newest always kept). New
+  Profile row opens `OffPhoneBackupActivity` with folder picker, destination
+  health, last result, local backup list, mirror-copy-now (latest/all), retry
+  pending, retention (3/5/10) and verified-copy list. Added pure-Java
+  `OffPhoneBackupPolicy` + host-JVM test (`verification/offphone`) and
+  static assertions in `tools/verify-patches.sh`; local static verification
+  passed before commit. Not yet exercised on the CI emulator; SAF folder
+  picker and USB/SD removal behavior remain field-validation items. Earlier
+  phase:
 - **Runtime smoke-test harness optimization — COMPLETE (CI green):**
   `tools/runtime-check.py` was optimized without weakening any assertion or
   verification: one combined adb round-trip per hierarchy dump, faster
