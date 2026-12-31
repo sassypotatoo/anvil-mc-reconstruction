@@ -1,7 +1,7 @@
 package com.minehost.app.features;
 
 import android.content.Context;
-import android.content.res.TypedValue;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
