@@ -1,6 +1,43 @@
 # Current State
 
 ## Current phase
+- **R4 Selective restore — COMPLETE (CI green):**
+  fourth feature from the documented priority order in `things to do.md`.
+  Restores part of a real on-phone backup instead of the whole server: one
+  dimension (Nether/End/Overworld world files), a selected rectangle of
+  overworld chunks (rebuilt `region`/`entities`/`poi` `.mca` files, copying
+  selected slots from the backup, removing selected live slots missing from
+  the backup and preserving unselected chunks), one player's data/inventory
+  (legacy/modern layout mapping), or selected plain config/add-on text files
+  with a scope preview. The server must be stopped (real recorded
+  `Recording.isServerActive` gate); a full safety snapshot is created first;
+  selected files are staged through the real restore extractor
+  `A1.u.s(File,File,l7.p)` (merged region payloads staged directly),
+  validated (existence, size, region structure, gzip-NBT), swapped into the
+  live server preserving unrelated files, re-validated, and recorded in
+  `undo.json`; failures roll back from the undo copies and the UI lists
+  exactly what was replaced/added. Undo restores replaced files and deletes
+  added files. DataVersion is read from backup and live `level.dat`; missing
+  or corrupt DataVersion is refused and differing versions produce a warning.
+  Timeline events: `selective_restore_completed`, `selective_restore_undone`,
+  `selective_restore_failed`. New Profile row opens
+  `SelectiveRestoreActivity`. Added pure-Java `SelectiveRestorePolicy` +
+  host-JVM test (`verification/selectiverestore`), static assertions, CI JVM
+  step and `docs/patches/selective-restore.md`. Implemented in `b10d606a`,
+  fixed in `0773a2d8` (region validator reads the real 4-byte chunk length
+  before the compression byte), `75d79019` (live dimension target paths
+  include the world folder), `3492b69f` (undo JSON object slicing for
+  multiple files), `f8a8eb8b` (chunk test expectations match removal of
+  selected missing chunks) and `081cbe7b` (escaped preview placeholder
+  quotes). Final CI on `081cbe7b` is green: build/verify/sign job (including
+  the host JVM test) and API 34 emulator smoke test both passed. Java worlds
+  first: Bedrock/Pumpkin (LevelDB) and archive-root worlds are refused;
+  modded custom dimensions and archive datapack/config types are not offered;
+  chunk restores cover only overworld region/entities/poi files; undo records
+  and safety snapshots are kept (no auto-pruning); staging through the real
+  extractor is exercised in the APK build/emulator rather than the host JVM
+  (where it is a compile stub).
+  Earlier phase:
 - **R3 Safe update checkpoints — COMPLETE (CI green):**
   third feature from the documented priority order in `things to do.md`.
   Before queued server software/jar or add-on/modpack updates are applied at
@@ -174,6 +211,12 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Selective restore (R4): `081cbe7b` ("Escape preview placeholder text quotes
+  in selective restore activity") — CI green on commit `081cbe7b` (build +
+  host JVM tests + emulator smoke; check runs `164093645665` and
+  `164094394885`), recovery tag `recovery/20261231-081cbe7b`. R4 feature
+  history: `b10d606a` (feature/docs/CI), `0773a2d8`, `75d79019`,
+  `3492b69f`, `f8a8eb8b`, `081cbe7b`.
 - Runtime smoke-harness optimization: `50da0f97` ("Speed up emulator UI
   harness without weakening checks") — CI run `52892592456` green (build +
   emulator smoke; smoke job 14m43s vs 16m36s). Prior docs commit `10754ac7`
