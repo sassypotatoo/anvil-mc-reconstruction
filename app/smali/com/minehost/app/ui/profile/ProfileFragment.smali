@@ -2117,6 +2117,7 @@
     invoke-static {v0}, Lcom/minehost/app/features/OffPhoneBackupUi;->attach(Landroid/view/View;)V
 
     invoke-static {v0}, Lcom/minehost/app/features/BackupHealthUi;->attach(Landroid/view/View;)V
+    invoke-static {v0}, Lcom/minehost/app/features/UpdateCheckpointUi;->attach(Landroid/view/View;)V
 
     return-object v0
 

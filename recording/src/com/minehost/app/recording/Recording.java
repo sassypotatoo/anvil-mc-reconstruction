@@ -10,6 +10,8 @@ import android.os.Build;
 import android.os.Process;
 import android.util.Log;
 
+import com.minehost.app.features.UpdateCheckpoint;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -85,6 +87,7 @@ public final class Recording {
             Context ac = ctx.getApplicationContext();
             if (ac == null) ac = ctx;
             appContext = ac;
+            UpdateCheckpoint.init(ac);
             synchronized (LOCK) {
                 if (initialized) return;
                 myPid = Process.myPid();
@@ -692,6 +695,7 @@ public final class Recording {
                 return;
             }
             startServerSession(ctx, sid, "java", "Java server process launch requested");
+            UpdateCheckpoint.onServerStarting(ctx, sid);
         } catch (Throwable t) {
             Log.w(TAG, "onJarLaunch failed", t);
         }
@@ -738,6 +742,7 @@ public final class Recording {
                 if (crashPath == null) crashPath = logEvidencePath(sid);
                 addEvidence(id, "crash_log", "Crash message", detail, crashPath);
             }
+            UpdateCheckpoint.onServerTerminated(ctx, sid, crashed, paused, detail);
             if (activeServerId == sid) {
                 activeServerId = -1;
                 readyRecorded = false;
@@ -762,6 +767,8 @@ public final class Recording {
             }
             recordEvent(sid, meta.displayName(), "server", "server_force_stopped", "warning",
                     "Server force-stopped", "Force stop received; server process killed.", "lifecycle", null, null);
+            UpdateCheckpoint.onServerTerminated(ctx, sid, false, true,
+                    "Server force-stopped before the post-update health check completed");
             if (activeServerId == sid) activeServerId = -1;
         } catch (Throwable t) {
             Log.w(TAG, "onJarForceStop failed", t);
@@ -905,6 +912,7 @@ public final class Recording {
                 long id = recordEvent(sid, name, "server", "server_ready", "info",
                         "Server ready", line, "log", jsonStr("platform", activePlatform), "ready:" + launchToken);
                 if (id > 0) addEvidence(id, "log", "Ready line", line, logPath);
+                UpdateCheckpoint.onServerReady(ctx, sid);
                 scanServerAddons(sid);
                 return;
             }

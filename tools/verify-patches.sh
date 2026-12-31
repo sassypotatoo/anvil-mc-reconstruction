@@ -895,6 +895,55 @@ bh_hook_idx = v_f_body.find("Lcom/minehost/app/features/BackupHealth;->onBackupC
 check(bh_hook_idx > hook_idx and upload_idx > bh_hook_idx,
       "A1/v.f queues automatic backup verification before enqueueing the Drive upload worker")
 
+
+# --- Safe update checkpoints (R3) ----------------------------------------
+uc_policy = read("recording/src/com/minehost/app/features/UpdateCheckpointPolicy.java")
+for token in ("MANIFEST_ENTRY", "collectCheckpointFiles", "createCheckpoint", "verifyCheckpoint",
+              "extractExecutableEntries", "removeStaleExecutables", "verifyRestored",
+              "evaluateTermination", "evaluateInterrupted", "evaluateSoakPassed",
+              "serializeAttempt", "parseAttempt", "DEFAULT_SOAK_MS",
+              "pending_server_jar.json", "pending_plugins.json"):
+    check(token in uc_policy, "UpdateCheckpointPolicy.java contains " + token)
+check("import android" not in uc_policy and "import androidx" not in uc_policy,
+      "UpdateCheckpointPolicy.java is pure Java and JVM-testable")
+uc_test = read("verification/updatecheckpoint/UpdateCheckpointPolicyTest.java")
+check("UPDATE_CHECKPOINT_POLICY_OK" in uc_test and "createCheckpoint" in uc_test
+      and "verifyRestored" in uc_test,
+      "host-side update checkpoint policy test present")
+check("Test update checkpoint policy" in workflow_src
+      and "verification/updatecheckpoint" in workflow_src,
+      "CI runs host-side update checkpoint policy test")
+uc_core = read("recording/src/com/minehost/app/features/UpdateCheckpoint.java")
+for token in ("beforePendingUpdateApply", "onServerStarting", "onServerReady",
+              "onServerTerminated", "rollbackBlocking", "A1.u.s", "extractExecutableEntries",
+              "removeStaleExecutables", "verifyRestored", "update_checkpoint_created",
+              "update_checkpoint_failed", "update_health_check_started",
+              "update_stability_window_started", "update_checkpoint_passed",
+              "update_checkpoint_cancelled", "update_rolled_back", "update_rollback_failed",
+              "Recording.recordEvent", "failed_attempts.log", "latest.log"):
+    check(token in uc_core, "UpdateCheckpoint.java contains " + token)
+uc_rec = read("recording/src/com/minehost/app/recording/Recording.java")
+for token in ("UpdateCheckpoint.init", "UpdateCheckpoint.onServerStarting",
+              "UpdateCheckpoint.onServerReady", "UpdateCheckpoint.onServerTerminated"):
+    check(token in uc_rec, "Recording.java calls " + token)
+uc_z_body = method_body(read("app/smali/u1/z.smali"),
+                        ".method public static d(Ljava/io/File;Ljava/lang/String;ZI)Lu1/x;")
+check("Lcom/minehost/app/features/UpdateCheckpoint;->beforePendingUpdateApply(Ljava/io/File;)V" in uc_z_body,
+      "queued update apply path creates a checkpoint before applying")
+uc_act = read("recording/src/com/minehost/app/features/UpdateCheckpointActivity.java")
+for token in ("Safe update checkpoints", "Failed attempt log", "Failed-run logs",
+              "stability window", "FeatureTheme.cardBox", "FeatureTheme.button"):
+    check(token in uc_act, "UpdateCheckpointActivity.java contains " + token)
+uc_ui = read("recording/src/com/minehost/app/features/UpdateCheckpointUi.java")
+check("UpdateCheckpointActivity" in uc_ui and "settingsCard" in uc_ui,
+      "UpdateCheckpointUi adds a Profile settings row")
+check("com.minehost.app.features.UpdateCheckpointActivity" in read("app/AndroidManifest.xml"),
+      "update checkpoint activity is registered in manifest")
+profile_src = read("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali")
+uc_attach_idx = profile_src.find("Lcom/minehost/app/features/UpdateCheckpointUi;->attach(Landroid/view/View;)V")
+check(uc_attach_idx > bh_attach_idx,
+      "Update checkpoint UI row is attached to Profile screen after backup health")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)

@@ -118,6 +118,15 @@ jobs:
             verification/backuphealth/BackupHealthPolicyTest.java
           java -cp build/backuphealth-test BackupHealthPolicyTest
 
+      - name: Test update checkpoint policy (JVM)
+        run: |
+          set -euo pipefail
+          mkdir -p build/updatecheckpoint-test
+          javac -source 8 -target 8 -Xlint:-options -d build/updatecheckpoint-test \
+            recording/src/com/minehost/app/features/UpdateCheckpointPolicy.java \
+            verification/updatecheckpoint/UpdateCheckpointPolicyTest.java
+          java -cp build/updatecheckpoint-test UpdateCheckpointPolicyTest
+
       - name: Compile recording Java sources to Smali
         run: bash tools/build-recording.sh
 

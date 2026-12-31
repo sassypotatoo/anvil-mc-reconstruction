@@ -315,6 +315,8 @@
 
     move-object/from16 v1, p0
 
+    invoke-static {v1}, Lcom/minehost/app/features/UpdateCheckpoint;->beforePendingUpdateApply(Ljava/io/File;)V
+
     move-object/from16 v2, p1
 
     const/4 v3, 0x1
