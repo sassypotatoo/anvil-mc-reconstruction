@@ -10,8 +10,7 @@ public final class OffPhoneBackupPolicyTest {
     public static void main(String[] args) {
         check("world.zip".equals(OffPhoneBackupPolicy.safeName("../../world.zip")), "traversal stripped");
         check("my_backup-1.zip".equals(OffPhoneBackupPolicy.safeName("my_backup-1.zip")), "safe name kept");
-        check(OffPhoneBackupPolicy.safeName("   ").equals("_.zip") || OffPhoneBackupPolicy.safeName("   ") == null,
-                "blank name handled");
+        check(OffPhoneBackupPolicy.safeName("   ") == null, "blank name rejected");
         check(OffPhoneBackupPolicy.safeName("a/b/c") == null || !OffPhoneBackupPolicy.safeName("a/b/c").contains("/"),
                 "no path separators survive");
         check(OffPhoneBackupPolicy.isManagedCopyName("server_1_2.zip"), "managed copy accepted");

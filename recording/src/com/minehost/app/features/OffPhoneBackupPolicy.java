@@ -52,7 +52,7 @@ public final class OffPhoneBackupPolicy {
     public static boolean isManagedCopyName(String name) {
         if (name == null || name.length() > 100) return false;
         String safe = safeName(name);
-        return name.equals(safe) && name.toLowerCase().endsWith(".zip");
+        return safe != null && name.equals(safe) && name.toLowerCase().endsWith(".zip");
     }
 
     public static String shortHash(String sha256) {
