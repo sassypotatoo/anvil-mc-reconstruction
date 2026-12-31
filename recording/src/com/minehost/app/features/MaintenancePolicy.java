@@ -143,7 +143,7 @@ public final class MaintenancePolicy {
         if (event == null) return false;
         return EVENT_PERIODIC.equals(event) || EVENT_SCHEDULE.equals(event)
                 || EVENT_SERVER_STOP.equals(event) || EVENT_SERVER_READY.equals(event)
-                || EVENT_PLAYER_LEAVE.equals(event) || EVENT_MAINTENANCE.equals(event);
+                || EVENT_PLAYER_LEAVE.equals(event);
     }
 
     public static Decision evaluate(String event, DeviceSnapshot s) {
