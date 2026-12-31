@@ -718,6 +718,8 @@ public final class ServerDoctorPolicy {
                     || t.contains("Caused by:")
                     || t.contains("FATAL")
                     || t.contains("]: ERROR")
+                    || t.contains("/ERROR]")
+                    || t.contains("/FATAL]")
                     || t.contains("[ERROR]")
                     || t.contains("ERROR]:")
                     || t.contains(" failed to start")
