@@ -1,7 +1,7 @@
 # Current State
 
 ## Current phase
-- **R2 Verified backups + restore drill — IMPLEMENTED, awaiting CI verification:**
+- **R2 Verified backups + restore drill — COMPLETE (CI green):**
   second feature from the documented priority order in `things to do.md`.
   Completed backups are structurally verified (every ZIP entry CRC/size, manifest
   `anvil-backup.json` + declared uncompressed size, world folder resolved from
@@ -19,11 +19,17 @@
   row and screen. Backups are never deleted or pruned. Added pure-Java
   `BackupHealthPolicy` + host-JVM test (`verification/backuphealth`), compile
   stubs for `A1.u`/`l7.p`, static assertions, CI JVM step and
-  `docs/patches/backup-health.md`. Not yet exercised on the CI emulator; the
-  restore drill is not driven end-to-end by the smoke test. Limitations:
-  checks run after backup creation, on Profile/Activity open and on demand (no
-  OS-scheduled periodic job or pre-update checkpoint hook yet); drill validates
-  structure but does not start the Minecraft engine.
+  `docs/patches/backup-health.md`. Implemented in `bffd8850`, fixed in
+  `98b56ae3` (duplicate catch variable compile error) and `cf21e6da`
+  (emulator smoke test now scrolls incrementally to the Profile theme row after
+  the added settings rows). Final CI run `52976815580` on `cf21e6da` is green:
+  both the build/verify/sign job (including the host JVM backup health policy
+  test) and the API 34 emulator smoke test passed. Recovery tag
+  `recovery/20261231-cf21e6da` created. Limitations: checks run after backup
+  creation, on Profile/Activity open and on demand (no OS-scheduled periodic
+  job or pre-update checkpoint hook yet); drill validates structure but does not
+  start the Minecraft engine; the Backup health screen/restore drill itself is
+  not driven end-to-end by the emulator smoke flow.
   Earlier phase:
 - **R1 Off-phone backup copy — COMPLETE (CI green):**
   first feature from the documented priority order in `things to do.md`.
