@@ -759,12 +759,18 @@ if seen_gated == 0:
     failures.append("profile-gated: none of the gated profile rows were present in the UI dump")
     print("FAIL profile-gated: no gated rows present")
 
-# Local theme row lives lower in the scroll view; swipe up and re-dump.
-adb("shell", "input", "swipe", "540", "1900", "540", "500", "300")
-time.sleep(0.4)
-nodes2 = ui_dump("step5_profile_scrolled")
+# Local theme row lives lower in the scroll view; scroll up in steps until it
+# appears in the dump (added settings rows can make one long swipe overshoot).
+cur = nodes
+for _ in range(10):
+    if "themeRow" in cur:
+        break
+    adb("shell", "input", "swipe", "540", "1700", "540", "1100", "500")
+    time.sleep(0.35)
+    cur = ui_dump("step5_profile_scrolled")
+nodes2 = cur
 screenshot("step5_profile_scrolled")
-theme = nodes2.get("themeRow") or nodes.get("themeRow")
+theme = nodes2.get("themeRow")
 if theme is None:
     failures.append("profile-local: themeRow not found after scroll")
     print("FAIL profile-local: themeRow missing")
@@ -777,8 +783,7 @@ else:
 # 6) Premium theme unlock: open theme dialog, confirm lock icons are gone
 #    (premium unlocked) and apply the premium Dracula theme.
 if theme is not None and theme.get("enabled") == "true":
-    cur = ui_dump("step5_profile_scrolled")
-    tap(cur, "themeRow", "profile")
+    tap(nodes2, "themeRow", "profile")
     dlg = wait_for_id("themeDraculaCard", "step6_theme_dialog", timeout=20)
     screenshot("step6_theme_dialog")
     for lock in ("themeDraculaLock", "themeTokyoNightLock",
