@@ -233,7 +233,7 @@ public final class PhoneHostHealthPolicy {
         } else if (s.sampleCount == 1) {
             s.summary = "Only one phone health sample was recorded in the last " + days + " day(s); "
                     + "hosting time cannot be estimated from a single sample.";
-            s.facts.add("Sampled 1 reading at " + LagReportPolicy.formatTime(samples.get(0).ts) + ".");
+            s.facts.add("Sampled 1 reading at " + formatTime(samples.get(0).ts) + ".");
         } else {
             s.summary = "Sampled hosting for about " + formatHours(hostingMs) + " across "
                     + s.sampleCount + " reading(s) in the last " + days + " day(s).";
@@ -323,5 +323,14 @@ public final class PhoneHostHealthPolicy {
     public static String formatPercent(long part, long total) {
         if (total <= 0L) return "unknown";
         return String.format(Locale.US, "%.0f%%", part * 100.0 / total);
+    }
+
+    private static String formatTime(long ts) {
+        if (ts <= 0L) return "unknown time";
+        try {
+            return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(new Date(ts));
+        } catch (Throwable t) {
+            return String.valueOf(ts);
+        }
     }
 }
