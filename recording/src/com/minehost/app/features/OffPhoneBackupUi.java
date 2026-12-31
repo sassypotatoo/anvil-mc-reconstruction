@@ -30,8 +30,9 @@ public final class OffPhoneBackupUi {
             OffPhoneBackupUi ui = new OffPhoneBackupUi(root);
             ui.addProfileRow();
             // Process any copy left pending by a previous process exit.
-            if (OffPhoneBackup.getTreeUri(context) != null && OffPhoneBackup.pendingFiles(context).length > 0) {
-                OffPhoneBackup.retryPending(context);
+            Context ctx = root.getContext();
+            if (OffPhoneBackup.getTreeUri(ctx) != null && OffPhoneBackup.pendingFiles(ctx).length > 0) {
+                OffPhoneBackup.retryPending(ctx);
             }
             synchronized (ATTACHED) {
                 ATTACHED.put(root, ui);
