@@ -396,10 +396,10 @@ public final class ServerDoctorPolicy {
             for (Rule rule : RULES) {
                 Finding f = matchRule(rule, lines);
                 if (f == null) continue;
-                if (DEF_OOM.equals(rule.id)) oomFinding = f;
-                if (DEF_STORAGE.equals(rule.id)) storageFinding = f;
-                if (DEF_PORT.equals(rule.id)) applyPortDetail(f, device, lines);
-                if (DEF_ADDON.equals(rule.id)) applyAddonDetail(f, lines);
+                if (rule == DEF_OOM) oomFinding = f;
+                if (rule == DEF_STORAGE) storageFinding = f;
+                if (rule == DEF_PORT) applyPortDetail(f, device, lines);
+                if (rule == DEF_ADDON) applyAddonDetail(f, lines);
                 findings.add(f);
             }
 
@@ -801,11 +801,13 @@ public final class ServerDoctorPolicy {
 
     private static int countLines(String text) {
         if (text == null || text.length() == 0) return 0;
-        int n = 1;
+        int newlines = 0;
         for (int i = 0; i < text.length(); i++) {
-            if (text.charAt(i) == '\n') n++;
+            if (text.charAt(i) == '\n') newlines++;
         }
-        return n;
+        int lines = newlines + 1;
+        if (text.charAt(text.length() - 1) == '\n') lines--;
+        return lines < 0 ? 0 : lines;
     }
 
     private static String clip(String s, int max) {
