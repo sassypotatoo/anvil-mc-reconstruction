@@ -1,7 +1,7 @@
 # Current State
 
 ## Current phase
-- **R1 Off-phone backup copy — IMPLEMENTED, awaiting CI verification:**
+- **R1 Off-phone backup copy — COMPLETE (CI green):**
   first feature from the documented priority order in `things to do.md`.
   Completed server backups are mirrored to an owner-chosen SAF folder (SD
   card, USB drive or local folder) with no account/cloud dependency. A
@@ -13,10 +13,15 @@
   health, last result, local backup list, mirror-copy-now (latest/all), retry
   pending, retention (3/5/10) and verified-copy list. Added pure-Java
   `OffPhoneBackupPolicy` + host-JVM test (`verification/offphone`) and
-  static assertions in `tools/verify-patches.sh`; local static verification
-  passed before commit. Not yet exercised on the CI emulator; SAF folder
-  picker and USB/SD removal behavior remain field-validation items. Earlier
-  phase:
+  static assertions in `tools/verify-patches.sh`. Implemented in `a6996c9a`,
+  fixed in `f1048ca6`, `4cd07df1`, `24460f94` (CI javac error annotations),
+  `8a566cdb` (TypedValue import) and `2c695ccf` (smoke failure annotations).
+  Final CI run `52969305928` on `2c695ccf` is green: both the build/verify/sign
+  job and the API 34 emulator smoke test passed. Recovery tag
+  `recovery/20261231-2c695ccf` created. The new row/screen builds and does not
+  break the smoke flow; the SAF folder picker and USB/SD removal behavior
+  remain field-validation items (not covered by CI's emulator smoke flow).
+  Earlier phase:
 - **Runtime smoke-test harness optimization — COMPLETE (CI green):**
   `tools/runtime-check.py` was optimized without weakening any assertion or
   verification: one combined adb round-trip per hierarchy dump, faster
