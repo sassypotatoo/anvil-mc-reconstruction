@@ -1,11 +1,11 @@
 # MineHost — Research Backlog & Decisions ("things to do")
 
-**Status:** research backlog only — **no feature implementation or feature approval yet.**  
-**Saved:** 2026-12-31 (last updated after the non-feature runtime-harness optimization `50da0f97`)  
+**Status:** research backlog — **R1–R5 approved and implemented (CI green); R6–R8 and the five second-report features are NOT approved yet.**  
+**Saved:** 2026-12-31 (last updated after R5 Server Doctor docs commit `7feeb383`; code baseline `48e21a59`)  
 **Repository / branch:** `/home/naman/Desktop/anvil-mc reverse engineer` — `main`  
 **Purpose:** Preserve the complete context from the first and second product-research reports, all recorded decisions/discussions, and the current technical baseline so a future chat/session can resume without redoing research or re-explaining decisions.
 
-> **How to resume:** Read Sections 3 and 5 first for decisions, constraints, and the recommended order. Then use Section 1/2 for feature detail and Section 4 for evidence. Nothing in this file is an approved implementation task until the owner explicitly selects and approves a feature.
+> **How to resume:** Read Sections 3 and 5 first for decisions, constraints, and the recommended order. R1–R5 are complete; `CURRENT_STATE.md` is authoritative for their commits, CI results and limitations. R6+ in this file is not an approved implementation task until the owner explicitly selects and approves it.
 
 ---
 
@@ -36,7 +36,7 @@ Inventory mapped from `app/res/values/strings.xml`, `app/smali/**`, `docs/**`, `
 - Local backup pipeline: `app/smali/com/minehost/app/backup/` (`BackupSnapshotWorker`, `BackupUploadWorker`, `RestoreWorker`); transfer: `app/smali/com/minehost/app/transfer/`.
 - Recording/timeline/analytics DB and feature logic: `recording/src/com/minehost/app/recording/` and `recording/src/com/minehost/app/features/` (DedicatedMode, Automation, SecurityLock, TapShare, validation/logic).
 - Existing lifecycle hooks visible via strings: save world (`anvil_cmd_save_world` / `anvil_cmd_world_saved`), start/stop, tunnel, battery/temperature alerts.
-- Current verified CI baseline: **run `52892592456`, commit `50da0f97`, conclusion `success`** (build + emulator smoke green; smoke job 14m43s vs 16m36s in prior run `52831064087` / commit `10754ac7`). Commit `50da0f97` is the separate non-feature runtime smoke-harness optimization described in Section 7; the product research itself caused **no feature commits or source changes** and no feature is implemented.
+- Current verified CI baseline: **R5 Server Doctor code commit `48e21a59` (tag `recovery/20261231-48e21a59`), build/verify/sign check-run `164128879715` success and API 34 emulator smoke check-run `164129543254` success; R5 docs commit `7feeb383` also passed both checks (`164138860692`, `164139474737`).** R1–R5 are approved, implemented and documented in `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor}.md` and `CURRENT_STATE.md`. The earlier non-feature harness optimization `50da0f97` remains in the baseline (smoke job 14m43s); R6+ features are not implemented.
 
 ---
 
@@ -47,6 +47,8 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 > All eight are **local / no backend required**. The only Google Drive upload path already exists but is gated/backend-dependent and is not part of these local recommendations.
 
 ## R1. Off-phone Backup Copy (SAF backup mirror)
+
+**Status: IMPLEMENTED (CI green, `recovery/20261231-2c695ccf`).** See `docs/patches/off-phone-backup.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** In addition to on-phone backups (and gated Drive backup), let the owner choose an external folder — SD card, USB drive, or another local folder — through Android's Storage Access Framework (SAF), and automatically copy completed server backups there on a schedule or after each backup. Shows destination status, last copied backup, and failures; manages retention.
 2. **Interesting/different:** Keeps a copy physically off the phone without an account, cloud backend, or PC. Most mobile apps only keep backups inside app storage or force cloud sign-in.
@@ -60,6 +62,8 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R2. Verified Backups and Restore Drill
 
+**Status: IMPLEMENTED (CI green, `recovery/20261231-cf21e6da`).** See `docs/patches/backup-health.md` and `CURRENT_STATE.md` for scope/limitations.
+
 1. **What it does:** After a backup is created, verify it is structurally complete and restorable — not just that a file exists. Check archive/ZIP integrity, required world files (`level.dat`, region files, player data), checksums/sizes; periodically (or on demand) run a **restore drill** into a scratch location using the real restore path, confirm the world loads/parses, then delete the scratch copy and record the result. Show a backup-health status and warn when verification fails.
 2. **Interesting/different:** Most backup UIs show "backup succeeded" when only the copy finished. MineHost would prove restorability by actually exercising the restore pipeline on-phone, locally.
 3. **Problem/value:** Untested backups fail exactly when needed. Common reports involve failed restores, overwritten backups, and corrupted worlds. A backup you have never restored is not a backup.
@@ -71,6 +75,8 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 9. **Evidence / risks:** Restore failures and crash-loops after restore are documented in the research links (admincraft threads, Answer Overflow "Corrupted World"/"backup overwritten", itzg/docker-minecraft-server issues #3328/#3417). Verification must test the actual restore path, not a separate toy check. Handle low-storage gracefully; never delete the last known-good backup during pruning.
 
 ## R3. Safe Update Checkpoints (update with automatic rollback)
+
+**Status: IMPLEMENTED (CI green, `recovery/20261231-a9bfabea`).** See `docs/patches/update-checkpoints.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Before an update that can affect the server (server software/jar or loader update, add-on update batch, world/format-affecting operation — clarify whether app updates are included), automatically create a checkpoint of the world, configs, and add-on set. After the update, run a health check (start/readiness/stability window). If the server fails to start, crash-loops, or is unhealthy beyond the threshold, automatically roll back to the checkpoint and report what happened; keep the old version available.
 2. **Interesting/different:** Updates that can break a phone-hosted server are rolled back automatically, without the owner manually hunting files or reinstalling; checkpoint is tied to the update action itself.
@@ -84,6 +90,8 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R4. Selective Restore
 
+**Status: IMPLEMENTED (CI green, `recovery/20261231-081cbe7b`).** See `docs/patches/selective-restore.md` and `CURRENT_STATE.md` for scope/limitations.
+
 1. **What it does:** Restore only part of a backup instead of the whole world: one dimension (Nether/End), selected region/chunk area, one player's data/inventory, or config/add-on files, with a preview of what changes. Always takes a safety snapshot first and reports exactly what was replaced.
 2. **Interesting/different:** Full-backup restore is all-or-nothing and punishes innocent players; selective restore is the missing surgical option. It is the direct precursor to the second report's World Rewind granularity.
 3. **Problem/value:** Real admin questions: "restore only the Nether", "reset world but keep player data", "roll back one player's inventory after a CoreProtect mistake", "world corrupted after grief". These are documented in Answer Overflow threads (Section 4).
@@ -96,6 +104,8 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R5. Server Doctor (local crash / startup explainer)
 
+**Status: IMPLEMENTED (CI green, `recovery/20261231-48e21a59`).** See `docs/patches/server-doctor.md` and `CURRENT_STATE.md` for scope/limitations.
+
 1. **What it does:** Read local server logs, crash reports, and exit/kill reasons and explain in plain language what likely went wrong and what to try next — e.g., port already in use, wrong Java/server version, out-of-memory, add-on error/incompatibility, world corruption, missing dependency, storage full, permission problem, phone/thermal kill. Runs fully offline, with the relevant log lines shown.
 2. **Interesting/different:** Existing AI crash analysis is a gated/backend-dependent surface; Server Doctor is a deterministic, local, privacy-preserving explainer with no upload. It turns unreadable stack traces into actionable steps for beginners.
 3. **Problem/value:** Beginners cannot interpret Java stack traces and ask forums for help; repeated questions include plugin-induced crashes, server won't start, and mod incompatibilities. Phone hosts additionally see memory/heat kills mixed with server errors.
@@ -107,6 +117,8 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 9. **Overlap/risks:** Distinct from **Add-on Safe Mode** (Safe Mode runs actual isolation tests; Doctor only diagnoses). Share crash/log parsing between them. Don't speculate beyond evidence in logs + device state.
 
 ## R6. Lag Report (plain-language performance diagnosis)
+
+**Status: NOT APPROVED / NOT STARTED.** Next in the recommended order; requires explicit owner approval.
 
 1. **What it does:** Produce a local, human-readable "why is my server lagging?" report from real measured data: TPS/MSPT trends, tick time, entities/chunks, memory/heap pressure, phone thermal state, CPU load, and what was happening at the time (players online, recent add-on changes, backups/pregen running). Tells the owner whether the bottleneck looks like server/world, phone/thermal, memory, or background work, with evidence and suggested next steps. Exportable for support.
 2. **Interesting/different:** Spark/profilers exist but confuse many users; this is a guided interpretation of MineHost's own telemetry that already collects performance history. Not a replacement for spark, and must not fabricate numbers.
@@ -250,8 +262,9 @@ The second report was requested specifically to go **beyond** the first report: 
 
 ## 3.1 User feedback recorded
 - **After Report 1:** The owner accepted it as a baseline but explicitly asked to **go beyond** it with a separate report: genuinely new, creative, high-value features; no repeating or renaming prior-report ideas; prefer ~5 exceptional ideas over 50 ordinary suggestions; research real needs/products/techniques; explain 8 points per idea; no implementation.
-- **After Report 2:** The owner requested that all research and findings from **both** reports be saved in this file for continuation in a new chat, including decisions/recommendations, risks, shared foundations, overlaps, backend/deferred work, open questions, sources, and development requirements. **No feature has been selected for implementation and no feature-specific feedback or approval has been given.** No rankings were changed by the owner.
-- **Therefore:** Everything in Sections 1–2 is a researched proposal, not an approved task list. Before coding any feature, confirm the owner's selection.
+- **After Report 2:** The owner requested that all research and findings from **both** reports be saved in this file for continuation in a new chat, including decisions/recommendations, risks, shared foundations, overlaps, backend/deferred work, open questions, sources, and development requirements. No feature had been selected at that time; no rankings were changed by the owner.
+- **Subsequent implementation (as recorded in `CURRENT_STATE.md`):** the owner approved and the project delivered R1 Off-phone Backup Copy (`recovery/20261231-2c695ccf`), R2 Verified Backups + Restore Drill (`recovery/20261231-cf21e6da`), R3 Safe Update Checkpoints (`recovery/20261231-a9bfabea`), R4 Selective Restore (`recovery/20261231-081cbe7b`) and R5 Server Doctor (`recovery/20261231-48e21a59`), each with host-JVM tests, static checks, existing-style Profile UI and a `docs/patches/` note.
+- **Therefore:** R1–R5 are approved/implemented. Everything from R6 onward in Sections 1–2 remains a researched proposal, not an approved task list; confirm the owner's selection and scope before coding any of it.
 
 ## 3.2 Recommended prioritization (research recommendation — pending approval)
 - **Safety/recovery core (P1 candidate):** R1 Off-phone Backup Copy, R2 Verified Backups + Restore Drill, R3 Safe Update Checkpoints, R4 Selective Restore. These reduce catastrophic failure risk and form the shared backup/snapshot foundation used by the newer ideas.
@@ -423,7 +436,8 @@ Combined order emphasizing reusable foundations and lowest-risk first delivery:
 # 5. Development requirements (MUST follow when work starts)
 
 ## 5.1 Approval status
-- **No implementation has been approved yet for any research idea in this file.** Do not start coding, do not create scaffolding, do not modify source code, tests, or project docs for these features until the owner explicitly selects and approves a feature/phase.
+- **R1–R5 are approved, implemented and CI green** (see `CURRENT_STATE.md` and `docs/patches/`).
+- **R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard, R8 Phone Host Health, and the five second-report features are NOT approved.** Do not start coding, create scaffolding, or modify source/tests/project docs for them until the owner explicitly selects and approves a feature/phase. R6 is next in the recommended order but has not been started.
 - Get explicit approval per phase/feature; do not treat discussion, saving this file, or approval of one feature as approval for others.
 
 ## 5.2 Before writing code
@@ -460,8 +474,8 @@ Combined order emphasizing reusable foundations and lowest-risk first delivery:
 
 # 6. Quick-start checklist for a future session
 1. Read Sections 3, 5, and 3.7 above, then Section 7 for the latest non-feature baseline/harness state.
-2. Read `CURRENT_STATE.md` (authoritative latest phase, commits, CI runs, limitations, next task) and `PROJECT_MASTER.md` (architecture/feature boundaries). Latest verified baseline: CI run `52892592456`, commit `50da0f97` (green).
-3. Confirm with the owner **which feature/phase is approved** and its exact scope (e.g., is "update" in R3 server software, add-ons, or app self-update?). Nothing here is approved automatically.
+2. Read `CURRENT_STATE.md` (authoritative latest phase, commits, CI runs, limitations, next task) and `PROJECT_MASTER.md` (architecture/feature boundaries). Latest verified baseline: R5 code commit `48e21a59` / docs `7feeb383` (green); tag `recovery/20261231-48e21a59`.
+3. R1–R5 are complete. Confirm with the owner **which remaining feature/phase is approved** (R6 Lag Report is next in order) and its exact scope. Nothing from R6 onward is approved automatically.
 4. Inspect current `main` code for the shared foundations and the relevant existing system (backup workers, NBT/region parser, map UI, add-on manager, recording DB, scheduler/notifications, thermal status) before designing.
 5. Resolve the open questions that affect the chosen feature; write only real implementations; reuse/combine rather than duplicate.
 6. Follow the GitHub Actions workflow and continuous CI monitoring rules in Section 5.4.
@@ -471,7 +485,7 @@ Combined order emphasizing reusable foundations and lowest-risk first delivery:
 
 # 7. Session log — runtime smoke-test harness optimization (non-feature, 2026-12-31)
 
-This work was requested after the research reports and is **not** one of the 13 feature proposals; no feature implementation has started.
+This work was requested after the research reports and is **not** one of the 13 feature proposals; no feature implementation was part of this session (R1–R5 were implemented later, see `CURRENT_STATE.md`).
 
 ## Problem investigated
 - The emulator smoke UI driver `tools/runtime-check.py` appeared to spend 6–9 seconds per UI interaction even though `adb shell input tap` itself is fast.
@@ -497,6 +511,6 @@ This work was requested after the research reports and is **not** one of the 13 
 - Remaining bottleneck: each hierarchy check still starts a cold `uiautomator` process; the script itself is still slow enough that a persistent UI-automation session (or a test-only instrumentation process) is the next high-impact harness improvement if faster smoke runs are desired. That was deliberately deferred as a future, separately measurable change and is not required for feature work.
 
 ## Pending decisions/tasks
-- **Owner must select and approve** the first feature/phase from Sections 1–3 before any implementation begins.
-- No feature-related source edits have been made; no duplicate backup/snapshot/telemetry systems exist yet.
+- R1–R5 are complete and CI green (see `CURRENT_STATE.md`). **Owner must approve R6 Lag Report (or another remaining feature) before any further implementation begins.**
+- Remaining backlog: R6 Lag Report, R7 Event-triggered Maintenance and Storage Guard, R8 Phone Host Health, and second-report World Rewind, World Diet, Add-on Safe Mode, Player Rescue, Thermal Autopilot; backend/deferred work and the separate UI redesign also remain unapproved.
 - Keep `CURRENT_STATE.md`, `PROJECT_MASTER.md`, `GITHUB_WORKFLOW.md`, `README.md` and this file synchronized at each future push.

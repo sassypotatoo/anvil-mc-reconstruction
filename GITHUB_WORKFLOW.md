@@ -40,7 +40,9 @@
   `recovery/YYYYMMDD-<short-sha>` are created on `main` after each green
   CI run (pushed with `git push origin --tags`), and every green run's APK
   artifact (30-day retention) plus `SHA256SUMS.txt` serves as a build
-  recovery point.
+  recovery point. Feature recovery tags currently include
+  `recovery/20261231-2c695ccf` (R1), `-cf21e6da` (R2), `-a9bfabea` (R3),
+  `-081cbe7b` (R4) and `-48e21a59` (R5).
 - Force-pushing or rewriting `main` is forbidden; history is append-only.
 
 ## Workflow: `.github/workflows/android.yml`
@@ -61,21 +63,41 @@ Runner: `ubuntu-latest`. Two jobs:
 5. `bash tools/prepare-build.sh` — expands
    `native/{arm64-v8a,x86_64}/libpumpkin.so.xz` into
    `app/lib/<arch>/libpumpkin.so` and removes any `.xz` under `app/lib`.
-6. `bash tools/verify-patches.sh` — static assertions covering the premium
+6. **Host-JVM unit tests** (JDK 21, compiled with `javac -source 8
+   -target 8` in CI before the Smali build; never run locally for Android
+   verification):
+   - `Test recording identity parser (JVM)` — `IdentityParserTest`
+   - `Test automation schedule math (JVM)` — `AutomationMathTest`
+   - `Test security PIN hashing (JVM)` — `PinHasherTest`
+   - `Test Tap and Share protocol and snapshot (JVM)` —
+     `TapShareProtocolTest`
+   - `Test off-phone backup manifest policy (JVM)` —
+     `OffPhoneBackupPolicyTest`
+   - `Test backup health policy (JVM)` — `BackupHealthPolicyTest`
+   - `Test update checkpoint policy (JVM)` —
+     `UpdateCheckpointPolicyTest`
+   - `Test selective restore policy (JVM)` —
+     `SelectiveRestorePolicyTest` (compiles the backup/health/checkpoint/
+     selective-restore policies with the `recording/stubs` compile stubs)
+   - `Test server doctor policy (JVM)` — `ServerDoctorPolicyTest`
+7. Compile recording Java sources to Smali for inclusion in the APK.
+8. `bash tools/verify-patches.sh` — static assertions covering the premium
    unlock, every Phase 2 backend gate, native library and
-   resource-normalization checks, and the MineHost identity (manifest package
+   resource-normalization checks, the MineHost identity (manifest package
    `com.minehost.package`, no legacy `com.armmc` references in
    manifest/res/smali except the six JNI-bound `com.armmc.app.*` class
    descriptors, `ArmorPackageContext` wrapper for `libarmor`,
    `app_name` = MineHost, no legacy Anvil-MC branding strings,
-   smoke-test/runtime-check package targets).
-7. `java -Xmx6G -jar tools/apktool_3.0.3.jar b app --aapt "$AAPT2" -j 4
+   smoke-test/runtime-check package targets), and all R1–R5 feature
+   patches/UI hooks/offline constraints (off-phone backup, backup health,
+   update checkpoints, selective restore, Server Doctor).
+9. `java -Xmx6G -jar tools/apktool_3.0.3.jar b app --aapt "$AAPT2" -j 4
    -o dist/minehost-2.4.2-reconstruction-unsigned.apk`.
-8. `zipalign -f -p 4` → aligned APK.
-9. `apksigner sign` with the reconstruction keystore.
-10. `apksigner verify --verbose --print-certs` and `zipalign -c -p 4`.
-11. `sha256sum` → `dist/SHA256SUMS.txt`.
-12. `actions/upload-artifact@v4` uploads the APK and `SHA256SUMS.txt` as
+10. `zipalign -f -p 4` → aligned APK.
+11. `apksigner sign` with the reconstruction keystore.
+12. `apksigner verify --verbose --print-certs` and `zipalign -c -p 4`.
+13. `sha256sum` → `dist/SHA256SUMS.txt`.
+14. `actions/upload-artifact@v4` uploads the APK and `SHA256SUMS.txt` as
     artifact `minehost-2.4.2-reconstruction-apk` (retention 30 days,
     `if-no-files-found: error`).
 

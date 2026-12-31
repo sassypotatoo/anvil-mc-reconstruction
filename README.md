@@ -24,17 +24,28 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
   backend, billing, and Google-auth features visible but disabled
   (`docs/patches/backend-gate.md`).
 - **Verification in CI**: `tools/verify-patches.sh` (static assertions,
-  including MineHost identity checks), apktool build, zipalign, apksigner
+  including MineHost identity checks), host-JVM unit tests for pure-Java
+  recording/feature policy classes (identity, automation, security PIN,
+  Tap & Share, off-phone backup, backup health, update checkpoints,
+  selective restore, Server Doctor), apktool build, zipalign, apksigner
   sign/verify, SHA-256 checksums, APK uploaded as workflow artifact
   `minehost-2.4.2-reconstruction-apk`, plus an API 34 emulator smoke test
   that installs, launches, and drives onboarding, premium profile, Quick
   Setup, server start, and the Logs/Console screen.
+- **Local features (R1–R5, approved and CI-green)**:
+  off-phone SAF backup copy, verified backups + restore drill, safe update
+  checkpoints with rollback, selective restore (dimension / chunk rectangle /
+  player / config files with preview, safety snapshot and undo), and offline
+  Server Doctor log/crash/device-state diagnosis. Details in
+  [CURRENT_STATE.md](CURRENT_STATE.md) and `docs/patches/`; R6+ remain
+  unapproved in the research backlog.
 - **Docs**: [PROJECT_MASTER.md](PROJECT_MASTER.md),
   [CURRENT_STATE.md](CURRENT_STATE.md),
   [GITHUB_WORKFLOW.md](GITHUB_WORKFLOW.md),
   [research backlog and decisions](things%20to%20do.md),
   [RE findings](docs/RE/anvil-mc-2.4.2-reverse-engineering.md),
-  [patch notes](docs/patches/premium-unlock.md).
+  [patch notes](docs/patches/premium-unlock.md) and feature patch notes
+  `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor}.md`.
 - **Signing**: non-production keystore committed at
   `signing/anvil-reconstruction.p12` (alias `anvil`, password
   `anvil-reconstruction`) — not a Play signing key.
@@ -42,10 +53,12 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
 ## Status
 
 See `CURRENT_STATE.md` for the authoritative, up-to-date phase, CI status,
-completed work, known problems and next task. Recorded there: the pre-migration
-package passed CI build + on-device smoke tests; the MineHost migration
-(`com.minehost.package`) is verified by the same CI pipeline before being
-marked complete.
+completed work, known problems and next task. Current phase: **R5 Server
+Doctor complete** (code commit `48e21a59`, docs `7feeb383`, recovery tag
+`recovery/20261231-48e21a59`; build + host-JVM tests + static checks and
+API 34 emulator smoke both green). R1–R5 are implemented; R6 Lag Report and
+later backlog items are not approved. The MineHost migration
+(`com.minehost.package`) is verified by the same CI pipeline.
 
 ## Licensing
 

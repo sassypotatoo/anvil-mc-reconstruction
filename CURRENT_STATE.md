@@ -174,13 +174,14 @@
   smoke job took 14m43s versus 16m36s on the prior green run `52831064087`
   (~1m53s saved). Dominant remaining cost is still the cold `uiautomator`
   process per dump; a persistent UI-automation session was not added.
-- **Feature research backlog saved — no feature implementation approved:**
+- **Feature research backlog saved — historical (R1–R5 since approved/implemented):**
   `things to do.md` at the repository root preserves both research reports
   (R1–R8 plus World Rewind, World Diet, Add-on Safe Mode, Player Rescue,
   Thermal Autopilot), rejected/conditional ideas, recorded decisions,
   shared foundations, combined recommendation order, risks, open questions,
-  sources and pending tasks. The owner must explicitly select and approve
-  the first feature/phase before coding starts.
+  sources and pending tasks. R1–R5 were subsequently approved and completed
+  (see current phase above); R6+ remain unapproved and require explicit
+  owner selection before coding starts.
 - **MineHost feature batch — implemented, build/JVM/static verified, CI green
   (run `52827615264`, commit `3ea4b7b7`):** Quick Settings tile stop state,
   old-phone dedicated mode, persistent whitelist join-request inbox,
@@ -330,7 +331,13 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
-- **Latest green — run `52892592456` (commit `50da0f97`),
+- **Latest green — R5 Server Doctor code commit `48e21a59`, recovery tag
+  `recovery/20261231-48e21a59`, conclusion `success`:** build/verify/sign
+  job including all host-JVM tests and static assertions check-run
+  `164128879715` success, API 34 emulator smoke check-run `164129543254`
+  success. R5 docs commit `7feeb383` also passed both checks
+  (check-runs `164138860692`, `164139474737`).
+- **Prior green — run `52892592456` (commit `50da0f97`),
   conclusion `success`:** build job green
   (2026-12-31T03:16:44Z–03:17:48Z) and emulator smoke job green
   (2026-12-31T03:17:53Z–03:32:36Z, 14m43s), verifying the full on-device
@@ -840,12 +847,14 @@ recovery-point scheme).
    rebuilt APK and document.
 3. Optionally show a visible "unavailable in reconstruction" indicator
    where feasible (UI gates currently only disable/gray out).
-4. **Feature implementation from research backlog — awaiting owner approval:**
-   `things to do.md` contains 13 local/no-backend proposals (R1–R8,
-   World Rewind, World Diet, Add-on Safe Mode, Player Rescue, Thermal
-   Autopilot) and a recommended shared-foundations/combined delivery order.
-   No feature is approved or implemented yet; confirm selection and scope
-   before coding.
+4. **Remaining research backlog — awaiting owner approval:**
+   R1–R5 are approved, implemented and CI green (see current phase above).
+   `things to do.md` still lists R6 Lag Report (next in order), R7
+   Event-triggered Maintenance and Storage Guard, R8 Phone Host Health, and
+   the second-report features (World Rewind, World Diet, Add-on Safe Mode,
+   Player Rescue, Thermal Autopilot), plus deferred backend/console/UI
+   redesign work. None of those remaining items is approved; confirm
+   selection and scope before coding.
 
 ## Known problems / limitations
 - **Signing certificate differs from the Play release** (by design): Google
@@ -920,5 +929,5 @@ recovery-point scheme).
    real engine start, console output, console command round-trip, Web
    Console gate, player analytics, incident timeline and evidence paths) is
    complete and CI green (feature verification run `52714169727`, commit
-   `f92f2aaa`; latest overall green baseline run `52892592456`, commit
-   `50da0f97`).
+   `f92f2aaa`; latest overall green baseline is R5 commit `48e21a59` /
+   docs `7feeb383`, tag `recovery/20261231-48e21a59`).
