@@ -373,8 +373,7 @@ public final class UpdateCheckpointPolicy {
         for (File f : children) {
             if (f == null) continue;
             String rel = relativePath(root, f);
-            if (isSkippedRelPath(rel)
-                    && !(rel.equals("libraries") || rel.startsWith("libraries/net/minecraftforge"))) {
+            if (isSkippedRelPath(rel) && !isForgeArgsPathOrParent(rel)) {
                 continue;
             }
             if (f.isDirectory()) {
@@ -384,6 +383,12 @@ public final class UpdateCheckpointPolicy {
                 if (includeFile(root, f, levelName)) out.add(f);
             }
         }
+    }
+
+    private static boolean isForgeArgsPathOrParent(String rel) {
+        String target = "libraries/net/minecraftforge";
+        return rel.equals("libraries") || target.equals(rel) || target.startsWith(rel + "/")
+                || rel.startsWith(target + "/");
     }
 
     private static String relativePath(File root, File file) {
