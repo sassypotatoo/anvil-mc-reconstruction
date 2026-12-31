@@ -27,8 +27,9 @@ Anvil MC APK (`com.armmc.mobile` v2.4.2, versionCode 142, reference
   (see `3.1).
 - Independent repository: `sassypotatoo/anvil-mc-reconstruction`; only this
   repository is modified.
-- Permanent root documents: this file, `CURRENT_STATE.md` and
-  `GITHUB_WORKFLOW.md`.
+- Permanent root documents: this file, `CURRENT_STATE.md`,
+  `GITHUB_WORKFLOW.md`, and `things to do.md` (research backlog and
+  recorded feature decisions; not an approved implementation list).
 
 ## 2. Approach
 
@@ -303,6 +304,22 @@ data) under `recording/src/com/minehost/app/recording/`:
   triggers are implemented and statically/parser verified but not yet
   exercised end-to-end in the CI emulator driver.
 
+### Research backlog — saved, not approved (`things to do.md`)
+
+The repository root file `things to do.md` preserves the complete first and
+second product-research reports and the recorded decisions/discussions:
+13 local/no-backend feature proposals (R1–R8 plus World Rewind, World Diet,
+Add-on Safe Mode, Player Rescue, Thermal Autopilot), conditional/rejected
+ideas, shared foundations/overlaps, recommended combined order, technical
+risks, backend/deferred items, unresolved feasibility questions and source
+links. It also records the non-feature emulator harness optimization in
+Section 7.
+
+**No feature from this backlog is approved or implemented yet.** Owner
+approval per feature/phase is required before any source or test changes;
+implementation must inspect existing systems first and combine overlapping
+foundations rather than duplicating backup/snapshot/telemetry systems.
+
 ### MineHost feature additions (build/JVM/static verified; CI run `52827615264`)
 
 All use real data/actions, reuse existing systems, and keep the existing
@@ -384,6 +401,13 @@ shown grayed out and disabled. Status is tracked per feature in
   (commit `3ea4b7b7`); the new UIs and two-device Nearby transfer are not
   yet exercised end-to-end in the emulator driver. Backend collaboration/
   cloud features are deferred.
+- Latest overall CI green baseline: run `52892592456` (commit `50da0f97`),
+  which includes the non-feature emulator harness optimization in
+  `tools/runtime-check.py` (one combined adb dump round-trip, shorter
+  polling/navigation waits, dump reuse and duplicate removal; all
+  assertions and real server/engine waits preserved; smoke job 14m43s vs
+  16m36s in prior green run `52831064087`, commit `10754ac7`). The
+  research backlog in `things to do.md` remains unapproved.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.

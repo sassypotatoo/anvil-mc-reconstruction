@@ -32,6 +32,7 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
 - **Docs**: [PROJECT_MASTER.md](PROJECT_MASTER.md),
   [CURRENT_STATE.md](CURRENT_STATE.md),
   [GITHUB_WORKFLOW.md](GITHUB_WORKFLOW.md),
+  [research backlog and decisions](things%20to%20do.md),
   [RE findings](docs/RE/anvil-mc-2.4.2-reverse-engineering.md),
   [patch notes](docs/patches/premium-unlock.md).
 - **Signing**: non-production keystore committed at

@@ -1,6 +1,23 @@
 # Current State
 
 ## Current phase
+- **Runtime smoke-test harness optimization — COMPLETE (CI green):**
+  `tools/runtime-check.py` was optimized without weakening any assertion or
+  verification: one combined adb round-trip per hierarchy dump, faster
+  condition polling and shorter navigation waits, reuse of current UI dumps
+  in `scroll_to`/Quick Setup, and removal of duplicate dumps while keeping
+  retry counts, expected IDs/text and real server/engine waits. Committed as
+  `50da0f97`; CI run `52892592456` is green (build + emulator smoke). The
+  smoke job took 14m43s versus 16m36s on the prior green run `52831064087`
+  (~1m53s saved). Dominant remaining cost is still the cold `uiautomator`
+  process per dump; a persistent UI-automation session was not added.
+- **Feature research backlog saved — no feature implementation approved:**
+  `things to do.md` at the repository root preserves both research reports
+  (R1–R8 plus World Rewind, World Diet, Add-on Safe Mode, Player Rescue,
+  Thermal Autopilot), rejected/conditional ideas, recorded decisions,
+  shared foundations, combined recommendation order, risks, open questions,
+  sources and pending tasks. The owner must explicitly select and approve
+  the first feature/phase before coding starts.
 - **MineHost feature batch — implemented, build/JVM/static verified, CI green
   (run `52827615264`, commit `3ea4b7b7`):** Quick Settings tile stop state,
   old-phone dedicated mode, persistent whitelist join-request inbox,
@@ -66,6 +83,11 @@ owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Runtime smoke-harness optimization: `50da0f97` ("Speed up emulator UI
+  harness without weakening checks") — CI run `52892592456` green (build +
+  emulator smoke; smoke job 14m43s vs 16m36s). Prior docs commit `10754ac7`
+  ("Document MineHost feature batch, CI verification and limitations") —
+  CI run `52831064087` green.
 - MineHost feature batch: `53082963` (Quick Settings tile stop state),
   `928db83d` / `b91757ee` (dedicated mode + whitelist join-request inbox),
   `e84c5fb7` (Automation panel), `4565a47f` (expanded Analytics),
@@ -139,6 +161,15 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
+- **Latest green — run `52892592456` (commit `50da0f97`),
+  conclusion `success`:** build job green
+  (2026-12-31T03:16:44Z–03:17:48Z) and emulator smoke job green
+  (2026-12-31T03:17:53Z–03:32:36Z, 14m43s), verifying the full on-device
+  UI/engine/analytics/timeline driver with no weakened assertions. The
+  harness changes cut ~1m53s from the prior 16m36s smoke job (run
+  `52831064087`, commit `10754ac7`) by combining adb dump commands,
+  shortening fixed sleeps/poll intervals, reusing dumps and removing
+  duplicates.
 - **MineHost feature batch — run `52827615264` (commit `3ea4b7b7`),
   conclusion `success`:** build job green with JVM tests
   `PinHasherTest` and `TapShareProtocolTest` (message/profile/manifest
@@ -147,8 +178,8 @@ recovery-point scheme).
   dexed, static patch checks, apktool/aapt2 build and signing; existing
   emulator smoke job green. The emulator driver was not extended to drive
   the new feature UIs or two-device Nearby sessions.
-- **Latest green — run `52714169727` (commit `f92f2aaa`), conclusion
-  `success`:** build job green (host-JVM `IdentityParserTest` before Smali
+- **Player Analytics / Incident Timeline green — run `52714169727`
+  (commit `f92f2aaa`), conclusion `success`:** build job green (host-JVM `IdentityParserTest` before Smali
   compilation, static checks including recording sources/hooks and
   MineHost identity) and emulator smoke job green. Verified on-device:
   real overlapping `PeakBotA`/`PeakBotB` Mineflayer sessions (overlap
@@ -640,6 +671,12 @@ recovery-point scheme).
    rebuilt APK and document.
 3. Optionally show a visible "unavailable in reconstruction" indicator
    where feasible (UI gates currently only disable/gray out).
+4. **Feature implementation from research backlog — awaiting owner approval:**
+   `things to do.md` contains 13 local/no-backend proposals (R1–R8,
+   World Rewind, World Diet, Add-on Safe Mode, Player Rescue, Thermal
+   Autopilot) and a recommended shared-foundations/combined delivery order.
+   No feature is approved or implemented yet; confirm selection and scope
+   before coding.
 
 ## Known problems / limitations
 - **Signing certificate differs from the Play release** (by design): Google
@@ -684,17 +721,27 @@ recovery-point scheme).
   change subdomain, Quick Setup tunnel cards, tunnel dialogs, feedback,
   dashboard sheet, benchmark intro, backups, menu rows) are statically
   verified only.
+- **Emulator smoke-harness latency**: each UI hierarchy check still starts
+  a cold `uiautomator` process. Commit `50da0f97` reduced adb round-trips,
+  fixed sleeps and duplicate dumps (smoke job 14m43s in run `52892592456`),
+  but a persistent UI-automation/instrumentation session is still future
+  optional work; the test remains slower than ideal but fully assertion-preserving.
 - **Direct development on `main`** per project owner instruction (documented
   exception in `GITHUB_WORKFLOW.md`).
 - Node.js 20 deprecation warning from `actions/upload-artifact@v4` /
   `actions/download-artifact@v4` in CI logs (non-failing; cosmetic).
 
 ## Next task
-1. Optionally extend the CI runtime driver to trigger and verify world
+1. **Research feature implementation (requires owner approval first):** owner
+   selects the first feature/phase and exact scope from `things to do.md`
+   (recommended shared foundations and combined order in §3.3). After
+   approval, inspect existing code first and follow the requirements in §5;
+   do not start coding before selection.
+2. Optionally extend the CI runtime driver to trigger and verify world
    import/restore events, scheduled/crash restart events, and add-on
    update/remove events end-to-end, plus a live Bedrock/Geyser join where
    feasible.
-2. Runtime verification remaining: remaining gated surfaces on-device where
+3. Runtime verification remaining: remaining gated surfaces on-device where
    feasible (Quick Setup remote tunnel cards disabled / local card enabled,
    Profile menu rows, benchmark intro, claim/subscription screens),
    server stop/restart via the card, and a clearer App Check/Firebase
@@ -703,4 +750,6 @@ recovery-point scheme).
    profile gates, premium themes, full Quick Setup wizard, server creation,
    real engine start, console output, console command round-trip, Web
    Console gate, player analytics, incident timeline and evidence paths) is
-   complete and CI green (latest run `52714169727`, commit `f92f2aaa`).
+   complete and CI green (feature verification run `52714169727`, commit
+   `f92f2aaa`; latest overall green baseline run `52892592456`, commit
+   `50da0f97`).

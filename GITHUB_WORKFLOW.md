@@ -98,9 +98,14 @@ Runs on `ubuntu-latest` with `reactivecircus/android-emulator-runner@v2`
      (the API 34 image's system WebView 113 intermittently SIGTRAPs during
      first Chromium ICU init, triggered by the stock UMP/ads consent SDK);
    - runs `tools/runtime-check.py`, which drives onboarding → account →
-     main → Profile → theme dialog → Servers → setup-type → Quick Setup
-     name step via `uiautomator dump` + `input tap` and asserts the
-     Phase 2 gates plus the premium unlock: `logInLink`,
+     main → Profile → theme dialog → Servers → setup-type → full Quick Setup
+     wizard → setup sheet → server creation/engine/Logs/console → analytics
+     → incident timeline → relaunch persistence via `uiautomator dump` +
+     `input tap` and asserts the Phase 2 gates plus the premium unlock
+     (the harness combines dump/read into one adb shell round-trip, polls in
+     short intervals, reuses current UI dumps where safe and keeps all
+     assertions/real server waits; commit `50da0f97`, green run
+     `52892592456`, smoke job 14m43s): `logInLink`,
      `continueGoogleButton`, `signUpEmailButton` and profile rows
      (`signUpBenefitButton`, `signInButton`, `dashboardTile`,
      `backupsTile`, plus the other profile rows when present) are
