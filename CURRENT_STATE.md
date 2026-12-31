@@ -1,6 +1,46 @@
 # Current State
 
 ## Current phase
+- **R3 Safe update checkpoints — COMPLETE (CI green):**
+  third feature from the documented priority order in `things to do.md`.
+  Before queued server software/jar or add-on/modpack updates are applied at
+  server start (`u1/z.d`), a checkpoint of the world, configs, add-on set and
+  loader/software state is created and verified (`update-checkpoint.json`
+  manifest, entry sizes/CRCs). The updated server is then observed through
+  the real lifecycle hooks: launch -> starting, readiness log line -> 90s
+  stability window, termination -> crash/failed start rolls back on the
+  background executor; normal stop/pause/force-stop cancels/passes without
+  rollback. Automatic rollback uses the real restore extractor
+  `A1.u.s(File,File,l7.p)`, restores executable entries skipped by that
+  extractor (jars/scripts/mrpack), removes executables added by the failed
+  update (protecting `arm-mrp.jar`), removes the extracted manifest and
+  queued-update markers so the failed update is not re-applied, verifies
+  every restored file, copies failed-run `logs/latest.log` + newest crash
+  report + `failure.txt` to `filesDir/update_checkpoints/server_<id>/failed/`
+  and appends `failed_attempts.log`. Timeline events: `update_checkpoint_created`,
+  `update_checkpoint_failed`, `update_health_check_started`,
+  `update_stability_window_started`, `update_checkpoint_passed`,
+  `update_checkpoint_cancelled`, `update_rolled_back`, `update_rollback_failed`.
+  New Profile row opens `UpdateCheckpointActivity` with per-server checkpoint
+  history, failed-run logs and scope/limitations. Added pure-Java
+  `UpdateCheckpointPolicy` + host-JVM test (`verification/updatecheckpoint`),
+  static assertions, CI JVM step and `docs/patches/update-checkpoints.md`.
+  Implemented in `01b7135f`, fixed in `a9bfabea` (Forge `libraries/net`
+  traversal in checkpoint collection). Final CI run `52984713113` on
+  `a9bfabea` is green: both the build/verify/sign job (including the host JVM
+  update checkpoint policy test) and the API 34 emulator smoke test passed.
+  Recovery tag `recovery/20261231-a9bfabea` created. Limitations: v1 covers
+  Java server software/jar updates and queued add-on/modpack updates applied
+  at server start; app self-updates, Bedrock (Pumpkin) servers and the
+  standalone ArmMrpService modpack installer flow are not checkpointed. If
+  checkpoint creation fails the error is recorded and the update proceeds
+  without an automatic rollback point. Rollback does not delete non-executable
+  files newly created by the failed update; checkpoints are kept (no
+  auto-pruning); the stability check uses readiness/termination events and
+  does not inspect gameplay health; the server is not restarted automatically
+  after rollback; the checkpoint screen is not driven end-to-end by the
+  emulator smoke flow.
+  Earlier phase:
 - **R2 Verified backups + restore drill — COMPLETE (CI green):**
   second feature from the documented priority order in `things to do.md`.
   Completed backups are structurally verified (every ZIP entry CRC/size, manifest
