@@ -1593,7 +1593,7 @@ public final class SelectiveRestorePolicy {
                     if (start < 0) break;
                     int end = filesJson.indexOf('}', start);
                     if (end < 0) break;
-                    String obj = filesJson.substring(start, end - start + 1);
+                    String obj = filesJson.substring(start, end + 1);
                     UndoFile uf = new UndoFile();
                     uf.livePath = field(obj, "livePath");
                     uf.action = field(obj, "action");
