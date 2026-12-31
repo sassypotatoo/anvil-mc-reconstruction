@@ -106,6 +106,18 @@ adb install -r "$APK" | tee smoke-logs/install.log
 PKG="com.minehost.package"
 ACT="$PKG/com.minehost.app.MainActivity"
 
+# Emit diagnostic lines as GitHub Actions error annotations so failures are
+# visible from the run summary/API even when raw step logs are unavailable.
+annotate_errors() {
+  local prefix="$1"; shift
+  for f in "$@"; do
+    [ -f "$f" ] || continue
+    grep -E "ERROR:|FAIL |Fatal signal|FATAL EXCEPTION|Process: com\\.minehost\\.package|ANR in com\\.minehost\\.package|Exception|Caused by:" "$f" 2>/dev/null | tail -n 25 | while IFS= read -r line; do
+      echo "::error::${prefix}$(printf '%s' "$line" | tr '\\n' ' ' | cut -c1-800)"
+    done
+  done
+}
+
 # Detect Java crashes, native crashes (DEBUG tombstone format uses
 # "Cmdline: <pkg>" / ">>> <pkg> <<<") and ANRs for the app package.
 crash_detected() {
@@ -185,6 +197,8 @@ if [ "$LAUNCHED" -ne 1 ]; then
   echo "ERROR: com.minehost.package did not launch cleanly after 3 attempts" >&2
   adb logcat -d > smoke-logs/logcat-final-failure.txt || true
   adb logcat -d -b crash > smoke-logs/crash-final-failure.txt || true
+  echo "::error::com.minehost.package did not launch cleanly after 3 attempts"
+  annotate_errors "startup: " smoke-logs/crash-final-failure.txt smoke-logs/logcat-final-failure.txt
   exit 1
 fi
 
@@ -195,10 +209,12 @@ adb exec-out screencap -p > smoke-logs/screen.png || true
 
 echo "Launch OK: $ACT resumed (pid $PID), no fatal crash at startup."
 
-if ! python3 -u tools/runtime-check.py; then
+if ! python3 -u tools/runtime-check.py 2>&1 | tee smoke-logs/runtime-check.log; then
   echo "ERROR: on-device UI verification failed" >&2
   adb logcat -d > smoke-logs/logcat-ui-failure.txt || true
   adb logcat -d -b crash > smoke-logs/crash-ui-failure.txt || true
+  echo "::error::on-device UI verification failed"
+  annotate_errors "ui: " smoke-logs/runtime-check.log smoke-logs/crash-ui-failure.txt
   exit 1
 fi
 
@@ -207,6 +223,8 @@ adb logcat -d -b crash > smoke-logs/crash-after.txt || true
 if crash_detected "smoke-logs"; then
   echo "ERROR: fatal crash detected during UI verification" >&2
   tail -n 40 smoke-logs/crash-after.txt >&2 || true
+  echo "::error::fatal crash detected during UI verification"
+  annotate_errors "post-ui: " smoke-logs/crash-after.txt smoke-logs/logcat-after.txt
   exit 1
 fi
 
