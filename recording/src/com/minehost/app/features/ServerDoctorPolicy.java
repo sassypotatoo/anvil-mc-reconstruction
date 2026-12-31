@@ -135,7 +135,7 @@ public final class ServerDoctorPolicy {
             "ERROR\\]|\\]\\s*ERROR|FATAL|Exception|Caused by:|crash|failed to start|Could not|Unable to|failed",
             Pattern.CASE_INSENSITIVE);
 
-    private static final Rule RULE_PORT = new Rule(
+    private static final Rule DEF_PORT = new Rule(
             RULE_PORT_IN_USE,
             "Port already in use",
             "Another server or app is already using the server port, or the configured port is out of range. "
@@ -156,7 +156,7 @@ public final class ServerDoctorPolicy {
             },
             78);
 
-    private static final Rule RULE_JAVA = new Rule(
+    private static final Rule DEF_JAVA = new Rule(
             RULE_JAVA_VERSION,
             "Java version does not match the server software",
             "The server jar or software was built for a different Java version than the runtime on this phone.",
@@ -179,7 +179,7 @@ public final class ServerDoctorPolicy {
             },
             76);
 
-    private static final Rule RULE_OOM = new Rule(
+    private static final Rule DEF_OOM = new Rule(
             RULE_OUT_OF_MEMORY,
             "Server ran out of memory",
             "The server or Java runtime could not allocate enough memory to continue.",
@@ -198,7 +198,7 @@ public final class ServerDoctorPolicy {
             },
             72);
 
-    private static final Rule RULE_ADDON = new Rule(
+    private static final Rule DEF_ADDON = new Rule(
             RULE_ADDON_ERROR,
             "A plugin, mod or add-on caused an error",
             "A plugin or mod failed to load, enable or remain compatible with this server version. "
@@ -225,7 +225,7 @@ public final class ServerDoctorPolicy {
             },
             64);
 
-    private static final Rule RULE_DEPENDENCY = new Rule(
+    private static final Rule DEF_DEPENDENCY = new Rule(
             RULE_MISSING_DEPENDENCY,
             "A plugin, mod or library dependency is missing",
             "The server could not find a class, plugin or mod that another add-on requires.",
@@ -248,7 +248,7 @@ public final class ServerDoctorPolicy {
             },
             68);
 
-    private static final Rule RULE_WORLD = new Rule(
+    private static final Rule DEF_WORLD = new Rule(
             RULE_WORLD_CORRUPTION,
             "The world data could not be loaded",
             "The server reported corrupt world, region, level.dat or datapack data.",
@@ -277,7 +277,7 @@ public final class ServerDoctorPolicy {
             },
             71);
 
-    private static final Rule RULE_STORAGE = new Rule(
+    private static final Rule DEF_STORAGE = new Rule(
             RULE_STORAGE_FULL,
             "Phone storage is full or nearly full",
             "The server failed while writing files because the phone or app storage ran out of space.",
@@ -297,7 +297,7 @@ public final class ServerDoctorPolicy {
             },
             74);
 
-    private static final Rule RULE_PERMISSION = new Rule(
+    private static final Rule DEF_PERMISSION = new Rule(
             RULE_PERMISSION,
             "A file or folder permission was denied",
             "The server could not read or write a file because access was denied or the storage is read-only.",
@@ -316,7 +316,7 @@ public final class ServerDoctorPolicy {
             },
             70);
 
-    private static final Rule RULE_PHONE = new Rule(
+    private static final Rule DEF_PHONE = new Rule(
             RULE_PHONE_KILL,
             "The phone or Android stopped the server process",
             "The server process was terminated by the phone (low memory, heat or background restrictions) "
@@ -341,8 +341,8 @@ public final class ServerDoctorPolicy {
             60);
 
     private static final Rule[] RULES = new Rule[]{
-            RULE_PORT, RULE_JAVA, RULE_OOM, RULE_ADDON, RULE_DEPENDENCY,
-            RULE_WORLD, RULE_STORAGE, RULE_PERMISSION, RULE_PHONE
+            DEF_PORT, DEF_JAVA, DEF_OOM, DEF_ADDON, DEF_DEPENDENCY,
+            DEF_WORLD, DEF_STORAGE, DEF_PERMISSION, DEF_PHONE
     };
 
     private ServerDoctorPolicy() {}
@@ -396,10 +396,10 @@ public final class ServerDoctorPolicy {
             for (Rule rule : RULES) {
                 Finding f = matchRule(rule, lines);
                 if (f == null) continue;
-                if (RULE_OOM.equals(rule.id)) oomFinding = f;
-                if (RULE_STORAGE.equals(rule.id)) storageFinding = f;
-                if (RULE_PORT.equals(rule.id)) applyPortDetail(f, device, lines);
-                if (RULE_ADDON.equals(rule.id)) applyAddonDetail(f, lines);
+                if (DEF_OOM.equals(rule.id)) oomFinding = f;
+                if (DEF_STORAGE.equals(rule.id)) storageFinding = f;
+                if (DEF_PORT.equals(rule.id)) applyPortDetail(f, device, lines);
+                if (DEF_ADDON.equals(rule.id)) applyAddonDetail(f, lines);
                 findings.add(f);
             }
 
@@ -426,11 +426,11 @@ public final class ServerDoctorPolicy {
             if (storageFinding == null && veryLowStorage && problemContext) {
                 Finding sf = new Finding();
                 sf.id = RULE_STORAGE_FULL;
-                sf.title = RULE_STORAGE.title;
+                sf.title = DEF_STORAGE.title;
                 sf.explanation = "Phone storage is almost full. The server may have failed while trying "
                         + "to write the world, a log or a backup.";
                 sf.score = 56;
-                addSuggestions(sf, RULE_STORAGE.suggestions, null);
+                addSuggestions(sf, DEF_STORAGE.suggestions, null);
                 addDeviceEvidence(sf, "Free phone storage: " + formatBytes(device.freeStorageBytes)
                         + " (very low)");
                 findings.add(sf);
@@ -448,10 +448,10 @@ public final class ServerDoctorPolicy {
                 if (problemContext && (killSignal || memoryKill || thermalKill)) {
                     phone = new Finding();
                     phone.id = RULE_PHONE_KILL;
-                    phone.title = RULE_PHONE.title;
-                    phone.explanation = RULE_PHONE.explanation;
+                    phone.title = DEF_PHONE.title;
+                    phone.explanation = DEF_PHONE.explanation;
                     phone.score = 58;
-                    addSuggestions(phone, RULE_PHONE.suggestions, null);
+                    addSuggestions(phone, DEF_PHONE.suggestions, null);
                     findings.add(phone);
                 }
             }
@@ -730,7 +730,7 @@ public final class ServerDoctorPolicy {
 
     private static boolean hasKillSignal(List<Line> lines) {
         for (Line line : lines) {
-            for (Pattern p : RULE_PHONE.patterns) {
+            for (Pattern p : DEF_PHONE.patterns) {
                 if (p.matcher(line.text).find()) return true;
             }
         }
