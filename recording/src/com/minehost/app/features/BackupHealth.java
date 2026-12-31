@@ -410,7 +410,7 @@ public final class BackupHealth {
         } catch (Throwable ignored) {}
     }
 
-    private static int readMetaServerId(File zip) {
+    public static int readMetaServerId(File zip) {
         try {
             File meta = new File(zip.getPath() + ".meta.json");
             if (!meta.isFile()) return 0;

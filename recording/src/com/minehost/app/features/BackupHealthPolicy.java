@@ -738,7 +738,7 @@ public final class BackupHealthPolicy {
     // Entry-name and format helpers
     // ------------------------------------------------------------------
 
-    private static boolean isSafeEntryName(String name) {
+    public static boolean isSafeEntryName(String name) {
         if (name == null || name.length() == 0) return false;
         if (name.startsWith("/") || name.startsWith("\\")) return false;
         if (name.indexOf('\\') >= 0) return false;
@@ -880,7 +880,7 @@ public final class BackupHealthPolicy {
         }
     }
 
-    private static String validateGzipNbtFile(File f) {
+    public static String validateGzipNbtFile(File f) {
         try {
             return validateGzipNbtBytes(readFileLimited(f, MAX_LEVEL_BYTES));
         } catch (Throwable t) {
@@ -930,7 +930,7 @@ public final class BackupHealthPolicy {
         }
     }
 
-    private static String validateRegionFile(File f) {
+    public static String validateRegionFile(File f) {
         RandomAccessFile raf = null;
         try {
             long size = f.length();

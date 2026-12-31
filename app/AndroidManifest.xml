@@ -89,6 +89,7 @@
         <activity android:exported="false" android:label="Off-phone backup" android:name="com.minehost.app.features.OffPhoneBackupActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <activity android:exported="false" android:label="Backup health" android:name="com.minehost.app.features.BackupHealthActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <activity android:exported="false" android:label="Update checkpoints" android:name="com.minehost.app.features.UpdateCheckpointActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
+        <activity android:exported="false" android:label="Selective restore" android:name="com.minehost.app.features.SelectiveRestoreActivity" android:theme="@style/Theme.ArmMC.NoActionBar"/>
         <service android:exported="false" android:foregroundServiceType="specialUse" android:name="com.minehost.app.PumpkinService" android:process=":pumpkin_server">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Minecraft server hosting"/>
         </service>

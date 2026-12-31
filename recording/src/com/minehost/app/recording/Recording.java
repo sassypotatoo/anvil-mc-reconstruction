@@ -507,6 +507,27 @@ public final class Recording {
                 || "sleeping".equals(state);
     }
 
+    /**
+     * True when the server process is active (starting/running/stopping/sleeping),
+     * either as the current session or from the persisted server_state table.
+     * Paused servers have their process stopped and are not considered active.
+     */
+    public static boolean isServerActive(Context ctx, int serverId) {
+        try {
+            if (serverId < 0) return false;
+            init(ctx);
+            if (activeServerId == serverId) return true;
+            synchronized (LOCK) {
+                if (db == null) return false;
+                reconcileStaleLocked();
+                return isActiveState(getStateLocked(serverId));
+            }
+        } catch (Throwable t) {
+            Log.w(TAG, "isServerActive failed", t);
+            return false;
+        }
+    }
+
     private static boolean pidAlive(int pid) {
         if (pid <= 0) return false;
         if (pid == Process.myPid()) return true;

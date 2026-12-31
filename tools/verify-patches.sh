@@ -944,6 +944,61 @@ uc_attach_idx = profile_src.find("Lcom/minehost/app/features/UpdateCheckpointUi;
 check(uc_attach_idx > bh_attach_idx,
       "Update checkpoint UI row is attached to Profile screen after backup health")
 
+# --- Selective restore (R4) ----------------------------------------------
+sr_policy = read("recording/src/com/minehost/app/features/SelectiveRestorePolicy.java")
+for token in ("SCOPE_DIMENSION", "SCOPE_CHUNKS", "SCOPE_PLAYER", "SCOPE_CONFIG",
+              "MAX_CHUNK_AREA", "scanBackup", "buildPlan", "mergeRegion",
+              "stagePlan", "validateStaged", "apply(", "undo(", "writeUndoRecord",
+              "readUndoRecord", "readDataVersion", "latestUndoneDir",
+              "A1.u.s", "versionWarning", "DataVersion", "Bedrock/Pumpkin"):
+    check(token in sr_policy, "SelectiveRestorePolicy.java contains " + token)
+check("import android" not in sr_policy and "import androidx" not in sr_policy,
+      "SelectiveRestorePolicy.java is pure Java and JVM-testable")
+check("BackupHealthPolicy.verifyZip" in sr_policy and
+      "BackupHealthPolicy.validateRegionFile" in sr_policy and
+      "BackupHealthPolicy.validateGzipNbtFile" in sr_policy,
+      "selective restore reuses BackupHealthPolicy verification")
+sr_test = read("verification/selectiverestore/SelectiveRestorePolicyTest.java")
+for token in ("SELECTIVE_RESTORE_POLICY_OK", "scanBackup", "mergeRegion", "buildPlan",
+              "readDataVersion", "apply(", "undo(", "Bedrock/Pumpkin"):
+    check(token in sr_test, "host selective restore test contains " + token)
+check("Test selective restore policy" in workflow_src
+      and "verification/selectiverestore" in workflow_src
+      and "recording/stubs/A1/u.java" in workflow_src,
+      "CI runs host-side selective restore policy test with real-extractor stubs")
+sr_core = read("recording/src/com/minehost/app/features/SelectiveRestore.java")
+for token in ("isServerActive", "createCheckpoint", "selective_restore",
+              "A1.u.s", "stagePlan", "SelectiveRestorePolicy.apply",
+              "SelectiveRestorePolicy.undo", "selective_restore_completed",
+              "selective_restore_undone", "selective_restore_failed",
+              "Recording.recordEvent", "Recording.addEvidence", "captureBackup",
+              "resolveServerId", "undoRoot", "safetyRoot"):
+    check(token in sr_core, "SelectiveRestore.java contains " + token)
+check("latestUndoneDir" in sr_core and "isServerActive" in read("recording/src/com/minehost/app/recording/Recording.java"),
+      "selective restore enforces the recorded running-server state gate")
+check("public static int readMetaServerId" in read("recording/src/com/minehost/app/features/BackupHealth.java"),
+      "BackupHealth exposes backup server metadata lookup")
+sr_act = read("recording/src/com/minehost/app/features/SelectiveRestoreActivity.java")
+for token in ("Selective restore", "Preview changes", "Apply selective restore",
+              "Undo last selective restore", "One dimension", "Selected chunk area",
+              "One player's data / inventory", "Config / add-on files",
+              "Server is RUNNING", "FeatureTheme.cardBox", "FeatureTheme.button",
+              "SelectiveRestore.startPreview", "SelectiveRestore.startApply",
+              "SelectiveRestore.startUndo", "isServerActive"):
+    check(token in sr_act, "SelectiveRestoreActivity.java contains " + token)
+sr_ui = read("recording/src/com/minehost/app/features/SelectiveRestoreUi.java")
+check("SelectiveRestoreActivity" in sr_ui and "settingsCard" in sr_ui,
+      "SelectiveRestoreUi adds a Profile settings row")
+check("com.minehost.app.features.SelectiveRestoreActivity" in read("app/AndroidManifest.xml"),
+      "selective restore activity is registered in manifest")
+profile_src = read("app/smali/com/minehost/app/ui/profile/ProfileFragment.smali")
+sr_attach_idx = profile_src.find("Lcom/minehost/app/features/SelectiveRestoreUi;->attach(Landroid/view/View;)V")
+check(sr_attach_idx > uc_attach_idx,
+      "selective restore UI row is attached to Profile screen after update checkpoints")
+check("validateGzipNbtFile" in bh_policy and "validateRegionFile" in bh_policy
+      and "public static boolean isSafeEntryName" in bh_policy,
+      "BackupHealthPolicy exposes shared validation helpers for selective restore")
+
 if errors:
     print(f"\n{len(errors)} patch verification check(s) failed", file=sys.stderr)
     sys.exit(1)
