@@ -778,7 +778,7 @@ public final class SelectiveRestoreActivity extends Activity {
                 previewText.setTextColor(plan.ok ? FeatureTheme.primaryText(this)
                         : FeatureTheme.danger(this));
             } else {
-                previewText.setText("No preview yet. Choose a scope and tap "Preview changes".");
+                previewText.setText("No preview yet. Choose a scope and tap \"Preview changes\".");
                 previewText.setTextColor(FeatureTheme.secondaryText(this));
             }
 
