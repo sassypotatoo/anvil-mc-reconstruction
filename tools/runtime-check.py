@@ -1971,6 +1971,913 @@ if logs_visited:
 else:
     print("INFO timeline: skipped (Logs screen not reached)")
 
+# ==========================================================================
+# Feature UI verification: R1-R8 plus the earlier feature batch
+# (dedicated mode, security lock, Tap & Share, automation, join requests).
+# All checks drive real labels/buttons and read real on-device state.
+# ==========================================================================
+
+print("\n=== Feature UI verification ===")
+
+
+def _f_dump(name, retries=2, rounds=1):
+    nodes = ui_dump(name, retries=retries, rounds=rounds)
+    return nodes or {}
+
+
+def _f_texts():
+    return [n["text"] for n in parse_all_nodes(LAST_XML)]
+
+
+def _f_pass(label, msg):
+    print("PASS %s: %s" % (label, msg))
+
+
+def _f_fail(label, msg):
+    failures.append("%s: %s" % (label, msg))
+    print("FAIL %s: %s" % (label, msg))
+
+
+def _f_center(n):
+    b = [int(x) for x in re.findall(r"-?[0-9]+", n["bounds"])]
+    return (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
+
+
+def _f_find(substr, exact=False):
+    for n in parse_all_nodes(LAST_XML):
+        if (n["text"] == substr) if exact else (substr in n["text"]):
+            return n
+    return None
+
+
+def _f_swipe(up=True):
+    if up:
+        adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.72)),
+            str(SCREEN_W // 2), str(int(SCREEN_H * 0.32)), "320")
+    else:
+        adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.32)),
+            str(SCREEN_W // 2), str(int(SCREEN_H * 0.72)), "320")
+    time.sleep(0.35)
+
+
+def _f_tap_node(n, label):
+    x, y = _f_center(n)
+    print("TAP %s text %r at (%d, %d)" % (label, n["text"][:50], x, y))
+    adb("shell", "input", "tap", str(x), str(y))
+    time.sleep(0.45)
+
+
+def _f_wait_text(substr, name, timeout=18, exact=False):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _f_dump(name, retries=2, rounds=1)
+        if _f_find(substr, exact=exact) is not None:
+            return True
+        time.sleep(0.35)
+    return False
+
+
+def _f_wait_gone(substr, name, timeout=8):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _f_dump(name, retries=2, rounds=1)
+        if _f_find(substr) is None:
+            return True
+        time.sleep(0.35)
+    return False
+
+
+def _f_scroll_top(name, max_swipes=6):
+    prev = None
+    stagnant = 0
+    for i in range(max_swipes):
+        _f_dump("%s_top_%02d" % (name, i), retries=2, rounds=1)
+        sig = tuple(_f_texts()[:8])
+        if sig == prev:
+            stagnant += 1
+            if stagnant >= 2:
+                break
+        else:
+            stagnant = 0
+        prev = sig
+        _f_swipe(up=False)
+    _f_dump(name + "_top", retries=2, rounds=1)
+
+
+def _f_scroll_find(substr, name, exact=False, max_swipes=10, top_first=False):
+    if top_first:
+        _f_scroll_top(name, max_swipes=6)
+    for phase in ("down", "up"):
+        prev = None
+        stagnant = 0
+        for i in range(max_swipes + 1):
+            _f_dump("%s_%s_%02d" % (name, phase, i), retries=2, rounds=1)
+            n = _f_find(substr, exact=exact)
+            if n is not None:
+                x, y = _f_center(n)
+                if 140 <= y <= SCREEN_H - 180:
+                    return n
+                _f_swipe(up=(y > SCREEN_H // 2))
+                prev = None
+                stagnant = 0
+                continue
+            sig = tuple(_f_texts()[:10])
+            if sig == prev:
+                stagnant += 1
+                if stagnant >= 2:
+                    break
+            else:
+                stagnant = 0
+            prev = sig
+            _f_swipe(up=(phase == "down"))
+    return None
+
+
+def _f_tap_scroll(substr, label, name, exact=False, top_first=False):
+    n = _f_scroll_find(substr, name, exact=exact, top_first=top_first)
+    if n is None:
+        _f_fail(label, "could not find tappable text %r" % substr)
+        return False
+    _f_tap_node(n, label)
+    return True
+
+
+def _f_collect(name, max_swipes=10):
+    _f_scroll_top(name, max_swipes=6)
+    seen = []
+    prev = None
+    stagnant = 0
+    for i in range(max_swipes + 1):
+        _f_dump("%s_scan_%02d" % (name, i), retries=2, rounds=1)
+        texts = _f_texts()
+        for t in texts:
+            if t not in seen:
+                seen.append(t)
+        sig = tuple(texts)
+        if sig == prev:
+            stagnant += 1
+            if stagnant >= 2:
+                break
+        else:
+            stagnant = 0
+        prev = sig
+        _f_swipe(up=True)
+    with open(os.path.join(OUT, name + "_feature_texts.txt"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(seen))
+    return seen
+
+
+def _f_attr_nodes(cls_suffix=None, text=None):
+    out = []
+    try:
+        root = ET.fromstring(LAST_XML)
+    except ET.ParseError:
+        return out
+    for n in root.iter("node"):
+        a = n.attrib
+        if cls_suffix and not a.get("class", "").endswith(cls_suffix):
+            continue
+        if text is not None and a.get("text", "") != text:
+            continue
+        b = [int(x) for x in re.findall(r"-?[0-9]+", a.get("bounds", ""))]
+        if len(b) == 4:
+            out.append((a, b))
+    return out
+
+
+def _f_button_enabled(label):
+    for a, _b in _f_attr_nodes(text=label):
+        return a.get("enabled", "") == "true"
+    return None
+
+
+def _f_switches():
+    out = []
+    try:
+        root = ET.fromstring(LAST_XML)
+    except ET.ParseError:
+        return out
+    for n in root.iter("node"):
+        a = n.attrib
+        cls = a.get("class", "")
+        if cls.endswith("Switch") or cls.endswith("SwitchCompat"):
+            b = [int(x) for x in re.findall(r"-?[0-9]+", a.get("bounds", ""))]
+            if len(b) == 4:
+                out.append({"checked": a.get("checked", ""), "bounds": b, "attrs": dict(a)})
+    return out
+
+
+def _f_edits():
+    out = []
+    try:
+        root = ET.fromstring(LAST_XML)
+    except ET.ParseError:
+        return out
+    for n in root.iter("node"):
+        a = n.attrib
+        if a.get("class", "").endswith("EditText"):
+            b = [int(x) for x in re.findall(r"-?[0-9]+", a.get("bounds", ""))]
+            if len(b) == 4:
+                out.append({"text": a.get("text", ""), "bounds": b})
+    out.sort(key=lambda e: (e["bounds"][1], e["bounds"][0]))
+    return out
+
+
+def _f_hide_keyboard():
+    ime = adb("shell", "dumpsys", "input_method", check=False)
+    if isinstance(ime, bytes):
+        ime = ime.decode("utf-8", "replace")
+    if "mInputShown=true" in ime:
+        adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+        time.sleep(0.4)
+
+
+def _f_fill_edit(index, value, tag):
+    """Fill the index-th visible EditText (top-to-bottom) without using ids."""
+    _f_scroll_top(tag + "_filltop", max_swipes=5)
+    for attempt in range(3):
+        _f_dump("%s_fill_%d" % (tag, attempt), retries=2, rounds=1)
+        edits = _f_edits()
+        if len(edits) > index:
+            b = edits[index]["bounds"]
+            x = (b[0] + b[2]) // 2
+            y = (b[1] + b[3]) // 2
+            adb("shell", "input", "tap", str(x), str(y))
+            time.sleep(0.35)
+            adb("shell", "input", "keyevent", "KEYCODE_MOVE_END", check=False)
+            for _ in range(12):
+                adb("shell", "input", "keyevent", "KEYCODE_DEL", check=False)
+            adb("shell", "input", "text", value)
+            time.sleep(0.3)
+            _f_hide_keyboard()
+            return True
+        _f_swipe(up=True)
+    _f_fail(tag, "could not find EditText #%d to fill" % index)
+    return False
+
+
+def _f_require_texts(tag, texts, needles):
+    missing = [n for n in needles if not any(n in t for t in texts)]
+    if missing:
+        for n in missing:
+            _f_fail(tag, "screen missing expected text %r" % n)
+        print("INFO %s: captured texts: %r" % (tag, texts[:60]))
+        return False
+    _f_pass(tag, "all %d expected texts present" % len(needles))
+    return True
+
+
+def _f_require_any(tag, texts, alternatives, desc):
+    if any(a in t for a in alternatives for t in texts):
+        _f_pass(tag, desc)
+        return True
+    _f_fail(tag, "%s (none of %r found)" % (desc, alternatives))
+    print("INFO %s: captured texts: %r" % (tag, texts[:60]))
+    return False
+
+
+def _f_ensure_profile(tag):
+    for _ in range(4):
+        nodes = _f_dump(tag + "_profile_check", retries=2, rounds=1)
+        if "profileScrollView" in nodes:
+            return True
+        if "navProfile" in nodes:
+            tap(nodes, "navProfile", tag + "_nav_profile")
+            time.sleep(0.5)
+            continue
+        adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+        time.sleep(0.5)
+    nodes = _f_dump(tag + "_profile_final", retries=2, rounds=1)
+    return "profileScrollView" in nodes
+
+
+def _f_open_row(row, marker, tag):
+    if not _f_ensure_profile(tag):
+        _f_fail(tag, "Profile screen not reachable")
+        return False
+    n = _f_scroll_find(row, tag + "_row", exact=True, max_swipes=14)
+    if n is None:
+        _f_fail(tag, "Profile row %r not found" % row)
+        return False
+    _f_tap_node(n, tag + "_row_tap")
+    if not _f_wait_text(marker, tag + "_open", timeout=20):
+        _f_fail(tag, "screen did not show %r after tapping row %r" % (marker, row))
+        return False
+    return True
+
+
+def _f_leave_activity(tag):
+    for _ in range(5):
+        nodes = _f_dump(tag + "_leave", retries=2, rounds=1)
+        if "profileScrollView" in nodes:
+            return True
+        adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+        time.sleep(0.6)
+    nodes = _f_dump(tag + "_leave_final", retries=2, rounds=1)
+    ok = "profileScrollView" in nodes
+    if not ok:
+        _f_fail(tag, "did not return to Profile after BACK")
+    return ok
+
+
+# --- Dedicated mode overlay ------------------------------------------------
+if _f_open_row("Old-phone dedicated mode", "Enable dedicated mode", "dedicated"):
+    texts = _f_collect("dedicated", max_swipes=8)
+    _f_require_texts("dedicated", texts, [
+        "Dedicated mode", "Enable dedicated mode", "Dedicated server",
+        "Open battery settings", "Open notification settings",
+        "Battery optimization exemption", "Notifications",
+        "Boot auto-start receiver", "Restart after crash",
+        "Start selected server now", "No launch attempted yet",
+    ])
+    _f_require_any("dedicated", texts, ["Restricted", "Exempt"],
+                   "real battery-optimization state shown")
+    _f_require_any("dedicated", texts, ["Allowed", "Blocked"],
+                   "real notification permission state shown")
+    _f_require_any("dedicated", texts, ["Selected: ", "No server selected"],
+                   "server selection shown")
+    if _f_tap_scroll("Close", "dedicated_close", "dedicated_close", exact=True):
+        if _f_wait_gone("Enable dedicated mode", "dedicated_closed", timeout=8):
+            _f_pass("dedicated", "overlay closed with Close")
+        else:
+            _f_fail("dedicated", "overlay did not close")
+    _f_ensure_profile("dedicated_after")
+
+# --- Security lock overlay -------------------------------------------------
+if _f_open_row("Security lock", "Device screen lock", "security"):
+    if not _f_wait_text("Lock status", "security_ready", timeout=10):
+        _f_fail("security", "overlay did not show Lock status")
+    else:
+        texts = _f_collect("security_off", max_swipes=6)
+        _f_require_texts("security_off", texts, [
+            "Security lock", "Lock status", "Device screen lock",
+            "Choose a 4-8 digit PIN", "New PIN (4-8 digits)",
+            "Turn on security lock",
+        ])
+        if _f_fill_edit(0, "1234", "security_new_pin"):
+            if _f_fill_edit(1, "9999", "security_confirm_bad"):
+                _f_tap_scroll("Turn on security lock", "security_enable_bad",
+                              "security_enable_bad", exact=True, top_first=True)
+                if _f_scroll_find("PINs do not match.", "security_mismatch",
+                                  max_swipes=4) is not None:
+                    _f_pass("security", "mismatched PIN rejected with message")
+                else:
+                    _f_fail("security", "mismatched PIN did not show validation message")
+                if _f_fill_edit(1, "1234", "security_confirm_fix"):
+                    _f_tap_scroll("Turn on security lock", "security_enable",
+                                  "security_enable", exact=True, top_first=True)
+                    if _f_wait_text("Turn off security lock", "security_enabled", timeout=12):
+                        _f_pass("security", "PIN 1234 enabled lock (On state shown)")
+                    else:
+                        _f_fail("security", "security lock did not enable")
+                    _f_tap_scroll("Close", "security_close", "security_close",
+                                  exact=True, top_first=True)
+                    if _f_scroll_find("On - PIN required to delete servers",
+                                      "security_profile_on", max_swipes=6) is not None:
+                        _f_pass("security", "Profile row shows lock is On after close")
+                    else:
+                        _f_fail("security", "Profile row did not show lock On")
+                    if _f_open_row("Security lock", "Turn off security lock", "security_reopen"):
+                        if _f_scroll_find("Enter your current PIN to change it or turn the lock off.",
+                                          "security_enabled_hint", max_swipes=4) is not None:
+                            _f_pass("security", "enabled overlay prompts for current PIN")
+                        else:
+                            _f_fail("security", "enabled overlay missing current PIN prompt")
+                        if _f_fill_edit(0, "1234", "security_current_pin"):
+                            _f_tap_scroll("Turn off security lock", "security_disable",
+                                          "security_disable", exact=True, top_first=True)
+                            if _f_wait_text("Turn on security lock", "security_disabled", timeout=12):
+                                _f_pass("security", "correct current PIN turned lock off")
+                            else:
+                                _f_fail("security", "lock did not turn off with correct PIN")
+                    _f_tap_scroll("Close", "security_close2", "security_close2",
+                                  exact=True, top_first=True)
+                    if _f_scroll_find("Off - protect server delete with a PIN",
+                                      "security_profile_off", max_swipes=6) is not None:
+                        _f_pass("security", "Profile row shows lock is Off again")
+                    else:
+                        _f_fail("security", "Profile row did not return to Off")
+                    _f_ensure_profile("security_after")
+# --- Tap & Share -----------------------------------------------------------
+if _f_open_row("Tap & Share", "Your profile", "tapshare"):
+    texts = _f_collect("tapshare", max_swipes=8)
+    _f_require_texts("tapshare", texts, [
+        "Tap & Share", "Your profile", "Save profile", "Nearby sharing",
+        "Start sharing", "Profile ID:", "Device:", "Nearby devices",
+        "World snapshot", "Friend requests", "Friends",
+    ])
+    _f_require_any("tapshare", texts,
+                   ["Sharing is off. Tap Start sharing to advertise and look for devices.",
+                    "Looking for nearby devices..."],
+                   "honest sharing status shown")
+    _f_require_any("tapshare", texts,
+                   ["No friend requests yet.", "Sent requests"],
+                   "friend request section honest state")
+    if _f_tap_scroll("Close", "tapshare_close", "tapshare_close", exact=True, top_first=True):
+        if _f_leave_activity("tapshare"):
+            _f_pass("tapshare", "returned to Profile")
+# --- R1 Off-phone backup ---------------------------------------------------
+if _f_open_row("Off-phone backup copy", "Choose folder", "r1_offphone"):
+    texts = _f_collect("r1_offphone", max_swipes=8)
+    _f_require_texts("r1_offphone", texts, [
+        "Off-phone backup copy", "Destination", "No folder chosen",
+        "Choose folder", "On this phone", "Copy latest backup now",
+        "Copy all local backups", "Mirror copies to keep: 5 (tap to change)",
+        "Verified copies in this folder", "No copy has been made yet.",
+    ])
+    _f_require_any("r1_offphone", texts,
+                   ["No completed local backup zip is in app storage right now."],
+                   "honest empty local backup state")
+    _f_require_any("r1_offphone", texts,
+                   ["No copies written by MineHost in this folder yet."],
+                   "honest empty destination state")
+    n = _f_scroll_find("Copy latest backup now", "r1_copy_btn", exact=True)
+    if n is None:
+        _f_fail("r1_offphone", "Copy latest backup now button not found")
+    else:
+        en = _f_button_enabled("Copy latest backup now")
+        if en is False:
+            _f_pass("r1_offphone", "copy button disabled with no folder chosen")
+        elif en is True:
+            _f_fail("r1_offphone", "copy button enabled with no folder chosen")
+        else:
+            _f_fail("r1_offphone", "could not read copy button enabled state")
+    if _f_scroll_find("Mirror copies to keep: 5 (tap to change)", "r1_keep5",
+                      exact=True) is not None:
+        seq_ok = True
+        for expected in ("10", "3", "5"):
+            _f_tap_scroll("Mirror copies to keep: ", "r1_keep_tap_" + expected,
+                          "r1_keep_tap_" + expected, exact=False,
+                          top_first=True)
+            if not _f_wait_text("Mirror copies to keep: " + expected, "r1_keep_" + expected,
+                                timeout=8):
+                seq_ok = False
+                _f_fail("r1_offphone", "keep selector did not advance to %s" % expected)
+                break
+        if seq_ok:
+            _f_pass("r1_offphone", "keep selector cycled 5 -> 10 -> 3 -> 5")
+    else:
+        _f_fail("r1_offphone", "keep selector default (5) not shown")
+    _f_leave_activity("r1_offphone")
+# --- R2 Backup health ------------------------------------------------------
+if _f_open_row("Backup health & restore drill", "Verify all backups", "r2_backup_health"):
+    texts = _f_collect("r2_backup_health", max_swipes=8)
+    _f_require_texts("r2_backup_health", texts, [
+        "Backup health & restore drill", "Status", "Verify all backups",
+        "On-phone backups", "Verification runs automatically when a backup is created.",
+    ])
+    _f_require_any("r2_backup_health", texts,
+                   ["No completed local backup zip is in app storage right now."],
+                   "honest empty backup summary")
+    _f_require_any("r2_backup_health", texts,
+                   ["Create a backup from a server first"],
+                   "honest empty backup list message")
+    n = _f_scroll_find("Verify all backups", "r2_verify_btn", exact=True)
+    if n is None:
+        _f_fail("r2_backup_health", "Verify all backups button not found")
+    else:
+        en = _f_button_enabled("Verify all backups")
+        if en is False:
+            _f_pass("r2_backup_health", "verify-all disabled when no backup exists")
+        else:
+            _f_fail("r2_backup_health", "verify-all enabled with no backups (state=%r)" % en)
+    _f_leave_activity("r2_backup_health")
+# --- R3 Safe update checkpoints -------------------------------------------
+if _f_open_row("Safe update checkpoints", "Refresh", "r3_checkpoints"):
+    texts = _f_collect("r3_checkpoints", max_swipes=8)
+    _f_require_texts("r3_checkpoints", texts, [
+        "Safe update checkpoints", "Status", "Refresh", "Servers",
+        "No updates have been checkpointed yet.",
+        "Queue a server software or add-on update and start the server;",
+    ])
+    _f_require_any("r3_checkpoints", texts,
+                   ["Health check: the server must reach readiness"],
+                   "checkpoint health-check note present")
+    _f_tap_scroll("Refresh", "r3_refresh", "r3_refresh", exact=True, top_first=True)
+    if _f_wait_text("No updates have been checkpointed yet.", "r3_refreshed", timeout=8):
+        _f_pass("r3_checkpoints", "Refresh reloaded honest empty state")
+    else:
+        _f_fail("r3_checkpoints", "Refresh lost honest empty state")
+    _f_leave_activity("r3_checkpoints")
+# --- R4 Selective restore --------------------------------------------------
+if _f_open_row("Selective restore", "1. Choose a backup", "r4_selective"):
+    texts = _f_collect("r4_selective", max_swipes=10)
+    _f_require_texts("r4_selective", texts, [
+        "Selective restore", "Status", "1. Choose a backup",
+        "2. Choose what to restore", "One dimension", "Selected chunk area",
+        "One player's data / inventory", "Config / add-on files",
+        "3. Preview and restore", "Preview changes",
+        "Apply selective restore", "Undo", "Undo last selective restore",
+        "No selective restore is waiting to be undone.",
+    ])
+    _f_require_any("r4_selective", texts,
+                   ["No completed on-phone backup is available in app storage."],
+                   "honest no-backup status")
+    for label, want_enabled in (
+            ("Preview changes", False),
+            ("Apply selective restore", False),
+            ("Undo last selective restore", False)):
+        n = _f_scroll_find(label, "r4_btn_" + label.replace(" ", "_"), exact=True)
+        if n is None:
+            _f_fail("r4_selective", "%s button not found" % label)
+            continue
+        en = _f_button_enabled(label)
+        if en is want_enabled:
+            _f_pass("r4_selective", "%s disabled without a backup" % label)
+        else:
+            _f_fail("r4_selective", "%s enabled=%r expected False" % (label, en))
+    _f_leave_activity("r4_selective")
+# --- R5 Server Doctor ------------------------------------------------------
+if _f_open_row("Server Doctor", "Scan server", "r5_server_doctor"):
+    texts = _f_collect("r5_server_doctor", max_swipes=8)
+    _f_require_texts("r5_server_doctor", texts, [
+        "Server Doctor", "Server", "Scan server", "Raw log", "Crash report",
+        "Status", "Device state", "Findings",
+    ])
+    _f_tap_scroll("Scan server", "r5_scan", "r5_scan", exact=True, top_first=True)
+    if not _f_wait_text("Last scanned", "r5_scanned", timeout=20):
+        _f_fail("r5_server_doctor", "scan did not finish (no 'Last scanned')")
+    else:
+        _f_pass("r5_server_doctor", "scan finished with Last scanned status")
+    texts = _f_collect("r5_server_doctor_after", max_swipes=10)
+    _f_require_texts("r5_server_doctor_after", texts, [
+        "Server state", "Free phone storage", "Available RAM",
+        "Thermal status", "Battery", "Configured port",
+    ])
+    _f_require_any("r5_server_doctor_after", texts,
+                   ["No crash or startup error found in the local logs.",
+                    "No server logs or crash reports found to analyze yet.",
+                    "No known pattern matched. Review the raw log below.",
+                    "Likely cause:"],
+                   "real scan summary shown")
+    _f_leave_activity("r5_server_doctor")
+# --- R6 Lag Report ---------------------------------------------------------
+if _f_open_row("Lag Report", "Build report", "r6_lag_report"):
+    if not _f_wait_text("Window:", "r6_report", timeout=30):
+        _f_fail("r6_lag_report", "Lag Report did not build a report window")
+    else:
+        _f_pass("r6_lag_report", "report built with a real 2-hour window")
+    texts = _f_collect("r6_lag_report", max_swipes=12)
+    _f_require_texts("r6_lag_report", texts, [
+        "Lag Report", "Build report", "Export / share", "Report window: last 2 hours",
+        "Summary", "Measured metrics", "TPS", "MSPT", "CPU load",
+        "Server memory", "Players online (peak)", "Entities / chunks",
+        "Battery temp (peak)", "Thermal status (worst)",
+        "Available phone RAM (lowest)", "Free phone storage (lowest)",
+        "Samples used:", "Observations (not proven causes)", "Data notes",
+        "not measured (not stored separately)", "not measured in this build",
+        "Missing sources are never filled with estimates.",
+    ])
+    _f_require_any("r6_lag_report", texts,
+                   ["OBSERVATION - CORRELATION, NOT PROVEN CAUSE",
+                    "MEASURED RESULT", "NOT MEASURED", "No observations."],
+                   "observation/finding cards labelled honestly")
+    n = _f_scroll_find("Export / share", "r6_export_btn", exact=True, top_first=True)
+    if n is None:
+        _f_fail("r6_lag_report", "Export / share button not found")
+    else:
+        en = _f_button_enabled("Export / share")
+        if en:
+            _f_tap_node(n, "r6_export_tap")
+            chooser = False
+            deadline = time.time() + 8
+            while time.time() < deadline:
+                act = adb("shell", "dumpsys", "activity", "activities", check=False)
+                if isinstance(act, bytes):
+                    act = act.decode("utf-8", "replace")
+                if ("ResolverActivity" in act or "ChooserActivity" in act
+                        or "IntentResolver" in act):
+                    chooser = True
+                    break
+                time.sleep(0.4)
+            if chooser:
+                _f_pass("r6_lag_report", "Export / share opened the local Android share sheet")
+            else:
+                _f_fail("r6_lag_report", "Export / share did not open share sheet")
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(0.6)
+            _f_wait_text("Build report", "r6_after_export", timeout=10)
+        else:
+            _f_fail("r6_lag_report", "Export / share button disabled (state=%r)" % en)
+    _f_leave_activity("r6_lag_report")
+# --- R7 Maintenance & storage ---------------------------------------------
+if _f_open_row("Maintenance & storage", "Refresh", "r7_maintenance"):
+    if not _f_wait_text("Storage now", "r7_loaded", timeout=15):
+        _f_fail("r7_maintenance", "Storage now section missing")
+    deadline = time.time() + 20
+    storage_text = None
+    while time.time() < deadline:
+        _f_dump("r7_storage_wait", retries=2, rounds=1)
+        if _f_find(" free of ") is not None or _f_find("Free storage could not be measured") is not None:
+            storage_text = _f_find(" free of ") or _f_find("Free storage could not be measured")
+            break
+        time.sleep(0.35)
+    if storage_text is not None:
+        _f_pass("r7_maintenance", "real storage reading shown: %r" % storage_text["text"])
+    else:
+        _f_fail("r7_maintenance", "real free-storage reading did not appear")
+    texts = _f_collect("r7_maintenance", max_swipes=10)
+    _f_require_texts("r7_maintenance", texts, [
+        "Maintenance & storage", "Storage now", "Refresh",
+        "Automatic maintenance",
+        "Auto-prune old managed backups when storage is low (off by default)",
+        "Old managed backups eligible to prune", "Prune eligible backups...",
+        "All local backups", "What this build does and does not do",
+        "Growth forecast: not enough measured history yet (needs about 30 minutes).",
+        "Last storage check result:",
+    ])
+    _f_require_any("r7_maintenance", texts,
+                   ["No old managed backups are eligible to prune. Keep limit: "],
+                   "honest no-candidate prune state with keep limit")
+    _f_require_any("r7_maintenance", texts,
+                   ["backup(s) in local staging"],
+                   "real local backup staging summary")
+    n = _f_scroll_find("Prune eligible backups...", "r7_prune_btn", exact=True)
+    if n is None:
+        _f_fail("r7_maintenance", "Prune eligible backups button not found")
+    else:
+        en = _f_button_enabled("Prune eligible backups...")
+        if en is False:
+            _f_pass("r7_maintenance", "prune disabled when no eligible backup exists")
+        else:
+            _f_fail("r7_maintenance", "prune enabled without candidates (state=%r)" % en)
+    # auto-prune switch default off, toggle persists across reopen
+    n = _f_scroll_find("Auto-prune old managed backups", "r7_switch_label",
+                       exact=False, top_first=True)
+    if n is None:
+        _f_fail("r7_maintenance", "auto-prune switch row not found")
+    else:
+        _f_dump("r7_switch_dump", retries=2, rounds=1)
+        sw = _f_switches()
+        if not sw:
+            _f_fail("r7_maintenance", "auto-prune Switch widget not found")
+        else:
+            if sw[0]["checked"] == "false":
+                _f_pass("r7_maintenance", "auto-prune defaults to off")
+            else:
+                _f_fail("r7_maintenance", "auto-prune default checked=%r expected false" % sw[0]["checked"])
+            b = sw[0]["bounds"]
+            adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+            time.sleep(0.6)
+            _f_dump("r7_switch_on_dump", retries=2, rounds=1)
+            sw2 = _f_switches()
+            if sw2 and sw2[0]["checked"] == "true":
+                _f_pass("r7_maintenance", "auto-prune toggled on in UI")
+            else:
+                _f_fail("r7_maintenance", "auto-prune did not toggle on")
+    _f_leave_activity("r7_maintenance")
+    if _f_open_row("Maintenance & storage", "Refresh", "r7_maintenance_reopen"):
+        _f_scroll_find("Auto-prune old managed backups", "r7_switch_label2", exact=False)
+        _f_dump("r7_switch_reopen_dump", retries=2, rounds=1)
+        sw = _f_switches()
+        if sw and sw[0]["checked"] == "true":
+            _f_pass("r7_maintenance", "auto-prune stayed on after reopening screen")
+            b = sw[0]["bounds"]
+            adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
+            time.sleep(0.6)
+            _f_dump("r7_switch_off_dump", retries=2, rounds=1)
+            sw2 = _f_switches()
+            if sw2 and sw2[0]["checked"] == "false":
+                _f_pass("r7_maintenance", "auto-prune toggled back off")
+            else:
+                _f_fail("r7_maintenance", "auto-prune did not toggle back off")
+        else:
+            _f_fail("r7_maintenance", "auto-prune did not persist across reopen (state=%r)"
+                    % (sw[0]["checked"] if sw else None))
+        _f_tap_scroll("Refresh", "r7_refresh", "r7_refresh", exact=True, top_first=True)
+        if _f_wait_text("Storage now", "r7_refressed", timeout=10):
+            _f_pass("r7_maintenance", "Refresh kept screen working")
+        else:
+            _f_fail("r7_maintenance", "Refresh did not reload screen")
+        _f_leave_activity("r7_maintenance_reopen")
+# --- R8 Phone Host Health --------------------------------------------------
+if _f_open_row("Phone Host Health", "Time range", "r8_health"):
+    if not _f_wait_text("Window: last 7 day(s)", "r8_loaded", timeout=20):
+        _f_fail("r8_health", "Phone Host Health did not load 7-day window")
+    else:
+        _f_pass("r8_health", "loaded 7-day window from local samples")
+    for label, expected in (("30 days", "Window: last 30 day(s)"),
+                            ("90 days", "Window: last 90 day(s)"),
+                            ("7 days", "Window: last 7 day(s)")):
+        if _f_tap_scroll(label, "r8_range_" + label.split()[0], "r8_range_" + label.split()[0],
+                         exact=True, top_first=True):
+            if _f_wait_text(expected, "r8_range_ok_" + label.split()[0], timeout=12):
+                _f_pass("r8_health", "range %s switched and reloaded" % label)
+            else:
+                _f_fail("r8_health", "range %s did not show %r" % (label, expected))
+    _f_tap_scroll("Refresh", "r8_refresh", "r8_refresh", exact=True, top_first=True)
+    if _f_wait_text("Window: last 7 day(s)", "r8_refreshed", timeout=12):
+        _f_pass("r8_health", "Refresh reloaded 7-day window")
+    else:
+        _f_fail("r8_health", "Refresh did not reload 7-day window")
+    texts = _f_collect("r8_health", max_swipes=12)
+    _f_require_texts("r8_health", texts, [
+        "Phone Host Health", "Time range", "7 days", "30 days", "90 days",
+        "Refresh", "Summary", "History chart", "Measured facts",
+        "Advice from these measurements", "Measurement limits",
+        "Bars: sampled hosting time per day. Amber line: daily peak battery temperature (when measured).",
+        "Local only: samples live in this app's database",
+    ])
+    _f_require_any("r8_health", texts,
+                   ["Daily sampled hosting chart over",
+                    "No daily history chart data."],
+                   "chart exposes an accessible description")
+    chart_desc = None
+    for n in parse_all_nodes(LAST_XML):
+        if n["text"].startswith("Daily sampled hosting chart over") or n["text"] == "No daily history chart data.":
+            chart_desc = n["text"]
+            break
+    if chart_desc is None:
+        # chart may be above current scroll position after collecting; look in saved texts
+        for t in texts:
+            if t.startswith("Daily sampled hosting chart over") or t == "No daily history chart data.":
+                chart_desc = t
+                break
+    if chart_desc:
+        _f_pass("r8_health", "chart content description: %r" % chart_desc[:140])
+    else:
+        _f_fail("r8_health", "no chart content description found")
+    _f_require_any("r8_health", texts,
+                   ["No measured facts for this window.",
+                    "- Sampled hosting time is estimated",
+                    "- Battery temperature averaged",
+                    "- Battery temperature was not measured",
+                    "- Lowest available phone RAM was",
+                    "- Lowest free phone storage was",
+                    "- Sampled 1 reading at"],
+                   "measured facts section shown honestly")
+    _f_require_any("r8_health", texts,
+                   ["- No heat, charging, battery or memory warnings",
+                    "- Battery temperature reached",
+                    "- Thermal status was SEVERE",
+                    "- The phone was charging during",
+                    "- Battery was below",
+                    "- Phone memory was low",
+                    "- Free storage dropped to",
+                    "- Crashes, restarts or process exits"],
+                   "advice section rendered from measured samples")
+    _f_leave_activity("r8_health")
+# --- Logs header: Automation overlay + Join requests ----------------------
+def _f_goto_logs(tag):
+    for _ in range(4):
+        nodes = _f_dump(tag + "_logs_check", retries=2, rounds=1)
+        if "navLogs" in nodes:
+            tap(nodes, "navLogs", tag + "_nav_logs")
+            time.sleep(0.6)
+            nodes = _f_dump(tag + "_logs_wait", retries=2, rounds=1)
+            if "logsRecyclerView" in nodes or "commandInput" in nodes:
+                return True
+        else:
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(0.5)
+    nodes = _f_dump(tag + "_logs_final", retries=2, rounds=1)
+    return "logsRecyclerView" in nodes or "commandInput" in nodes
+
+
+if _f_goto_logs("features_logs"):
+    _f_pass("logs", "Logs screen reachable for Automation/Join requests")
+    # Automation panel
+    n = _f_scroll_find("Automation", "automation_btn", exact=True, max_swipes=4)
+    if n is None:
+        _f_fail("automation", "Automation toggle not found in Logs header")
+    else:
+        _f_tap_node(n, "automation_open")
+        if not _f_wait_text("Configured tasks", "automation_ready", timeout=15):
+            _f_fail("automation", "Automation panel did not load")
+        else:
+            texts = _f_collect("automation", max_swipes=8)
+            _f_require_texts("automation", texts, [
+                "Automation", "Refresh", "Close", "Configured tasks",
+                "Recent automation history",
+                "Scheduled tasks use the existing MineHost scheduler.",
+            ])
+            _f_require_any("automation", texts,
+                           ["No server has any scheduled tasks configured yet."],
+                           "honest empty configured-tasks state")
+            _f_require_any("automation", texts,
+                           ["No scheduler activity has been recorded yet."],
+                           "honest empty automation history")
+            _f_tap_scroll("Refresh", "automation_refresh", "automation_refresh",
+                          exact=True, top_first=True)
+            if _f_wait_text("Configured tasks", "automation_refreshed", timeout=10):
+                _f_pass("automation", "Refresh kept panel rendered")
+            else:
+                _f_fail("automation", "Refresh broke Automation panel")
+            _f_tap_scroll("Close", "automation_close", "automation_close",
+                          exact=True, top_first=True)
+            if _f_wait_gone("Configured tasks", "automation_closed", timeout=8):
+                _f_pass("automation", "Automation panel closed")
+            else:
+                _f_fail("automation", "Automation panel did not close")
+    # Join requests inbox
+    n = _f_scroll_find("Join requests", "join_btn", exact=True, max_swipes=4)
+    if n is None:
+        _f_fail("join_requests", "Join requests toggle not found in Logs header")
+    else:
+        _f_tap_node(n, "join_open")
+        if not _f_wait_text("No join requests yet.", "join_ready", timeout=15):
+            if not _f_wait_text("pending", "join_ready2", timeout=5):
+                _f_fail("join_requests", "Join requests screen did not open")
+        if _f_wait_text("No join requests yet.", "join_ready3", timeout=3) or _f_find("pending") is not None:
+            texts = _f_collect("join_requests", max_swipes=6)
+            _f_require_texts("join_requests", texts, [
+                "Join requests", "Refresh", "Close", "0 pending",
+                "Requests are saved here when the whitelist turns a player away.",
+                "No join requests yet.",
+            ])
+            _f_tap_scroll("Refresh", "join_refresh", "join_refresh",
+                          exact=True, top_first=True)
+            if _f_wait_text("0 pending", "join_refreshed", timeout=10):
+                _f_pass("join_requests", "Refresh kept honest empty inbox")
+            else:
+                _f_fail("join_requests", "Refresh broke Join requests screen")
+            _f_tap_scroll("Close", "join_close", "join_close", exact=True, top_first=True)
+            if _f_goto_logs("features_logs_after_join"):
+                _f_pass("join_requests", "Close returned to Logs")
+            else:
+                _f_fail("join_requests", "Close did not return to Logs")
+else:
+    _f_fail("logs", "Logs screen not reachable for Automation/Join requests")
+
+# --- Quick Settings tile registration (static service check on device) ----
+pkg_dump = adb("shell", "dumpsys", "package", PKG, check=False)
+if isinstance(pkg_dump, bytes):
+    pkg_dump = pkg_dump.decode("utf-8", "replace")
+if "com.minehost.app.widget.ServerTileService" in pkg_dump and "QS_TILE" in pkg_dump:
+    _f_pass("quick-settings", "ServerTileService is registered for QS_TILE on device")
+else:
+    _f_fail("quick-settings", "ServerTileService QS_TILE registration not found in package dump")
+
+# --- Shared telemetry DB checks (real persisted rows) ---------------------
+def _f_query_telemetry(tag):
+    local = pull_db(tag)
+    if local is None:
+        return None
+    try:
+        import sqlite3
+        conn = sqlite3.connect(local)
+        try:
+            counts = {}
+            for src, cnt in conn.execute(
+                    "SELECT source, COUNT(*) FROM telemetry_samples GROUP BY source"):
+                counts[str(src)] = int(cnt)
+            latest = conn.execute(
+                "SELECT ts, battery_pct, battery_temp_c, avail_ram_bytes, "
+                "free_storage_bytes, thermal_status FROM telemetry_samples "
+                "WHERE source='device' ORDER BY id DESC LIMIT 1").fetchone()
+        finally:
+            conn.close()
+        return {"counts": counts, "latest": latest}
+    except Exception as e:
+        print("INFO telemetry DB query failed: %s" % e)
+        return None
+
+
+tel = _f_query_telemetry("features_end")
+if tel is None:
+    _f_fail("telemetry-db", "could not read telemetry_samples table from recorder DB")
+else:
+    counts = tel["counts"]
+    print("INFO telemetry-db: rows by source: %r" % counts)
+    device_n = counts.get("device", 0)
+    perf_n = counts.get("perf", 0)
+    if device_n >= 1:
+        _f_pass("telemetry-db", "%d real device telemetry sample(s) persisted" % device_n)
+    else:
+        _f_fail("telemetry-db", "no device telemetry samples persisted")
+    if perf_n >= 1:
+        _f_pass("telemetry-db", "%d real TPS (perf) sample(s) persisted" % perf_n)
+    else:
+        print("INFO telemetry-db: 0 TPS (perf) samples (no TPS line recorded in server console yet)")
+    latest = tel["latest"]
+    if latest is not None:
+        print("INFO telemetry-db: latest device row ts=%r battery_pct=%r battery_temp_c=%r "
+              "avail_ram=%r free_storage=%r thermal=%r" % latest)
+        if latest[3] is not None and int(latest[3]) > 0 and latest[4] is not None and int(latest[4]) > 0:
+            _f_pass("telemetry-db", "latest device sample has real RAM/storage values")
+        else:
+            _f_fail("telemetry-db", "latest device sample missing real RAM/storage values")
+
+# --- Storage Guard prefs check --------------------------------------------
+prefs_bytes, prefs_err = read_device_file(
+    "/data/data/com.minehost.package/shared_prefs/minehost_storage_guard.xml")
+if prefs_bytes:
+    prefs_txt = prefs_bytes.decode("utf-8", "replace")
+    print("INFO storage-guard prefs: " + " ".join(prefs_txt.split())[:300])
+    if "last_check" in prefs_txt or "last_action" in prefs_txt:
+        _f_pass("storage-guard", "Storage Guard last-check prefs persisted after real lifecycle events")
+    else:
+        _f_fail("storage-guard", "Storage Guard prefs missing last check result")
+    if 'name="auto_prune" value="false"' in prefs_txt:
+        _f_pass("storage-guard", "auto_prune persisted false after toggle test")
+    else:
+        print("INFO storage-guard: auto_prune value not explicitly false in prefs (default is off)")
+else:
+    _f_fail("storage-guard", "could not read minehost_storage_guard prefs (err=%r)" % prefs_err)
+
+print("=== Feature UI verification complete ===")
+
+
 with open(os.path.join(OUT, "seen_texts.txt"), "w", encoding="utf-8") as fh:
     fh.write("\n".join(SEEN_TEXTS))
 legacy_brand = []
