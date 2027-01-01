@@ -34,8 +34,25 @@
   zips plus sidecars, UI reports "Pruned 2 old managed backup(s)",
   newest/manual/pre-restore/unknown/`.session` backups survive, and the
   timeline records 2 `backup_pruned` events.
-  Runtime-tested vs not tested (nothing faked): R2/R4 real backup verify/drill/
-  preview/apply/undo (no backup archive created), R3 real
+  R2/R4 real-backup fixture verification is now runtime-tested end-to-end:
+  commit `d126e308`, run `53208044050` (green) writes a real 5-entry
+  backup ZIP (`r2r4_fixture.zip`: manifest + `server.properties` +
+  `level.dat` + region `.mca` + player `.dat`, sidecar `serverId=777`) and
+  matching live `server_777` files. R2 Verify reports the healthy manifest/
+  world/region/player result and summary counts, and Restore drill extracts
+  and validates the real fixture, removes the scratch copy and reports
+  passed. R4 lists/scans the backup, shows the player UUID, Preview reports
+  Player scope / 1 file / matching DataVersion, Apply creates a safety
+  snapshot, replaces only the selected player file, preserves an unrelated
+  live region, shows undo; Undo restores the original live bytes and
+  clears the undo state. Timeline records `backup_verified`,
+  `restore_drill_passed`, `selective_restore_completed` and
+  `selective_restore_undone`. These runs also surfaced and fixed two real
+  R4 bugs: the 500ms tick rewrote unchanged TextViews so `uiautomator`
+  could not get an idle state (`c3fe3ea5`), and preview/apply rescans
+  replaced the backup info object and cleared `previewRequestKey`, leaving
+  Apply permanently disabled (`d126e308`).
+  Runtime-tested vs not tested (nothing faked): R3 real
   checkpoint/rollback creation (the checkpoint shown came from the earlier
   smoke update test, not this feature test), SAF folder picker/USB removal,
   two-device Nearby Tap & Share, real reboot boot-start, 30-minute growth
@@ -165,7 +182,9 @@
   chunk restores cover only overworld region/entities/poi files; undo records
   and safety snapshots are kept (no auto-pruning); staging through the real
   extractor is exercised in the APK build/emulator rather than the host JVM
-  (where it is a compile stub).
+  (where it is a compile stub). The player-scope preview/apply/undo flow is
+  now driven end-to-end with a real fixture backup in run `53208044050`
+  (commit `d126e308`); see the runtime-verification entry at the top.
   Earlier phase:
 - **R3 Safe update checkpoints — COMPLETE (CI green):**
   third feature from the documented priority order in `things to do.md`.
@@ -234,8 +253,9 @@
   `recovery/20261231-cf21e6da` created. Limitations: checks run after backup
   creation, on Profile/Activity open and on demand (no OS-scheduled periodic
   job or pre-update checkpoint hook yet); drill validates structure but does not
-  start the Minecraft engine; the Backup health screen/restore drill itself is
-  not driven end-to-end by the emulator smoke flow.
+  start the Minecraft engine. The Verify + Restore drill flow is now driven
+  end-to-end with a real fixture backup in run `53208044050` (commit
+  `d126e308`); see the runtime-verification entry at the top.
   Earlier phase:
 - **R1 Off-phone backup copy — COMPLETE (CI green):**
   first feature from the documented priority order in `things to do.md`.
@@ -939,8 +959,7 @@ recovery-point scheme).
      Settings tile click lifecycle and two-device Nearby transfer (not
      feasible in the single-emulator CI job);
    - remaining non-UI feature paths listed in the feature runtime UI
-     verification entry above (destructive prune, real backup
-     verify/drill/preview/apply/undo, R3 checkpoint creation, SAF picker/USB
+     verification entry above (R3 checkpoint creation, SAF picker/USB
      removal, real reboot boot-start, 30-minute growth/low-storage fill,
      API 26/29 thermal gating, Security lock delete-gating);
    - world import/restore event triggers and scheduled/crash restart event
@@ -1033,8 +1052,7 @@ recovery-point scheme).
    code first and follow the requirements in §5; do not start coding before
    selection.
 2. Runtime verification still not covered (see the feature runtime UI
-   verification entry above): R2/R4 real
-   backup verify/drill/preview/apply/undo with a real backup archive, R3
+   verification entry above): R3
    checkpoint/rollback creation, SAF picker/USB removal, two-device Nearby
    Tap & Share, real reboot boot-start, 30-minute growth history/low-storage
    fill, API 26/29 thermal gating, Security lock delete-gating, QS tile

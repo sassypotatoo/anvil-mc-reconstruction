@@ -52,6 +52,25 @@ account, network or cloud service is used.
 - `ProfileFragment` attaches `BackupHealthUi` after `OffPhoneBackupUi`.
 - `AndroidManifest.xml` registers the activity.
 
+## Runtime verification
+- CI run `53208044050` (commit `d126e308`, API 34 emulator) writes a real
+  5-entry backup ZIP fixture (`r2r4_fixture.zip`: `anvil-backup.json`,
+  `server.properties`, valid gzip-NBT `world/level.dat` with DataVersion
+  4325, region `world/region/r.0.0.mca`, player
+  `world/playerdata/11111111-1111-1111-1111-111111111111.dat`), opens
+  Backup health and asserts the initial `Not verified yet` state and
+  `1 local backup(s): 0 healthy, 0 warning(s), 0 failed, 1 not checked.`
+  Verify reports `Healthy: manifest ok, world 'world', level.dat parsed,
+  1 region file(s) checked, 1 player file(s) checked` plus the manifest
+  summary and `1 local backup(s): 1 healthy, 0 warning(s), 0 failed, 0 not
+  checked.`; Restore drill extracts and validates the real fixture, reports
+  `Restore drill passed (4 extracted file(s))...` and `Scratch copy removed:
+  yes`, and the summary shows `1 restore drill(s) passed`. The timeline
+  records `backup_verified` and `restore_drill_passed`. The fixture is
+  removed after the test.
+- Still unexercised in CI: post-backup automatic trigger, retry after process
+  restart, and low-storage drill failures.
+
 ## Limitations
 - Structural verification reads and inflates the whole archive on the
   background executor; very large backups take noticeable time/storage I/O.

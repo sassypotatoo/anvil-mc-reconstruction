@@ -76,6 +76,32 @@ is used.
   `BackupHealthPolicy.isSafeEntryName/validateGzipNbtFile/validateRegionFile`,
   `Recording.isServerActive(Context,int)`.
 
+## Runtime verification
+- CI run `53208044050` (commit `d126e308`, API 34 emulator) writes the
+  same real fixture backup (`r2r4_fixture.zip`, sidecar `serverId=777`) and
+  a matching live `server_777` with distinct player bytes and an unrelated
+  `world/region/r.0.1.mca`. The empty-state assertions run first, then the
+  fixture flow: the backup is listed/scanned as ready, the player UUID is
+  shown, Preview reports `Preview: Player: 11111111-1111-1111-1111-111111111111`,
+  `1 file(s) would change` and `DataVersion: backup 4325, live 4325`.
+  Confirming Apply creates a `_777_selective_restore.zip` safety snapshot,
+  reports `Selective restore completed for Server 777`, replaces the live
+  player file with the backup bytes and preserves the unrelated live region.
+  The screen shows `Undo available for Player: 11111111-1111-1111-1111-111111111111`;
+  Undo reports `Selective restore undone for Server 777`, restores the
+  original live player bytes and clears the undo state. Timeline records
+  `selective_restore_completed` and `selective_restore_undone`. The fixture
+  and live `server_777` are removed after the test.
+- The fixture run also fixed two real UI bugs: `c3fe3ea5` made the 500ms
+  refresh tick update TextViews/buttons only when values change (unchanged
+  re-writes kept `uiautomator` from getting an idle state), and `d126e308`
+  kept `previewRequestKey` and the selection when preview/apply/undo
+  rescanned the same backup (replacing the info object used to wipe the key
+  and leave Apply permanently disabled).
+- Still unexercised in CI: dimension/chunk/config scopes, the running-server
+  block, rollback on failed apply, and version-mismatch warnings (covered by
+  host-JVM policy tests and static checks).
+
 ## Limitations
 - Java worlds first: Bedrock/Pumpkin (LevelDB) backups and live servers are
   refused.
