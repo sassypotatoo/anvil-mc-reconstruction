@@ -35,8 +35,8 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
   Setup, server start, the Logs/Console screen and the real UI screens for
   R1–R8 plus the feature batch (Dedicated Mode, Security lock, Tap & Share,
   Automation panel, Join requests inbox).
-- **Local features (R1–R8, approved; R1–R5 CI-green, R6–R8 integration
-  CI status in [CURRENT_STATE.md](CURRENT_STATE.md))**:
+- **Local features (R1–R8 — ✅ implemented, CI-green and runtime-UI verified;
+  details in [CURRENT_STATE.md](CURRENT_STATE.md))**:
   off-phone SAF backup copy, verified backups + restore drill, safe update
   checkpoints with rollback, selective restore (dimension / chunk rectangle /
   player / config files with preview, safety snapshot and undo), offline
@@ -62,8 +62,8 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
 
 See `CURRENT_STATE.md` for the authoritative, up-to-date phase, CI status,
 completed work, known problems and next task. Current phase: **feature
-runtime UI verification complete** (commit `0a1ccd05`, tag
-`recovery/20270101-0a1ccd05`; build + host-JVM tests + static checks and
+runtime UI verification complete** (code `0a1ccd05`, docs baseline `d03cca00`, tag
+`recovery/20270101-d03cca00`; build + host-JVM tests + static checks and
 API 34 emulator smoke driving R1–R8 and the feature UIs both green; run
 `53069087239`).
 R1–R8 are implemented; the five second-report backlog items are not

@@ -1,5 +1,7 @@
 # Patch: Verified backups and restore drill (R2)
 
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+
 Implements R2 from `things to do.md`: after a backup is created it is
 structurally verified, and on demand a restore drill extracts the backup with
 MineHost's real restore extractor into scratch storage, validates the restored

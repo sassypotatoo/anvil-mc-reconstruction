@@ -1,5 +1,7 @@
 # Patch: Off-phone backup copy (R1, SAF mirror)
 
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+
 Implements the first user-facing feature from `things to do.md` (R1) on the
 existing backup pipeline. It is fully local: no account, network or cloud
 service is used.

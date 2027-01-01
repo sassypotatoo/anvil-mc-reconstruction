@@ -1,5 +1,7 @@
 # Patch: Phone Host Health (R8)
 
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+
 Implements R8 from `things to do.md`: a local-only history of how hosting
 affects the phone, built from real sampled device telemetry with 7/30/90-day
 views, a real-data chart, measured facts and separate advice.

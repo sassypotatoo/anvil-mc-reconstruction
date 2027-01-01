@@ -43,7 +43,9 @@
   recovery point. Feature recovery tags currently include
   `recovery/20261231-2c695ccf` (R1), `-cf21e6da` (R2), `-a9bfabea` (R3),
   `-081cbe7b` (R4), `-48e21a59` (R5), `-227eaa83` (R6–R8 code) and
-  `recovery/20270101-dac7d7d4` (R6–R8 final baseline).
+  `recovery/20270101-dac7d7d4` (R6–R8 final baseline) and
+  `recovery/20270101-d03cca00` (feature runtime UI verification + docs
+  baseline; code `0a1ccd05`).
 - Force-pushing or rewriting `main` is forbidden; history is append-only.
 
 ## Workflow: `.github/workflows/android.yml`
@@ -92,7 +94,7 @@ Runner: `ubuntu-latest`. Two jobs:
    manifest/res/smali except the six JNI-bound `com.armmc.app.*` class
    descriptors, `ArmorPackageContext` wrapper for `libarmor`,
    `app_name` = MineHost, no legacy Anvil-MC branding strings,
-   smoke-test/runtime-check package targets), and all R1–R5 feature
+   smoke-test/runtime-check package targets), and all R1–R8 feature
    patches/UI hooks/offline constraints (off-phone backup, backup health,
    update checkpoints, selective restore, Server Doctor, Lag Report,
    maintenance + storage guard, phone host health).

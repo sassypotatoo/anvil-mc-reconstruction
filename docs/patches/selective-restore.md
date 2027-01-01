@@ -1,5 +1,7 @@
 # Patch: Selective restore (R4)
 
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+
 Implements R4 from `things to do.md`: restore only part of a real MineHost
 backup instead of replacing the whole server — one dimension (Nether, End or
 Overworld world files), a selected rectangle of chunks, one player's

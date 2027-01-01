@@ -305,7 +305,7 @@ data) under `recording/src/com/minehost/app/recording/`:
   triggers are implemented and statically/parser verified but not yet
   exercised end-to-end in the CI emulator driver.
 
-### Local feature set — R1–R8 implemented (R1–R5 CI green; R6–R8 integrated)
+### Local feature set — R1–R8 implemented (✅ CI green and runtime-UI verified)
 
 Eight local/no-backend features from the documented priority order in
 `things to do.md` are approved, implemented and CI-green, each with a
@@ -313,21 +313,21 @@ pure-Java policy class, host-JVM test in CI, static assertions in
 `tools/verify-patches.sh`, an existing-style Profile UI row, and a patch
 note in `docs/patches/`:
 
-| Feature | Scope | Patch doc |
-|---|---|---|
-| R1 Off-phone backup copy | SAF destination folder, manifest/checksum, retention, destination health | `docs/patches/off-phone-backup.md` |
-| R2 Verified backups + restore drill | archive/world validation and real restore-path drill with health status | `docs/patches/backup-health.md` |
-| R3 Safe update checkpoints | checkpoint before queued software/add-on updates and verified rollback | `docs/patches/update-checkpoints.md` |
-| R4 Selective restore | restore one dimension, chunk rectangle, player data or selected config/add-on files with preview, safety snapshot and undo | `docs/patches/selective-restore.md` |
-| R5 Server Doctor | offline log/crash/device-state rule diagnosis with ranked likely causes and evidence lines | `docs/patches/server-doctor.md` |
-| R6 Lag Report | local plain-language TPS/live-stats/device/timeline observations (correlation, not proven cause; missing data shown unmeasured) | `docs/patches/lag-report.md` |
-| R7 Maintenance + Storage Guard | real free-space checks, measured growth forecast, warnings/notification and safe opt-in/confirmed prune of old managed backups | `docs/patches/maintenance-storage-guard.md` |
-| R8 Phone Host Health | shared 90-day local device telemetry, sampled hosting time, 7/30/90-day history chart, measured facts and separate advice | `docs/patches/phone-host-health.md` |
+| Feature | Status | Scope | Patch doc |
+|---|---|---|---|
+| R1 Off-phone backup copy | ✅ Implemented | SAF destination folder, manifest/checksum, retention, destination health | `docs/patches/off-phone-backup.md` |
+| R2 Verified backups + restore drill | ✅ Implemented | archive/world validation and real restore-path drill with health status | `docs/patches/backup-health.md` |
+| R3 Safe update checkpoints | ✅ Implemented | checkpoint before queued software/add-on updates and verified rollback | `docs/patches/update-checkpoints.md` |
+| R4 Selective restore | ✅ Implemented | restore one dimension, chunk rectangle, player data or selected config/add-on files with preview, safety snapshot and undo | `docs/patches/selective-restore.md` |
+| R5 Server Doctor | ✅ Implemented | offline log/crash/device-state rule diagnosis with ranked likely causes and evidence lines | `docs/patches/server-doctor.md` |
+| R6 Lag Report | ✅ Implemented | local plain-language TPS/live-stats/device/timeline observations (correlation, not proven cause; missing data shown unmeasured) | `docs/patches/lag-report.md` |
+| R7 Maintenance + Storage Guard | ✅ Implemented | real free-space checks, measured growth forecast, warnings/notification and safe opt-in/confirmed prune of old managed backups | `docs/patches/maintenance-storage-guard.md` |
+| R8 Phone Host Health | ✅ Implemented | shared 90-day local device telemetry, sampled hosting time, 7/30/90-day history chart, measured facts and separate advice | `docs/patches/phone-host-health.md` |
 
 Limitations and exact commit/CI references for each feature are recorded in
-`CURRENT_STATE.md`. Latest code-green commit for R5 is `48e21a59`
-(recovery tag `recovery/20261231-48e21a59`); the docs update is
-`7feeb383`.
+`CURRENT_STATE.md`. Runtime UI verification is green on commit `0a1ccd05`
+with docs baseline `d03cca00` (recovery tag `recovery/20270101-d03cca00`,
+runs `53069087239` and `53078405650`).
 
 ### Research backlog — second-report features saved, not approved (`things to do.md`)
 
@@ -347,27 +347,27 @@ feature/phase is required before any source or test changes; implementation
 must inspect existing systems first and combine overlapping foundations
 rather than duplicating backup/snapshot/telemetry systems.
 
-### MineHost feature additions (build/JVM/static verified; CI run `52827615264`)
+### MineHost feature additions (✅ implemented; build/JVM/static and runtime-UI verified)
 
 All use real data/actions, reuse existing systems, and keep the existing
 MineHost styling and light/dark themes:
 
-- **Quick Settings tile**: stop-state fix for the existing tile.
-- **Old-phone dedicated mode**: dedicated-mode path for lower-end devices.
-- **Whitelist join-request inbox**: persistent inbox of real join requests;
+- **✅ Quick Settings tile**: stop-state fix for the existing tile (registered; click lifecycle not exercised in CI).
+- **✅ Old-phone dedicated mode**: dedicated-mode path for lower-end devices.
+- **✅ Whitelist join-request inbox**: persistent inbox of real join requests;
   Allow applies when the server is running.
-- **Automation**: read-only panel in Logs over the existing scheduler;
+- **✅ Automation**: read-only panel in Logs over the existing scheduler;
   time-based tasks only (`everyMinutes` / `dailyAtMinutes`, 5-minute daily
   window, `onlyWithPlayers`), state in `scheduled_tasks_state`, pure-Java
   `AutomationMath` with host-JVM test.
-- **Expanded Analytics**: period stats (sessions, players, online now,
+- **✅ Expanded Analytics**: period stats (sessions, players, online now,
   disconnects, peak concurrent, playtime, average session, uptime, hourly
   buckets, prior-period comparison), trend rows and per-server comparison;
   uptime is for the selected server and requires recorded lifecycle events.
-- **Security lock**: PBKDF2 salted PIN in `minehost_security_lock`, 5
+- **✅ Security lock**: PBKDF2 salted PIN in `minehost_security_lock`, 5
   failures → 30-second lockout, optional device-credential fallback; gates
   server deletion from `ServersFragment.t0` via `SecurityLockGate`.
-- **Tap & Share**: implemented over the existing GMS Nearby Connections
+- **✅ Tap & Share**: implemented over the existing GMS Nearby Connections
   stack (not NFC; reflection client with compile-only stubs excluded from
   dex, `zzbz.notifyListener` payload hook). Shares profiles, sends/accepts/
   declines local friend requests and shows a local friends list while the
@@ -377,10 +377,10 @@ MineHost styling and light/dark themes:
   status/timeout, cancellation), a manifest with SHA-256 verification, and
   non-destructive import into a new server entry. Import clones an existing
   server entry as a template or uses a default paper/1.21.1 placeholder that
-  must be reviewed/configured before starting. New feature UIs and
-  two-device Nearby transfer are not yet exercised end-to-end in the
-  emulator driver.
-- **Deferred backend phase** (not faked): co-admin collaboration, whitelist
+  must be reviewed/configured before starting. Feature UIs are runtime-verified
+  in the CI emulator; two-device Nearby transfer is not feasible in the
+  single-emulator CI job.
+- **⬜ Deferred backend phase** (not implemented, not faked): co-admin collaboration, whitelist
   share links/remote approval, permanent accounts/cloud friend sync/server
   sync.
 
@@ -429,11 +429,12 @@ shown grayed out and disabled. Status is tracked per feature in
   Tap & Share, destructive/SAF/field paths and other limits listed in
   `CURRENT_STATE.md` remain untested; nothing is mocked. Backend
   collaboration/cloud features are deferred.
-- Latest overall CI green baseline: feature runtime UI verification commit
-  `0a1ccd05` (recovery tag `recovery/20270101-0a1ccd05`), with
+- Latest overall CI green baseline: docs baseline commit `d03cca00`
+  (code `0a1ccd05`, recovery tag `recovery/20270101-d03cca00`), with
   build/verify/sign job (including all host-JVM tests and static assertions)
   check-run `164347038020` success and API 34 emulator smoke check-run
-  `164347036200` success in run `53069087239`. The earlier non-feature
+  `164347036200` success in run `53069087239`; docs run `53078405650`
+  also passed both checks. The earlier non-feature
   emulator harness optimization remains in `50da0f97`. R1–R8 are
   implemented and approved; the five second-report features in
   `things to do.md` remain unapproved.

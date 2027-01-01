@@ -5,6 +5,7 @@ Stock snapshots: `reference/stock-2.4.2/smali/B1/C.smali`,
 `reference/stock-2.4.2/smali/X1/y0.smali`.
 Static assertions: `tools/verify-patches.sh`.
 Applied in: Phase 1 (see `CURRENT_STATE.md`).
+Status: ✅ implemented (Phase 1; verified in every green CI run, including `53069087239` and `53078405650`).
 
 ## 1. `app/smali/B1/C.smali`
 

@@ -280,9 +280,10 @@
   local friends list, world-only snapshot transfer with manifest, SHA-256
   verification, cancellation and non-destructive import into a new server).
   Build job and host-JVM tests (`PinHasherTest`, `TapShareProtocolTest`)
-  passed; the existing emulator smoke test passed. New feature UIs and
-  two-device Nearby transfer are not yet exercised end-to-end in the emulator
-  driver (see limitations below). Backend phase (co-admin collaboration,
+  passed; the existing emulator smoke test passed. The feature UIs (except
+  QS tile click lifecycle) are now runtime-verified on the CI emulator (see
+  the feature runtime UI verification entry above); two-device Nearby
+  transfer is not feasible in the single-emulator job. Backend phase (co-admin collaboration,
   whitelist share links/remote approval, cloud accounts/friend/server sync)
   remains intentionally deferred.
 - **Player Analytics, Server Incident Timeline and evidence paths — COMPLETE
@@ -928,11 +929,14 @@ recovery-point scheme).
 
 ## Remaining
 1. **Runtime verification of features not yet exercised end-to-end on-device**:
-   - new feature UIs: Quick Settings tile stop/start, dedicated mode,
-     whitelist join-request inbox, Automation panel, expanded Analytics
-     dashboard, Security lock and Tap & Share screens/Nearby sessions
-     (implemented and statically/build/JVM verified; two-device Nearby
-     transfer is not feasible in the single-emulator CI job);
+   - feature UIs are now runtime-verified (see above), except the Quick
+     Settings tile click lifecycle and two-device Nearby transfer (not
+     feasible in the single-emulator CI job);
+   - remaining non-UI feature paths listed in the feature runtime UI
+     verification entry above (destructive prune, real backup
+     verify/drill/preview/apply/undo, R3 checkpoint creation, SAF picker/USB
+     removal, real reboot boot-start, 30-minute growth/low-storage fill,
+     API 26/29 thermal gating, Security lock delete-gating);
    - world import/restore event triggers and scheduled/crash restart event
      triggers (implemented, Smali hooks and static assertions verified);
    - add-on updated/removed event runtime triggers (`addon_added` observed
@@ -1042,4 +1046,5 @@ recovery-point scheme).
    Console gate, player analytics, incident timeline and evidence paths) is
    complete and CI green (feature verification run `52714169727`, commit
    `f92f2aaa`; overall green baseline for feature runtime UI verification is commit
-   `0a1ccd05` (run `53069087239`, tag `recovery/20270101-0a1ccd05`).
+   `d03cca00` (code `0a1ccd05`; runs `53069087239` and `53078405650`; tag
+   `recovery/20270101-d03cca00`).

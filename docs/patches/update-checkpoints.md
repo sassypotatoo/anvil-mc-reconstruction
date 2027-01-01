@@ -1,5 +1,7 @@
 # Patch: Safe update checkpoints (R3)
 
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+
 Implements R3 from `things to do.md`: before a queued server software
 or add-on/modpack update is applied at server start, a checkpoint of the
 world, configs, add-on set and server software/loader state is created. The

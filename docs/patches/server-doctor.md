@@ -1,5 +1,7 @@
 # Patch: Server Doctor (R5)
 
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+
 Implements R5 from `things to do.md`: a local, deterministic Server Doctor
 that reads the real local server log, the newest crash report, the latest
 recorded crash event and current device state, then shows a plain-language

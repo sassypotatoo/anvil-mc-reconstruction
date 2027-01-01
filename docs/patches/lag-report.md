@@ -1,5 +1,7 @@
 # Patch: Lag Report (R6)
 
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+
 Implements R6 from `things to do.md`: a local, plain-language performance
 report built only from real measured data. Nothing is uploaded or shared
 automatically.

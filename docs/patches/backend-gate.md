@@ -1,5 +1,7 @@
 # Patch: backend / Google-auth UI gate (Phase 2)
 
+**Status: ✅ IMPLEMENTED (Phase 2; runtime-verified by the emulator smoke gates in CI runs `53069087239` and `53078405650`).**
+
 ## Goal
 Backend- and Google-auth-dependent screens must stay visible in their original
 navigation position but be unusable when the remote service is unavailable.

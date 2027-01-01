@@ -1,5 +1,7 @@
 # Patch: Event-triggered Maintenance and Storage Guard (R7)
 
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+
 Implements R7 from `things to do.md`: storage monitoring with real free-space
 checks, measured growth forecasting, timeline warnings, optional
 notification, and safely confirmed/opt-in pruning of old managed backups.

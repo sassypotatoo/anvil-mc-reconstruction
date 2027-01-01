@@ -1,7 +1,7 @@
 # MineHost — Research Backlog & Decisions ("things to do")
 
-**Status:** research backlog — **R1–R8 approved, implemented and CI green, with runtime UI verification on the CI emulator green (baseline `0a1ccd05`, run `53069087239`); the five second-report features are NOT approved yet.**  
-**Saved:** 2027-01-01 (last updated after feature runtime UI verification; code baseline `0a1ccd05`)  
+**Status:** research backlog — **R1–R8 approved, implemented, CI green and runtime-UI verified (code `0a1ccd05`, docs baseline `d03cca00`, tag `recovery/20270101-d03cca00`, run `53069087239`); the five second-report features are NOT approved or implemented yet.**  
+**Saved:** 2027-01-01 (last updated after feature runtime UI verification and Markdown status sync; baseline `d03cca00`)  
 **Repository / branch:** `/home/naman/Desktop/anvil-mc reverse engineer` — `main`  
 **Purpose:** Preserve the complete context from the first and second product-research reports, all recorded decisions/discussions, and the current technical baseline so a future chat/session can resume without redoing research or re-explaining decisions.
 
@@ -36,7 +36,7 @@ Inventory mapped from `app/res/values/strings.xml`, `app/smali/**`, `docs/**`, `
 - Local backup pipeline: `app/smali/com/minehost/app/backup/` (`BackupSnapshotWorker`, `BackupUploadWorker`, `RestoreWorker`); transfer: `app/smali/com/minehost/app/transfer/`.
 - Recording/timeline/analytics DB and feature logic: `recording/src/com/minehost/app/recording/` and `recording/src/com/minehost/app/features/` (DedicatedMode, Automation, SecurityLock, TapShare, validation/logic).
 - Existing lifecycle hooks visible via strings: save world (`anvil_cmd_save_world` / `anvil_cmd_world_saved`), start/stop, tunnel, battery/temperature alerts.
-- Runtime UI verification added in `tools/runtime-check.py` (CI-only) drives Dedicated Mode, Security lock, Tap & Share, R1–R8 and the Logs Automation/Join requests panels on the API 34 emulator; final commit `0a1ccd05` (tag `recovery/20270101-0a1ccd05`, run `53069087239`: build check-run `164347038020` success, smoke check-run `164347036200` success). Destructive/field paths listed in `CURRENT_STATE.md` remain untested; nothing is mocked.
+- Runtime UI verification added in `tools/runtime-check.py` (CI-only) drives Dedicated Mode, Security lock, Tap & Share, R1–R8 and the Logs Automation/Join requests panels on the API 34 emulator; final code commit `0a1ccd05`, docs baseline `d03cca00` (tag `recovery/20270101-d03cca00`; feature run `53069087239`: build check-run `164347038020` success, smoke check-run `164347036200` success; docs run `53078405650` also green). Destructive/field paths listed in `CURRENT_STATE.md` remain untested; nothing is mocked.
 - Current verified baseline before runtime UI verification: **R6–R8 final commit `dac7d7d4` (tag `recovery/20270101-dac7d7d4`), build/verify/sign check-run `164233278133` success and API 34 emulator smoke check-run `164233936151` success (run `53038920527`).** R6–R8 code commit `227eaa83` also passed both checks (`164217397173`, `164217959682`, run `53034098621`); docs commit `b5052dee` failed only the smoke harness on a logcat `UnicodeDecodeError`, fixed in `dac7d7d4`. R1–R8 are approved, implemented and documented in `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor,lag-report,maintenance-storage-guard,phone-host-health}.md` and `CURRENT_STATE.md`. The earlier non-feature harness optimization `50da0f97` remains in the baseline (smoke job 14m43s); the five second-report features remain unapproved.
 
 ---
@@ -119,7 +119,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R6. Lag Report (plain-language performance diagnosis)
 
-**Status: NOT APPROVED / NOT STARTED.** Next in the recommended order; requires explicit owner approval.
+**Status: IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/lag-report.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Produce a local, human-readable "why is my server lagging?" report from real measured data: TPS/MSPT trends, tick time, entities/chunks, memory/heap pressure, phone thermal state, CPU load, and what was happening at the time (players online, recent add-on changes, backups/pregen running). Tells the owner whether the bottleneck looks like server/world, phone/thermal, memory, or background work, with evidence and suggested next steps. Exportable for support.
 2. **Interesting/different:** Spark/profilers exist but confuse many users; this is a guided interpretation of MineHost's own telemetry that already collects performance history. Not a replacement for spark, and must not fabricate numbers.
@@ -133,6 +133,8 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R7. Event-triggered Maintenance and Storage Guard
 
+**Status: IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/maintenance-storage-guard.md` and `CURRENT_STATE.md` for scope/limitations.
+
 1. **What it does:** Extend scheduled tasks beyond fixed times: run maintenance in response to real conditions — low free storage, rapid storage growth, backup size growth, long idle server, player leave/join patterns, after add-on update, after crash, before phone battery/thermal limits. Includes a **storage guard** that monitors free space and world/backup growth, warns before the phone fills, and can safely prune old snapshots/backups per retention policy, pause pregen/capture, or recommend World Diet. Existing "only with players" condition stays respected.
 2. **Interesting/different:** Most apps offer only cron-style schedules; MineHost can react to actual phone constraints (storage is scarce on phones) and to server events with real data.
 3. **Problem/value:** Phones run out of storage silently; backups and world growth fill the device; full storage breaks saves/backups/server. Prompting maintenance only on a clock wastes or misses the moment. Storage/backup warnings appear in phone-hosting guides.
@@ -144,6 +146,8 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 9. **Overlap/risks:** Shares storage forecasting with World Diet and retention with the snapshot store; do not create a second pruning system. Use real thresholds from device stats; no fake forecasts. Must respect destructive-action safety (confirm or clearly reversible pruning).
 
 ## R8. Phone Host Health (long-run phone health history)
+
+**Status: IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/phone-host-health.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Keep a long-term local history of how hosting affects the phone: hosting uptime, battery charge/charging state, battery temperature, thermal status/headroom, memory pressure/process kills, storage trend, restarts/crashes, and hours hosted per day/week. Show trends and plain-language guidance about what is wearing the phone (heat exposure, deep discharge, full-storage periods) and whether to improve cooling/charging habits.
 2. **Interesting/different:** No server panel reports the health of the *hardware host*. For phone hosting, the phone is the most fragile and expensive part; this makes MineHost care about the device, not only the server.
@@ -267,32 +271,32 @@ The second report was requested specifically to go **beyond** the first report: 
 - **Subsequent implementation (as recorded in `CURRENT_STATE.md`):** the owner approved and the project delivered R1 Off-phone Backup Copy (`recovery/20261231-2c695ccf`), R2 Verified Backups + Restore Drill (`recovery/20261231-cf21e6da`), R3 Safe Update Checkpoints (`recovery/20261231-a9bfabea`), R4 Selective Restore (`recovery/20261231-081cbe7b`) and R5 Server Doctor (`recovery/20261231-48e21a59`), each with host-JVM tests, static checks, existing-style Profile UI and a `docs/patches/` note.
 - **Therefore:** R1–R8 are approved, implemented and CI green (see `CURRENT_STATE.md`). Everything else in Sections 1–2 (the five second-report features) remains a researched proposal, not an approved task list; confirm the owner's selection and scope before coding any of it.
 
-## 3.2 Recommended prioritization (research recommendation — pending approval)
+## 3.2 Recommended prioritization (R1–R8 implemented; second-report features pending approval)
 - **Safety/recovery core (P1 candidate):** R1 Off-phone Backup Copy, R2 Verified Backups + Restore Drill, R3 Safe Update Checkpoints, R4 Selective Restore. These reduce catastrophic failure risk and form the shared backup/snapshot foundation used by the newer ideas.
 - **Diagnostics/automation (P2 candidate):** R5 Server Doctor, R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard, R8 Phone Host Health. High daily value and low conceptual risk.
 - **Differentiators (second report, ranked):** World Rewind, World Diet, Add-on Safe Mode, Player Rescue, Thermal Autopilot. These make MineHost stand out but benefit from the shared foundations (snapshot store, NBT/region tooling, telemetry).
 - **Deferred/conditional:** Console LAN relay (NetherNet/HTTPS/backend dependency) and all backend-gated surfaces. Rejected ideas stay out unless the owner reopens them.
 
-## 3.3 Recommended implementation order (combined, pending approval)
+## 3.3 Recommended implementation order (combined; R1–R8 implemented, second-report features pending approval)
 The reports' own recommendations:
 - First report rank: R1 → R8 (R1 highest).
 - Second report ship order: **World Rewind → World Diet → Player Rescue → Add-on Safe Mode → Thermal Autopilot**.
 
 Combined order emphasizing reusable foundations and lowest-risk first delivery:
 
-1. **Shared foundations** (not a user-facing feature by itself): snapshot/manifest store + retention/pins; safe server-stop/readiness/health hooks; NBT/region/chunk editing layer with fixtures; telemetry sampling store; add-on group/dependency resolution.
-2. **R1 Off-phone Backup Copy** (builds on existing backup worker; immediate protection).
-3. **R2 Verified Backups + Restore Drill** (validates the backup store everyone else uses).
-4. **R3 Safe Update Checkpoints** (uses snapshot + restore + readiness hooks).
-5. **R4 Selective Restore** (one shared restore path: full/dimension/region/chunk/player/config).
-6. **R5 Server Doctor** (reuses crash/log parsing; can hint at Safe Mode later).
-7. **World Rewind** (extends the shared snapshot store with frequent incremental snapshots + timeline; be careful not to duplicate R1–R4 systems).
-8. **World Diet** (reuses chunk index/map + safety snapshot + storage guard).
-9. **Player Rescue** (reuses NBT/player-data tooling + snapshot restore).
-10. **Add-on Safe Mode** (reuses Server Doctor log parsing + add-on manager + lifecycle hooks).
-11. **Thermal Autopilot** (reuses telemetry signals shared with R6/R8 + settings overrides).
-12. **R6 Lag Report** and **R8 Phone Host Health** (can move earlier if telemetry is needed for Autopilot; implement the shared telemetry store first).
-13. **R7 Event-triggered Maintenance and Storage Guard** (policy layer over storage/snapshot/backup retention; shares storage forecasting with World Diet; can ship earlier once retention exists).
+1. **Shared foundations** (not a user-facing feature by itself): snapshot/manifest store + retention/pins; safe server-stop/readiness/health hooks; NBT/region/chunk editing layer with fixtures; telemetry sampling store; add-on group/dependency resolution. **Status: ✅ Implemented (the parts needed by R1–R8; World Rewind/Diet/Rescue/Safe Mode/Autopilot-specific parts not built).**
+2. **✅ R1 Off-phone Backup Copy — IMPLEMENTED** (builds on existing backup worker; immediate protection).
+3. **✅ R2 Verified Backups + Restore Drill — IMPLEMENTED** (validates the backup store everyone else uses).
+4. **✅ R3 Safe Update Checkpoints — IMPLEMENTED** (uses snapshot + restore + readiness hooks).
+5. **✅ R4 Selective Restore — IMPLEMENTED** (one shared restore path: full/dimension/region/chunk/player/config).
+6. **✅ R5 Server Doctor — IMPLEMENTED** (reuses crash/log parsing; can hint at Safe Mode later).
+7. **⬜ World Rewind — NOT IMPLEMENTED** (unapproved; extends the shared snapshot store with frequent incremental snapshots + timeline; be careful not to duplicate R1–R4 systems).
+8. **⬜ World Diet — NOT IMPLEMENTED** (unapproved; reuses chunk index/map + safety snapshot + storage guard).
+9. **⬜ Player Rescue — NOT IMPLEMENTED** (unapproved; reuses NBT/player-data tooling + snapshot restore).
+10. **⬜ Add-on Safe Mode — NOT IMPLEMENTED** (unapproved; reuses Server Doctor log parsing + add-on manager + lifecycle hooks).
+11. **⬜ Thermal Autopilot — NOT IMPLEMENTED** (unapproved; reuses telemetry signals shared with R6/R8 + settings overrides).
+12. **✅ R6 Lag Report** and **✅ R8 Phone Host Health — IMPLEMENTED** (shared telemetry store built first).
+13. **✅ R7 Event-triggered Maintenance and Storage Guard — IMPLEMENTED** (policy layer over storage/snapshot/backup retention; shares storage forecasting with World Diet).
 
 > The exact order can change after code inspection and owner approval, but **do not build separate overlapping backup/snapshot/telemetry systems for each feature**.
 
@@ -437,7 +441,9 @@ Combined order emphasizing reusable foundations and lowest-risk first delivery:
 # 5. Development requirements (MUST follow when work starts)
 
 ## 5.1 Approval status
-- **R1–R5 are approved, implemented and CI green; R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard and R8 Phone Host Health are approved and integrated** (see `CURRENT_STATE.md` and `docs/patches/{lag-report,maintenance-storage-guard,phone-host-health}.md`).
+- **✅ R1–R8 are approved, implemented, CI green and runtime-UI verified on the CI emulator** (see `CURRENT_STATE.md`, `docs/patches/` and the per-feature status lines above).
+- **✅ MineHost feature batch (Quick Settings tile, dedicated mode, join-request inbox, Automation, expanded Analytics, Security lock, Tap & Share) is implemented and runtime-UI verified** (two-device Nearby transfer not feasible in the single-emulator CI).
+- **Backend-gated surfaces and premium unlock are implemented as documented in `docs/patches/backend-gate.md` and `docs/patches/premium-unlock.md`.**
 - **The five second-report features are NOT approved.** Do not start coding, create scaffolding, or modify source/tests/project docs for them until the owner explicitly selects and approves a feature/phase.
 - Get explicit approval per phase/feature; do not treat discussion, saving this file, or approval of one feature as approval for others.
 
@@ -475,7 +481,7 @@ Combined order emphasizing reusable foundations and lowest-risk first delivery:
 
 # 6. Quick-start checklist for a future session
 1. Read Sections 3, 5, and 3.7 above, then Section 7 for the latest non-feature baseline/harness state.
-2. Read `CURRENT_STATE.md` (authoritative latest phase, commits, CI runs, limitations, next task) and `PROJECT_MASTER.md` (architecture/feature boundaries). Latest verified baseline: R5 code commit `48e21a59` / docs `7feeb383` (green); tag `recovery/20261231-48e21a59`.
+2. Read `CURRENT_STATE.md` (authoritative latest phase, commits, CI runs, limitations, next task) and `PROJECT_MASTER.md` (architecture/feature boundaries). Latest verified baseline: feature runtime UI verification + docs commit `d03cca00` (code `0a1ccd05`), tag `recovery/20270101-d03cca00` (CI run `53078405650` green).
 3. R1–R8 are complete and CI green. Confirm with the owner **which remaining feature/phase is approved** (the five second-report features are next in order); nothing beyond R8 is approved automatically.
 4. Inspect current `main` code for the shared foundations and the relevant existing system (backup workers, NBT/region parser, map UI, add-on manager, recording DB, scheduler/notifications, thermal status) before designing.
 5. Resolve the open questions that affect the chosen feature; write only real implementations; reuse/combine rather than duplicate.
