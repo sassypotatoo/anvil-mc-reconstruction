@@ -751,19 +751,22 @@ public final class SelectiveRestoreActivity extends Activity {
                 status.append("Server is stopped. Ready to preview a selective restore from ")
                         .append(currentBackup.getName()).append(".");
             }
-            statusText.setText(status.toString());
-            statusText.setTextColor(active || (info != null && !info.ok && scanned)
+            setTextIfChanged(statusText, status.toString());
+            setTextColorIfChanged(statusText, active || (info != null && !info.ok && scanned)
                     ? FeatureTheme.danger(this)
                     : (sid < 0 && currentBackup != null ? FeatureTheme.warning(this)
                     : FeatureTheme.primaryText(this)));
-            progressText.setText(SelectiveRestore.progressLine());
+            String progressLine = SelectiveRestore.progressLine();
             String msg = SelectiveRestore.lastMessage();
             String err = SelectiveRestore.lastError();
-            if (msg != null && msg.length() > 0 && !busy && !active) {
-                String line = "Last result: " + msg;
-                if (msg.equals(err)) line = "Error: " + msg;
-                progressText.setText(line);
-                progressText.setTextColor(msg.equals(err) ? FeatureTheme.danger(this)
+            boolean showMsg = msg != null && msg.length() > 0 && !busy && !active;
+            if (showMsg) {
+                progressLine = "Last result: " + msg;
+                if (msg.equals(err)) progressLine = "Error: " + msg;
+            }
+            setTextIfChanged(progressText, progressLine);
+            if (showMsg) {
+                setTextColorIfChanged(progressText, msg.equals(err) ? FeatureTheme.danger(this)
                         : FeatureTheme.secondaryText(this));
             }
 
@@ -771,31 +774,33 @@ public final class SelectiveRestoreActivity extends Activity {
             SelectiveRestorePolicy.Plan plan = SelectiveRestore.currentPlan();
             if (previewWaiting && !busy) previewWaiting = false;
             if (scanned && plan != null) {
-                previewText.setText(renderPlan(plan));
-                previewText.setTextColor(plan.ok ? FeatureTheme.primaryText(this)
+                setTextIfChanged(previewText, renderPlan(plan));
+                setTextColorIfChanged(previewText, plan.ok ? FeatureTheme.primaryText(this)
                         : FeatureTheme.danger(this));
             } else {
-                previewText.setText("No preview yet. Choose a scope and tap \"Preview changes\".");
-                previewText.setTextColor(FeatureTheme.secondaryText(this));
+                setTextIfChanged(previewText,
+                        "No preview yet. Choose a scope and tap \"Preview changes\".");
+                setTextColorIfChanged(previewText, FeatureTheme.secondaryText(this));
             }
 
             SelectiveRestorePolicy.ApplyResult ar = SelectiveRestore.lastApplyResult();
             if (ar != null) {
-                applyText.setText(renderApply(ar));
-                applyText.setTextColor(ar.ok ? FeatureTheme.accentText(this) : FeatureTheme.danger(this));
+                setTextIfChanged(applyText, renderApply(ar));
+                setTextColorIfChanged(applyText,
+                        ar.ok ? FeatureTheme.accentText(this) : FeatureTheme.danger(this));
             } else {
-                applyText.setText("");
+                setTextIfChanged(applyText, "");
             }
 
             // Undo
             File undoDir = SelectiveRestore.latestUndoRecordDir(this);
             String undoSummary = SelectiveRestore.undoSummary(this);
             if (undoDir != null && undoSummary.length() > 0) {
-                undoText.setText(undoSummary);
-                undoButton.setEnabled(!busy);
+                setTextIfChanged(undoText, undoSummary);
+                setEnabledIfChanged(undoButton, !busy);
             } else {
-                undoText.setText("No selective restore is waiting to be undone.");
-                undoButton.setEnabled(false);
+                setTextIfChanged(undoText, "No selective restore is waiting to be undone.");
+                setEnabledIfChanged(undoButton, false);
             }
 
             SelectiveRestorePolicy.Selection sel = (scanned && info != null && info.ok)
@@ -803,20 +808,39 @@ public final class SelectiveRestoreActivity extends Activity {
             String key = keyFor(currentBackup, sel);
             boolean canPreview = currentBackup != null && !busy && !active && sid >= 0
                     && scanned && info != null && info.ok && sel != null;
-            previewButton.setEnabled(canPreview);
+            setEnabledIfChanged(previewButton, canPreview);
             boolean canApply = canPreview && plan != null && plan.ok
                     && previewRequestKey.length() > 0 && previewRequestKey.equals(key);
-            applyButton.setEnabled(canApply);
+            setEnabledIfChanged(applyButton, canApply);
             if (info != null && info.ok && scanned && sel == null) {
-                previewButton.setText("Preview changes (complete the selection)");
+                setTextIfChanged(previewButton, "Preview changes (complete the selection)");
             } else {
-                previewButton.setText("Preview changes");
+                setTextIfChanged(previewButton, "Preview changes");
             }
         } catch (Throwable t) {
             try {
                 statusText.setText("Could not refresh: " + t.getMessage());
             } catch (Throwable ignored) {}
         }
+    }
+
+
+    private static void setTextIfChanged(TextView tv, CharSequence text) {
+        if (tv == null) return;
+        String next = text == null ? "" : text.toString();
+        CharSequence cur = tv.getText();
+        if (cur != null && next.equals(cur.toString())) return;
+        tv.setText(next);
+    }
+
+    private static void setTextColorIfChanged(TextView tv, int color) {
+        if (tv == null || tv.getCurrentTextColor() == color) return;
+        tv.setTextColor(color);
+    }
+
+    private static void setEnabledIfChanged(View view, boolean enabled) {
+        if (view == null || view.isEnabled() == enabled) return;
+        view.setEnabled(enabled);
     }
 
     private static final int MAX_PREVIEW_LINES = 150;
