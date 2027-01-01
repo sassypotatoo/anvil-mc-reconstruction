@@ -108,7 +108,7 @@ public final class AutomationUi {
                 @Override public void onClick(View v) { showPanel(true); }
             });
             box.addView(toggle, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)));
+                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(20)));
         }
 
         View hostView = root.getRootView();

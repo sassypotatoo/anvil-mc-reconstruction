@@ -190,7 +190,7 @@ public final class AnalyticsUi {
                             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
                 }
                 box.addView(toggle, new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT, dp(32)));
+                        ViewGroup.LayoutParams.WRAP_CONTENT, dp(20)));
             } catch (Throwable ignored) {}
         } else if (root instanceof ViewGroup) {
             FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(

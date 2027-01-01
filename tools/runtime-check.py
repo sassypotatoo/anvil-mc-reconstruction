@@ -2638,9 +2638,16 @@ if _f_open_row("Maintenance & storage", "Refresh", "r7_maintenance"):
                 _f_fail("r7_maintenance", "auto-prune default checked=%r expected false" % sw[0]["checked"])
             b = sw[0]["bounds"]
             adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
-            time.sleep(0.6)
-            _f_dump("r7_switch_on_dump", retries=2, rounds=1)
-            sw2 = _f_switches()
+            sw2 = None
+            deadline = time.time() + 5
+            while time.time() < deadline:
+                time.sleep(0.35)
+                _f_dump("r7_switch_on_dump", retries=2, rounds=1)
+                cur = _f_switches()
+                if cur:
+                    sw2 = cur
+                    if cur[0]["checked"] == "true":
+                        break
             if sw2 and sw2[0]["checked"] == "true":
                 _f_pass("r7_maintenance", "auto-prune toggled on in UI")
             else:
@@ -2654,9 +2661,16 @@ if _f_open_row("Maintenance & storage", "Refresh", "r7_maintenance"):
             _f_pass("r7_maintenance", "auto-prune stayed on after reopening screen")
             b = sw[0]["bounds"]
             adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2))
-            time.sleep(0.6)
-            _f_dump("r7_switch_off_dump", retries=2, rounds=1)
-            sw2 = _f_switches()
+            sw2 = None
+            deadline = time.time() + 5
+            while time.time() < deadline:
+                time.sleep(0.35)
+                _f_dump("r7_switch_off_dump", retries=2, rounds=1)
+                cur = _f_switches()
+                if cur:
+                    sw2 = cur
+                    if cur[0]["checked"] == "false":
+                        break
             if sw2 and sw2[0]["checked"] == "false":
                 _f_pass("r7_maintenance", "auto-prune toggled back off")
             else:

@@ -181,6 +181,7 @@ public final class MaintenanceActivity extends Activity {
             @Override public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 if (suppressSwitch) return;
                 StorageGuard.setAutoPrune(MaintenanceActivity.this, isChecked);
+                if (shown != null) shown.autoPrune = isChecked;
                 render();
             }
         });

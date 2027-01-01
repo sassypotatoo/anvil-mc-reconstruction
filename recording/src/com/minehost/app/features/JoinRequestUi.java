@@ -51,7 +51,7 @@ public final class JoinRequestUi {
                 }
             });
             box.addView(toggle, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, FeatureTheme.dp(context, 32)));
+                    ViewGroup.LayoutParams.WRAP_CONTENT, FeatureTheme.dp(context, 20)));
         } catch (Throwable ignored) {}
     }
 }
