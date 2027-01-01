@@ -1,6 +1,6 @@
 # Patch: Event-triggered Maintenance and Storage Guard (R7)
 
-**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; destructive prune runtime-verified end-to-end in run `53180423150`, commit `7a0c3dc5`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
 
 Implements R7 from `things to do.md`: storage monitoring with real free-space
 checks, measured growth forecasting, timeline warnings, optional
@@ -54,6 +54,20 @@ notification, and safely confirmed/opt-in pruning of old managed backups.
   `MaintenancePolicyTest`.
 - `tools/verify-patches.sh` adds R7 static checks including protection and
   default-off assertions.
+
+## Runtime verification
+- CI run `53180423150` (commit `7a0c3dc5`, API 34 emulator) writes 11
+  real fixture backups into the app's `files/backup_staging` with
+  distinct timestamps/triggers, then checks the real screen end-to-end:
+  2 eligible candidates listed and prune enabled, dialog states the
+  candidates and that it cannot be undone, Cancel leaves both zips,
+  confirm deletes both zips and their `.meta.json`/`.session` sidecars,
+  the screen reports `Pruned 2 old managed backup(s)` (assertion scrolls
+  back to the result line at the top of the screen), the newest, manual,
+  pre-restore, unknown-trigger and `.session` fixtures survive, and the
+  recorder timeline stores 2 `backup_pruned` events.
+- Still unexercised in CI: the 30-minute measured growth forecast, a real
+  low-storage fill that triggers auto-prune, and the notification path.
 
 ## Limitations
 - No world pre-generation or packet-capture pause hook exists in this build;

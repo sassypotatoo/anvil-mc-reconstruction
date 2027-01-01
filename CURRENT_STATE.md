@@ -27,8 +27,14 @@
   failed before feature tests because GMS's persistent process crashed and
   the system killed the app for depending on its fonts provider — an
   emulator-infrastructure flake, rerun green).
-  Runtime-tested vs not tested (nothing faked): R7 destructive prune
-  confirmation/candidate removal, R2/R4 real backup verify/drill/
+  R7 destructive prune is now runtime-tested end-to-end: commit
+  `7a0c3dc5`, run `53180423150` (green) creates 11 real fixture
+  backups in `files/backup_staging`, checks the 2 eligible candidates
+  and dialog wording, Cancel keeps both files, confirm deletes both
+  zips plus sidecars, UI reports "Pruned 2 old managed backup(s)",
+  newest/manual/pre-restore/unknown/`.session` backups survive, and the
+  timeline records 2 `backup_pruned` events.
+  Runtime-tested vs not tested (nothing faked): R2/R4 real backup verify/drill/
   preview/apply/undo (no backup archive created), R3 real
   checkpoint/rollback creation (the checkpoint shown came from the earlier
   smoke update test, not this feature test), SAF folder picker/USB removal,
@@ -1027,7 +1033,7 @@ recovery-point scheme).
    code first and follow the requirements in §5; do not start coding before
    selection.
 2. Runtime verification still not covered (see the feature runtime UI
-   verification entry above): R7 destructive prune confirmation, R2/R4 real
+   verification entry above): R2/R4 real
    backup verify/drill/preview/apply/undo with a real backup archive, R3
    checkpoint/rollback creation, SAF picker/USB removal, two-device Nearby
    Tap & Share, real reboot boot-start, 30-minute growth history/low-storage

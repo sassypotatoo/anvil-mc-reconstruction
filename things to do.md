@@ -133,7 +133,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R7. Event-triggered Maintenance and Storage Guard
 
-**Status: ✅ IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/maintenance-storage-guard.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, destructive prune runtime-verified end-to-end in run `53180423150`, commit `7a0c3dc5`; final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/maintenance-storage-guard.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Extend scheduled tasks beyond fixed times: run maintenance in response to real conditions — low free storage, rapid storage growth, backup size growth, long idle server, player leave/join patterns, after add-on update, after crash, before phone battery/thermal limits. Includes a **storage guard** that monitors free space and world/backup growth, warns before the phone fills, and can safely prune old snapshots/backups per retention policy, pause pregen/capture, or recommend World Diet. Existing "only with players" condition stays respected.
 2. **Interesting/different:** Most apps offer only cron-style schedules; MineHost can react to actual phone constraints (storage is scarce on phones) and to server events with real data.
