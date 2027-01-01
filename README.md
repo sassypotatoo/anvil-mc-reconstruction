@@ -32,7 +32,9 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
   sign/verify, SHA-256 checksums, APK uploaded as workflow artifact
   `minehost-2.4.2-reconstruction-apk`, plus an API 34 emulator smoke test
   that installs, launches, and drives onboarding, premium profile, Quick
-  Setup, server start, and the Logs/Console screen.
+  Setup, server start, the Logs/Console screen and the real UI screens for
+  R1–R8 plus the feature batch (Dedicated Mode, Security lock, Tap & Share,
+  Automation panel, Join requests inbox).
 - **Local features (R1–R8, approved; R1–R5 CI-green, R6–R8 integration
   CI status in [CURRENT_STATE.md](CURRENT_STATE.md))**:
   off-phone SAF backup copy, verified backups + restore drill, safe update
@@ -59,11 +61,11 @@ compatibility — see `PROJECT_MASTER.md` §3.1.
 ## Status
 
 See `CURRENT_STATE.md` for the authoritative, up-to-date phase, CI status,
-completed work, known problems and next task. Current phase: **R6–R8
-complete** — Lag Report, Maintenance + Storage Guard, Phone Host Health
-(code commit `227eaa83`, final baseline `dac7d7d4`, recovery tag
-`recovery/20270101-dac7d7d4`; build +
-host-JVM tests + static checks and API 34 emulator smoke both green).
+completed work, known problems and next task. Current phase: **feature
+runtime UI verification complete** (commit `0a1ccd05`, tag
+`recovery/20270101-0a1ccd05`; build + host-JVM tests + static checks and
+API 34 emulator smoke driving R1–R8 and the feature UIs both green; run
+`53069087239`).
 R1–R8 are implemented; the five second-report backlog items are not
 approved. The MineHost migration (`com.minehost.package`) is verified by
 the same CI pipeline.

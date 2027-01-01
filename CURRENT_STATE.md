@@ -1,6 +1,42 @@
 # Current State
 
 ## Current phase
+- **Feature runtime UI verification on CI emulator — COMPLETE (CI green):**
+  `tools/runtime-check.py` (CI-only) now drives and asserts the real UI for
+  every feature screen in the R1–R8 and previous feature batch, using
+  `uiautomator` dumps and real label/button taps: Dedicated Mode, Security
+  lock (enable/mismatch/disable), Tap & Share (including Android 14
+  permission dialogs), R1 Off-phone backup, R2 Backup health, R3 Update
+  checkpoints, R4 Selective restore, R5 Server Doctor, R6 Lag Report
+  (report build + Android share sheet), R7 Maintenance & Storage Guard
+  (auto-prune switch on/off persistence), R8 Phone Host Health (7/30/90
+  day ranges + chart description), Logs header Automation panel and Join
+  requests inbox, QS tile registration, telemetry DB and Storage Guard
+  prefs. The tests surfaced and fixed three real app bugs: Dedicated Mode
+  spinner selection refresh loop (`30a85e4f`), Selective Restore null
+  chunk-Z field crash (`95debc43`), and the Logs header's four 32dp
+  toggles overflowing the fixed 80dp `consoleHeader` so Automation was
+  clipped off-screen (`0a1ccd05`, toggles now 20dp = 80dp total), plus the
+  Maintenance auto-prune switch re-rendering from a stale snapshot so it
+  visually snapped back after toggling (`0a1ccd05`). The harness also
+  handles real Android permission dialogs (Allow/While using the app) and
+  accepts honest real checkpoint/destination states produced by earlier
+  smoke steps. Final CI on `0a1ccd05` is green: build/verify/sign job
+  check-run `164347038020` success and API 34 emulator smoke check-run
+  `164347036200` success (run `53069087239`; the first attempt of that run
+  failed before feature tests because GMS's persistent process crashed and
+  the system killed the app for depending on its fonts provider — an
+  emulator-infrastructure flake, rerun green).
+  Runtime-tested vs not tested (nothing faked): R7 destructive prune
+  confirmation/candidate removal, R2/R4 real backup verify/drill/
+  preview/apply/undo (no backup archive created), R3 real
+  checkpoint/rollback creation (the checkpoint shown came from the earlier
+  smoke update test, not this feature test), SAF folder picker/USB removal,
+  two-device Nearby Tap & Share, real reboot boot-start, 30-minute growth
+  history and low-storage fill, API 26/29 thermal gating, Security lock
+  delete-gating, and QS tile click lifecycle remain implemented/static/JVM
+  verified but not exercised end-to-end in CI.
+  Earlier phase:
 - **R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard, R8 Phone Host Health — COMPLETE (CI green):**
   three diagnostics/automation features from `things to do.md`, built on two
   shared foundations: a single local telemetry store (`telemetry_samples` in
@@ -50,8 +86,8 @@
   only while a server is active (so hosting time is an estimate, not wall
   clock), retention is 90 days, timeline markers use the latest 500 events,
   and thermal API values depend on device support. The new feature UIs and
-  hooks are statically/build/JVM verified; the emulator smoke test checks
-  they do not break existing flows but does not drive the new screens.
+  hooks are now driven by the emulator smoke test (see the feature runtime
+  UI verification entry above).
   Earlier phase:
 - **R5 Server Doctor — COMPLETE (CI green):**
   fifth feature from the documented priority order in `things to do.md`.
@@ -986,9 +1022,14 @@ recovery-point scheme).
    features and shared foundations in §3.3). After approval, inspect existing
    code first and follow the requirements in §5; do not start coding before
    selection.
-2. Optionally extend the CI runtime driver to trigger and verify world
-   import/restore events, scheduled/crash restart events, and add-on
-   update/remove events end-to-end, plus a live Bedrock/Geyser join where
+2. Runtime verification still not covered (see the feature runtime UI
+   verification entry above): R7 destructive prune confirmation, R2/R4 real
+   backup verify/drill/preview/apply/undo with a real backup archive, R3
+   checkpoint/rollback creation, SAF picker/USB removal, two-device Nearby
+   Tap & Share, real reboot boot-start, 30-minute growth history/low-storage
+   fill, API 26/29 thermal gating, Security lock delete-gating, QS tile
+   click lifecycle, plus world import/restore events, scheduled/crash restart
+   events, add-on update/remove events and a live Bedrock/Geyser join where
    feasible.
 3. Runtime verification remaining: remaining gated surfaces on-device where
    feasible (Quick Setup remote tunnel cards disabled / local card enabled,
@@ -1000,5 +1041,5 @@ recovery-point scheme).
    real engine start, console output, console command round-trip, Web
    Console gate, player analytics, incident timeline and evidence paths) is
    complete and CI green (feature verification run `52714169727`, commit
-   `f92f2aaa`; latest overall green baseline is R5 commit `48e21a59` /
-   docs `7feeb383`, tag `recovery/20261231-48e21a59`).
+   `f92f2aaa`; overall green baseline for feature runtime UI verification is commit
+   `0a1ccd05` (run `53069087239`, tag `recovery/20270101-0a1ccd05`).

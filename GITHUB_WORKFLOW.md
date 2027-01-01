@@ -146,6 +146,17 @@ Runs on `ubuntu-latest` with `reactivecircus/android-emulator-runner@v2`
      `com.minehost.package` versionName 2.4.2, the main toolbar logo
      `content-desc` is `MineHost`, and no captured UI text contains legacy
      Anvil-MC branding;
+   - after the existing flows, drives the real feature UI screens through
+     real labels/buttons and honest states (commit `0a1ccd05`, green run
+     `53069087239`): Dedicated Mode, Security lock, Tap & Share (allowing
+     real Android 14 permission dialogs), R1 Off-phone backup, R2 Backup
+     health, R3 Update checkpoints, R4 Selective restore, R5 Server Doctor,
+     R6 Lag Report, R7 Maintenance & Storage Guard (switch on/off
+     persistence), R8 Phone Host Health (7/30/90-day ranges + chart), Logs
+     header Automation panel and Join requests inbox, QS tile registration,
+     telemetry DB and Storage Guard prefs. Assertions require real state or
+     the honest empty/no-backup text; destructive and field paths remain
+     untested (see `CURRENT_STATE.md`).
    - re-checks crash buffers after UI verification.
 3. Uploads `smoke-logs/` as artifact `smoke-test-logs` (`if: always()`).
 

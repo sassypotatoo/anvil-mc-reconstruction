@@ -423,20 +423,20 @@ shown grayed out and disabled. Status is tracked per feature in
   joins are not yet exercised end-to-end in CI.
 - MineHost feature batch (Quick Settings tile, dedicated mode, whitelist
   join-request inbox, Automation, expanded Analytics, Security lock and
-  Tap & Share) is compiled, statically checked and covered by host-JVM tests
-  (`PinHasherTest`, `TapShareProtocolTest`) in CI run `52827615264`
-  (commit `3ea4b7b7`); the new UIs and two-device Nearby transfer are not
-  yet exercised end-to-end in the emulator driver. Backend collaboration/
-  cloud features are deferred.
-- Latest overall CI green baseline: R5 code commit `48e21a59`
-  (recovery tag `recovery/20261231-48e21a59`), with build/verify/sign job
-  (including all host-JVM tests and static assertions) check-run
-  `164128879715` success and API 34 emulator smoke check-run
-  `164129543254` success; the R5 docs commit `7feeb383` also passed both
-  checks (check-runs `164138860692` and `164139474737`). The earlier
-  non-feature emulator harness optimization remains in `50da0f97` (smoke
-  job 14m43s vs 16m36s). R1–R8 are implemented and approved; the five
-  second-report features in `things to do.md` remain unapproved.
+  Tap & Share) and R1–R8 feature UIs are now driven end-to-end on the CI
+  emulator by `tools/runtime-check.py` (real labels/buttons and honest
+  real states; commit `0a1ccd05`, run `53069087239`). Two-device Nearby
+  Tap & Share, destructive/SAF/field paths and other limits listed in
+  `CURRENT_STATE.md` remain untested; nothing is mocked. Backend
+  collaboration/cloud features are deferred.
+- Latest overall CI green baseline: feature runtime UI verification commit
+  `0a1ccd05` (recovery tag `recovery/20270101-0a1ccd05`), with
+  build/verify/sign job (including all host-JVM tests and static assertions)
+  check-run `164347038020` success and API 34 emulator smoke check-run
+  `164347036200` success in run `53069087239`. The earlier non-feature
+  emulator harness optimization remains in `50da0f97`. R1–R8 are
+  implemented and approved; the five second-report features in
+  `things to do.md` remain unapproved.
 
 No simulated engines, fake logs, fake player counts, fabricated results or
 UI-only success states exist or will be added.

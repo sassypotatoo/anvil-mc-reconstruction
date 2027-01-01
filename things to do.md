@@ -1,7 +1,7 @@
 # MineHost — Research Backlog & Decisions ("things to do")
 
-**Status:** research backlog — **R1–R8 approved, implemented and CI green (R6–R8 baseline `dac7d7d4`); the five second-report features are NOT approved yet.**  
-**Saved:** 2027-01-01 (last updated after R6–R8 docs update; code baseline `dac7d7d4`)  
+**Status:** research backlog — **R1–R8 approved, implemented and CI green, with runtime UI verification on the CI emulator green (baseline `0a1ccd05`, run `53069087239`); the five second-report features are NOT approved yet.**  
+**Saved:** 2027-01-01 (last updated after feature runtime UI verification; code baseline `0a1ccd05`)  
 **Repository / branch:** `/home/naman/Desktop/anvil-mc reverse engineer` — `main`  
 **Purpose:** Preserve the complete context from the first and second product-research reports, all recorded decisions/discussions, and the current technical baseline so a future chat/session can resume without redoing research or re-explaining decisions.
 
@@ -36,7 +36,8 @@ Inventory mapped from `app/res/values/strings.xml`, `app/smali/**`, `docs/**`, `
 - Local backup pipeline: `app/smali/com/minehost/app/backup/` (`BackupSnapshotWorker`, `BackupUploadWorker`, `RestoreWorker`); transfer: `app/smali/com/minehost/app/transfer/`.
 - Recording/timeline/analytics DB and feature logic: `recording/src/com/minehost/app/recording/` and `recording/src/com/minehost/app/features/` (DedicatedMode, Automation, SecurityLock, TapShare, validation/logic).
 - Existing lifecycle hooks visible via strings: save world (`anvil_cmd_save_world` / `anvil_cmd_world_saved`), start/stop, tunnel, battery/temperature alerts.
-- Current verified CI baseline: **R6–R8 final commit `dac7d7d4` (tag `recovery/20270101-dac7d7d4`), build/verify/sign check-run `164233278133` success and API 34 emulator smoke check-run `164233936151` success (run `53038920527`).** R6–R8 code commit `227eaa83` also passed both checks (`164217397173`, `164217959682`, run `53034098621`); docs commit `b5052dee` failed only the smoke harness on a logcat `UnicodeDecodeError`, fixed in `dac7d7d4`. R1–R8 are approved, implemented and documented in `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor,lag-report,maintenance-storage-guard,phone-host-health}.md` and `CURRENT_STATE.md`. The earlier non-feature harness optimization `50da0f97` remains in the baseline (smoke job 14m43s); the five second-report features remain unapproved.
+- Runtime UI verification added in `tools/runtime-check.py` (CI-only) drives Dedicated Mode, Security lock, Tap & Share, R1–R8 and the Logs Automation/Join requests panels on the API 34 emulator; final commit `0a1ccd05` (tag `recovery/20270101-0a1ccd05`, run `53069087239`: build check-run `164347038020` success, smoke check-run `164347036200` success). Destructive/field paths listed in `CURRENT_STATE.md` remain untested; nothing is mocked.
+- Current verified baseline before runtime UI verification: **R6–R8 final commit `dac7d7d4` (tag `recovery/20270101-dac7d7d4`), build/verify/sign check-run `164233278133` success and API 34 emulator smoke check-run `164233936151` success (run `53038920527`).** R6–R8 code commit `227eaa83` also passed both checks (`164217397173`, `164217959682`, run `53034098621`); docs commit `b5052dee` failed only the smoke harness on a logcat `UnicodeDecodeError`, fixed in `dac7d7d4`. R1–R8 are approved, implemented and documented in `docs/patches/{off-phone-backup,backup-health,update-checkpoints,selective-restore,server-doctor,lag-report,maintenance-storage-guard,phone-host-health}.md` and `CURRENT_STATE.md`. The earlier non-feature harness optimization `50da0f97` remains in the baseline (smoke job 14m43s); the five second-report features remain unapproved.
 
 ---
 
