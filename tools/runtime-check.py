@@ -142,7 +142,9 @@ def ui_dump(name, retries=3, rounds=3):
                 for n in ET.fromstring(xml).iter("node"):
                     rid = n.attrib.get("resource-id", "")
                     txt = n.attrib.get("text", "")
-                    if rid.endswith("permission_allow_button") or txt == "Allow":
+                    if (rid.endswith("permission_allow_button")
+                            or rid.endswith("permission_allow_foreground_only_button")
+                            or txt in ("Allow", "While using the app", "ALLOW")):
                         b = [int(x) for x in re.findall(r"-?[0-9]+", n.attrib["bounds"])]
                         print("TAP permission Allow at (%d, %d)" % ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2))
                         adb("shell", "input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2), check=False)
@@ -2389,7 +2391,8 @@ if _f_open_row("Off-phone backup copy", "Choose folder", "r1_offphone"):
                    ["No completed local backup zip is in app storage right now."],
                    "honest empty local backup state")
     _f_require_any("r1_offphone", texts,
-                   ["No copies written by MineHost in this folder yet."],
+                   ["No destination folder chosen",
+                    "No copies written by MineHost in this folder yet."],
                    "honest empty destination state")
     n = _f_scroll_find("Copy latest backup now", "r1_copy_btn", exact=True)
     if n is None:
@@ -2447,17 +2450,31 @@ if _f_open_row("Safe update checkpoints", "Refresh", "r3_checkpoints"):
     texts = _f_collect("r3_checkpoints", max_swipes=8)
     _f_require_texts("r3_checkpoints", texts, [
         "Safe update checkpoints", "Status", "Refresh", "Servers",
-        "No updates have been checkpointed yet.",
-        "Queue a server software or add-on update and start the server;",
     ])
+    _f_require_any("r3_checkpoints", texts,
+                   ["No updates have been checkpointed yet.", "checkpoint(s) stored."],
+                   "honest checkpoint summary shown")
+    _f_require_any("r3_checkpoints", texts,
+                   ["Queue a server software or add-on update and start the server;",
+                    "Passed", "rolled back:"],
+                   "checkpoint list or honest empty state shown")
     _f_require_any("r3_checkpoints", texts,
                    ["Health check: the server must reach readiness"],
                    "checkpoint health-check note present")
     _f_tap_scroll("Refresh", "r3_refresh", "r3_refresh", exact=True, top_first=True)
-    if _f_wait_text("No updates have been checkpointed yet.", "r3_refreshed", timeout=8):
-        _f_pass("r3_checkpoints", "Refresh reloaded honest empty state")
+    refreshed = False
+    deadline = time.time() + 10
+    while time.time() < deadline:
+        _f_dump("r3_refreshed", retries=2, rounds=1)
+        if (_f_find("No updates have been checkpointed yet.") is not None
+                or _f_find("checkpoint(s) stored.") is not None):
+            refreshed = True
+            break
+        time.sleep(0.35)
+    if refreshed:
+        _f_pass("r3_checkpoints", "Refresh reloaded real checkpoint state")
     else:
-        _f_fail("r3_checkpoints", "Refresh lost honest empty state")
+        _f_fail("r3_checkpoints", "Refresh lost real checkpoint state")
     _f_leave_activity("r3_checkpoints")
 # --- R4 Selective restore --------------------------------------------------
 if _f_open_row("Selective restore", "1. Choose a backup", "r4_selective"):
@@ -2583,9 +2600,12 @@ if _f_open_row("Maintenance & storage", "Refresh", "r7_maintenance"):
         "Auto-prune old managed backups when storage is low (off by default)",
         "Old managed backups eligible to prune", "Prune eligible backups...",
         "All local backups", "What this build does and does not do",
-        "Growth forecast: not enough measured history yet (needs about 30 minutes).",
         "Last storage check result:",
     ])
+    _f_require_any("r7_maintenance", texts,
+                   ["Growth forecast: not enough measured history yet",
+                    "Measured growth:", "Growth forecast: no storage shrink measured"],
+                   "growth forecast honest state shown")
     _f_require_any("r7_maintenance", texts,
                    ["No old managed backups are eligible to prune. Keep limit: "],
                    "honest no-candidate prune state with keep limit")

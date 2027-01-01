@@ -260,16 +260,16 @@ public final class SelectiveRestoreActivity extends Activity {
                 12.5f, FeatureTheme.secondaryText(this), false));
         LinearLayout chunkRow1 = new LinearLayout(this);
         chunkRow1.setOrientation(LinearLayout.HORIZONTAL);
-        chunkRow1.addView(chunkField("Min chunk X", true), new LinearLayout.LayoutParams(
+        chunkRow1.addView(chunkField("Min chunk X"), new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        chunkRow1.addView(chunkField("Max chunk X", false), new LinearLayout.LayoutParams(
+        chunkRow1.addView(chunkField("Max chunk X"), new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         chunkBox.addView(chunkRow1);
         LinearLayout chunkRow2 = new LinearLayout(this);
         chunkRow2.setOrientation(LinearLayout.HORIZONTAL);
-        chunkRow2.addView(chunkField("Min chunk Z", true), new LinearLayout.LayoutParams(
+        chunkRow2.addView(chunkField("Min chunk Z"), new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        chunkRow2.addView(chunkField("Max chunk Z", false), new LinearLayout.LayoutParams(
+        chunkRow2.addView(chunkField("Max chunk Z"), new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         chunkBox.addView(chunkRow2);
         chunkHint = FeatureTheme.text(this, "", 12f,
@@ -389,7 +389,7 @@ public final class SelectiveRestoreActivity extends Activity {
         if (checked) group.check(rb.getId());
     }
 
-    private View chunkField(String hint, boolean isMinX) {
+    private View chunkField(String hint) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(0, 0, FeatureTheme.dp(this, 8), 0);
@@ -403,14 +403,11 @@ public final class SelectiveRestoreActivity extends Activity {
         et.setTextColor(FeatureTheme.primaryText(this));
         et.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
         et.setSingleLine(true);
-        if (isMinX) chunkMinX = et;
+        if ("Min chunk X".equals(hint)) chunkMinX = et;
         else if ("Max chunk X".equals(hint)) chunkMaxX = et;
         else if ("Min chunk Z".equals(hint)) chunkMinZ = et;
         else chunkMaxZ = et;
         box.addView(et);
-        if (chunkMinX != null && chunkMaxX != null && chunkMinZ != null && chunkMaxZ != null) {
-            // Attached once all fields exist (see below).
-        }
         return box;
     }
 
