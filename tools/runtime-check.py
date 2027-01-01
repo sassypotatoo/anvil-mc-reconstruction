@@ -506,6 +506,99 @@ def device_remove(*paths):
         adb("shell", "run-as", PKG, "rm", "-f", path, check=False)
 
 
+
+_R2R4_STAGING = "/data/data/%s/files/backup_staging" % PKG
+_R2R4_SERVER_DIR = "/data/data/%s/files/server_777" % PKG
+_R2R4_BACKUP = "r2r4_fixture.zip"
+_R2R4_UUID = "11111111-1111-1111-1111-111111111111"
+
+
+def _r2r4_gzip_nbt(data_version, marker=b""):
+    import gzip
+    import struct
+    data = bytearray(b"\x0a\x00\x00")
+    data += b"\x03" + struct.pack(">H", 11) + b"DataVersion" + struct.pack(">i", data_version)
+    if marker:
+        data += b"\x08" + struct.pack(">H", 6) + b"Marker" + struct.pack(">H", len(marker)) + marker
+    data += b"\x00"
+    return gzip.compress(bytes(data))
+
+
+def _r2r4_region(marker):
+    import struct
+    body = b"\x01" + marker
+    sector = bytearray(4096)
+    sector[0:4] = struct.pack(">I", len(body))
+    sector[4:4 + len(body)] = body
+    header = bytearray(8192)
+    header[0:4] = bytes([0, 0, 2, 1])  # slot 0 -> sector 2 (8192), one sector
+    return bytes(header) + bytes(sector)
+
+
+_R2R4_SP = b"level-name=world\nmotd=Backup fixture\n"
+_R2R4_LEVEL = _r2r4_gzip_nbt(4325)
+_R2R4_BACKUP_PLAYER = _r2r4_gzip_nbt(4325, b"backup-player")
+_R2R4_REGION = _r2r4_region(b"BACKUP")
+_R2R4_LIVE_SP = b"level-name=world\nmotd=Live fixture\n"
+_R2R4_LIVE_LEVEL = _r2r4_gzip_nbt(4325)
+_R2R4_LIVE_PLAYER = _r2r4_gzip_nbt(4325, b"live-player")
+_R2R4_LIVE_REGION = _r2r4_region(b"LIVE")
+_R2R4_LIVE_EXTRA = _r2r4_region(b"EXTRA")
+
+
+def _r2r4_backup_zip_bytes():
+    import io
+    import json
+    import zipfile
+    entries = [
+        ("server.properties", _R2R4_SP),
+        ("world/level.dat", _R2R4_LEVEL),
+        ("world/region/r.0.0.mca", _R2R4_REGION),
+        ("world/playerdata/%s.dat" % _R2R4_UUID, _R2R4_BACKUP_PLAYER),
+    ]
+    manifest = json.dumps({
+        "version": 1,
+        "serverName": "R2R4 Fixture",
+        "trigger": "MANUAL",
+        "serverSoftware": "Paper",
+        "mcVersion": "26.1.2",
+        "uncompressedBytes": sum(len(d) for _n, d in entries),
+    }).encode("utf-8")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("anvil-backup.json", manifest)
+        for name, data in entries:
+            zf.writestr(name, data)
+    return buf.getvalue()
+
+
+def _r2r4_write(path, data):
+    adb("shell", "run-as", PKG, "mkdir", "-p", path.rsplit("/", 1)[0], check=False)
+    return device_write_file(path, data)
+
+
+def _r2r4_cleanup():
+    device_remove(
+        "%s/%s" % (_R2R4_STAGING, _R2R4_BACKUP),
+        "%s/%s.meta.json" % (_R2R4_STAGING, _R2R4_BACKUP),
+    )
+    adb("shell", "run-as", PKG, "rm", "-rf", _R2R4_SERVER_DIR, check=False)
+
+
+def _r2r4_create():
+    ok = _r2r4_write("%s/%s" % (_R2R4_STAGING, _R2R4_BACKUP), _r2r4_backup_zip_bytes())
+    ok = _r2r4_write("%s/%s.meta.json" % (_R2R4_STAGING, _R2R4_BACKUP),
+                     '{"serverId":777,"trigger":"MANUAL"}') and ok
+    for rel, data in (
+            ("server.properties", _R2R4_LIVE_SP),
+            ("world/level.dat", _R2R4_LIVE_LEVEL),
+            ("world/region/r.0.0.mca", _R2R4_LIVE_REGION),
+            ("world/region/r.0.1.mca", _R2R4_LIVE_EXTRA),
+            ("world/playerdata/%s.dat" % _R2R4_UUID, _R2R4_LIVE_PLAYER)):
+        ok = _r2r4_write("%s/%s" % (_R2R4_SERVER_DIR, rel), data) and ok
+    return ok
+
+
 def compute_peak_concurrent(sessions, now=None):
     if now is None:
         now = time.time() * 1000.0
@@ -2153,6 +2246,26 @@ def _f_collect(name, max_swipes=10):
     return seen
 
 
+def _f_wait_scroll_find(substr, name, exact=False, timeout=25):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        n = _f_scroll_find(substr, name, exact=exact, max_swipes=8, top_first=True)
+        if n is not None:
+            return n
+        time.sleep(0.4)
+    return None
+
+
+def _f_wait_top_text(substr, name, timeout=20):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _f_dump(name, retries=2, rounds=1)
+        if _f_find(substr) is not None:
+            return True
+        time.sleep(0.45)
+    return False
+
+
 def _f_attr_nodes(cls_suffix=None, text=None):
     out = []
     try:
@@ -2469,6 +2582,49 @@ if _f_open_row("Backup health & restore drill", "Verify all backups", "r2_backup
         else:
             _f_fail("r2_backup_health", "verify-all enabled with no backups (state=%r)" % en)
     _f_leave_activity("r2_backup_health")
+# --- R2 real backup fixture: verify + restore drill ------------------------
+_r2r4_cleanup()
+if not _r2r4_create():
+    _f_fail("r2_fixture", "could not write real backup fixture and live server files")
+elif _f_open_row("Backup health & restore drill", "Verify all backups", "r2_fixture"):
+    texts = _f_collect("r2_fixture_initial", max_swipes=8)
+    _f_require_texts("r2_fixture", texts, [
+        "r2r4_fixture.zip", "Not verified yet",
+        "1 local backup(s): 0 healthy, 0 warning(s), 0 failed, 1 not checked.",
+    ])
+    if _f_tap_scroll("Verify", "r2_fixture_verify", "r2_fixture_verify", exact=True, top_first=True):
+        healthy = _f_wait_scroll_find(
+            "Healthy: manifest ok, world 'world', level.dat parsed, 1 region file(s) checked, 1 player file(s) checked",
+            "r2_fixture_healthy", exact=True, timeout=25)
+        if healthy is None:
+            _f_fail("r2_fixture", "Verify did not report a healthy result")
+        else:
+            _f_pass("r2_fixture", "Verify reported healthy manifest/world/region/player result")
+        texts = _f_collect("r2_fixture_verified", max_swipes=6)
+        _f_require_texts("r2_fixture", texts, [
+            "manifest v1, server 'R2R4 Fixture', trigger MANUAL, Paper 26.1.2",
+            "1 local backup(s): 1 healthy, 0 warning(s), 0 failed, 0 not checked.",
+        ])
+    if _f_tap_scroll("Restore drill", "r2_fixture_drill", "r2_fixture_drill", exact=True, top_first=True):
+        drill = _f_wait_scroll_find("Restore drill passed", "r2_fixture_drill_passed", timeout=30)
+        if drill is None:
+            _f_fail("r2_fixture", "Restore drill did not pass")
+        else:
+            dtext = drill["text"]
+            misses = [n for n in (
+                "Restore drill passed (4 extracted file(s)): world 'world', level.dat parsed, 1 region file(s) checked, 1 player file(s) checked",
+                "Scratch copy removed: yes") if n not in dtext]
+            if misses:
+                _f_fail("r2_fixture", "restore drill text missing %r (got %r)" % (misses, dtext[:400]))
+            else:
+                _f_pass("r2_fixture", "Restore drill extracted and validated the real fixture and removed scratch")
+        _f_scroll_top("r2_fixture_drill_top")
+        if _f_wait_top_text("1 restore drill(s) passed", "r2_fixture_drill_summary", timeout=10):
+            _f_pass("r2_fixture", "summary reported the passed restore drill")
+        else:
+            _f_fail("r2_fixture", "summary did not report the passed restore drill")
+    _f_leave_activity("r2_fixture")
+_r2r4_cleanup()
 # --- R3 Safe update checkpoints -------------------------------------------
 if _f_open_row("Safe update checkpoints", "Refresh", "r3_checkpoints"):
     texts = _f_collect("r3_checkpoints", max_swipes=8)
@@ -2528,6 +2684,133 @@ if _f_open_row("Selective restore", "1. Choose a backup", "r4_selective"):
         else:
             _f_fail("r4_selective", "%s enabled=%r expected False" % (label, en))
     _f_leave_activity("r4_selective")
+# --- R4 real backup fixture: selective restore preview/apply/undo ----------
+_r2r4_cleanup()
+if not _r2r4_create():
+    _f_fail("r4_fixture", "could not write real backup fixture and live server files")
+elif _f_open_row("Selective restore", "1. Choose a backup", "r4_fixture"):
+    ready = _f_wait_scroll_find(
+        "Server is stopped. Ready to preview a selective restore from r2r4_fixture.zip.",
+        "r4_fixture_scan", timeout=25)
+    if ready is None:
+        _f_fail("r4_fixture", "selected fixture backup was not scanned/ready")
+    else:
+        _f_pass("r4_fixture", "fixture backup scanned and ready for selective restore")
+    if _f_tap_scroll("One player's data / inventory", "r4_fixture_scope_player",
+                     "r4_fixture_scope_player", exact=True, top_first=True):
+        uuid_node = _f_wait_scroll_find(_R2R4_UUID, "r4_fixture_uuid", exact=True, timeout=15)
+        if uuid_node is None:
+            _f_fail("r4_fixture", "player UUID was not listed for the fixture backup")
+        else:
+            _f_pass("r4_fixture", "player UUID listed in backup")
+            _f_tap_node(uuid_node, "r4_fixture_uuid_tap")
+        if _f_tap_scroll("Preview changes", "r4_fixture_preview_btn",
+                         "r4_fixture_preview_btn", exact=True, top_first=True):
+            pnode = _f_wait_scroll_find("Preview: Player:", "r4_fixture_preview",
+                                        timeout=25)
+            if pnode is None:
+                _f_fail("r4_fixture", "Preview changes did not produce a plan")
+            else:
+                ptext = pnode["text"]
+                misses = [n for n in (
+                    "Preview: Player: " + _R2R4_UUID,
+                    "1 file(s) would change",
+                    "DataVersion: backup 4325, live 4325") if n not in ptext]
+                if misses:
+                    _f_fail("r4_fixture", "preview text missing %r (got %r)"
+                            % (misses, ptext[:400]))
+                else:
+                    _f_pass("r4_fixture", "preview showed player scope, 1 file and matching DataVersion")
+            if _f_tap_scroll("Apply selective restore", "r4_fixture_apply_btn",
+                             "r4_fixture_apply_btn", exact=True, top_first=True):
+                if not _f_wait_text("Apply selective restore?", "r4_fixture_apply_dialog", timeout=10):
+                    _f_fail("r4_fixture", "apply confirmation dialog did not appear")
+                else:
+                    dtexts = _f_texts()
+                    _f_require_texts("r4_fixture_dialog", dtexts, [
+                        "Apply selective restore?", "Restore",
+                        "A full safety snapshot is created first",
+                    ])
+                    restore_btn = _f_find("Restore", exact=True)
+                    if restore_btn is None:
+                        _f_fail("r4_fixture", "Restore confirm button not found")
+                    else:
+                        _f_tap_node(restore_btn, "r4_fixture_confirm")
+                        _f_scroll_top("r4_fixture_apply_top")
+                        if _f_wait_top_text("Selective restore completed for Server 777",
+                                            "r4_fixture_applied", timeout=30):
+                            _f_pass("r4_fixture", "apply reported Selective restore completed for Server 777")
+                        else:
+                            _f_fail("r4_fixture", "apply did not report completion")
+                        live, err = read_device_file(
+                            "%s/world/playerdata/%s.dat" % (_R2R4_SERVER_DIR, _R2R4_UUID))
+                        if live == _R2R4_BACKUP_PLAYER:
+                            _f_pass("r4_fixture", "live player data replaced with backup bytes")
+                        else:
+                            _f_fail("r4_fixture", "live player data mismatch after apply (%r)"
+                                    % (err or len(live or b"")))
+                        extra, _ = read_device_file("%s/world/region/r.0.1.mca" % _R2R4_SERVER_DIR)
+                        if extra == _R2R4_LIVE_EXTRA:
+                            _f_pass("r4_fixture", "unrelated live region file preserved")
+                        else:
+                            _f_fail("r4_fixture", "unrelated live region file changed")
+                        safety = adb("shell", "run-as", PKG, "ls",
+                                     "/data/data/%s/files/selective_restore/safety" % PKG,
+                                     check=False)
+                        if isinstance(safety, bytes):
+                            safety = safety.decode("utf-8", "replace")
+                        if "_777_selective_restore.zip" in safety:
+                            _f_pass("r4_fixture", "safety snapshot created before selective restore")
+                        else:
+                            _f_fail("r4_fixture", "safety snapshot missing (%r)" % safety[:200])
+                        undo = _f_wait_scroll_find(
+                            "Undo available for Player: " + _R2R4_UUID,
+                            "r4_fixture_undo_summary", timeout=15)
+                        if undo is None:
+                            _f_fail("r4_fixture", "undo summary not shown")
+                        else:
+                            _f_pass("r4_fixture", "undo summary shown for player restore")
+                        if _f_tap_scroll("Undo last selective restore", "r4_fixture_undo_btn",
+                                         "r4_fixture_undo_btn", exact=True, top_first=True):
+                            if not _f_wait_text("Undo last selective restore?",
+                                                "r4_fixture_undo_dialog", timeout=10):
+                                _f_fail("r4_fixture", "undo confirmation dialog did not appear")
+                            else:
+                                undo_btn = _f_find("Undo", exact=True)
+                                if undo_btn is None:
+                                    _f_fail("r4_fixture", "Undo confirm button not found")
+                                else:
+                                    _f_tap_node(undo_btn, "r4_fixture_confirm_undo")
+                                    _f_scroll_top("r4_fixture_undo_top")
+                                    if _f_wait_top_text("Selective restore undone for Server 777",
+                                                        "r4_fixture_undone", timeout=25):
+                                        _f_pass("r4_fixture", "undo reported Selective restore undone for Server 777")
+                                    else:
+                                        _f_fail("r4_fixture", "undo did not report completion")
+                                    live2, err2 = read_device_file(
+                                        "%s/world/playerdata/%s.dat" % (_R2R4_SERVER_DIR, _R2R4_UUID))
+                                    if live2 == _R2R4_LIVE_PLAYER:
+                                        _f_pass("r4_fixture", "undo restored original live player data")
+                                    else:
+                                        _f_fail("r4_fixture", "live player data not restored by undo (%r)"
+                                                % (err2 or len(live2 or b"")))
+                                    texts = _f_collect("r4_fixture_after_undo", max_swipes=8)
+                                    _f_require_texts("r4_fixture", texts, [
+                                        "No selective restore is waiting to be undone.",
+                                    ])
+    _f_leave_activity("r4_fixture")
+_r2r4_cleanup()
+rows = query_events("r2r4_fixture")
+for _etype, _needle in (
+        ("backup_verified", "r2r4_fixture.zip"),
+        ("restore_drill_passed", "r2r4_fixture.zip"),
+        ("selective_restore_completed", "Server 777"),
+        ("selective_restore_undone", "Server 777")):
+    _found = [r for r in (rows or []) if len(r) > 6 and r[4] == _etype and _needle in r[6]]
+    if _found:
+        _f_pass("r2r4_fixture", "timeline recorded %s" % _etype)
+    else:
+        _f_fail("r2r4_fixture", "timeline missing %s (%r)" % (_etype, (rows or [])[-4:]))
 # --- R5 Server Doctor ------------------------------------------------------
 if _f_open_row("Server Doctor", "Scan server", "r5_server_doctor"):
     texts = _f_collect("r5_server_doctor", max_swipes=8)
