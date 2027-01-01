@@ -2816,6 +2816,9 @@ if _f_open_row("Maintenance & storage", "Refresh", "r7_prune_open"):
                         _f_pass("r7_prune", "confirmed prune deleted both candidate backups")
                     else:
                         _f_fail("r7_prune", "confirmed prune did not delete candidates")
+                    # The result line is at the top of the ScrollView, above the
+                    # prune controls, so scroll back up before reading it.
+                    _f_scroll_top("r7_prune_result_scroll")
                     if _f_wait_text("Pruned 2 old managed backup", "r7_prune_done", timeout=15):
                         _f_pass("r7_prune", "UI reported Pruned 2 old managed backup(s)")
                     else:
