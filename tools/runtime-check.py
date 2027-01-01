@@ -482,6 +482,30 @@ def device_path_exists(path):
     return bool(out.strip()) and "No such file" not in out
 
 
+def device_write_file(path, data):
+    """Write bytes (or text) into a file under the app's data dir via run-as."""
+    if isinstance(data, str):
+        data = data.encode("utf-8")
+    remote = "run-as %s sh -c 'cat > \"%s\"'" % (PKG, path.replace("'", "'\\''"))
+    try:
+        p = subprocess.run(["adb", "shell", remote],
+                           input=data, capture_output=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        print("INFO device_write_file timeout: %s" % path)
+        return False
+    if p.returncode != 0:
+        err = p.stderr.decode("utf-8", "replace").strip()
+        print("INFO device_write_file failed: %s (%s)" % (path, err[:160]))
+        return False
+    return True
+
+
+def device_remove(*paths):
+    """Delete paths under the app's data dir via run-as (best effort)."""
+    for path in paths:
+        adb("shell", "run-as", PKG, "rm", "-f", path, check=False)
+
+
 def compute_peak_concurrent(sessions, now=None):
     if now is None:
         now = time.time() * 1000.0
@@ -2684,6 +2708,148 @@ if _f_open_row("Maintenance & storage", "Refresh", "r7_maintenance"):
         else:
             _f_fail("r7_maintenance", "Refresh did not reload screen")
         _f_leave_activity("r7_maintenance_reopen")
+# --- R7 actual prune confirmation and candidate deletion -------------------
+_r7_dir = "/data/data/%s/files/backup_staging" % PKG
+_r7_entries = [
+    # newest -> oldest; keep=5 so indexes 5+ are beyond the keep limit.
+    ("r7_fixture_newest.zip", "202701080900", "STOP", False),
+    ("r7_fixture_stop02.zip", "202701070900", "STOP", False),
+    ("r7_fixture_stop03.zip", "202701060900", "STOP", False),
+    ("r7_fixture_stop04.zip", "202701050900", "STOP", False),
+    ("r7_fixture_stop05.zip", "202701040900", "STOP", False),
+    ("r7_fixture_manual.zip", "202701030900", "MANUAL", False),
+    ("r7_fixture_session.zip", "202701020900", "STOP", True),
+    ("r7_fixture_unknown.zip", "202701010900", "", False),
+    ("r7_fixture_pre.zip", "202612310900", "PRE_RESTORE", False),
+    ("r7_fixture_old_b.zip", "202612300900", "STOP", False),
+    ("r7_fixture_old_a.zip", "202612290900", "STOP", False),
+]
+_r7_candidates = ["r7_fixture_old_a.zip", "r7_fixture_old_b.zip"]
+_r7_protected = [e[0] for e in _r7_entries if e[0] not in _r7_candidates]
+
+def _r7_cleanup():
+    for name, _ts, _trig, has_session in _r7_entries:
+        base = "%s/%s" % (_r7_dir, name)
+        device_remove(base, base + ".meta.json")
+        if has_session:
+            device_remove(base + ".session")
+
+_r7_cleanup()
+adb("shell", "run-as", PKG, "mkdir", "-p", _r7_dir, check=False)
+_r7_created = 0
+for name, ts, trig, has_session in _r7_entries:
+    base = "%s/%s" % (_r7_dir, name)
+    payload = (b"PK\x03\x04" + ("%s" % name).encode("utf-8")).ljust(2048, b"\x00")
+    if (device_write_file(base, payload)
+            and device_write_file(base + ".meta.json",
+                                  '{"serverId":777,"trigger":"%s"}' % trig)):
+        adb("shell", "run-as", PKG, "touch", "-t", ts, base, check=False)
+        if has_session:
+            device_write_file(base + ".session", "{\"active\":true}")
+        _r7_created += 1
+if _r7_created == len(_r7_entries):
+    _f_pass("r7_prune", "created %d real fixture backups in app backup_staging" % _r7_created)
+else:
+    _f_fail("r7_prune", "could create only %d/%d fixture backups" % (_r7_created, len(_r7_entries)))
+if _f_open_row("Maintenance & storage", "Refresh", "r7_prune_open"):
+    cand_ok = False
+    deadline = time.time() + 20
+    while time.time() < deadline:
+        _f_dump("r7_prune_load", retries=2, rounds=1)
+        if _f_find("eligible backup(s)") is not None:
+            cand_ok = True
+            break
+        time.sleep(0.35)
+    texts = _f_collect("r7_prune_candidates", max_swipes=10)
+    _f_require_any("r7_prune", texts, ["2 eligible backup(s)"],
+                   "2 eligible old managed backups shown")
+    _f_require_texts("r7_prune", texts,
+                     ["Keep limit: 5 per server."] + _r7_candidates)
+    n = _f_scroll_find("Prune eligible backups...", "r7_prune_btn2", exact=True)
+    if n is None:
+        _f_fail("r7_prune", "Prune eligible backups button not found")
+    else:
+        en = _f_button_enabled("Prune eligible backups...")
+        if en is True:
+            _f_pass("r7_prune", "prune button enabled with real candidates")
+        else:
+            _f_fail("r7_prune", "prune button enabled=%r expected True" % en)
+        _f_tap_node(n, "r7_prune_open_dialog")
+        if not _f_wait_text("Prune 2 old backup(s)?", "r7_prune_dialog", timeout=10):
+            _f_fail("r7_prune", "prune confirmation dialog did not appear")
+        else:
+            dialog_texts = _f_texts()
+            _f_require_texts("r7_prune_dialog", dialog_texts, [
+                "cannot be undone", "r7_fixture_old_a.zip", "r7_fixture_old_b.zip",
+            ])
+            cancel = _f_find("Cancel", exact=True)
+            if cancel is None:
+                _f_fail("r7_prune", "Cancel button not found in prune dialog")
+            else:
+                _f_tap_node(cancel, "r7_prune_cancel")
+                if _f_wait_gone("Prune 2 old backup(s)?", "r7_prune_cancelled", timeout=8):
+                    _f_pass("r7_prune", "Cancel closed the confirmation dialog")
+                else:
+                    _f_fail("r7_prune", "Cancel did not close the prune dialog")
+            still_there = all(device_path_exists("%s/%s" % (_r7_dir, c)) for c in _r7_candidates)
+            if still_there:
+                _f_pass("r7_prune", "Cancel did not delete the candidate backups")
+            else:
+                _f_fail("r7_prune", "Cancel deleted a candidate backup")
+        if _f_tap_scroll("Prune eligible backups...", "r7_prune_reopen_dialog",
+                         "r7_prune_reopen_dialog", exact=True, top_first=True):
+            if _f_wait_text("Prune 2 old backup(s)?", "r7_prune_dialog2", timeout=10):
+                confirm = _f_find("Prune", exact=True)
+                if confirm is None:
+                    _f_fail("r7_prune", "Prune confirm button not found in dialog")
+                else:
+                    _f_tap_node(confirm, "r7_prune_confirm")
+                    deadline = time.time() + 25
+                    deleted = False
+                    while time.time() < deadline:
+                        if all(not device_path_exists("%s/%s" % (_r7_dir, c))
+                               for c in _r7_candidates):
+                            deleted = True
+                            break
+                        time.sleep(0.5)
+                    if deleted:
+                        _f_pass("r7_prune", "confirmed prune deleted both candidate backups")
+                    else:
+                        _f_fail("r7_prune", "confirmed prune did not delete candidates")
+                    if _f_wait_text("Pruned 2 old managed backup", "r7_prune_done", timeout=15):
+                        _f_pass("r7_prune", "UI reported Pruned 2 old managed backup(s)")
+                    else:
+                        _f_fail("r7_prune", "UI did not report the prune result")
+                    meta_gone = all(not device_path_exists("%s/%s.meta.json" % (_r7_dir, c))
+                                    for c in _r7_candidates)
+                    if meta_gone:
+                        _f_pass("r7_prune", "candidate metadata sidecars were deleted too")
+                    else:
+                        _f_fail("r7_prune", "candidate metadata remained after prune")
+                    protected_ok = True
+                    for name in _r7_protected:
+                        base = "%s/%s" % (_r7_dir, name)
+                        if not device_path_exists(base) or not device_path_exists(base + ".meta.json"):
+                            protected_ok = False
+                            _f_fail("r7_prune", "protected backup was touched: %s" % name)
+                    if any(e[0] == "r7_fixture_session.zip" and e[3] for e in _r7_entries):
+                        if not device_path_exists("%s/r7_fixture_session.zip.session" % _r7_dir):
+                            protected_ok = False
+                            _f_fail("r7_prune", "session sidecar was deleted")
+                    if protected_ok:
+                        _f_pass("r7_prune", "newest/manual/pre-restore/unknown/session backups preserved")
+                    rows = query_events("r7_prune")
+                    pruned_rows = [r for r in (rows or [])
+                                   if len(r) > 6 and r[4] == "backup_pruned"
+                                   and "r7_fixture_old_" in r[6]]
+                    if len(pruned_rows) >= 2:
+                        _f_pass("r7_prune", "timeline stored %d backup_pruned event(s)" % len(pruned_rows))
+                    else:
+                        _f_fail("r7_prune", "timeline missing backup_pruned events (%r)" % (rows[-4:] if rows else None))
+            else:
+                _f_fail("r7_prune", "prune dialog did not reopen")
+    _f_leave_activity("r7_prune_after")
+_r7_cleanup()
 # --- R8 Phone Host Health --------------------------------------------------
 if _f_open_row("Phone Host Health", "Time range", "r8_health"):
     if not _f_wait_text("Window: last 7 day(s)", "r8_loaded", timeout=20):
