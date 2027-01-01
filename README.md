@@ -64,8 +64,8 @@ See `CURRENT_STATE.md` for the authoritative, up-to-date phase, CI status,
 completed work, known problems and next task. Current phase: **feature
 runtime UI verification complete** (code `0a1ccd05`, docs baseline `d03cca00`, tag
 `recovery/20270101-d03cca00`; build + host-JVM tests + static checks and
-API 34 emulator smoke driving R1–R8 and the feature UIs both green; run
-`53069087239`).
+API 34 emulator smoke driving R1–R8 and the feature UIs both green; runs
+`53069087239` and `53078405650`).
 R1–R8 are implemented; the five second-report backlog items are not
 approved. The MineHost migration (`com.minehost.package`) is verified by
 the same CI pipeline.

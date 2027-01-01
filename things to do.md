@@ -49,7 +49,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R1. Off-phone Backup Copy (SAF backup mirror)
 
-**Status: IMPLEMENTED (CI green, `recovery/20261231-2c695ccf`).** See `docs/patches/off-phone-backup.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-2c695ccf`; UI runtime-verified in run `53069087239`).** See `docs/patches/off-phone-backup.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** In addition to on-phone backups (and gated Drive backup), let the owner choose an external folder — SD card, USB drive, or another local folder — through Android's Storage Access Framework (SAF), and automatically copy completed server backups there on a schedule or after each backup. Shows destination status, last copied backup, and failures; manages retention.
 2. **Interesting/different:** Keeps a copy physically off the phone without an account, cloud backend, or PC. Most mobile apps only keep backups inside app storage or force cloud sign-in.
@@ -63,7 +63,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R2. Verified Backups and Restore Drill
 
-**Status: IMPLEMENTED (CI green, `recovery/20261231-cf21e6da`).** See `docs/patches/backup-health.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-cf21e6da`; UI runtime-verified in run `53069087239`).** See `docs/patches/backup-health.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** After a backup is created, verify it is structurally complete and restorable — not just that a file exists. Check archive/ZIP integrity, required world files (`level.dat`, region files, player data), checksums/sizes; periodically (or on demand) run a **restore drill** into a scratch location using the real restore path, confirm the world loads/parses, then delete the scratch copy and record the result. Show a backup-health status and warn when verification fails.
 2. **Interesting/different:** Most backup UIs show "backup succeeded" when only the copy finished. MineHost would prove restorability by actually exercising the restore pipeline on-phone, locally.
@@ -77,7 +77,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R3. Safe Update Checkpoints (update with automatic rollback)
 
-**Status: IMPLEMENTED (CI green, `recovery/20261231-a9bfabea`).** See `docs/patches/update-checkpoints.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-a9bfabea`; UI runtime-verified in run `53069087239`).** See `docs/patches/update-checkpoints.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Before an update that can affect the server (server software/jar or loader update, add-on update batch, world/format-affecting operation — clarify whether app updates are included), automatically create a checkpoint of the world, configs, and add-on set. After the update, run a health check (start/readiness/stability window). If the server fails to start, crash-loops, or is unhealthy beyond the threshold, automatically roll back to the checkpoint and report what happened; keep the old version available.
 2. **Interesting/different:** Updates that can break a phone-hosted server are rolled back automatically, without the owner manually hunting files or reinstalling; checkpoint is tied to the update action itself.
@@ -91,7 +91,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R4. Selective Restore
 
-**Status: IMPLEMENTED (CI green, `recovery/20261231-081cbe7b`).** See `docs/patches/selective-restore.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-081cbe7b`; UI runtime-verified in run `53069087239`).** See `docs/patches/selective-restore.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Restore only part of a backup instead of the whole world: one dimension (Nether/End), selected region/chunk area, one player's data/inventory, or config/add-on files, with a preview of what changes. Always takes a safety snapshot first and reports exactly what was replaced.
 2. **Interesting/different:** Full-backup restore is all-or-nothing and punishes innocent players; selective restore is the missing surgical option. It is the direct precursor to the second report's World Rewind granularity.
@@ -105,7 +105,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R5. Server Doctor (local crash / startup explainer)
 
-**Status: IMPLEMENTED (CI green, `recovery/20261231-48e21a59`).** See `docs/patches/server-doctor.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-48e21a59`; UI runtime-verified in run `53069087239`).** See `docs/patches/server-doctor.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Read local server logs, crash reports, and exit/kill reasons and explain in plain language what likely went wrong and what to try next — e.g., port already in use, wrong Java/server version, out-of-memory, add-on error/incompatibility, world corruption, missing dependency, storage full, permission problem, phone/thermal kill. Runs fully offline, with the relevant log lines shown.
 2. **Interesting/different:** Existing AI crash analysis is a gated/backend-dependent surface; Server Doctor is a deterministic, local, privacy-preserving explainer with no upload. It turns unreadable stack traces into actionable steps for beginners.
@@ -119,7 +119,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R6. Lag Report (plain-language performance diagnosis)
 
-**Status: IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/lag-report.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/lag-report.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Produce a local, human-readable "why is my server lagging?" report from real measured data: TPS/MSPT trends, tick time, entities/chunks, memory/heap pressure, phone thermal state, CPU load, and what was happening at the time (players online, recent add-on changes, backups/pregen running). Tells the owner whether the bottleneck looks like server/world, phone/thermal, memory, or background work, with evidence and suggested next steps. Exportable for support.
 2. **Interesting/different:** Spark/profilers exist but confuse many users; this is a guided interpretation of MineHost's own telemetry that already collects performance history. Not a replacement for spark, and must not fabricate numbers.
@@ -133,7 +133,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R7. Event-triggered Maintenance and Storage Guard
 
-**Status: IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/maintenance-storage-guard.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/maintenance-storage-guard.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Extend scheduled tasks beyond fixed times: run maintenance in response to real conditions — low free storage, rapid storage growth, backup size growth, long idle server, player leave/join patterns, after add-on update, after crash, before phone battery/thermal limits. Includes a **storage guard** that monitors free space and world/backup growth, warns before the phone fills, and can safely prune old snapshots/backups per retention policy, pause pregen/capture, or recommend World Diet. Existing "only with players" condition stays respected.
 2. **Interesting/different:** Most apps offer only cron-style schedules; MineHost can react to actual phone constraints (storage is scarce on phones) and to server events with real data.
@@ -147,7 +147,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R8. Phone Host Health (long-run phone health history)
 
-**Status: IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/phone-host-health.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20270101-dac7d7d4`; UI runtime-verified in run `53069087239`, final docs baseline `recovery/20270101-d03cca00`).** See `docs/patches/phone-host-health.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Keep a long-term local history of how hosting affects the phone: hosting uptime, battery charge/charging state, battery temperature, thermal status/headroom, memory pressure/process kills, storage trend, restarts/crashes, and hours hosted per day/week. Show trends and plain-language guidance about what is wearing the phone (heat exposure, deep discharge, full-storage periods) and whether to improve cooling/charging habits.
 2. **Interesting/different:** No server panel reports the health of the *hardware host*. For phone hosting, the phone is the most fragile and expensive part; this makes MineHost care about the device, not only the server.
@@ -492,7 +492,7 @@ Combined order emphasizing reusable foundations and lowest-risk first delivery:
 
 # 7. Session log — runtime smoke-test harness optimization (non-feature, 2026-12-31)
 
-This work was requested after the research reports and is **not** one of the 13 feature proposals; no feature implementation was part of this session (R1–R5 were implemented later, see `CURRENT_STATE.md`).
+This work was requested after the research reports and is **not** one of the 13 feature proposals; no feature implementation was part of this session (R1–R8 were implemented later, see `CURRENT_STATE.md`).
 
 ## Problem investigated
 - The emulator smoke UI driver `tools/runtime-check.py` appeared to spend 6–9 seconds per UI interaction even though `adb shell input tap` itself is fast.
