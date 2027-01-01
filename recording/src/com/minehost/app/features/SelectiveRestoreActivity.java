@@ -540,7 +540,7 @@ public final class SelectiveRestoreActivity extends Activity {
 
     private void populateFromInfo(final SelectiveRestorePolicy.BackupInfo info) {
         populatedInfo = info;
-        populatedFor = info.zip != null ? info.zip.getName() : "";
+        populatedFor = currentBackup != null ? currentBackup.getName() : "";
         selectedPlayer = "";
         selectedConfigs.clear();
 
@@ -729,8 +729,17 @@ public final class SelectiveRestoreActivity extends Activity {
             boolean scanned = currentBackup != null
                     && currentBackup.getName().equals(SelectiveRestore.scannedBackupName());
             if (scanned && info != null && info != populatedInfo) {
-                populateFromInfo(info);
-                previewRequestKey = "";
+                String name = currentBackup != null ? currentBackup.getName() : "";
+                boolean sameBackup = populatedInfo != null && name.length() > 0
+                        && name.equals(populatedFor);
+                if (sameBackup) {
+                    // Preview/apply/undo rescans replace the info object for the
+                    // same backup; keep the current selection and preview key.
+                    populatedInfo = info;
+                } else {
+                    populateFromInfo(info);
+                    previewRequestKey = "";
+                }
             }
             boolean busy = SelectiveRestore.isBusy();
 
