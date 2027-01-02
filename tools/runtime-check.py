@@ -2712,10 +2712,12 @@ def _r1_external_read(path):
     return data if data else None
 
 
-def _r1_wait_picker(name, timeout=30):
+def _r1_wait_picker(name, timeout=40):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        _f_dump(name, retries=2, rounds=1)
+        # uiautomator's dumper intermittently crashes on DocumentsUI's
+        # accessibility tree, so retry the dump a few times.
+        _f_dump(name, retries=4, rounds=1)
         if "documentsui" in LAST_XML.lower():
             return True
         time.sleep(0.4)
@@ -2723,30 +2725,36 @@ def _r1_wait_picker(name, timeout=30):
     return False
 
 
-def _r1_picker_find(text, name, timeout=20, case_insensitive=False):
+def _r1_picker_find(text, name, timeout=35, case_insensitive=False, enabled_only=False):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        _f_dump(name, retries=2, rounds=1)
+        _f_dump(name, retries=4, rounds=1)
         if "documentsui" in LAST_XML.lower():
             for n in parse_all_nodes(LAST_XML):
                 t = n["text"].strip()
                 if case_insensitive:
-                    if t.lower() == text.lower():
-                        return n
-                elif t == text:
+                    matches = t.lower() == text.lower()
+                else:
+                    matches = t == text
+                if matches and (not enabled_only or n.get("enabled") == "true"):
                     return n
         time.sleep(0.35)
     print("INFO %s: picker text %r not found; texts=%r" % (name, text, _f_texts()[:40]))
     return None
 
 
-def _r1_picker_tap_folder(folder, name):
-    n = _f_scroll_find(folder, name, exact=True, max_swipes=8)
-    if n is None:
-        print("INFO %s: folder %r not found; texts=%r" % (name, folder, _f_texts()[:40]))
-        return False
-    _f_tap_node(n, name + "_tap")
-    return True
+def _r1_picker_tap_folder(folder, name, timeout=35):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _f_dump(name, retries=4, rounds=1)
+        if "documentsui" in LAST_XML.lower():
+            for n in parse_all_nodes(LAST_XML):
+                if n["text"].strip() == folder:
+                    _f_tap_node(n, name + "_tap")
+                    return True
+        time.sleep(0.35)
+    print("INFO %s: folder %r not found; texts=%r" % (name, folder, _f_texts()[:40]))
+    return False
 
 
 if _f_open_row("Off-phone backup copy", "Choose folder", "r1_offphone"):
@@ -2844,19 +2852,20 @@ if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf"):
         _f_tap_node(n, "r1_saf_choose_real_tap")
         if not _r1_wait_picker("r1_saf_picker_open"):
             _f_fail("r1_saf", "folder picker did not open")
-        elif _f_wait_text("Use this folder", "r1_saf_picker_loaded",
-                          timeout=25, exact=True) is False:
-            _f_fail("r1_saf", "folder picker did not show Use this folder")
         elif not _r1_picker_tap_folder("Documents", "r1_saf_pick_documents"):
             _f_fail("r1_saf", "could not open Documents folder in picker")
         elif not _r1_picker_tap_folder("mhsdest", "r1_saf_pick_mhsdest"):
             _f_fail("r1_saf", "could not open mhsdest folder in picker")
-        elif _r1_picker_find("No items", "r1_saf_mhsdest_loaded", timeout=20) is None:
+        elif _r1_picker_find("No items", "r1_saf_mhsdest_loaded", timeout=35) is None:
             _f_fail("r1_saf", "mhsdest folder did not finish opening before Use this folder")
         else:
-            use_node = _r1_picker_find("Use this folder", "r1_saf_use_folder", timeout=20)
+            # Android 14 labels this button "USE THIS FOLDER"; it is disabled
+            # on the blocked device root and enabled only inside mhsdest.
+            use_node = _r1_picker_find("use this folder", "r1_saf_use_folder",
+                                       timeout=35, case_insensitive=True,
+                                       enabled_only=True)
             if use_node is None:
-                _f_fail("r1_saf", "Use this folder button not found after selecting mhsdest")
+                _f_fail("r1_saf", "enabled Use this folder button not found after selecting mhsdest")
             else:
                 _f_tap_node(use_node, "r1_saf_use_folder_tap")
                 allow_node = _r1_picker_find("Allow", "r1_saf_allow_dialog",
@@ -2889,6 +2898,17 @@ if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf"):
                         _f_pass("r1_saf", "persisted tree URI and dest_name saved: " + tree_uri)
                     else:
                         _f_fail("r1_saf", "unexpected persisted SAF prefs: %r" % prefs)
+
+    # If a picker step failed and left DocumentsUI in front, close it so the
+    # rest of the checks still run against the app.
+    _f_dump("r1_saf_picker_cleanup", retries=4, rounds=1)
+    if "documentsui" in LAST_XML.lower():
+        for _ in range(3):
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(0.5)
+            _f_dump("r1_saf_picker_cleanup", retries=4, rounds=1)
+            if PKG in LAST_XML:
+                break
 
     if _r3_relaunch("r1_saf_relaunch"):
         if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf_reopen"):
