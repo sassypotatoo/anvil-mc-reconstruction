@@ -2681,6 +2681,74 @@ if _f_open_row("Tap & Share", "Your profile", "tapshare"):
         if _f_leave_activity("tapshare"):
             _f_pass("tapshare", "returned to Profile")
 # --- R1 Off-phone backup ---------------------------------------------------
+_R1_FIXTURE = "r1_saf_fixture.zip"
+_R1_DEST = "/storage/emulated/0/Documents/mhsdest"
+_R1_PREFS = "/data/data/%s/shared_prefs/minehost_offphone_backup.xml" % PKG
+_R1_MANIFEST = "minehost-offphone-manifest.json"
+
+
+def _r1_prefs_values():
+    data, _err = read_device_file(_R1_PREFS)
+    if not data:
+        return {}
+    try:
+        root = ET.fromstring(data.decode("utf-8", "replace"))
+    except ET.ParseError:
+        return {}
+    out = {}
+    for e in root.findall("string"):
+        name = e.attrib.get("name", "")
+        if name:
+            out[name] = e.text or ""
+    return out
+
+
+def _r1_external_read(path):
+    try:
+        data = adb("exec-out", "cat", path, check=False, binary=True, timeout=30)
+    except Exception as e:
+        print("INFO r1 external read %s failed: %s" % (path, e))
+        return None
+    return data if data else None
+
+
+def _r1_wait_picker(name, timeout=30):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _f_dump(name, retries=2, rounds=1)
+        if "documentsui" in LAST_XML.lower():
+            return True
+        time.sleep(0.4)
+    print("INFO %s: picker package not seen; texts=%r" % (name, _f_texts()[:30]))
+    return False
+
+
+def _r1_picker_find(text, name, timeout=20, case_insensitive=False):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _f_dump(name, retries=2, rounds=1)
+        if "documentsui" in LAST_XML.lower():
+            for n in parse_all_nodes(LAST_XML):
+                t = n["text"].strip()
+                if case_insensitive:
+                    if t.lower() == text.lower():
+                        return n
+                elif t == text:
+                    return n
+        time.sleep(0.35)
+    print("INFO %s: picker text %r not found; texts=%r" % (name, text, _f_texts()[:40]))
+    return None
+
+
+def _r1_picker_tap_folder(folder, name):
+    n = _f_scroll_find(folder, name, exact=True, max_swipes=8)
+    if n is None:
+        print("INFO %s: folder %r not found; texts=%r" % (name, folder, _f_texts()[:40]))
+        return False
+    _f_tap_node(n, name + "_tap")
+    return True
+
+
 if _f_open_row("Off-phone backup copy", "Choose folder", "r1_offphone"):
     texts = _f_collect("r1_offphone", max_swipes=8)
     _f_require_texts("r1_offphone", texts, [
@@ -2724,6 +2792,211 @@ if _f_open_row("Off-phone backup copy", "Choose folder", "r1_offphone"):
     else:
         _f_fail("r1_offphone", "keep selector default (5) not shown")
     _f_leave_activity("r1_offphone")
+
+# --- R1 real SAF picker, persisted grant, verified copy, removal -----------
+import hashlib
+import json
+fixture_bytes = _r2r4_backup_zip_bytes()
+fixture_sha = hashlib.sha256(fixture_bytes).hexdigest()
+if not _r2r4_write("%s/%s" % (_R2R4_STAGING, _R1_FIXTURE), fixture_bytes):
+    _f_fail("r1_saf", "could not seed local backup fixture")
+adb("shell", "rm", "-rf", _R1_DEST, check=False)
+adb("shell", "mkdir", "-p", _R1_DEST, check=False)
+
+if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf"):
+    if _f_wait_scroll_find("1 completed local backup(s). Newest: " + _R1_FIXTURE,
+                           "r1_saf_local", timeout=20) is not None:
+        _f_pass("r1_saf", "seeded local backup listed on device")
+    else:
+        _f_fail("r1_saf", "seeded local backup not shown")
+    n = _f_scroll_find("Choose folder", "r1_saf_choose_cancel", exact=True, top_first=True)
+    if n is None:
+        _f_fail("r1_saf", "Choose folder button not found for cancel test")
+    else:
+        _f_tap_node(n, "r1_saf_choose_cancel_tap")
+        if not _r1_wait_picker("r1_saf_cancel_picker_open"):
+            _f_fail("r1_saf", "folder picker did not open (cancel test)")
+        else:
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            deadline = time.time() + 15
+            cancel_ok = False
+            while time.time() < deadline:
+                _f_dump("r1_saf_cancelled", retries=2, rounds=1)
+                if (PKG in LAST_XML
+                        and _f_find("No folder chosen", exact=True) is not None
+                        and _f_find("Choose folder", exact=True) is not None):
+                    cancel_ok = True
+                    break
+                time.sleep(0.4)
+            prefs = _r1_prefs_values()
+            if cancel_ok:
+                if "tree_uri" not in prefs:
+                    _f_pass("r1_saf", "picker cancel returned with no folder and no saved tree URI")
+                else:
+                    _f_fail("r1_saf", "picker cancel saved a tree URI unexpectedly: %r" % prefs)
+            else:
+                _f_fail("r1_saf", "picker cancel did not restore No folder chosen state")
+
+    n = _f_scroll_find("Choose folder", "r1_saf_choose_real", exact=True, top_first=True)
+    if n is None:
+        _f_fail("r1_saf", "Choose folder button not found for selection test")
+    else:
+        _f_tap_node(n, "r1_saf_choose_real_tap")
+        if not _r1_wait_picker("r1_saf_picker_open"):
+            _f_fail("r1_saf", "folder picker did not open")
+        elif _f_wait_text("Use this folder", "r1_saf_picker_loaded",
+                          timeout=25, exact=True) is False:
+            _f_fail("r1_saf", "folder picker did not show Use this folder")
+        elif not _r1_picker_tap_folder("Documents", "r1_saf_pick_documents"):
+            _f_fail("r1_saf", "could not open Documents folder in picker")
+        elif not _r1_picker_tap_folder("mhsdest", "r1_saf_pick_mhsdest"):
+            _f_fail("r1_saf", "could not open mhsdest folder in picker")
+        elif _r1_picker_find("No items", "r1_saf_mhsdest_loaded", timeout=20) is None:
+            _f_fail("r1_saf", "mhsdest folder did not finish opening before Use this folder")
+        else:
+            use_node = _r1_picker_find("Use this folder", "r1_saf_use_folder", timeout=20)
+            if use_node is None:
+                _f_fail("r1_saf", "Use this folder button not found after selecting mhsdest")
+            else:
+                _f_tap_node(use_node, "r1_saf_use_folder_tap")
+                allow_node = _r1_picker_find("Allow", "r1_saf_allow_dialog",
+                                             timeout=20, case_insensitive=True)
+                if allow_node is None:
+                    _f_fail("r1_saf", "SAF confirmation Allow button not found")
+                else:
+                    _f_tap_node(allow_node, "r1_saf_allow_tap")
+                    if _f_wait_text("Folder: mhsdest", "r1_saf_selected",
+                                    timeout=30, exact=True):
+                        if _f_wait_text("Ready. Automatic copies run when a backup finishes.",
+                                        "r1_saf_ready", timeout=10, exact=True):
+                            _f_pass("r1_saf", "real folder selection returned to app as ready")
+                        else:
+                            _f_fail("r1_saf", "selected destination did not become ready")
+                    else:
+                        _f_fail("r1_saf", "app did not show Folder: mhsdest after selection")
+                    expected_tree = "content://com.android.externalstorage.documents/tree/primary%3ADocuments%2Fmhsdest"
+                    deadline = time.time() + 8
+                    prefs = {}
+                    while time.time() < deadline:
+                        prefs = _r1_prefs_values()
+                        if prefs.get("tree_uri", "").rstrip("/") == expected_tree:
+                            break
+                        time.sleep(0.3)
+                    tree_uri = prefs.get("tree_uri", "")
+                    if (tree_uri.rstrip("/") == expected_tree
+                            and prefs.get("dest_name") == "mhsdest"
+                            and prefs.get("last_status") == "ready"):
+                        _f_pass("r1_saf", "persisted tree URI and dest_name saved: " + tree_uri)
+                    else:
+                        _f_fail("r1_saf", "unexpected persisted SAF prefs: %r" % prefs)
+
+    if _r3_relaunch("r1_saf_relaunch"):
+        if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf_reopen"):
+            if (_f_wait_scroll_find("Folder: mhsdest", "r1_saf_reopen_folder",
+                                    exact=True, timeout=20) is not None
+                    and _f_wait_scroll_find("Ready. Automatic copies run when a backup finishes.",
+                                            "r1_saf_reopen_ready", exact=True, timeout=10) is not None):
+                _f_pass("r1_saf", "persisted SAF grant survived force-stop and app relaunch")
+            else:
+                _f_fail("r1_saf", "destination not available after process restart")
+
+            if _f_wait_scroll_find("1 completed local backup(s). Newest: " + _R1_FIXTURE,
+                                   "r1_saf_relaunch_local", timeout=15) is None:
+                _f_fail("r1_saf", "local fixture missing after relaunch")
+
+            copy_node = _f_scroll_find("Copy latest backup now", "r1_saf_copy_btn",
+                                       exact=True, top_first=True)
+            if copy_node is None:
+                _f_fail("r1_saf", "Copy latest backup now button missing with destination ready")
+            else:
+                en = _f_button_enabled("Copy latest backup now")
+                if en is True:
+                    _f_pass("r1_saf", "copy button enabled with available folder")
+                    _f_tap_node(copy_node, "r1_saf_copy_tap")
+                    deadline = time.time() + 30
+                    result_node = None
+                    while time.time() < deadline:
+                        result_node = _f_scroll_find(
+                            "Last result: Copied and verified " + _R1_FIXTURE,
+                            "r1_saf_copy_result_scan", exact=False, max_swipes=8,
+                            top_first=True)
+                        if result_node is not None:
+                            break
+                        time.sleep(0.5)
+                    if result_node is None:
+                        _f_fail("r1_saf", "UI did not report copied and verified fixture")
+                    else:
+                        _f_pass("r1_saf", "UI reported Last result: Copied and verified")
+                        sha_node = _f_scroll_find("SHA-256 " + fixture_sha[:12],
+                                                  "r1_saf_copy_sha_ui", exact=False,
+                                                  max_swipes=8, top_first=True)
+                        if sha_node is not None:
+                            _f_pass("r1_saf", "UI lists copied backup with SHA-256 " + fixture_sha[:12] + "…")
+                        else:
+                            _f_fail("r1_saf", "copied backup SHA-256 prefix not shown in UI")
+                    copied = _r1_external_read(_R1_DEST + "/" + _R1_FIXTURE)
+                    if copied == fixture_bytes:
+                        _f_pass("r1_saf", "destination file bytes match fixture (SHA-256 %s)" % fixture_sha[:12])
+                    else:
+                        _f_fail("r1_saf", "destination copy missing or bytes differ (read %s bytes)"
+                                % (None if copied is None else len(copied)))
+                    manifest_bytes = _r1_external_read(_R1_DEST + "/" + _R1_MANIFEST)
+                    if not manifest_bytes:
+                        _f_fail("r1_saf", "destination manifest missing")
+                    else:
+                        try:
+                            manifest = json.loads(manifest_bytes.decode("utf-8"))
+                        except Exception as e:
+                            _f_fail("r1_saf", "destination manifest unreadable: %s" % e)
+                            manifest = None
+                        if manifest is not None:
+                            copies = manifest.get("copies") or []
+                            ok_entry = (len(copies) == 1 and copies[0].get("name") == _R1_FIXTURE
+                                        and copies[0].get("size") == len(fixture_bytes)
+                                        and copies[0].get("sha256") == fixture_sha
+                                        and copies[0].get("source") == _R1_FIXTURE
+                                        and int(copies[0].get("copiedAt") or 0) > 0)
+                            if ok_entry:
+                                _f_pass("r1_saf", "manifest records name, size, source and full SHA-256")
+                            else:
+                                _f_fail("r1_saf", "manifest entry incorrect: %r" % copies)
+                elif en is False:
+                    _f_fail("r1_saf", "copy button disabled even though destination is available")
+                else:
+                    _f_fail("r1_saf", "could not read copy button state with available folder")
+
+            adb("shell", "rm", "-rf", _R1_DEST, check=False)
+            time.sleep(0.6)
+
+    if _f_leave_activity("r1_saf_after_copy"):
+        if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf_unavail"):
+            texts = _f_collect("r1_saf_unavail", max_swipes=8)
+            _f_require_texts("r1_saf_unavail", texts, [
+                "Destination unavailable",
+                "Folder unavailable (permission revoked, storage removed or folder deleted). Tap Choose folder to pick it again.",
+                "Destination unavailable (permission revoked, storage removed or folder deleted)",
+                "1 completed local backup(s). Newest: " + _R1_FIXTURE,
+            ])
+            if any("Folder: mhsdest" in t or "Ready. Automatic copies run" in t for t in texts):
+                _f_fail("r1_saf_unavail", "unavailable destination still appeared ready")
+            else:
+                _f_pass("r1_saf_unavail", "removed folder no longer appears ready")
+            for btn in ("Copy latest backup now", "Copy all local backups"):
+                if _f_scroll_find(btn, "r1_saf_unavail_" + btn, exact=True,
+                                  top_first=True) is None:
+                    _f_fail("r1_saf_unavail", "%s button not found" % btn)
+                else:
+                    en = _f_button_enabled(btn)
+                    if en is False:
+                        _f_pass("r1_saf_unavail", "%s disabled when folder removed" % btn)
+                    else:
+                        _f_fail("r1_saf_unavail", "%s enabled when folder removed (state=%r)"
+                                % (btn, en))
+            _f_leave_activity("r1_saf_unavail_end")
+
+device_remove("%s/%s" % (_R2R4_STAGING, _R1_FIXTURE))
+adb("shell", "run-as", PKG, "rm", "-rf",
+    "/data/data/%s/files/offphone_pending" % PKG, check=False)
 # --- R2 Backup health ------------------------------------------------------
 if _f_open_row("Backup health & restore drill", "Verify all backups", "r2_backup_health"):
     texts = _f_collect("r2_backup_health", max_swipes=8)
