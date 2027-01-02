@@ -82,12 +82,26 @@
   pending WorkManager `BackupUploadWorker` treats it as a failed Drive
   upload and deletes it (observed in run `53240939592`); the persisted SAF
   grant check itself is unaffected.
+  Security lock delete-gating is now runtime-tested end-to-end: commit
+  `215cde7c`, run `53260389075` (green, both jobs; smoke job 46m31s)
+  exercises the enabled lock on the created server via server-card More
+  actions → Delete server. The real PIN prompt names the server; Cancel keeps
+  the server; wrong PIN `0000` shows `Wrong PIN. 4 attempts left.` and keeps
+  it; correct PIN `1234` resumes the real `Delete Server?` confirmation
+  naming the server; Cancel on the confirmation closes the dialog and keeps
+  the server. Button taps are direct node taps: the earlier run
+  `53255515843` was cancelled at the old 45-minute smoke limit and also
+  exposed that the harness swipe dismissed the dialog without hitting Cancel
+  (a false pass). The test now requires the real Cancel tap and asserts the
+  dialog closes. The smoke job timeout was raised to 60 minutes
+  (`.github/workflows/android.yml`) because previous green runs already
+  took 43–44 minutes.
   Runtime-tested vs not tested (nothing faked): two-device Nearby Tap &
   Share, real reboot boot-start, 30-minute growth history and low-storage
-  fill, API 26/29 thermal gating, Security lock delete-gating, QS tile click
-  lifecycle, and physical USB/SD hot-unplug/permission revocation (the
-  unavailable-destination path was exercised via folder deletion) remain
-  implemented/static/JVM verified but not exercised end-to-end in CI.
+  fill, API 26/29 thermal gating, QS tile click lifecycle, and physical
+  USB/SD hot-unplug/permission revocation (the unavailable-destination path
+  was exercised via folder deletion) remain implemented/static/JVM verified
+  but not exercised end-to-end in CI.
   Earlier phase:
 - **R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard, R8 Phone Host Health — COMPLETE (CI green):**
   three diagnostics/automation features from `things to do.md`, built on two
@@ -992,7 +1006,7 @@ recovery-point scheme).
    - remaining non-UI feature paths listed in the feature runtime UI
      verification entry above (physical USB/SD hot-unplug and permission
      revocation for R1; real reboot boot-start, 30-minute growth/low-storage
-     fill, API 26/29 thermal gating, Security lock delete-gating);
+     fill, API 26/29 thermal gating);
    - world import/restore event triggers and scheduled/crash restart event
      triggers (implemented, Smali hooks and static assertions verified);
    - add-on updated/removed event runtime triggers (`addon_added` observed
@@ -1039,7 +1053,8 @@ recovery-point scheme).
   running), Automation panel (time-based tasks only; 5-minute daily window),
   expanded Analytics (uptime only for the selected server and only with
   recorded lifecycle events), Security lock (currently gates only server
-  deletion from `ServersFragment.t0`; optional device-credential fallback),
+  deletion from `ServersFragment.t0`; delete-gating runtime-verified in run
+  `53260389075`; optional device-credential fallback),
   and Tap & Share (Nearby sessions and two-device transfer not exercised in
   CI; friend/request sync local to the live Nearby session; snapshot import
   produces a server entry that requires review/configuration before starting;
@@ -1086,7 +1101,7 @@ recovery-point scheme).
    verification entry above): physical USB/SD hot-unplug and permission
    revocation for R1, two-device Nearby Tap & Share, real reboot boot-start,
    30-minute growth history/low-storage fill, API 26/29 thermal gating,
-   Security lock delete-gating, QS tile click lifecycle, plus world
+   QS tile click lifecycle, plus world
    import/restore events, scheduled/crash restart events, add-on update/remove
    events and a live Bedrock/Geyser join where feasible.
 3. Runtime verification remaining: remaining gated surfaces on-device where
