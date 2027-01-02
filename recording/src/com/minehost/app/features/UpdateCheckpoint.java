@@ -314,6 +314,14 @@ public final class UpdateCheckpoint {
             if (ctx == null || serverId < 0) return;
             UpdateCheckpointPolicy.Attempt a = loadAttempt(ctx, serverId);
             if (a == null) return;
+            if (a.state == UpdateCheckpointPolicy.STATE_STARTING
+                    || a.state == UpdateCheckpointPolicy.STATE_AWAITING_SOAK) {
+                // A previous launch never finished its health check and no termination
+                // callback reached us (crash loop / process kill while starting or soaking).
+                rollbackBlocking(ctx, a,
+                        "Previous post-update health check did not complete (interrupted before readiness or stability check)");
+                return;
+            }
             if (a.state != UpdateCheckpointPolicy.STATE_AWAITING_START) return;
             a.state = UpdateCheckpointPolicy.STATE_STARTING;
             a.launchAt = System.currentTimeMillis();
