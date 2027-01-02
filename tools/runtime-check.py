@@ -27,6 +27,8 @@ import xml.etree.ElementTree as ET
 
 OUT = os.environ.get("SMOKE_LOG_DIR", "smoke-logs")
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DUMP_BUDGET_S = 20  # max seconds spent on retries for one ui_dump()
+DUMP_RETRY_SLEEP_S = 0.4
 LAST_XML = ""
 DEVICE_DB = "/data/data/com.minehost.package/files/minehost_events.db"
 os.makedirs(OUT, exist_ok=True)
@@ -98,17 +100,25 @@ def _dump_once():
 def ui_dump(name, retries=3, rounds=3):
     global ALL_TEXTS, LAST_XML
     last_err = ""
+    started = time.time()
     for _ in range(rounds):
         xml = None
         for attempt in range(retries):
             xml, last_err = _dump_once()
             if xml is not None:
                 break
+            # Cap retry time: a live/dynamic screen can make each dump fail
+            # slowly (uiautomator waits for idle). Do not burn minutes here;
+            # callers that poll will try again on their next iteration.
+            if time.time() - started >= DUMP_BUDGET_S:
+                break
             if attempt + 1 < retries:
-                time.sleep(0.4)
+                time.sleep(DUMP_RETRY_SLEEP_S)
         if xml is None:
             # Could not capture the hierarchy (screen too dynamic). Retry the
             # whole capture a little later before giving up.
+            if time.time() - started >= DUMP_BUDGET_S:
+                break
             time.sleep(0.5)
             continue
         if PKG not in xml and (
@@ -192,7 +202,7 @@ def wait_for_id(rid, name, timeout=25):
     deadline = time.time() + timeout
     last = {}
     while time.time() < deadline:
-        nodes = ui_dump(name)
+        nodes = ui_dump(name, retries=1, rounds=1)
         if nodes:
             last = nodes
         if rid in nodes:
@@ -209,7 +219,7 @@ def wait_for_theme_applied(name, timeout=20):
     deadline = time.time() + timeout
     last_ids = []
     while time.time() < deadline:
-        nodes = ui_dump(name)
+        nodes = ui_dump(name, retries=1, rounds=1)
         last_ids = sorted(nodes)
         if "themeDraculaCard" not in nodes and any(
             "Dracula" in t for t in ALL_TEXTS
@@ -268,7 +278,7 @@ def advance_to(next_rid, retap_rid, label, name, timeout=75):
     last = {}
     last_retap = time.time()
     while time.time() < deadline:
-        nodes = ui_dump(name)
+        nodes = ui_dump(name, retries=1, rounds=1)
         if next_rid in nodes:
             return nodes
         if nodes:
@@ -312,7 +322,7 @@ def wait_for_text(substr, name, timeout=25, exact=False):
     deadline = time.time() + timeout
     last = []
     while time.time() < deadline:
-        ui_dump(name)
+        ui_dump(name, retries=1, rounds=1)
         all_nodes = parse_all_nodes(LAST_XML)
         last = [n["text"] for n in all_nodes]
         for n in all_nodes:
@@ -326,7 +336,8 @@ def wait_for_text(substr, name, timeout=25, exact=False):
 def tap_text(substr, label, name=None, timeout=25, exact=False, index=0):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        ui_dump(name or ("tap_" + re.sub(r"[^A-Za-z0-9]+", "_", label)))
+        ui_dump(name or ("tap_" + re.sub(r"[^A-Za-z0-9]+", "_", label)),
+                retries=1, rounds=1)
         matches = []
         for n in parse_all_nodes(LAST_XML):
             if (n["text"] == substr) if exact else (substr in n["text"]):
@@ -2233,7 +2244,7 @@ def _f_tap_node(n, label):
 def _f_wait_text(substr, name, timeout=18, exact=False):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        _f_dump(name, retries=2, rounds=1)
+        _f_dump(name, retries=1, rounds=1)
         if _f_find(substr, exact=exact) is not None:
             return True
         time.sleep(0.35)
@@ -2243,7 +2254,7 @@ def _f_wait_text(substr, name, timeout=18, exact=False):
 def _f_wait_gone(substr, name, timeout=8):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        _f_dump(name, retries=2, rounds=1)
+        _f_dump(name, retries=1, rounds=1)
         if _f_find(substr) is None:
             return True
         time.sleep(0.35)
@@ -2252,16 +2263,13 @@ def _f_wait_gone(substr, name, timeout=8):
 
 def _f_scroll_top(name, max_swipes=6):
     prev = None
-    stagnant = 0
     for i in range(max_swipes):
         _f_dump("%s_top_%02d" % (name, i), retries=2, rounds=1)
-        sig = tuple(_f_texts()[:8])
+        sig = tuple(_f_texts())
         if sig == prev:
-            stagnant += 1
-            if stagnant >= 2:
-                break
-        else:
-            stagnant = 0
+            # A swipe at the top changes nothing: reuse this dump as the
+            # current screen state instead of dumping/swiping again.
+            return
         prev = sig
         _f_swipe(up=False)
     _f_dump(name + "_top", retries=2, rounds=1)
@@ -2343,7 +2351,7 @@ def _f_wait_scroll_find(substr, name, exact=False, timeout=25):
 def _f_wait_top_text(substr, name, timeout=20):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        _f_dump(name, retries=2, rounds=1)
+        _f_dump(name, retries=1, rounds=1)
         if _f_find(substr) is not None:
             return True
         time.sleep(0.45)
@@ -2972,8 +2980,8 @@ def _r1_wait_picker(name, timeout=40):
     deadline = time.time() + timeout
     while time.time() < deadline:
         # uiautomator's dumper intermittently crashes on DocumentsUI's
-        # accessibility tree, so retry the dump a few times.
-        _f_dump(name, retries=4, rounds=1)
+        # accessibility tree, so retry the dump a couple of times.
+        _f_dump(name, retries=2, rounds=1)
         if "documentsui" in LAST_XML.lower():
             return True
         time.sleep(0.4)
@@ -2984,7 +2992,7 @@ def _r1_wait_picker(name, timeout=40):
 def _r1_picker_find(text, name, timeout=35, case_insensitive=False, enabled_only=False):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        _f_dump(name, retries=4, rounds=1)
+        _f_dump(name, retries=2, rounds=1)
         if "documentsui" in LAST_XML.lower():
             for n in parse_all_nodes(LAST_XML):
                 t = n["text"].strip()
@@ -3002,7 +3010,7 @@ def _r1_picker_find(text, name, timeout=35, case_insensitive=False, enabled_only
 def _r1_picker_tap_folder(folder, name, timeout=35):
     deadline = time.time() + timeout
     while time.time() < deadline:
-        _f_dump(name, retries=4, rounds=1)
+        _f_dump(name, retries=2, rounds=1)
         if "documentsui" in LAST_XML.lower():
             for n in parse_all_nodes(LAST_XML):
                 if n["text"].strip() == folder:
@@ -3157,12 +3165,12 @@ if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf"):
 
     # If a picker step failed and left DocumentsUI in front, close it so the
     # rest of the checks still run against the app.
-    _f_dump("r1_saf_picker_cleanup", retries=4, rounds=1)
+    _f_dump("r1_saf_picker_cleanup", retries=2, rounds=1)
     if "documentsui" in LAST_XML.lower():
         for _ in range(3):
             adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
             time.sleep(0.5)
-            _f_dump("r1_saf_picker_cleanup", retries=4, rounds=1)
+            _f_dump("r1_saf_picker_cleanup", retries=2, rounds=1)
             if PKG in LAST_XML:
                 break
 

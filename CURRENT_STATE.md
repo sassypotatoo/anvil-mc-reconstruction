@@ -114,15 +114,27 @@
   retrigger `f316781c` passed both jobs. Final CI on `f316781c`: build/
   verify/sign check-run `165052635069` success, API 34 emulator smoke
   check-run `165053119240` success.
+  Benchmark intro gating is now runtime-verified too (commit 2b807eec,
+  run 53312203637: build check-run 165101687590 success, smoke
+  check-run 165102260150 success, smoke job 49m03s). Driving it required
+  fixing a real app bug: BenchmarkIntroFragment.R passed the credit
+  TextView instead of the fragment root to BackendGate.gateBenchmarkIntro,
+  so startBenchmarkButton and viewLastBenchmarkButton were never
+  disabled (fixed in 52da7556). The harness also had to dismiss the
+  guided-setup tutorial spotlight (tutorialSkipButton), which covers the
+  setup-type screen and swallows swipes, and to scroll both long
+  ScrollViews (setup type, benchmark intro) because off-screen children are
+  absent from uiautomator dumps. The check asserts startBenchmarkButton
+  enabled=false and viewLastBenchmarkButton enabled=false when present
+  (it is visibility="gone" unless a previous result exists).
   Runtime-tested vs not tested (nothing faked): two-device Nearby Tap &
   Share, real reboot boot-start, 30-minute growth history and low-storage
   fill, API 26/29 thermal gating, QS tile click lifecycle, physical
   USB/SD hot-unplug/permission revocation (the unavailable-destination path
   was exercised via folder deletion), and the remaining gated surfaces not
-  yet driven (Benchmark intro Start/View-last buttons, claim/subscription
-  screens, and the account menu's Link account row which needs a signed-in
-  state) remain implemented/static/JVM verified but not exercised
-  end-to-end in CI.
+  yet driven (claim/subscription screens and the account menu's Link
+  account row, which needs a signed-in state) remain
+  implemented/static/JVM verified but not exercised end-to-end in CI.
   Earlier phase:
 - **R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard, R8 Phone Host Health — COMPLETE (CI green):**
   three diagnostics/automation features from `things to do.md`, built on two
@@ -422,12 +434,43 @@
   and evidence paths verified on-device in the CI emulator smoke test (latest
   run `52714169727`, commit `f92f2aaa`).
 
+## Smoke-test runtime (why the CI smoke job takes ~45-50 min)
+
+The API 34 emulator smoke job is dominated by uiautomator dump round
+trips, not by the app. Each dump is one adb shell call that waits for the
+window to reach an idle state, so it costs ~0.7-1s when idle and far more
+when the screen never settles (live server card, live console, DocumentsUI).
+tools/runtime-check.py makes hundreds of such dumps plus screenshots, and
+several callers retried each dump up to 3x3 times, so a slow dynamic screen
+could burn minutes inside one helper.
+
+Harness timing changes (no assertion weakened):
+- ui_dump() now has a DUMP_BUDGET_S = 20 wall-clock budget; once spent it
+  returns instead of retrying more rounds. Polling callers (wait_for_id,
+  wait_for_text, tap_text, advance_to, wait_for_theme_applied, _f_wait_text,
+  _f_wait_gone, _f_wait_top_text) now do a single retries=1, rounds=1 dump
+  per poll, since they already re-poll every 0.25-0.45s; their effective
+  retry count is unchanged.
+- _f_scroll_top() stops as soon as an upward swipe changes nothing and
+  reuses that dump (its signature compares all texts, not the first 8),
+  instead of dumping/swiping twice more and dumping again.
+- DocumentsUI picker helpers retry 2x per poll instead of 4x (they also
+  poll every 0.35s).
+
 ## Branch
 `main` (development for this repo is done directly on `main` per the project
 owner's instruction; see `GITHUB_WORKFLOW.md` for the branch policy and the
 recovery-point scheme).
 
 ## Latest commit
+- Benchmark gate runtime verification and harness fixes: `2b807eec`
+  (scroll benchmark intro to gated buttons) with harness commits
+  `29a79213`, `a8630271`, `0c9b7d71`, `19653890`, and the real app fix
+  `52da7556` (gate called on the fragment root in BenchmarkIntroFragment).
+  CI green on `2b807eec`: run `53312203637`, build check-run `165101687590`
+  success, API 34 emulator smoke check-run `165102260150` success (smoke
+  job 49m03s, emulator step 48m33s). Docs baseline `841f6933` (run
+  `53302228740`) was also green.
 - R6–R8 (Lag Report, Maintenance + Storage Guard, Phone Host Health):
   `dac7d7d4` ("Decode adb logcat output tolerantly in smoke harness") — CI
   green on commit `dac7d7d4` (build + host JVM tests + emulator smoke; check
@@ -520,7 +563,14 @@ recovery-point scheme).
   `e085974` (initial reconstruction).
 
 ## CI status
-- **Latest green — R6–R8 code + docs + harness commit `dac7d7d4`, recovery
+- **Latest green — benchmark gate runtime verification on `2b807eec`, run
+  `53312203637`:** build/verify/sign job check-run `165101687590` success,
+  API 34 emulator smoke check-run `165102260150` success (smoke job
+  49m03s: 2027-01-02T14:43:43Z–15:32:46Z; emulator step 48m33s). Prior
+  green: `841f6933` docs (run `53302228740`, build `165070420180`, smoke
+  `165070901476`) and `f316781c` (run `53296568997`/retrigger, build
+  `165052635069`, smoke `165053119240`).
+- **Prior green — R6–R8 code + docs + harness commit `dac7d7d4`, recovery
   tag `recovery/20270101-dac7d7d4`, run `53038920527`, conclusion `success`:**
   build/verify/sign job including all host-JVM tests and static assertions
   check-run `164233278133` success, API 34 emulator smoke check-run
