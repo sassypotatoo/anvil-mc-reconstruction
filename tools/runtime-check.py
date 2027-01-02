@@ -1136,6 +1136,21 @@ for attempt in range(40):
                    nodes=nodes)
         time.sleep(0.3)
         cur = ui_dump("step11_qs_tunnel_local_after")
+        expect(cur, "tunnelLocalCard", "true", "quick-setup-tunnel-gate")
+        remote_tunnels = ["tunnelEuropeCard", "tunnelAmericaCard",
+                          "tunnelSingaporeCard", "tunnelBrazilCard"]
+        missing_tunnels = [rid for rid in remote_tunnels if rid not in cur]
+        swipes = 0
+        while missing_tunnels and swipes < 3:
+            adb("shell", "input", "swipe", str(SCREEN_W // 2),
+                str(int(SCREEN_H * 0.72)), str(SCREEN_W // 2),
+                str(int(SCREEN_H * 0.32)), "320")
+            time.sleep(0.35)
+            cur = ui_dump("step11_qs_tunnel_more_%d" % swipes)
+            missing_tunnels = [rid for rid in remote_tunnels if rid not in cur]
+            swipes += 1
+        for rid in remote_tunnels:
+            expect(cur, rid, "false", "quick-setup-tunnel-gate")
     elif step == "mrpack":
         failures.append("quick-setup: unexpected mrpack step during Paper setup")
         print("FAIL quick-setup: unexpected mrpack step")
@@ -2774,6 +2789,58 @@ if _f_open_row("Security lock", "Device screen lock", "security"):
                     else:
                         _f_fail("security", "Profile row did not return to Off")
                     _f_ensure_profile("security_after")
+# --- Gated profile menu rows (About & privacy / Help & feedback) -----------
+def _f_menu_row_enabled(label):
+    """Return enabled attr of the sheet row whose title is `label`, or None."""
+    try:
+        root = ET.fromstring(LAST_XML)
+    except ET.ParseError:
+        return None
+    parents = {}
+    for parent in root.iter():
+        for child in parent:
+            parents[child] = parent
+    for n in root.iter("node"):
+        a = n.attrib
+        if not a.get("resource-id", "").endswith(":id/profileRowTitle"):
+            continue
+        if a.get("text", "") != label:
+            continue
+        node = n
+        while node in parents:
+            parent = parents[node]
+            prid = parent.attrib.get("resource-id", "")
+            if (prid.endswith(":id/profileMenuRows")
+                    or prid.endswith(":id/profileMenuDanger")):
+                return node.attrib.get("enabled")
+            node = parent
+        break
+    return None
+
+
+def _f_menu_row_expect(tag, label, enabled):
+    state = _f_menu_row_enabled(label)
+    if state is None:
+        _f_fail(tag, "menu row %r not found in sheet" % label)
+    elif state != enabled:
+        _f_fail(tag, "menu row %r enabled=%s expected %s" % (label, state, enabled))
+    else:
+        _f_pass(tag, "menu row %r enabled=%s" % (label, state))
+
+
+if _f_open_row("About & privacy", "Check for updates", "about_gate"):
+    _f_menu_row_expect("about_gate", "Check for updates", "false")
+    _f_menu_row_expect("about_gate", "What's new", "false")
+    _f_menu_row_expect("about_gate", "Privacy settings", "true")
+    _f_menu_row_expect("about_gate", "Legal & Licenses", "true")
+    _f_leave_activity("about_gate")
+
+if _f_open_row("Help & feedback", "Ideas, problems, anything", "help_gate"):
+    _f_menu_row_expect("help_gate", "Send feedback", "false")
+    _f_menu_row_expect("help_gate", "FAQ & Help", "true")
+    _f_menu_row_expect("help_gate", "Ask on Discord", "true")
+    _f_menu_row_expect("help_gate", "Guided tour", "true")
+    _f_leave_activity("help_gate")
 # --- Tap & Share -----------------------------------------------------------
 if _f_open_row("Tap & Share", "Your profile", "tapshare"):
     texts = _f_collect("tapshare", max_swipes=8)
