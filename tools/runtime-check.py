@@ -2820,6 +2820,12 @@ def _f_menu_row_enabled(label):
 
 def _f_menu_row_expect(tag, label, enabled):
     state = _f_menu_row_enabled(label)
+    swipes = 0
+    while state is None and swipes < 4:
+        _f_swipe(up=True)
+        _f_dump("%s_sheet_scroll_%d" % (tag, swipes), retries=2, rounds=1)
+        state = _f_menu_row_enabled(label)
+        swipes += 1
     if state is None:
         _f_fail(tag, "menu row %r not found in sheet" % label)
     elif state != enabled:
