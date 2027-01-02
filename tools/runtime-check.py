@@ -2818,16 +2818,19 @@ def _f_menu_row_enabled(label):
     return None
 
 
-def _f_menu_row_expect(tag, label, enabled):
+def _f_menu_row_expect(tag, label, enabled, optional=False):
     state = _f_menu_row_enabled(label)
     swipes = 0
-    while state is None and swipes < 4:
+    while state is None and not optional and swipes < 4:
         _f_swipe(up=True)
         _f_dump("%s_sheet_scroll_%d" % (tag, swipes), retries=2, rounds=1)
         state = _f_menu_row_enabled(label)
         swipes += 1
     if state is None:
-        _f_fail(tag, "menu row %r not found in sheet" % label)
+        if optional:
+            print("INFO %s: menu row %r absent (UMP privacy options not required)" % (tag, label))
+        else:
+            _f_fail(tag, "menu row %r not found in sheet" % label)
     elif state != enabled:
         _f_fail(tag, "menu row %r enabled=%s expected %s" % (label, state, enabled))
     else:
@@ -2837,7 +2840,7 @@ def _f_menu_row_expect(tag, label, enabled):
 if _f_open_row("About & privacy", "Check for updates", "about_gate"):
     _f_menu_row_expect("about_gate", "Check for updates", "false")
     _f_menu_row_expect("about_gate", "What's new", "false")
-    _f_menu_row_expect("about_gate", "Privacy settings", "true")
+    _f_menu_row_expect("about_gate", "Privacy settings", "true", optional=True)
     _f_menu_row_expect("about_gate", "Legal & Licenses", "true")
     _f_leave_activity("about_gate")
 
