@@ -2802,7 +2802,7 @@ def _f_menu_row_enabled(label):
             parents[child] = parent
     for n in root.iter("node"):
         a = n.attrib
-        if not a.get("resource-id", "").endswith(":id/profileRowTitle"):
+        if not a.get("resource-id", "").endswith(":id/rowTitle"):
             continue
         if a.get("text", "") != label:
             continue
