@@ -303,6 +303,7 @@ def parse_all_nodes(xml):
             "bounds": a.get("bounds", ""),
             "class": a.get("class", ""),
             "resource": a.get("resource-id", ""),
+            "enabled": a.get("enabled", ""),
         })
     return out
 
@@ -2911,6 +2912,11 @@ if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf"):
                 break
 
     if _r3_relaunch("r1_saf_relaunch"):
+        # The original APK's pending WorkManager upload job re-runs after a
+        # force-stop, treats the staged fixture as a failed upload and deletes
+        # it. Let that one-time job finish, then re-seed before reopening.
+        time.sleep(6)
+        _r2r4_write("%s/%s" % (_R2R4_STAGING, _R1_FIXTURE), fixture_bytes)
         if _f_open_row("Off-phone backup copy", "Choose folder", "r1_saf_reopen"):
             if (_f_wait_scroll_find("Folder: mhsdest", "r1_saf_reopen_folder",
                                     exact=True, timeout=20) is not None
