@@ -975,6 +975,13 @@ screenshot("step9_setup_type")
 print("INFO setup_type ids:", ", ".join(sorted(nodes)[:80]))
 expect(nodes, "quickSetupCard", "true", "setup-type")
 expect(nodes, "fullSetupCard", "true", "setup-type")
+for _ in range(10):
+    if "benchmarkSetupCard" in nodes:
+        break
+    adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.72)),
+        str(SCREEN_W // 2), str(int(SCREEN_H * 0.42)), "400")
+    time.sleep(0.35)
+    nodes = ui_dump("step9_benchmark_card_scroll")
 nodes = scroll_to("benchmarkSetupCard", "step9_benchmark_card", nodes=nodes)
 expect(nodes, "benchmarkSetupCard", "true", "setup-type")
 tap(nodes, "benchmarkSetupCard", "setup-benchmark")
