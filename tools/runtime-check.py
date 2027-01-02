@@ -1000,9 +1000,18 @@ if "benchmarkSetupCard" not in nodes:
     print("ERROR: benchmark_debug texts=%s" % " | ".join(ALL_TEXTS)[:700])
 expect(nodes, "benchmarkSetupCard", "true", "setup-type")
 tap(nodes, "benchmarkSetupCard", "setup-benchmark")
-nodes = wait_for_id("startBenchmarkButton", "step9_benchmark_intro", timeout=25)
+nodes = wait_for_id("benchmarkEulaSwitch", "step9_benchmark_intro", timeout=25)
 screenshot("step9_benchmark_intro")
+for _ in range(10):
+    if "startBenchmarkButton" in nodes:
+        break
+    adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.72)),
+        str(SCREEN_W // 2), str(int(SCREEN_H * 0.32)), "400")
+    time.sleep(0.35)
+    nodes = ui_dump("step9_benchmark_intro_scroll")
 print("INFO benchmark_intro ids:", ", ".join(sorted(nodes)[:80]))
+if "startBenchmarkButton" not in nodes:
+    print("ERROR: benchmark_intro_debug ids=%s" % ", ".join(sorted(nodes)[:150]))
 expect(nodes, "startBenchmarkButton", "false", "benchmark-gate")
 if "viewLastBenchmarkButton" in nodes:
     expect(nodes, "viewLastBenchmarkButton", "false", "benchmark-gate")
