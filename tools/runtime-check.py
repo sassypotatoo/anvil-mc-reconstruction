@@ -143,6 +143,7 @@ def ui_dump(name, retries=3, rounds=3):
             except (ET.ParseError, KeyError, ValueError):
                 pass
             time.sleep(1.5)
+            started = time.time()  # we made progress; allow captures of the next screen
             continue
         if PKG not in xml and "permissioncontroller" in xml:
             # A runtime permission dialog (e.g. POST_NOTIFICATIONS) is on top.
@@ -162,6 +163,7 @@ def ui_dump(name, retries=3, rounds=3):
             except (ET.ParseError, KeyError, ValueError):
                 pass
             time.sleep(1.5)
+            started = time.time()  # we made progress; allow captures of the next screen
             continue
         if PKG not in xml and (
             "isn&apos;t responding" in xml
@@ -185,6 +187,7 @@ def ui_dump(name, retries=3, rounds=3):
             if not tapped:
                 adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
             time.sleep(1.5)
+            started = time.time()  # we made progress; allow captures of the next screen
             continue
         with open(os.path.join(OUT, name + ".xml"), "w", encoding="utf-8") as fh:
             fh.write(xml)
@@ -1313,8 +1316,16 @@ def dismiss_setup_sheet(name, max_taps=6):
     created. Each Continue tap advances the flipper; the final tap calls
     ServersFragment.x0() which marks setup complete, closes the sheet and
     starts the pending server. Returns the dict after the sheet is gone."""
-    cur = ui_dump(name)
-    for i in range(max_taps):
+    cur = ui_dump(name, retries=2, rounds=2)
+    taps = 0
+    deadline = time.time() + 90
+    while time.time() < deadline and taps < max_taps:
+        if not cur:
+            # Live updates / a system dialog can make uiautomator fail to
+            # reach idle. Keep trying instead of leaving the sheet open.
+            time.sleep(1.0)
+            cur = ui_dump(name + "_wait", retries=2, rounds=2)
+            continue
         # Pages: 0 intro (setupContinueButton) -> 1 notifications
         # (setupNotificationButton, runtime permission) -> 2 battery
         # (setupBatteryButton, system dialog) -> 3 VPN (setupVpnButton,
@@ -1335,8 +1346,9 @@ def dismiss_setup_sheet(name, max_taps=6):
             break
         else:
             break
+        taps += 1
         time.sleep(0.5)
-        cur = ui_dump("%s_%d" % (name, i))
+        cur = ui_dump("%s_%d" % (name, taps), retries=2, rounds=2)
     return cur
 
 
