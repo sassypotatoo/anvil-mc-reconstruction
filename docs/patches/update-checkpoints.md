@@ -1,6 +1,6 @@
 # Patch: Safe update checkpoints (R3)
 
-**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; final baseline `recovery/20270101-d03cca00`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
+**Status: ✅ IMPLEMENTED (CI green; feature UI runtime-verified in run `53069087239`; real checkpoint/rollback runtime flow verified in commit `57f49c50`, run `53225938091`). Untested destructive/field paths are listed in `CURRENT_STATE.md`.**
 
 Implements R3 from `things to do.md`: before a queued server software
 or add-on/modpack update is applied at server start, a checkpoint of the
@@ -41,7 +41,10 @@ Fully local; no account, network or cloud service is used.
   - lifecycle hooks from `Recording`: launch -> starting, readiness line ->
     stability window starts (90s), termination -> crash/failed start rolls back
     on the background executor; normal stop/pause/force-stop cancels/passes
-    without rollback;
+    without rollback. If a previous launch was interrupted while starting or
+    soaking (for example process kill/force-stop before any termination
+    callback), `onServerStarting` detects the persisted active attempt and
+    rolls it back synchronously before the new server launch;
   - automatic rollback uses the real restore extractor
     `A1.u.s(File, File, l7.p)`, then restores executable files separately,
     removes stale executables added by the failed update, drops the extracted
@@ -71,6 +74,18 @@ Fully local; no account, network or cloud service is used.
 - `ProfileFragment` attaches `UpdateCheckpointUi` after
   `BackupHealthUi`.
 - `AndroidManifest.xml` registers the activity.
+
+## Verification
+- Host JVM policy tests: `verification/updatecheckpoint/UpdateCheckpointPolicyTest.java`
+  (run in CI build job).
+- Runtime checkpoint/rollback flow: `tools/runtime-check.py` on the API 34
+  emulator (commit `57f49c50`, run `53225938091`, both jobs green). It creates
+  a checkpoint from a queued add-on update, starts the health check, force-stops
+  the app before readiness, corrupts a probe file and adds a stale executable
+  jar, then starts the server again. Verified: automatic rollback event and
+  `Rolled back` UI state, pre-update probe and installed plugin restored, stale
+  jar and pending markers removed, checkpoint archive kept, and `update_rolled_back`
+  evidence records the failure reason, restore verification and stale cleanup.
 
 ## Limitations
 - Scope is Java server software/jar updates and queued add-on/modpack updates

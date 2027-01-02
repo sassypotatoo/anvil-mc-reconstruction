@@ -52,9 +52,21 @@
   could not get an idle state (`c3fe3ea5`), and preview/apply rescans
   replaced the backup info object and cleared `previewRequestKey`, leaving
   Apply permanently disabled (`d126e308`).
-  Runtime-tested vs not tested (nothing faked): R3 real
-  checkpoint/rollback creation (the checkpoint shown came from the earlier
-  smoke update test, not this feature test), SAF folder picker/USB removal,
+  R3 real checkpoint/rollback verification is now runtime-tested end-to-end:
+  commit `57f49c50`, run `53225938091` (green) seeds a pending queued
+  add-on update, verifies checkpoint creation and health-check start,
+  force-stops the app before readiness, corrupts the world probe and adds a
+  stale executable jar, then starts the server again. The second start
+  automatically rolls back, restores the pre-update probe and installed plugin
+  jar, removes the stale jar and pending markers, keeps the checkpoint archive,
+  records `update_rolled_back` evidence with failure/restore/stale-cleanup
+  details, and the checkpoint screen shows `Rolled back` and the archive
+  count. This test surfaced and fixed a real bug in `57f49c50`: after the
+  pending marker was consumed on the first start, an interrupted health check
+  (process kill before readiness/soak) was not rolled back on the next start
+  because the update-apply hook was not reached; `onServerStarting` now
+  detects an active previous attempt and rolls it back.
+  Runtime-tested vs not tested (nothing faked): SAF folder picker/USB removal,
   two-device Nearby Tap & Share, real reboot boot-start, 30-minute growth
   history and low-storage fill, API 26/29 thermal gating, Security lock
   delete-gating, and QS tile click lifecycle remain implemented/static/JVM
@@ -223,8 +235,9 @@
   files newly created by the failed update; checkpoints are kept (no
   auto-pruning); the stability check uses readiness/termination events and
   does not inspect gameplay health; the server is not restarted automatically
-  after rollback; the checkpoint screen is not driven end-to-end by the
-  emulator smoke flow.
+  after rollback. Rollback runtime behavior and the checkpoint screen are now
+  exercised end-to-end by the emulator smoke flow (commit `57f49c50`, run
+  `53225938091`).
   Earlier phase:
 - **R2 Verified backups + restore drill — COMPLETE (CI green):**
   second feature from the documented priority order in `things to do.md`.
@@ -959,9 +972,9 @@ recovery-point scheme).
      Settings tile click lifecycle and two-device Nearby transfer (not
      feasible in the single-emulator CI job);
    - remaining non-UI feature paths listed in the feature runtime UI
-     verification entry above (R3 checkpoint creation, SAF picker/USB
-     removal, real reboot boot-start, 30-minute growth/low-storage fill,
-     API 26/29 thermal gating, Security lock delete-gating);
+     verification entry above (SAF picker/USB removal, real reboot
+     boot-start, 30-minute growth/low-storage fill, API 26/29 thermal
+     gating, Security lock delete-gating);
    - world import/restore event triggers and scheduled/crash restart event
      triggers (implemented, Smali hooks and static assertions verified);
    - add-on updated/removed event runtime triggers (`addon_added` observed
@@ -1052,8 +1065,7 @@ recovery-point scheme).
    code first and follow the requirements in §5; do not start coding before
    selection.
 2. Runtime verification still not covered (see the feature runtime UI
-   verification entry above): R3
-   checkpoint/rollback creation, SAF picker/USB removal, two-device Nearby
+   verification entry above): SAF picker/USB removal, two-device Nearby
    Tap & Share, real reboot boot-start, 30-minute growth history/low-storage
    fill, API 26/29 thermal gating, Security lock delete-gating, QS tile
    click lifecycle, plus world import/restore events, scheduled/crash restart

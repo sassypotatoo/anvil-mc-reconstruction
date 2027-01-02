@@ -77,7 +77,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R3. Safe Update Checkpoints (update with automatic rollback)
 
-**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-a9bfabea`; UI runtime-verified in run `53069087239`).** See `docs/patches/update-checkpoints.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-a9bfabea`; UI runtime-verified in run `53069087239`; real checkpoint/rollback runtime flow verified in commit `57f49c50`, run `53225938091`).** See `docs/patches/update-checkpoints.md` and `CURRENT_STATE.md` for scope/limitations.
 
 1. **What it does:** Before an update that can affect the server (server software/jar or loader update, add-on update batch, world/format-affecting operation — clarify whether app updates are included), automatically create a checkpoint of the world, configs, and add-on set. After the update, run a health check (start/readiness/stability window). If the server fails to start, crash-loops, or is unhealthy beyond the threshold, automatically roll back to the checkpoint and report what happened; keep the old version available.
 2. **Interesting/different:** Updates that can break a phone-hosted server are rolled back automatically, without the owner manually hunting files or reinstalling; checkpoint is tied to the update action itself.
