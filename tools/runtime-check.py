@@ -2609,6 +2609,53 @@ if _f_open_row("Old-phone dedicated mode", "Enable dedicated mode", "dedicated")
     _f_ensure_profile("dedicated_after")
 
 # --- Security lock overlay -------------------------------------------------
+def _security_delete_prompt(tag):
+    if not _r3_goto_servers(tag + "_servers"):
+        _f_fail("security_delete", "Servers tab/card not reachable")
+        return False
+    more = _f_scroll_find("More actions", tag + "_more", exact=True, top_first=True)
+    if more is None:
+        _f_fail("security_delete", "server card More actions button not found")
+        return False
+    _f_tap_node(more, tag + "_more_tap")
+    item = None
+    deadline = time.time() + 10
+    while time.time() < deadline:
+        _f_dump(tag + "_menu", retries=2, rounds=1)
+        item = _f_find("Delete server", exact=True)
+        if item is not None:
+            break
+        time.sleep(0.35)
+    if item is None:
+        _f_fail("security_delete", "Delete server menu item not found")
+        return False
+    _f_tap_node(item, tag + "_delete_tap")
+    return True
+
+
+def _security_wait_pin(tag, server_name, timeout=15):
+    needle = 'Enter your PIN to delete "%s".' % server_name
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _f_dump(tag + "_pin", retries=2, rounds=1)
+        if _f_find(needle, exact=True) is not None and _f_find("Unlock", exact=True) is not None:
+            return True
+        time.sleep(0.35)
+    _f_fail("security_delete", "PIN prompt did not show %r" % needle)
+    return False
+
+
+def _security_wait_servers(tag, server_name, timeout=12):
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        _f_dump(tag + "_servers_back", retries=2, rounds=1)
+        txts = _f_texts()
+        if any(t == server_name for t in txts) and not any("Enter your PIN" in t for t in txts):
+            return True
+        time.sleep(0.35)
+    return False
+
+
 if _f_open_row("Security lock", "Device screen lock", "security"):
     if not _f_wait_text("Lock status", "security_ready", timeout=10):
         _f_fail("security", "overlay did not show Lock status")
@@ -2642,6 +2689,56 @@ if _f_open_row("Security lock", "Device screen lock", "security"):
                         _f_pass("security", "Profile row shows lock is On after close")
                     else:
                         _f_fail("security", "Profile row did not show lock On")
+                    # Delete gating: with the lock on, deleting a server stops
+                    # at the PIN prompt; cancel/wrong PIN keep it, and the
+                    # correct PIN resumes the original delete confirmation.
+                    _sec_server = globals().get("sname") or "Survival World"
+                    if _security_delete_prompt("security_del_cancel"):
+                        if _security_wait_pin("security_del_cancel", _sec_server):
+                            _f_pass("security_delete", "delete action opened PIN prompt naming the server")
+                            _f_tap_scroll("Cancel", "security_del_cancel_tap",
+                                          "security_del_cancel_btn", exact=True, top_first=True)
+                            if _security_wait_servers("security_del_cancel", _sec_server):
+                                _f_pass("security_delete", "Cancel at PIN prompt kept the server")
+                            else:
+                                _f_fail("security_delete", "Cancel at PIN prompt did not return to server card")
+                    if _security_delete_prompt("security_del_wrong"):
+                        if _security_wait_pin("security_del_wrong", _sec_server):
+                            if _f_fill_edit(0, "0000", "security_del_wrong_pin"):
+                                _f_tap_scroll("Unlock", "security_del_wrong_unlock",
+                                              "security_del_wrong_unlock", exact=True, top_first=True)
+                                if _f_wait_text("Wrong PIN. 4 attempts left.",
+                                                "security_del_wrong_msg", timeout=10):
+                                    _f_pass("security_delete", "wrong PIN rejected with attempts left")
+                                else:
+                                    _f_fail("security_delete", "wrong PIN was not rejected")
+                                _f_tap_scroll("Cancel", "security_del_wrong_cancel",
+                                              "security_del_wrong_cancel", exact=True, top_first=True)
+                                if _security_wait_servers("security_del_wrong", _sec_server):
+                                    _f_pass("security_delete", "server remained after wrong PIN")
+                                else:
+                                    _f_fail("security_delete", "server did not remain after wrong PIN")
+                    if _security_delete_prompt("security_del_ok"):
+                        if _security_wait_pin("security_del_ok", _sec_server):
+                            if _f_fill_edit(0, "1234", "security_del_ok_pin"):
+                                _f_tap_scroll("Unlock", "security_del_ok_unlock",
+                                              "security_del_ok_unlock", exact=True, top_first=True)
+                                if _f_wait_text("Delete Server?", "security_del_ok_confirm",
+                                                timeout=15, exact=True):
+                                    _f_pass("security_delete", "correct PIN resumed delete confirmation")
+                                    desc = '"%s" will be permanently deleted. This action cannot be undone.' % _sec_server
+                                    _f_require_any("security_delete", _f_texts(),
+                                                   [desc], "delete confirmation describes server")
+                                    _f_tap_scroll("Cancel", "security_del_ok_cancel",
+                                                  "security_del_ok_cancel", exact=True, top_first=True)
+                                    if _security_wait_servers("security_del_ok", _sec_server):
+                                        _f_pass("security_delete", "cancel at delete confirmation kept the server")
+                                    else:
+                                        _f_fail("security_delete",
+                                                "server did not remain after cancel at confirmation")
+                                else:
+                                    _f_fail("security_delete", "correct PIN did not resume delete confirmation")
+                    _f_ensure_profile("security_after_delete_gate")
                     if _f_open_row("Security lock", "Turn off security lock", "security_reopen"):
                         if _f_scroll_find("Enter your current PIN to change it or turn the lock off.",
                                           "security_enabled_hint", max_swipes=4) is not None:
