@@ -975,6 +975,18 @@ screenshot("step9_setup_type")
 print("INFO setup_type ids:", ", ".join(sorted(nodes)[:80]))
 expect(nodes, "quickSetupCard", "true", "setup-type")
 expect(nodes, "fullSetupCard", "true", "setup-type")
+# The guided setup tutorial spotlight covers this screen and swallows swipes;
+# dismiss it before scrolling to the Benchmark card.
+if "tutorialSkipButton" in nodes:
+    tap(nodes, "tutorialSkipButton", "setup-tutorial-skip")
+    for _ in range(20):
+        nodes = ui_dump("step9_tutorial_dismissed")
+        if "tutorialOverlay" not in nodes:
+            break
+        time.sleep(0.25)
+    if "tutorialOverlay" in nodes:
+        failures.append("setup-type: tutorial overlay did not dismiss")
+        print("FAIL setup-type: tutorial overlay still present")
 for _ in range(10):
     if "benchmarkSetupCard" in nodes:
         break
@@ -997,7 +1009,22 @@ if "viewLastBenchmarkButton" in nodes:
 else:
     print("INFO benchmark-gate: viewLastBenchmarkButton absent (no previous result)")
 adb("shell", "input", "keyevent", "KEYCODE_BACK")
-nodes = wait_for_id("benchmarkSetupCard", "step9_setup_type_back", timeout=20)
+setup_markers = ("quickSetupCard", "fullSetupCard", "gamemodeSetupCard",
+                 "modpackSetupCard", "restoreBackupSetupCard", "benchmarkSetupCard")
+deadline = time.time() + 20
+nodes = {}
+while time.time() < deadline:
+    nodes = ui_dump("step9_setup_type_back")
+    if any(i in nodes for i in setup_markers):
+        break
+    time.sleep(0.3)
+if not any(i in nodes for i in setup_markers):
+    raise SystemExit("ERROR: setup-type screen not restored after benchmark BACK; ids: %s"
+                     % ", ".join(sorted(nodes)[:80]))
+if "tutorialSkipButton" in nodes:
+    tap(nodes, "tutorialSkipButton", "setup-back-tutorial-skip")
+    time.sleep(0.6)
+    nodes = ui_dump("step9_setup_type_back_tutorial_dismissed")
 for _ in range(8):
     if "quickSetupCard" in nodes:
         break
