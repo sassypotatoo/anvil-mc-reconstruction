@@ -39,6 +39,8 @@
 
     invoke-static {p1, p2}, Lkotlin/jvm/internal/l;->e(Ljava/lang/Object;Ljava/lang/String;)V
 
+    invoke-static {p1}, Lcom/minehost/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V
+
     const p2, 0x7f0a0841
 
     invoke-virtual {p1, p2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
@@ -156,7 +158,6 @@
     invoke-direct/range {v0 .. v5}, LS1/c;-><init>(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;I)V
 
     invoke-virtual {v3, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-    invoke-static {p1}, Lcom/minehost/reconstruction/BackendGate;->gateBenchmarkIntro(Landroid/view/View;)V
 
     return-void
 .end method

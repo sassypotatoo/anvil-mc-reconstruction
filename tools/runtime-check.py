@@ -918,55 +918,10 @@ if theme is not None and theme.get("enabled") == "true":
     screenshot("step7_theme_dracula")
     print("PASS theme-premium: Dracula applied and dialog closed")
 
-# 7) Server creation entry point and Quick Setup flow.
-nodes = wait_for_id("navServers", "step8_servers_tab", timeout=20)
-tap(nodes, "navServers", "main")
-nodes = wait_for_id("createInstanceButton", "step8_servers_empty", timeout=20)
-screenshot("step8_servers_empty")
-print("INFO servers ids:", ", ".join(sorted(nodes)[:80]))
-tap(nodes, "createInstanceButton", "servers")
-nodes = wait_for_id("quickSetupCard", "step9_setup_type", timeout=25)
-screenshot("step9_setup_type")
-print("INFO setup_type ids:", ", ".join(sorted(nodes)[:80]))
-expect(nodes, "quickSetupCard", "true", "setup-type")
-expect(nodes, "fullSetupCard", "true", "setup-type")
-tap(nodes, "quickSetupCard", "setup-type")
-nodes = wait_for_id("serverNameInput", "step10_quick_setup_name", timeout=30)
-screenshot("step10_quick_setup_name")
-print("INFO quick_setup ids:", ", ".join(sorted(nodes)[:100]))
-print("PASS server-flow: Quick Setup name step reached")
-
-# ---------------------------------------------------------------------------
-# Quick Setup wizard walker: name -> edition -> software -> jar -> RAM ->
-# settings -> tunnel -> summary -> Start server. An EULA overlay
-# (eulaCard/eulaSwitch) can appear above the bottom bar when Next is tapped
-# on the software step, so it is handled before every Next tap.
-# ---------------------------------------------------------------------------
 wm_out = adb("shell", "wm", "size", check=False)
 m = re.search(r"(\d+)x(\d+)", wm_out)
 SCREEN_W, SCREEN_H = (int(m.group(1)), int(m.group(2))) if m else (1080, 2280)
 print("INFO screen size: %dx%d" % (SCREEN_W, SCREEN_H))
-
-QS_STEPS = [
-    ("name", ("serverNameInput",)),
-    ("edition", ("editionEveryoneCard", "editionJavaCard", "editionBedrockCard")),
-    ("software", ("softwareOptionsCard", "softwarePaper")),
-    ("jar", ("jarAutoSetupContainer", "jarLatestCard", "jarVersionGridLoading",
-             "jarVersionGridError", "jarPickerCard", "jarVersionGridContainer")),
-    ("mrpack", ("mrpackSearchInput",)),
-    ("ram", ("ramSeekBar",)),
-    ("settings", ("settingsWorldCard",)),
-    ("tunnel", ("tunnelLocalCard", "tunnelExplainCard")),
-    ("summary", ("summaryListPlate",)),
-    ("addons", ("settingsGeyserCard", "settingsMapCard", "settingsPregenCard")),
-]
-
-
-def qs_step(nodes):
-    for name, ids in QS_STEPS:
-        if any(i in nodes for i in ids):
-            return name
-    return None
 
 
 def in_viewport(b, bottom_margin=300):
@@ -1006,6 +961,73 @@ def tap_scroll(rid, label, name, max_swipes=10, nodes=None):
         raise SystemExit("ERROR: cannot tap %s (%s not in current UI dump)" % (rid, label))
     tap(nodes, rid, label)
     return nodes
+
+
+# 7) Server creation entry point and Quick Setup flow.
+nodes = wait_for_id("navServers", "step8_servers_tab", timeout=20)
+tap(nodes, "navServers", "main")
+nodes = wait_for_id("createInstanceButton", "step8_servers_empty", timeout=20)
+screenshot("step8_servers_empty")
+print("INFO servers ids:", ", ".join(sorted(nodes)[:80]))
+tap(nodes, "createInstanceButton", "servers")
+nodes = wait_for_id("quickSetupCard", "step9_setup_type", timeout=25)
+screenshot("step9_setup_type")
+print("INFO setup_type ids:", ", ".join(sorted(nodes)[:80]))
+expect(nodes, "quickSetupCard", "true", "setup-type")
+expect(nodes, "fullSetupCard", "true", "setup-type")
+nodes = scroll_to("benchmarkSetupCard", "step9_benchmark_card", nodes=nodes)
+expect(nodes, "benchmarkSetupCard", "true", "setup-type")
+tap(nodes, "benchmarkSetupCard", "setup-benchmark")
+nodes = wait_for_id("startBenchmarkButton", "step9_benchmark_intro", timeout=25)
+screenshot("step9_benchmark_intro")
+print("INFO benchmark_intro ids:", ", ".join(sorted(nodes)[:80]))
+expect(nodes, "startBenchmarkButton", "false", "benchmark-gate")
+if "viewLastBenchmarkButton" in nodes:
+    expect(nodes, "viewLastBenchmarkButton", "false", "benchmark-gate")
+else:
+    print("INFO benchmark-gate: viewLastBenchmarkButton absent (no previous result)")
+adb("shell", "input", "keyevent", "KEYCODE_BACK")
+nodes = wait_for_id("benchmarkSetupCard", "step9_setup_type_back", timeout=20)
+for _ in range(8):
+    if "quickSetupCard" in nodes:
+        break
+    adb("shell", "input", "swipe", str(SCREEN_W // 2), str(int(SCREEN_H * 0.35)),
+        str(SCREEN_W // 2), str(int(SCREEN_H * 0.70)), "350")
+    time.sleep(0.35)
+    nodes = ui_dump("step9_setup_type_back_scroll")
+nodes = scroll_to("quickSetupCard", "step9_setup_type_back", nodes=nodes)
+tap(nodes, "quickSetupCard", "setup-type")
+nodes = wait_for_id("serverNameInput", "step10_quick_setup_name", timeout=30)
+screenshot("step10_quick_setup_name")
+print("INFO quick_setup ids:", ", ".join(sorted(nodes)[:100]))
+print("PASS server-flow: Quick Setup name step reached")
+
+# ---------------------------------------------------------------------------
+# Quick Setup wizard walker: name -> edition -> software -> jar -> RAM ->
+# settings -> tunnel -> summary -> Start server. An EULA overlay
+# (eulaCard/eulaSwitch) can appear above the bottom bar when Next is tapped
+# on the software step, so it is handled before every Next tap.
+# ---------------------------------------------------------------------------
+QS_STEPS = [
+    ("name", ("serverNameInput",)),
+    ("edition", ("editionEveryoneCard", "editionJavaCard", "editionBedrockCard")),
+    ("software", ("softwareOptionsCard", "softwarePaper")),
+    ("jar", ("jarAutoSetupContainer", "jarLatestCard", "jarVersionGridLoading",
+             "jarVersionGridError", "jarPickerCard", "jarVersionGridContainer")),
+    ("mrpack", ("mrpackSearchInput",)),
+    ("ram", ("ramSeekBar",)),
+    ("settings", ("settingsWorldCard",)),
+    ("tunnel", ("tunnelLocalCard", "tunnelExplainCard")),
+    ("summary", ("summaryListPlate",)),
+    ("addons", ("settingsGeyserCard", "settingsMapCard", "settingsPregenCard")),
+]
+
+
+def qs_step(nodes):
+    for name, ids in QS_STEPS:
+        if any(i in nodes for i in ids):
+            return name
+    return None
 
 
 wizard_finished = False
