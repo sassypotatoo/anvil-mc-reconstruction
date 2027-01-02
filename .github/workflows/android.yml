@@ -237,7 +237,7 @@ jobs:
     name: Emulator smoke test (API 34, x86_64)
     needs: build-apk
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v5

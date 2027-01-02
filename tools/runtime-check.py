@@ -2645,6 +2645,16 @@ def _security_wait_pin(tag, server_name, timeout=15):
     return False
 
 
+def _security_tap(tag, text, label):
+    _f_dump(tag, retries=2, rounds=1)
+    n = _f_find(text, exact=True)
+    if n is None:
+        _f_fail("security_delete", "could not find %r on screen" % text)
+        return False
+    _f_tap_node(n, label)
+    return True
+
+
 def _security_wait_servers(tag, server_name, timeout=12):
     deadline = time.time() + timeout
     while time.time() < deadline:
@@ -2696,8 +2706,8 @@ if _f_open_row("Security lock", "Device screen lock", "security"):
                     if _security_delete_prompt("security_del_cancel"):
                         if _security_wait_pin("security_del_cancel", _sec_server):
                             _f_pass("security_delete", "delete action opened PIN prompt naming the server")
-                            _f_tap_scroll("Cancel", "security_del_cancel_tap",
-                                          "security_del_cancel_btn", exact=True, top_first=True)
+                            _security_tap("security_del_cancel_tap", "Cancel",
+                                          "security_del_cancel_btn")
                             if _security_wait_servers("security_del_cancel", _sec_server):
                                 _f_pass("security_delete", "Cancel at PIN prompt kept the server")
                             else:
@@ -2705,15 +2715,15 @@ if _f_open_row("Security lock", "Device screen lock", "security"):
                     if _security_delete_prompt("security_del_wrong"):
                         if _security_wait_pin("security_del_wrong", _sec_server):
                             if _f_fill_edit(0, "0000", "security_del_wrong_pin"):
-                                _f_tap_scroll("Unlock", "security_del_wrong_unlock",
-                                              "security_del_wrong_unlock", exact=True, top_first=True)
+                                _security_tap("security_del_wrong_unlock_btn", "Unlock",
+                                              "security_del_wrong_unlock")
                                 if _f_wait_text("Wrong PIN. 4 attempts left.",
                                                 "security_del_wrong_msg", timeout=10):
                                     _f_pass("security_delete", "wrong PIN rejected with attempts left")
                                 else:
                                     _f_fail("security_delete", "wrong PIN was not rejected")
-                                _f_tap_scroll("Cancel", "security_del_wrong_cancel",
-                                              "security_del_wrong_cancel", exact=True, top_first=True)
+                                _security_tap("security_del_wrong_cancel_btn", "Cancel",
+                                              "security_del_wrong_cancel")
                                 if _security_wait_servers("security_del_wrong", _sec_server):
                                     _f_pass("security_delete", "server remained after wrong PIN")
                                 else:
@@ -2721,21 +2731,25 @@ if _f_open_row("Security lock", "Device screen lock", "security"):
                     if _security_delete_prompt("security_del_ok"):
                         if _security_wait_pin("security_del_ok", _sec_server):
                             if _f_fill_edit(0, "1234", "security_del_ok_pin"):
-                                _f_tap_scroll("Unlock", "security_del_ok_unlock",
-                                              "security_del_ok_unlock", exact=True, top_first=True)
+                                _security_tap("security_del_ok_unlock_btn", "Unlock",
+                                              "security_del_ok_unlock")
                                 if _f_wait_text("Delete Server?", "security_del_ok_confirm",
                                                 timeout=15, exact=True):
                                     _f_pass("security_delete", "correct PIN resumed delete confirmation")
                                     desc = '"%s" will be permanently deleted. This action cannot be undone.' % _sec_server
                                     _f_require_any("security_delete", _f_texts(),
                                                    [desc], "delete confirmation describes server")
-                                    _f_tap_scroll("Cancel", "security_del_ok_cancel",
-                                                  "security_del_ok_cancel", exact=True, top_first=True)
-                                    if _security_wait_servers("security_del_ok", _sec_server):
-                                        _f_pass("security_delete", "cancel at delete confirmation kept the server")
-                                    else:
-                                        _f_fail("security_delete",
-                                                "server did not remain after cancel at confirmation")
+                                    if _security_tap("security_del_ok_cancel", "Cancel",
+                                                     "security_del_ok_cancel"):
+                                        if not _f_wait_gone("Delete Server?", "security_del_ok_closed",
+                                                            timeout=8):
+                                            _f_fail("security_delete",
+                                                    "Cancel did not close the delete confirmation")
+                                        elif _security_wait_servers("security_del_ok", _sec_server):
+                                            _f_pass("security_delete", "cancel at delete confirmation kept the server")
+                                        else:
+                                            _f_fail("security_delete",
+                                                    "server did not remain after cancel at confirmation")
                                 else:
                                     _f_fail("security_delete", "correct PIN did not resume delete confirmation")
                     _f_ensure_profile("security_after_delete_gate")
