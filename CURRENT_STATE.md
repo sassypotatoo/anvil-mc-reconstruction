@@ -96,12 +96,33 @@
   dialog closes. The smoke job timeout was raised to 60 minutes
   (`.github/workflows/android.yml`) because previous green runs already
   took 43–44 minutes.
+  Gated backend-dependent surfaces are now runtime-tested on-device:
+  Quick Setup tunnel step (commit `29865862` chain, final `d8a72f11`, run
+  `53296568997` green, retrigger `f316781c`): after selecting Local tunnel,
+  `tunnelLocalCard` stays enabled while `tunnelEuropeCard`,
+  `tunnelAmericaCard`, `tunnelSingaporeCard` and `tunnelBrazilCard` are all
+  disabled. Profile sheet rows: opening "About & privacy" shows the MineHost
+  v2.4.2 sheet where "Check for updates" and "What's new" are disabled while
+  "Legal & Licenses" is enabled ("Privacy settings" is only added when Google
+  UMP consent requires privacy options, so it is asserted enabled when present
+  and reported absent otherwise); opening "Help & feedback" shows "Send
+  feedback" disabled while "FAQ & Help", "Ask on Discord" and "Guided tour"
+  remain enabled. The harness locates sheet rows via the `rowTitle` id in
+  `item_file_action_row` and reads the disabled row container's enabled
+  state. This run also hit one unrelated early emulator flake at the theme
+  dialog step (run `53295689452`, empty UI dump before feature checks);
+  retrigger `f316781c` passed both jobs. Final CI on `f316781c`: build/
+  verify/sign check-run `165052635069` success, API 34 emulator smoke
+  check-run `165053119240` success.
   Runtime-tested vs not tested (nothing faked): two-device Nearby Tap &
   Share, real reboot boot-start, 30-minute growth history and low-storage
-  fill, API 26/29 thermal gating, QS tile click lifecycle, and physical
+  fill, API 26/29 thermal gating, QS tile click lifecycle, physical
   USB/SD hot-unplug/permission revocation (the unavailable-destination path
-  was exercised via folder deletion) remain implemented/static/JVM verified
-  but not exercised end-to-end in CI.
+  was exercised via folder deletion), and the remaining gated surfaces not
+  yet driven (Benchmark intro Start/View-last buttons, claim/subscription
+  screens, and the account menu's Link account row which needs a signed-in
+  state) remain implemented/static/JVM verified but not exercised
+  end-to-end in CI.
   Earlier phase:
 - **R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard, R8 Phone Host Health — COMPLETE (CI green):**
   three diagnostics/automation features from `things to do.md`, built on two
