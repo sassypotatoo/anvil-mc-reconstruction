@@ -984,8 +984,8 @@ for _ in range(10):
     nodes = ui_dump("step9_benchmark_card_scroll")
 nodes = scroll_to("benchmarkSetupCard", "step9_benchmark_card", nodes=nodes)
 if "benchmarkSetupCard" not in nodes:
-    print("ERROR benchmark_debug: ids=%s" % ", ".join(sorted(nodes)[:150]))
-    print("ERROR benchmark_debug: texts=%s" % " | ".join(ALL_TEXTS)[:700])
+    print("ERROR: benchmark_debug ids=%s" % ", ".join(sorted(nodes)[:150]))
+    print("ERROR: benchmark_debug texts=%s" % " | ".join(ALL_TEXTS)[:700])
 expect(nodes, "benchmarkSetupCard", "true", "setup-type")
 tap(nodes, "benchmarkSetupCard", "setup-benchmark")
 nodes = wait_for_id("startBenchmarkButton", "step9_benchmark_intro", timeout=25)
