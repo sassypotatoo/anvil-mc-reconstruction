@@ -49,7 +49,7 @@ The first report proposed **8 ranked, local-only (no-backend) features**, R1–R
 
 ## R1. Off-phone Backup Copy (SAF backup mirror)
 
-**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-2c695ccf`; UI runtime-verified in run `53069087239`).** See `docs/patches/off-phone-backup.md` and `CURRENT_STATE.md` for scope/limitations.
+**Status: ✅ IMPLEMENTED (CI green, `recovery/20261231-2c695ccf`; UI runtime-verified in run `53069087239`; real SAF picker/persisted-grant/copy/removal runtime-verified in run `53246000142`, commit `01e6ce2e`).** See `docs/patches/off-phone-backup.md` and `CURRENT_STATE.md` for scope/limitations (physical USB/SD hot-unplug and permission revocation remain field-only).
 
 1. **What it does:** In addition to on-phone backups (and gated Drive backup), let the owner choose an external folder — SD card, USB drive, or another local folder — through Android's Storage Access Framework (SAF), and automatically copy completed server backups there on a schedule or after each backup. Shows destination status, last copied backup, and failures; manages retention.
 2. **Interesting/different:** Keeps a copy physically off the phone without an account, cloud backend, or PC. Most mobile apps only keep backups inside app storage or force cloud sign-in.

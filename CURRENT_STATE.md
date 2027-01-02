@@ -66,11 +66,28 @@
   (process kill before readiness/soak) was not rolled back on the next start
   because the update-apply hook was not reached; `onServerStarting` now
   detects an active previous attempt and rolls it back.
-  Runtime-tested vs not tested (nothing faked): SAF folder picker/USB removal,
-  two-device Nearby Tap & Share, real reboot boot-start, 30-minute growth
-  history and low-storage fill, API 26/29 thermal gating, Security lock
-  delete-gating, and QS tile click lifecycle remain implemented/static/JVM
-  verified but not exercised end-to-end in CI.
+  R1 real SAF picker/persisted-grant/copy/removal flow is now runtime-tested
+  end-to-end: commits `e0559d29`, `a0bf5e7f`, `01e6ce2e`, run `53246000142`
+  (green, both build/verify/sign and emulator smoke jobs) drives the real
+  Android 14 DocumentsUI picker: cancel returns with no saved tree URI;
+  selecting Documents → mhsdest via the enabled `USE THIS FOLDER` button and
+  `ALLOW` saves
+  `content://com.android.externalstorage.documents/tree/primary%3ADocuments%2Fmhsdest`
+  and `dest_name=mhsdest`, shows Ready, survives force-stop/relaunch,
+  enables Copy latest backup now, reports "Last result: Copied and verified"
+  with SHA-256, writes a byte-identical destination file, records name/size/
+  source/full SHA-256 in the JSON manifest, and after removing the folder
+  shows Destination unavailable with both copy buttons disabled. The test
+  re-seeds its staged fixture after relaunch because the original APK's
+  pending WorkManager `BackupUploadWorker` treats it as a failed Drive
+  upload and deletes it (observed in run `53240939592`); the persisted SAF
+  grant check itself is unaffected.
+  Runtime-tested vs not tested (nothing faked): two-device Nearby Tap &
+  Share, real reboot boot-start, 30-minute growth history and low-storage
+  fill, API 26/29 thermal gating, Security lock delete-gating, QS tile click
+  lifecycle, and physical USB/SD hot-unplug/permission revocation (the
+  unavailable-destination path was exercised via folder deletion) remain
+  implemented/static/JVM verified but not exercised end-to-end in CI.
   Earlier phase:
 - **R6 Lag Report, R7 Event-triggered Maintenance + Storage Guard, R8 Phone Host Health — COMPLETE (CI green):**
   three diagnostics/automation features from `things to do.md`, built on two
@@ -287,9 +304,10 @@
   `8a566cdb` (TypedValue import) and `2c695ccf` (smoke failure annotations).
   Final CI run `52969305928` on `2c695ccf` is green: both the build/verify/sign
   job and the API 34 emulator smoke test passed. Recovery tag
-  `recovery/20261231-2c695ccf` created. The new row/screen builds and does not
-  break the smoke flow; the SAF folder picker and USB/SD removal behavior
-  remain field-validation items (not covered by CI's emulator smoke flow).
+  `recovery/20261231-2c695ccf` created. The real SAF picker, persisted grant,
+  verified copy and removed-folder unavailable state are now runtime-tested
+  in run `53246000142` (commit `01e6ce2e`); physical USB/SD hot-unplug and
+  permission revocation remain field-validation items.
   Earlier phase:
 - **Runtime smoke-test harness optimization — COMPLETE (CI green):**
   `tools/runtime-check.py` was optimized without weakening any assertion or
@@ -972,9 +990,9 @@ recovery-point scheme).
      Settings tile click lifecycle and two-device Nearby transfer (not
      feasible in the single-emulator CI job);
    - remaining non-UI feature paths listed in the feature runtime UI
-     verification entry above (SAF picker/USB removal, real reboot
-     boot-start, 30-minute growth/low-storage fill, API 26/29 thermal
-     gating, Security lock delete-gating);
+     verification entry above (physical USB/SD hot-unplug and permission
+     revocation for R1; real reboot boot-start, 30-minute growth/low-storage
+     fill, API 26/29 thermal gating, Security lock delete-gating);
    - world import/restore event triggers and scheduled/crash restart event
      triggers (implemented, Smali hooks and static assertions verified);
    - add-on updated/removed event runtime triggers (`addon_added` observed
@@ -1065,12 +1083,12 @@ recovery-point scheme).
    code first and follow the requirements in §5; do not start coding before
    selection.
 2. Runtime verification still not covered (see the feature runtime UI
-   verification entry above): SAF picker/USB removal, two-device Nearby
-   Tap & Share, real reboot boot-start, 30-minute growth history/low-storage
-   fill, API 26/29 thermal gating, Security lock delete-gating, QS tile
-   click lifecycle, plus world import/restore events, scheduled/crash restart
-   events, add-on update/remove events and a live Bedrock/Geyser join where
-   feasible.
+   verification entry above): physical USB/SD hot-unplug and permission
+   revocation for R1, two-device Nearby Tap & Share, real reboot boot-start,
+   30-minute growth history/low-storage fill, API 26/29 thermal gating,
+   Security lock delete-gating, QS tile click lifecycle, plus world
+   import/restore events, scheduled/crash restart events, add-on update/remove
+   events and a live Bedrock/Geyser join where feasible.
 3. Runtime verification remaining: remaining gated surfaces on-device where
    feasible (Quick Setup remote tunnel cards disabled / local card enabled,
    Profile menu rows, benchmark intro, claim/subscription screens),
