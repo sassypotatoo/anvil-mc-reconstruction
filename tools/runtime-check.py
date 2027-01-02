@@ -2419,6 +2419,171 @@ def _f_leave_activity(tag):
     return ok
 
 
+_R3_SERVER_DIR = "/data/data/%s/files/server_1" % PKG
+_R3_PROBE = _R3_SERVER_DIR + "/r3_rollback_probe.txt"
+_R3_STALE = _R3_SERVER_DIR + "/plugins/zz_r3_stale.jar"
+_R3_PENDING = _R3_SERVER_DIR + "/pending_plugins.json"
+_R3_PREFS = "/data/data/%s/shared_prefs/minehost_update_checkpoints.xml" % PKG
+_R3_CKPT_DIR = "/data/data/%s/files/update_checkpoints/server_1" % PKG
+
+
+def _r3_attempt_state():
+    data, _err = read_device_file(_R3_PREFS)
+    if not data:
+        return None, ""
+    text = data.decode("utf-8", "replace")
+    m = (re.search(r'"state"\s*:\s*(\d+)', text)
+         or re.search(r'&quot;state&quot;\s*:\s*(\d+)', text)
+         or re.search(r'state\s*:\s*(\d+)', text))
+    return (int(m.group(1)) if m else None), text
+
+
+def _r3_list_checkpoints():
+    out = adb("shell", "run-as", PKG, "ls", _R3_CKPT_DIR, check=False)
+    if isinstance(out, bytes):
+        out = out.decode("utf-8", "replace")
+    return [x for x in out.split() if x.endswith(".zip")]
+
+
+def _r3_nonempty(path):
+    cmd = "run-as %s sh -c \"test -s '%s' && echo yes\"" % (PKG, path)
+    out = adb("shell", cmd, check=False)
+    if isinstance(out, bytes):
+        out = out.decode("utf-8", "replace")
+    return "yes" in out
+
+
+def _r3_relaunch(tag):
+    adb("shell", "am", "force-stop", PKG, check=False)
+    time.sleep(1.2)
+    adb("shell", "am", "start", "-W", "-n", "%s/com.minehost.app.MainActivity" % PKG, check=False)
+    deadline = time.time() + 80
+    seen = {}
+    while time.time() < deadline:
+        seen = _f_dump(tag + "_relaunch", retries=2, rounds=2)
+        if "navLogs" in seen or "navServers" in seen:
+            break
+        time.sleep(0.4)
+    if "navLogs" not in seen and "navServers" not in seen:
+        _f_fail(tag, "main screen not reached after relaunch")
+        return False
+    time.sleep(2.5)
+    for _ in range(4):
+        _f_dump(tag + "_sheet", retries=2, rounds=1)
+        ts = _f_texts()
+        if any(t == "Got it" for t in ts):
+            n = _f_find("Got it", exact=True)
+            if n is not None:
+                _f_tap_node(n, tag + "_got_it")
+                time.sleep(0.4)
+                continue
+        if any("What would make MineHost better" in t or t == "Send feedback" for t in ts):
+            adb("shell", "input", "keyevent", "KEYCODE_BACK", check=False)
+            time.sleep(0.4)
+            continue
+        break
+    return True
+
+
+def _r3_goto_servers(tag):
+    deadline = time.time() + 40
+    while time.time() < deadline:
+        nodes = _f_dump(tag + "_servers", retries=2, rounds=1)
+        if "startButton" in nodes:
+            return True
+        if "navServers" in nodes:
+            tap(nodes, "navServers", tag + "_nav_servers")
+            time.sleep(0.7)
+            continue
+        time.sleep(0.4)
+    return False
+
+
+def _r3_tap_start(tag):
+    nodes = _f_dump(tag + "_card", retries=2, rounds=1)
+    if "startButton" not in nodes:
+        _f_fail(tag, "startButton not visible on server card")
+        return False
+    if any("Starting" in t or "Running" in t for t in _f_texts()):
+        _f_fail(tag, "server card was not offline before Start")
+        return False
+    tap(nodes, "startButton", tag + "_start")
+    deadline = time.time() + 14
+    saw_dialog = False
+    while time.time() < deadline:
+        nodes = _f_dump(tag + "_after_tap", retries=2, rounds=1)
+        if "understandCheckbox" in nodes or "understandButton" in nodes:
+            saw_dialog = True
+            break
+        if "startButton" not in nodes:
+            break
+        time.sleep(0.3)
+    if not saw_dialog:
+        if "startButton" in nodes and not any(
+                "Starting" in t or "Running" in t for t in _f_texts()):
+            _f_fail(tag, "Start tap did not open a dialog or change the server card")
+            return False
+        return True
+    if "understandCheckbox" in nodes:
+        _f_tap_node(nodes["understandCheckbox"], tag + "_alpha_check")
+        time.sleep(0.3)
+    nodes = _f_dump(tag + "_alpha_dialog", retries=2, rounds=1)
+    if "understandButton" not in nodes:
+        _f_fail(tag, "alpha warning dialog missing understandButton")
+        return False
+    _f_tap_node(nodes["understandButton"], tag + "_alpha_understand")
+    time.sleep(0.5)
+    return True
+
+
+def _r3_new_events(rows, baseline_id, types):
+    found = {}
+    for r in rows or []:
+        if len(r) < 7:
+            continue
+        try:
+            rid = int(r[0])
+        except ValueError:
+            continue
+        if rid > baseline_id and r[2] == "1" and r[4] in types:
+            found[r[4]] = r
+    return found
+
+
+def _r3_wait_health_started(tag, baseline_id, timeout=150):
+    deadline = time.time() + timeout
+    state = None
+    while time.time() < deadline:
+        state, _text = _r3_attempt_state()
+        if state in (1, 2):
+            rows = query_events(tag)
+            found = _r3_new_events(rows, baseline_id,
+                                   ["update_checkpoint_created", "update_health_check_started"])
+            if len(found) == 2:
+                return True, rows, state
+            time.sleep(0.5)
+            continue
+        time.sleep(0.8)
+    return False, query_events(tag), state
+
+
+def _r3_wait_rollback(tag, baseline_id, timeout=150):
+    deadline = time.time() + timeout
+    state = None
+    while time.time() < deadline:
+        state, _text = _r3_attempt_state()
+        if state in (4, 5):
+            rows = query_events(tag)
+            want = "update_rolled_back" if state == 4 else "update_rollback_failed"
+            found = _r3_new_events(rows, baseline_id, [want])
+            if found:
+                return state, rows
+            time.sleep(0.5)
+            continue
+        time.sleep(1.0)
+    return state, query_events(tag)
+
+
 # --- Dedicated mode overlay ------------------------------------------------
 if _f_open_row("Old-phone dedicated mode", "Enable dedicated mode", "dedicated"):
     texts = _f_collect("dedicated", max_swipes=8)
@@ -2656,6 +2821,155 @@ if _f_open_row("Safe update checkpoints", "Refresh", "r3_checkpoints"):
     else:
         _f_fail("r3_checkpoints", "Refresh lost real checkpoint state")
     _f_leave_activity("r3_checkpoints")
+# --- R3 real rollback fixture: pending update -> health start -> kill -> rollback ---
+r3_baseline_rows = query_events("r3_before")
+r3_max_id = 0
+if r3_baseline_rows:
+    try:
+        r3_max_id = max(int(r[0]) for r in r3_baseline_rows)
+    except (ValueError, IndexError):
+        r3_max_id = 0
+r3_zips_before = _r3_list_checkpoints()
+print("INFO r3: baseline event id=%s checkpoints=%r" % (r3_max_id, r3_zips_before))
+
+r3_plugin = None
+for cand in ("Geyser-Spigot.jar", "floodgate-spigot.jar",
+             "ViaVersion-5.13.3-SNAPSHOT.jar", "SkinsRestorer.jar"):
+    if _r3_nonempty("%s/plugins/%s" % (_R3_SERVER_DIR, cand)):
+        r3_plugin = cand
+        break
+
+r3_setup_ok = bool(r3_plugin)
+if not r3_plugin:
+    _f_fail("r3_rollback", "no installed plugin jar found for pending_plugins fixture")
+else:
+    pending = '[{"fileName":"%s","name":"%s","url":"","targetFolder":"plugins"}]' % (
+        r3_plugin, r3_plugin[:-4])
+    ok = _r2r4_write(_R3_PROBE, "before-update")
+    ok = _r2r4_write(_R3_PENDING, pending) and ok
+    device_remove(_R3_STALE)
+    if not ok:
+        _f_fail("r3_rollback", "could not write rollback probe/pending marker fixture")
+        r3_setup_ok = False
+    else:
+        print("INFO r3: pending_plugins seeded with already-installed %s" % r3_plugin)
+
+if r3_setup_ok:
+    if not _r3_goto_servers("r3_rollback"):
+        _f_fail("r3_rollback", "Servers tab/card not reachable")
+        r3_setup_ok = False
+    elif not _r3_tap_start("r3_rollback"):
+        r3_setup_ok = False
+    else:
+        started, rows, st = _r3_wait_health_started("r3_health_start", r3_max_id, timeout=150)
+        if not started:
+            _f_fail("r3_rollback", "checkpoint creation/health start not observed (state=%r)" % st)
+            r3_setup_ok = False
+        else:
+            _f_pass("r3_rollback", "queued update created checkpoint and started health check")
+            ok = _r2r4_write(_R3_PROBE, "corrupted-after-update")
+            ok = _r2r4_write(_R3_STALE, b"stale-jar-after-update") and ok
+            if not ok:
+                _f_fail("r3_rollback", "could not write post-update probe/stale jar fixtures")
+                r3_setup_ok = False
+            else:
+                adb("shell", "am", "force-stop", PKG, check=False)
+                time.sleep(1.5)
+                if not _r3_relaunch("r3_rollback_kill"):
+                    r3_setup_ok = False
+                else:
+                    st_after, _ptxt = _r3_attempt_state()
+                    if st_after not in (1, 2):
+                        _f_fail("r3_rollback",
+                                "persisted active attempt missing after force-stop (state=%r)" % st_after)
+                        r3_setup_ok = False
+                    elif not _r3_goto_servers("r3_rollback"):
+                        _f_fail("r3_rollback", "Servers tab/card not reachable after relaunch")
+                        r3_setup_ok = False
+                    elif not _r3_tap_start("r3_rollback"):
+                        r3_setup_ok = False
+                    else:
+                        st_rb, rows_rb = _r3_wait_rollback("r3_rolled_back", r3_max_id, timeout=150)
+                        if st_rb != 4:
+                            _f_fail("r3_rollback",
+                                    "automatic rollback did not succeed (state=%r)" % st_rb)
+                            r3_setup_ok = False
+                        else:
+                            _f_pass("r3_rollback", "second start triggered automatic rollback event")
+                            adb("shell", "am", "force-stop", PKG, check=False)
+                            time.sleep(1.5)
+                            probe_data, _perr = read_device_file(_R3_PROBE)
+                            if probe_data == b"before-update":
+                                _f_pass("r3_rollback", "rollback restored pre-update probe file")
+                            else:
+                                _f_fail("r3_rollback",
+                                        "rollback probe not restored (got %r)" % (probe_data,))
+                            if _r3_nonempty("%s/plugins/%s" % (_R3_SERVER_DIR, r3_plugin)):
+                                _f_pass("r3_rollback", "installed plugin jar remained/restored after rollback")
+                            else:
+                                _f_fail("r3_rollback", "installed plugin jar missing after rollback")
+                            if not device_path_exists(_R3_STALE):
+                                _f_pass("r3_rollback", "rollback removed stale executable jar")
+                            else:
+                                _f_fail("r3_rollback", "stale executable jar still present after rollback")
+                            if (not device_path_exists(_R3_PENDING)
+                                    and not device_path_exists(
+                                        _R3_SERVER_DIR + "/pending_server_jar.json")):
+                                _f_pass("r3_rollback", "no pending update markers remain after rollback")
+                            else:
+                                _f_fail("r3_rollback", "pending update marker still present after rollback")
+                            r3_zips_after = _r3_list_checkpoints()
+                            if len(r3_zips_after) == len(r3_zips_before) + 1:
+                                _f_pass("r3_rollback",
+                                        "new checkpoint archive kept (%d total)" % len(r3_zips_after))
+                            else:
+                                _f_fail("r3_rollback",
+                                        "expected %d checkpoint archives, found %r"
+                                        % (len(r3_zips_before) + 1, r3_zips_after))
+                            rb_rows = query_events("r3_rolled_back")
+                            rb_found = _r3_new_events(rb_rows, r3_max_id, ["update_rolled_back"])
+                            rb_detail = "\n".join(query_evidence("r3_rolled_back", "update_rolled_back"))
+                            if not rb_found:
+                                _f_fail("r3_rollback", "update_rolled_back event row missing")
+                            else:
+                                _f_pass("r3_rollback", "update_rolled_back event recorded in timeline DB")
+                            misses = [n for n in (
+                                "Failure: Previous post-update health check did not complete",
+                                "Restored checkpoint with A1.u.s plus",
+                                "stale executable(s)",
+                                "Verified ",
+                                "including level.dat",
+                            ) if n not in rb_detail]
+                            if misses:
+                                _f_fail("r3_rollback",
+                                        "rollback event evidence missing %r (got %r)"
+                                        % (misses, rb_detail[:500]))
+                            else:
+                                _f_pass("r3_rollback",
+                                        "rollback evidence recorded failure reason, restore verification and stale cleanup")
+                            if _r3_relaunch("r3_rollback_after"):
+                                if _f_open_row("Safe update checkpoints", "Refresh", "r3_rollback_ui"):
+                                    texts = _f_collect("r3_rollback_ui", max_swipes=8)
+                                    expected_ckpt = len(r3_zips_before) + 1
+                                    _f_require_texts("r3_rollback_ui", texts, [
+                                        "Safe update checkpoints", "Status", "Refresh", "Servers",
+                                        "1 server(s) with checkpoint history: %d checkpoint(s) stored." % expected_ckpt,
+                                        "Active health check: 0, passed: 0, rolled back: 1, rollback failed: 0, cancelled: 0.",
+                                        "A failed update was rolled back to the previous known-good checkpoint.",
+                                        "Rolled back",
+                                        "Failure: Previous post-update health check did not complete (interrupted before readiness or stability check)",
+                                        "Result: Restored checkpoint with A1.u.s plus",
+                                        "stale executable(s)",
+                                        "including level.dat",
+                                        "Failed attempt log",
+                                    ])
+                                    _f_require_any("r3_rollback_ui", texts,
+                                                   ["%d checkpoint(s) kept," % expected_ckpt],
+                                                   "checkpoint archive count updated in UI")
+                                    _f_leave_activity("r3_rollback_ui")
+if not r3_setup_ok:
+    _r3_relaunch("r3_rollback_recover")
+device_remove(_R3_PROBE, _R3_STALE, _R3_PENDING)
 # --- R4 Selective restore --------------------------------------------------
 if _f_open_row("Selective restore", "1. Choose a backup", "r4_selective"):
     texts = _f_collect("r4_selective", max_swipes=10)
